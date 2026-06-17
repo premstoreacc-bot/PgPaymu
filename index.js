@@ -319,6 +319,66 @@ app.post('/api/auth/register-verify', async (req, res) => {
     }
 });
 
+// ==========================================
+// ENDPOINT: AMBIL SETTING WEB (UNTUK FRONTEND)
+// ==========================================
+app.get('/api/settings', async (req, res) => {
+    try {
+        await connectDB();
+        const settings = await getWebSettings();
+        res.json({ success: true, data: settings });
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Gagal mengambil pengaturan.' });
+    }
+});
+
+// ==========================================
+// ENDPOINT: UPDATE SETTING WEB (UNTUK ADMIN NANTI)
+// ==========================================
+app.post('/api/admin/settings', async (req, res) => {
+    // Nanti tambahkan middleware cek admin di sini
+    try {
+        await connectDB();
+        const { site_name, description, logo_url, favicon_url, og_image } = req.body;
+        
+        const settings = await getWebSettings();
+        if (site_name) settings.site_name = site_name;
+        if (description) settings.description = description;
+        if (logo_url !== undefined) settings.logo_url = logo_url;
+        if (favicon_url !== undefined) settings.favicon_url = favicon_url;
+        if (og_image !== undefined) settings.og_image = og_image;
+        
+        await settings.save();
+        res.json({ success: true, message: 'Pengaturan website berhasil diperbarui!', data: settings });
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Gagal menyimpan pengaturan.' });
+    }
+});
+
+
+// ==========================================
+// SCHEMA PENGATURAN WEB (SEO, LOGO, OG IMAGE DLL)
+// ==========================================
+const settingSchema = new mongoose.Schema({
+    _id: { type: String, default: 'web_settings' },
+    site_name: { type: String, default: 'Paymu' },
+    description: { type: String, default: 'Paymu - Solusi Payment Gateway Modern Tanpa Potongan Fee.' },
+    logo_url: { type: String, default: '' },
+    favicon_url: { type: String, default: 'https://via.placeholder.com/32?text=P' },
+    og_image: { type: String, default: 'https://via.placeholder.com/1200x630?text=PAYMU+PAYMENT+GATEWAY' }
+});
+const Setting = mongoose.models.Setting || mongoose.model('Setting', settingSchema);
+
+// Fungsi pembantu untuk memanggil pengaturan
+async function getWebSettings() {
+    let settings = await Setting.findById('web_settings');
+    if (!settings) {
+        settings = await Setting.create({ _id: 'web_settings' });
+    }
+    return settings;
+}
+}};
+
 
 // ==========================================
 // 6. ROUTING HALAMAN HTML (SINGLE FILE)
