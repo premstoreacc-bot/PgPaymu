@@ -18,139 +18,128 @@
 
     <style>
         :root {
-            --glass-bg: rgba(255, 255, 255, 0.08);
-            --glass-border: rgba(255, 255, 255, 0.2);
-            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            --bg-color: #f8fafc;
             --primary: #4361ee;
             --primary-hover: #3a53d0;
-            --text-main: #ffffff;
-            --text-muted: #cbd5e1;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
             --error-color: #ef4444;
             --success-color: #22c55e;
-            --radius: 16px;
-            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --radius: 20px;
+            --transition: all 0.3s ease;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
         
         body { 
-            /* Animated Gradient Background untuk menonjolkan efek kaca */
-            background: linear-gradient(135deg, #0f172a, #1e1b4b, #172554, #0f172a);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
+            background-color: var(--bg-color);
             color: var(--text-main); 
             font-family: 'Space Grotesk', sans-serif; 
             display: flex; justify-content: center; align-items: center; 
             min-height: 100vh; padding: 20px; 
         }
 
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
 
-        a { text-decoration: none; color: inherit; }
-
-        /* Glassmorphism Container */
+        /* Container Putih Tebal */
         .auth-container { 
-            background: var(--glass-bg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            background: #ffffff;
             width: 100%; max-width: 480px; 
-            border: 1px solid var(--glass-border); 
             border-radius: var(--radius); 
-            box-shadow: var(--glass-shadow); 
-            padding: 40px 35px; 
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08); 
+            padding: 45px 40px; 
             position: relative; 
         }
         
         /* Header & Logo Dinamis */
         .auth-header { text-align: center; margin-bottom: 35px; }
-        .dynamic-logo { max-height: 60px; margin: 0 auto 15px; display: none; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
-        .auth-header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 5px; letter-spacing: -0.5px; }
-        .auth-header p { font-weight: 400; color: var(--text-muted); font-size: 0.95rem; }
+        .dynamic-logo { max-height: 50px; margin: 0 auto 15px; display: none; object-fit: contain; }
+        .auth-header h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; color: var(--text-main); }
+        .auth-header p { font-weight: 500; color: var(--text-muted); font-size: 1rem; }
 
         /* Form Groups */
-        .form-group { margin-bottom: 22px; position: relative; }
-        .label-wrapper { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-        .form-group label { font-weight: 600; font-size: 0.9rem; letter-spacing: 0.3px; color: #f8fafc; }
+        .form-group { margin-bottom: 24px; position: relative; }
+        .label-wrapper { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .form-group label { font-weight: 600; font-size: 0.95rem; color: var(--text-main); }
         
         /* Validation Text/Icon */
-        .validation-status { display: flex; align-items: center; gap: 5px; font-size: 0.8rem; font-weight: 600; opacity: 0; transition: var(--transition); }
-        .validation-status.show { opacity: 1; }
+        .validation-status { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 600; opacity: 0; transition: var(--transition); transform: translateY(5px); }
+        .validation-status.show { opacity: 1; transform: translateY(0); }
         .validation-status.error { color: var(--error-color); }
         .validation-status.success { color: var(--success-color); }
-        .validation-status svg { width: 14px; height: 14px; }
+        .validation-status svg { width: 16px; height: 16px; }
 
-        /* Glass Inputs */
+        /* Inputs */
         .form-control { 
-            width: 100%; padding: 14px 16px; 
-            background: rgba(255, 255, 255, 0.05); 
-            border: 1px solid rgba(255, 255, 255, 0.15); 
-            border-radius: 10px; 
-            font-family: inherit; font-size: 1rem; color: #fff;
+            width: 100%; padding: 16px 18px; 
+            background: #f1f5f9; 
+            border: 2px solid transparent; 
+            border-radius: 12px; 
+            font-family: inherit; font-size: 1.05rem; color: var(--text-main);
             outline: none; transition: var(--transition); 
+            font-weight: 500;
         }
-        .form-control::placeholder { color: rgba(255, 255, 255, 0.4); }
+        .form-control::placeholder { color: #94a3b8; }
         .form-control:focus { 
-            background: rgba(255, 255, 255, 0.1); 
-            border-color: rgba(255, 255, 255, 0.5); 
-            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1); 
+            background: #ffffff; 
+            border-color: var(--primary); 
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.15); 
         }
 
         /* Password Wrapper & SVG Icon Interaktif */
         .pwd-wrapper { position: relative; }
         .toggle-pwd { 
-            position: absolute; right: 15px; top: 50%; transform: translateY(-50%); 
+            position: absolute; right: 18px; top: 50%; transform: translateY(-50%); 
             background: none; border: none; cursor: pointer; display: flex; 
             align-items: center; padding: 5px; outline: none; 
         }
-        .toggle-pwd svg { width: 20px; height: 20px; fill: none; stroke: rgba(255,255,255,0.6); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: var(--transition); }
-        .toggle-pwd:hover svg { stroke: #fff; }
-        .toggle-pwd:active svg { transform: scale(0.8); }
+        .toggle-pwd svg { width: 22px; height: 22px; fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: var(--transition); }
+        .toggle-pwd:hover svg { stroke: var(--primary); }
+        .toggle-pwd:active svg { transform: scale(0.85); }
 
         /* reCAPTCHA Wrapper */
-        .recaptcha-wrapper { display: flex; justify-content: center; margin-bottom: 25px; border-radius: 10px; overflow: hidden; }
+        .recaptcha-wrapper { display: flex; justify-content: center; margin-bottom: 30px; border-radius: 12px; overflow: hidden; background: #f8fafc; padding: 10px; border: 1px solid #e2e8f0; }
 
-        /* Glass Buttons */
+        /* Buttons */
         .btn { 
-            width: 100%; padding: 15px; font-family: inherit; font-weight: 600; 
-            font-size: 1.05rem; letter-spacing: 0.5px; border: none; border-radius: 10px; 
-            background: var(--primary); color: #fff; cursor: pointer; 
-            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3); 
-            transition: var(--transition); display: block; text-align: center; margin-top: 10px; 
+            width: 100%; padding: 16px; font-family: inherit; font-weight: 700; 
+            font-size: 1.1rem; border: none; border-radius: 12px; 
+            background: var(--primary); color: #ffffff; cursor: pointer; 
+            box-shadow: 0 4px 14px rgba(67, 97, 238, 0.3); 
+            transition: var(--transition); display: block; text-align: center; margin-top: 15px; 
         }
-        .btn:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4); }
-        .btn:active { transform: translateY(1px); }
+        .btn:hover { background: var(--primary-hover); transform: translateY(-3px); box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4); }
+        .btn:active { transform: translateY(1px); box-shadow: 0 2px 10px rgba(67, 97, 238, 0.3); }
         
-        .btn-outline-glass { 
-            background: rgba(255, 255, 255, 0.05); 
-            border: 1px solid rgba(255, 255, 255, 0.2); 
-            box-shadow: none; margin-top: 15px; font-size: 0.95rem; 
+        .login-link {
+            display: block; text-align: center; margin-top: 25px; font-weight: 600; font-size: 1rem; color: var(--text-muted);
         }
-        .btn-outline-glass:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.3); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .login-link span { color: var(--primary); transition: var(--transition); }
+        .login-link:hover span { color: var(--primary-hover); text-decoration: underline; }
 
-        /* Custom Glass Toast */
+        /* Custom Toast */
         .toast-container { position: fixed; top: 25px; right: 25px; z-index: 9999; display: flex; flex-direction: column; gap: 12px; }
         .toast { 
-            background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px); 
-            border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 8px 32px rgba(0,0,0,0.3); 
-            padding: 16px 20px; border-radius: 12px; font-weight: 500; font-size: 0.95rem; 
-            display: flex; align-items: center; gap: 12px; color: #fff;
-            transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); 
+            background: #ffffff; 
+            border: 1px solid #e2e8f0; box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            padding: 16px 24px; border-radius: 12px; font-weight: 600; font-size: 1rem; 
+            display: flex; align-items: center; gap: 14px; color: var(--text-main);
+            transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
         }
         .toast.show { transform: translateX(0); }
-        .toast.error { border-left: 4px solid var(--error-color); }
-        .toast.success { border-left: 4px solid var(--success-color); }
+        .toast.error { border-left: 5px solid var(--error-color); }
+        .toast.success { border-left: 5px solid var(--success-color); }
 
         /* Footer Branding */
         .auth-footer-brand {
-            margin-top: 35px; padding-top: 20px; text-align: center;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            font-weight: 600; font-size: 0.85rem; color: rgba(255,255,255,0.5);
-            letter-spacing: 1px; text-transform: uppercase;
+            margin-top: 40px; padding-top: 25px; text-align: center;
+            border-top: 2px dashed #e2e8f0;
+            font-weight: 700; font-size: 0.9rem; color: var(--text-muted);
+            letter-spacing: 1.5px;
+            display: flex; flex-direction: column; align-items: center; gap: 10px;
         }
+        .footer-logo { max-height: 35px; display: none; object-fit: contain; filter: grayscale(100%) opacity(0.6); transition: var(--transition); }
+        .footer-logo:hover { filter: grayscale(0%) opacity(1); }
     </style>
 </head>
 <body>
@@ -213,23 +202,25 @@
             </div>
 
             <div class="recaptcha-wrapper">
-                <div class="g-recaptcha" data-theme="dark" data-sitekey="6Lc7NCQtAAAAADlkdCzP0rsY-DQIH1dMwxKuXFYB"></div>
+                <div class="g-recaptcha" data-sitekey="6Lc7NCQtAAAAADlkdCzP0rsY-DQIH1dMwxKuXFYB"></div>
             </div>
 
             <button type="submit" class="btn" id="btnRegister">Daftar Akun</button>
-            <a href="/member/login" class="btn btn-outline-glass">Sudah Punya Akun? Login</a>
+            
+            <a href="/member/login" class="login-link">Sudah punya akun? <span>Login sekarang</span></a>
         </form>
 
         <div class="auth-footer-brand">
-            PART OF JADELISTWO CORE
+            <img src="" alt="Footer Logo" id="footer-brand-logo" class="footer-logo">
+            <span>PART OF JADELISTWO CORE</span>
         </div>
 
     </div>
 
     <script>
         // === SVG ICONS UNTUK VALIDASI ===
-        const iconError = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
-        const iconSuccess = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
+        const iconError = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+        const iconSuccess = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
 
         // === FETCH DYNAMIC SETTINGS ===
         async function loadWebSettings() {
@@ -255,10 +246,15 @@
                     
                     if(s.logo_url) {
                         const logoEl = document.getElementById('brand-logo');
+                        const footerLogoEl = document.getElementById('footer-brand-logo');
                         const titleEl = document.getElementById('brand-name');
+                        
                         logoEl.src = s.logo_url;
                         logoEl.style.display = 'block';
                         titleEl.style.display = 'none'; 
+                        
+                        footerLogoEl.src = s.logo_url;
+                        footerLogoEl.style.display = 'block';
                     }
                 }
             } catch (error) {
@@ -266,16 +262,15 @@
             }
         }
 
-        // === TOAST NOTIFICATION (GLASS EFFECT) ===
+        // === TOAST NOTIFICATION ===
         function showToast(message, type = 'error') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             toast.className = `toast ${type}`;
             
-            // Icon untuk Toast
             const toastIcon = type === 'error' 
-                ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`
-                : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
+                ? `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`
+                : `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
             
             toast.innerHTML = `${toastIcon} <span>${message}</span>`;
             container.appendChild(toast);
@@ -284,7 +279,7 @@
             setTimeout(() => {
                 toast.classList.remove('show');
                 setTimeout(() => toast.remove(), 400);
-            }, 3000);
+            }, 3500);
         }
 
         // === TOGGLE PASSWORD SVG INTERAKTIF ===
@@ -369,16 +364,14 @@
             const recaptchaResponse = grecaptcha.getResponse();
 
             if (password !== confirm || password.length < 6) return showToast("Periksa kembali password Anda!");
-            if (recaptchaResponse.length === 0) return showToast("Harap centang verifikasi reCAPTCHA!");
+            if (recaptchaResponse.length === 0) return showToast("Harap selesaikan verifikasi reCAPTCHA!");
 
             const btn = document.getElementById('btnRegister');
             btn.innerText = "Memproses..."; btn.disabled = true;
 
-            // Mengirim data register langsung (Tanpa OTP)
             const regData = { username, email, password, recaptchaToken: recaptchaResponse };
 
             try {
-                // Endpoint disesuaikan menjadi register langsung (bukan register-init)
                 const res = await fetch('/api/auth/register', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -391,7 +384,6 @@
                     showToast("Pendaftaran Berhasil! Mengalihkan...", "success");
                     setTimeout(() => window.location.href = '/member/login', 2000);
                 } else {
-                    // Deteksi jika pesan error berisi kata username atau email dari backend
                     const msg = data.message.toLowerCase();
                     if(msg.includes('username')) {
                         setInputError('user', 'Sudah terdaftar');
