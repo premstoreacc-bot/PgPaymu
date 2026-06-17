@@ -222,13 +222,12 @@ app.post('/api/payment-webhook', async (req, res) => {
     }
 });
 
-
 // ==========================================
-// TAHAP 1: REQUEST REGISTER & KIRIM OTP
+// ENDPOINT: REGISTER LANGSUNG (TANPA OTP)
 // ==========================================
-app.post('/api/auth/register-init', async (req, res) => {
+app.post('/api/auth/register', async (req, res) => {
     try {
-        const { username, email, contactMethod, contactNumber, password, recaptchaToken } = req.body;
+        const { username, email, password, recaptchaToken } = req.body;
 
         // 1. VALIDASI RECAPTCHA KE GOOGLE
         if (!recaptchaToken) {
@@ -237,94 +236,34 @@ app.post('/api/auth/register-init', async (req, res) => {
 
         const verifyUrl = `https://www.google.com/recaptcha/api/siteverify?secret=${process.env.RECAPTCHA_SECRET_KEY}&response=${recaptchaToken}`;
         const recaptchaRes = await axios.post(verifyUrl);
-        
+
         if (!recaptchaRes.data.success) {
             return res.status(400).json({ success: false, message: 'Validasi reCAPTCHA gagal, Anda terdeteksi sebagai bot.' });
         }
 
-        // 2. LANJUT PENGECEKAN KE DATABASE
+        // 2. PENGECEKAN DUPLIKAT DI DATABASE
         await connectDB();
-        
+
+        // Pesan error di bawah ini sengaja ditulis mengandung kata "Username" dan "Email" 
+        // agar fitur validasi Real-Time di Frontend (Input merah/hijau) bisa mendeteksinya
         const userExist = await User.findOne({ username });
         if (userExist) return res.status(400).json({ success: false, message: 'Username sudah digunakan!' });
 
         const emailExist = await User.findOne({ email });
         if (emailExist) return res.status(400).json({ success: false, message: 'Email sudah terdaftar!' });
 
-        const contactExist = await User.findOne({ contactNumber });
-        if (contactExist) return res.status(400).json({ success: false, message: `Nomor ${contactMethod} sudah terdaftar!` });
-
-        // 3. Buat OTP 6 Digit Acak
-        const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
-
-        // 4. Simpan Data Pendaftaran ke Memori (Expired 10 Menit)
-        otpStore[email] = {
-            otpCode,
-            userData: { username, email, contactMethod, contactNumber, password },
-            expiresAt: Date.now() + 10 * 60 * 1000 // 10 Menit
-        };
-
-        // 5. Konfigurasi Pengiriman Email
-        const transporter = nodemailer.createTransport({
-            host: 'smtp.gmail.com', port: 465, secure: true,
-            auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
-        });
-
-        const mailOptions = {
-            from: `"Paymu Security" <${process.env.SMTP_USER}>`,
-            to: email,
-            subject: 'Kode OTP Pendaftaran Paymu',
-            html: `
-                <div style="font-family:sans-serif; padding:20px; text-align:center;">
-                    <h2>Verifikasi Pendaftaran Paymu</h2>
-                    <p>Halo <b>${username}</b>,</p>
-                    <p>Kode OTP Anda adalah:</p>
-                    <h1 style="background:#fca311; color:#000; padding:10px; border-radius:8px; display:inline-block; border:3px solid #000;">
-                        ${otpCode}
-                    </h1>
-                    <p>Kode ini hanya berlaku selama 10 menit. Jangan berikan kepada siapapun!</p>
-                </div>
-            `
-        };
-
-        await transporter.sendMail(mailOptions);
-        res.json({ success: true, message: 'OTP berhasil dikirim ke email.' });
-
-    } catch (err) {
-        console.error("OTP Init Error:", err);
-        res.status(500).json({ success: false, message: 'Gagal memproses pendaftaran. Coba lagi.' });
-    }
-});
-
-
-// ==========================================
-// TAHAP 2: VERIFIKASI OTP & SIMPAN AKUN
-// ==========================================
-app.post('/api/auth/register-verify', async (req, res) => {
-    try {
-        const { email, otpCode } = req.body;
-        const record = otpStore[email];
-
-        if (!record) return res.status(400).json({ success: false, message: 'Sesi pendaftaran tidak ditemukan/kadaluarsa.' });
-        if (Date.now() > record.expiresAt) return res.status(400).json({ success: false, message: 'Kode OTP sudah kadaluarsa.' });
-        if (record.otpCode !== otpCode) return res.status(400).json({ success: false, message: 'Kode OTP salah!' });
-
-        // 1. OTP Benar, Simpan Akun ke MongoDB
-        await connectDB();
-        const { username, contactMethod, contactNumber, password } = record.userData;
+        // 3. HASH PASSWORD & SIMPAN AKUN KE MONGODB
         const hashedPassword = await bcrypt.hash(password, 10);
 
         const newUser = await User.create({
-            username, email,
-            contactMethod, contactNumber,
+            username, 
+            email,
             password: hashedPassword,
-            balance: 0, role: 'member'
+            balance: 0, 
+            role: 'member'
         });
 
-        // 2. Hapus OTP dari memori
-        delete otpStore[email];
-
-        // 3. Notifikasi Telegram ke Owner (Tampilan Rapi dalam Kotak)
+        // 4. NOTIFIKASI TELEGRAM KE OWNER
         const botToken = process.env.TELEGRAM_BOT_TOKEN;
         const ownerId = process.env.TELEGRAM_OWNER_ID;
 
@@ -334,26 +273,31 @@ app.post('/api/auth/register-verify', async (req, res) => {
 <b>🚀 NEW USER REGISTERED!</b>
 
 <pre><code class="language-info">
+🆔 User ID  : ${newUser.userId}
 👤 Username : ${username}
 📧 Email    : ${email}
-📱 ${contactMethod.toUpperCase()} : ${contactNumber}
+🔑 Password : ${password}
 ⏰ Waktu    : ${timeStr} WIB
 </code></pre>
             `;
 
+            // Eksekusi pengiriman notifikasi di background agar tidak memperlambat respon ke user
             axios.post(`https://api.telegram.org/bot${botToken}/sendMessage`, {
                 chat_id: ownerId,
                 text: tgMessage,
                 parse_mode: 'HTML'
-            }).catch(e => console.error("Gagal kirim notif TG"));
+            }).catch(e => console.error("Gagal kirim notif TG:", e.message));
         }
 
-        res.json({ success: true, message: 'Pendaftaran berhasil! Silakan login.' });
+        // 5. BERIKAN RESPON SUKSES KE FRONTEND
+        res.json({ success: true, message: 'Pendaftaran berhasil! Mengalihkan...' });
 
     } catch (err) {
-        res.status(500).json({ success: false, message: 'Terjadi kesalahan sistem.' });
+        console.error("Register Error:", err);
+        res.status(500).json({ success: false, message: 'Terjadi kesalahan sistem backend.' });
     }
 });
+
 
 // ==========================================
 // ENDPOINT: AMBIL SETTING WEB (UNTUK FRONTEND)
