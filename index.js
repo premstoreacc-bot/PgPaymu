@@ -80,6 +80,29 @@ const transactionSchema = new mongoose.Schema({
 });
 const Transaction = mongoose.models.Transaction || mongoose.model('Transaction', transactionSchema);
 
+// ==========================================
+// SCHEMA PENGATURAN WEB (SEO, LOGO, OG IMAGE DLL)
+// ==========================================
+const settingSchema = new mongoose.Schema({
+    _id: { type: String, default: 'web_settings' },
+    site_name: { type: String, default: 'Paymu' },
+    description: { type: String, default: 'Paymu - Solusi Payment Gateway Modern Tanpa Potongan Fee.' },
+    logo_url: { type: String, default: '' },
+    favicon_url: { type: String, default: 'https://via.placeholder.com/32?text=P' },
+    og_image: { type: String, default: 'https://via.placeholder.com/1200x630?text=PAYMU+PAYMENT+GATEWAY' }
+});
+const Setting = mongoose.models.Setting || mongoose.model('Setting', settingSchema);
+
+// Fungsi pembantu untuk memanggil pengaturan
+async function getWebSettings() {
+    let settings = await Setting.findById('web_settings');
+    if (!settings) {
+        settings = await Setting.create({ _id: 'web_settings' });
+    }
+    return settings;
+}
+
+
 
 // Penyimpanan OTP Sementara di Memori (Hanya berlaku selama server jalan)
 const otpStore = {};
@@ -356,28 +379,7 @@ app.post('/api/admin/settings', async (req, res) => {
 });
 
 
-// ==========================================
-// SCHEMA PENGATURAN WEB (SEO, LOGO, OG IMAGE DLL)
-// ==========================================
-const settingSchema = new mongoose.Schema({
-    _id: { type: String, default: 'web_settings' },
-    site_name: { type: String, default: 'Paymu' },
-    description: { type: String, default: 'Paymu - Solusi Payment Gateway Modern Tanpa Potongan Fee.' },
-    logo_url: { type: String, default: '' },
-    favicon_url: { type: String, default: 'https://via.placeholder.com/32?text=P' },
-    og_image: { type: String, default: 'https://via.placeholder.com/1200x630?text=PAYMU+PAYMENT+GATEWAY' }
-});
-const Setting = mongoose.models.Setting || mongoose.model('Setting', settingSchema);
 
-// Fungsi pembantu untuk memanggil pengaturan
-async function getWebSettings() {
-    let settings = await Setting.findById('web_settings');
-    if (!settings) {
-        settings = await Setting.create({ _id: 'web_settings' });
-    }
-    return settings;
-}
-}};
 
 
 // ==========================================
