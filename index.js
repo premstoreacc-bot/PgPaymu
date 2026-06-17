@@ -335,6 +335,54 @@ app.post('/api/admin/settings', async (req, res) => {
     }
 });
 
+// ==========================================
+// ENDPOINT: LOGIN & ROLE-BASED REDIRECT
+// ==========================================
+app.post('/api/auth/login', async (req, res) => {
+    try {
+        await connectDB();
+        const { username, password, recaptchaToken } = req.body; 
+
+        // 1. VALIDASI RECAPTCHA
+        if (!recaptchaToken) {
+            return res.status(400).json({ success: false, message: 'Harap centang reCAPTCHA!' });
+        }
+        
+        const verifyUrl = `https://www.google.com/recaptcha/api/siteverify?secret=${process.env.RECAPTCHA_SECRET_KEY}&response=${recaptchaToken}`;
+        const recaptchaRes = await axios.post(verifyUrl);
+
+        if (!recaptchaRes.data.success) {
+            return res.status(400).json({ success: false, message: 'Validasi reCAPTCHA gagal, Anda terdeteksi sebagai bot.' });
+        }
+
+        // 2. CARI USER BERDASARKAN USERNAME ATAU EMAIL
+        const user = await User.findOne({ 
+            $or: [{ username: username }, { email: username }] 
+        });
+
+        if (!user || !(await bcrypt.compare(password, user.password))) {
+            return res.status(401).json({ success: false, message: 'Akun tidak ditemukan atau Password salah.' });
+        }
+
+        if (!process.env.JWT_SECRET) return res.status(500).json({ success: false, message: 'Server belum dikonfigurasi (JWT_SECRET).' });
+
+        // 3. GENERATE TOKEN & KIRIM ROLE UNTUK REDIRECT
+        const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '7d' });
+        
+        res.json({ 
+            success: true, 
+            token, 
+            user: { 
+                username: user.username, 
+                email: user.email,
+                role: user.role // Memberikan info role ke frontend
+            } 
+        });
+
+    } catch (error) {
+        res.status(500).json({ success: false, message: 'Kesalahan sistem backend.' });
+    }
+});
 
 
 
