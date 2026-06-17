@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Paymu - Payment Gateway</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #f0f0f0; 
+            --primary: #4361ee; 
+            --accent: #fca311; 
+            --text-main: #000000;
+            --border-heavy: 3px solid #000;
+            --shadow-brutal: 5px 5px 0px #000;
+            --radius: 12px;
+            --transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg-color); color: var(--text-main); font-family: 'Space Grotesk', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        a { text-decoration: none; color: inherit; }
+
+        .auth-container { background: #fff; width: 100%; max-width: 450px; border: var(--border-heavy); border-radius: var(--radius); box-shadow: 10px 10px 0px #000; padding: 40px 30px; position: relative; overflow: hidden; }
+        .auth-header { text-align: center; margin-bottom: 30px; }
+        .auth-header h1 { font-family: 'Syne', sans-serif; font-size: 2.2rem; letter-spacing: -1px; margin-bottom: 5px; }
+        .auth-header p { font-weight: 600; color: #444; }
+
+        /* Form Groups */
+        .form-group { margin-bottom: 20px; position: relative; }
+        .form-group label { display: block; font-weight: 700; margin-bottom: 8px; font-size: 0.95rem; }
+        .form-control { width: 100%; padding: 14px 15px; border: 2px solid #000; border-radius: 8px; font-family: inherit; font-size: 1rem; font-weight: 600; outline: none; transition: var(--transition); background: #fdfdfd; }
+        .form-control:focus { background: #fff; box-shadow: 3px 3px 0px var(--primary); }
+
+        /* Custom Select */
+        .custom-select-wrapper { position: relative; user-select: none; }
+        .custom-select { width: 100%; padding: 14px 15px; border: 2px solid #000; border-radius: 8px; font-weight: 700; cursor: pointer; background: #fff; display: flex; justify-content: space-between; align-items: center; }
+        .custom-select-options { position: absolute; top: 110%; left: 0; width: 100%; border: 2px solid #000; border-radius: 8px; background: #fff; box-shadow: 4px 4px 0px #000; display: none; flex-direction: column; z-index: 10; overflow: hidden; }
+        .custom-select-options.open { display: flex; }
+        .custom-option { padding: 12px 15px; font-weight: 600; cursor: pointer; border-bottom: 2px solid #000; transition: background 0.2s; }
+        .custom-option:last-child { border-bottom: none; }
+        .custom-option:hover { background: var(--accent); }
+
+        /* Password Wrapper & SVG Icon */
+        .pwd-wrapper { position: relative; }
+        .toggle-pwd { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; display: flex; align-items: center; padding: 5px; }
+        .toggle-pwd svg { width: 22px; height: 22px; fill: none; stroke: #000; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+        /* Captcha Custom */
+        .captcha-box { display: flex; align-items: center; gap: 15px; background: #f8f8f8; border: 2px dashed #000; padding: 10px 15px; border-radius: 8px; font-weight: 700; }
+        .captcha-math { font-size: 1.2rem; background: var(--accent); padding: 5px 10px; border: 2px solid #000; border-radius: 6px; box-shadow: 2px 2px 0px #000; }
+        .captcha-input { width: 80px; padding: 8px; border: 2px solid #000; border-radius: 6px; text-align: center; font-weight: 700; font-size: 1.1rem; outline: none; }
+
+        /* Buttons */
+        .btn { width: 100%; padding: 14px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; text-transform: uppercase; border: 3px solid #000; border-radius: 8px; background: var(--primary); color: #fff; cursor: pointer; box-shadow: 4px 4px 0px #000; transition: var(--transition); display: block; text-align: center; margin-top: 10px; }
+        .btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #000; }
+        .btn:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px #000; }
+        
+        .btn-outline-blue { background: #fff; color: var(--primary); margin-top: 20px; font-size: 0.95rem; padding: 12px; }
+
+        /* Toast Notification */
+        .toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+        .toast { background: #fff; border: 3px solid #000; box-shadow: 4px 4px 0px #000; padding: 15px 20px; border-radius: 8px; font-weight: 700; display: flex; align-items: center; gap: 10px; transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        .toast.show { transform: translateX(0); }
+        .toast.error { border-color: #ff4757; }
+        .toast.error::before { content: '✖'; color: #ff4757; font-size: 1.2rem; }
+        .toast.success { border-color: #2ed573; }
+        .toast.success::before { content: '✔'; color: #2ed573; font-size: 1.2rem; }
+
+        /* OTP Section */
+        #otp-section { display: none; }
+        .otp-timer { text-align: center; font-weight: 800; font-size: 1.5rem; color: #ff4757; margin: 15px 0; }
+    </style>
+</head>
+<body>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <div class="auth-container">
+        
+        <div id="register-section">
+            <div class="auth-header">
+                <h1>Daftar Baru</h1>
+                <p>Bergabung dengan Paymu sekarang!</p>
+            </div>
+            
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="cth: johndoe" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email (Wajib Aktif)</label>
+                    <input type="email" id="email" class="form-control" placeholder="cth: john@gmail.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Pilih Metode Kontak</label>
+                    <div class="custom-select-wrapper" id="contactSelectWrapper">
+                        <div class="custom-select" id="contactSelect">
+                            <span id="contactSelectedText">Pilih Opsi...</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="custom-select-options" id="contactOptions">
+                            <div class="custom-option" data-value="whatsapp">WhatsApp</div>
+                            <div class="custom-option" data-value="telegram">Telegram</div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="contactMethod" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Nomor Kontak</label>
+                    <input type="number" id="contactNumber" class="form-control" placeholder="cth: 08123456789" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="pwd-wrapper">
+                        <input type="password" id="password" class="form-control" placeholder="Minimal 6 karakter" required minlength="6">
+                        <button type="button" class="toggle-pwd" onclick="togglePassword('password')">
+                            <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Konfirmasi Password</label>
+                    <div class="pwd-wrapper">
+                        <input type="password" id="confirmPassword" class="form-control" placeholder="Ulangi password" required minlength="6">
+                        <button type="button" class="toggle-pwd" onclick="togglePassword('confirmPassword')">
+                            <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Verifikasi Keamanan</label>
+                    <div class="captcha-box">
+                        <span class="captcha-math" id="mathQuestion">? + ? =</span>
+                        <input type="number" id="captchaAnswer" class="captcha-input" placeholder="?" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" id="btnRegister">Daftar Akun</button>
+                <a href="/login" class="btn btn-outline-blue">Sudah Punya Akun? Login</a>
+            </form>
+        </div>
+
+        <div id="otp-section">
+            <div class="auth-header">
+                <h1>Verifikasi OTP</h1>
+                <p>Kode telah dikirim ke Email Anda.</p>
+            </div>
+
+            <div class="otp-timer" id="timerDisplay">10:00</div>
+
+            <form id="otpForm">
+                <div class="form-group">
+                    <label>Masukkan 6 Digit Kode OTP</label>
+                    <input type="text" id="otpInput" class="form-control" placeholder="123456" maxlength="6" style="text-align: center; font-size:1.5rem; letter-spacing: 5px;" required>
+                </div>
+                
+                <button type="submit" class="btn" id="btnVerify">Verifikasi Akun</button>
+                <button type="button" class="btn btn-outline-blue" id="btnResend" style="display:none;" onclick="resendOTP()">Kirim Ulang OTP</button>
+                <button type="button" class="btn btn-outline-blue" onclick="resetRegistration()" style="border-color:#000; color:#000; margin-top:10px;">Batal & Kembali</button>
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+        // === TOAST NOTIFICATION ===
+        function showToast(message, type = 'error') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerText = message;
+            container.appendChild(toast);
+            
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        // === TOGGLE PASSWORD SVG ===
+        function togglePassword(id) {
+            const input = document.getElementById(id);
+            if (input.type === "password") {
+                input.type = "text";
+            } else {
+                input.type = "password";
+            }
+        }
+
+        // === CUSTOM SELECT LOGIC ===
+        const selectWrapper = document.getElementById('contactSelectWrapper');
+        const contactSelect = document.getElementById('contactSelect');
+        const contactOptions = document.getElementById('contactOptions');
+        const contactMethodInput = document.getElementById('contactMethod');
+        const contactSelectedText = document.getElementById('contactSelectedText');
+
+        contactSelect.addEventListener('click', () => {
+            contactOptions.classList.toggle('open');
+        });
+
+        document.querySelectorAll('.custom-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const val = this.getAttribute('data-value');
+                contactMethodInput.value = val;
+                contactSelectedText.innerText = this.innerText;
+                contactOptions.classList.remove('open');
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!selectWrapper.contains(e.target)) {
+                contactOptions.classList.remove('open');
+            }
+        });
+
+        // === MATH CAPTCHA LOGIC ===
+        let correctCaptcha = 0;
+        function generateCaptcha() {
+            const num1 = Math.floor(Math.random() * 10) + 1;
+            const num2 = Math.floor(Math.random() * 10) + 1;
+            correctCaptcha = num1 + num2;
+            document.getElementById('mathQuestion').innerText = `${num1} + ${num2} =`;
+            document.getElementById('captchaAnswer').value = '';
+        }
+
+        // === TIMER OTP LOGIC ===
+        let timerInterval;
+        function startTimer(expiryTime) {
+            clearInterval(timerInterval);
+            const display = document.getElementById('timerDisplay');
+            const btnResend = document.getElementById('btnResend');
+            
+            timerInterval = setInterval(() => {
+                const now = new Date().getTime();
+                const distance = expiryTime - now;
+
+                if (distance <= 0) {
+                    clearInterval(timerInterval);
+                    display.innerText = "EXPIRED";
+                    btnResend.style.display = "block";
+                } else {
+                    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                    display.innerText = `${minutes}:${seconds < 10 ? '0'+seconds : seconds}`;
+                    btnResend.style.display = "none";
+                }
+            }, 1000);
+        }
+
+        // === LOCAL STORAGE STATE LOGIC ===
+        function checkState() {
+            const savedState = JSON.parse(localStorage.getItem('paymuRegState'));
+            if (savedState && savedState.step === 2) {
+                if(new Date().getTime() > savedState.expiresAt) {
+                    resetRegistration();
+                } else {
+                    document.getElementById('register-section').style.display = 'none';
+                    document.getElementById('otp-section').style.display = 'block';
+                    startTimer(savedState.expiresAt);
+                }
+            } else {
+                generateCaptcha();
+            }
+        }
+
+        function saveState(regData, expiresAt) {
+            // Menyimpan seluruh form data agar bisa di-resend
+            localStorage.setItem('paymuRegState', JSON.stringify({ step: 2, regData, expiresAt }));
+        }
+
+        function resetRegistration() {
+            localStorage.removeItem('paymuRegState');
+            document.getElementById('otp-section').style.display = 'none';
+            document.getElementById('register-section').style.display = 'block';
+            generateCaptcha();
+        }
+
+        // === RESEND OTP LOGIC ===
+        async function resendOTP() {
+            const state = JSON.parse(localStorage.getItem('paymuRegState'));
+            if(!state || !state.regData) return resetRegistration();
+
+            const btnResend = document.getElementById('btnResend');
+            btnResend.innerText = "Mengirim Ulang...";
+            btnResend.disabled = true;
+
+            try {
+                const res = await fetch('/api/auth/register-init', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(state.regData)
+                });
+                
+                const data = await res.json();
+                
+                if (data.success) {
+                    showToast("OTP Baru Berhasil Dikirim!", "success");
+                    const expiresAt = new Date().getTime() + (10 * 60 * 1000);
+                    saveState(state.regData, expiresAt);
+                    startTimer(expiresAt);
+                } else {
+                    showToast(data.message);
+                }
+            } catch (err) {
+                showToast("Terjadi kesalahan jaringan.");
+            } finally {
+                btnResend.innerText = "Kirim Ulang OTP";
+                btnResend.disabled = false;
+            }
+        }
+
+        // === FORM SUBMISSIONS ===
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const contactMethod = document.getElementById('contactMethod').value;
+            const contactNumber = document.getElementById('contactNumber').value;
+            const password = document.getElementById('password').value;
+            const confirm = document.getElementById('confirmPassword').value;
+            const captcha = parseInt(document.getElementById('captchaAnswer').value);
+
+            if (!contactMethod) return showToast("Pilih metode kontak (WA/Tele)!");
+            if (password !== confirm) return showToast("Password tidak cocok!");
+            if (captcha !== correctCaptcha) {
+                generateCaptcha();
+                return showToast("Jawaban matematika salah!");
+            }
+
+            const btn = document.getElementById('btnRegister');
+            btn.innerText = "Memproses..."; btn.disabled = true;
+
+            const regData = { username, email, contactMethod, contactNumber, password };
+
+            try {
+                const res = await fetch('/api/auth/register-init', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(regData)
+                });
+                
+                const data = await res.json();
+                
+                if (data.success) {
+                    showToast("OTP Dikirim ke Email!", "success");
+                    const expiresAt = new Date().getTime() + (10 * 60 * 1000);
+                    saveState(regData, expiresAt);
+                    checkState();
+                } else {
+                    showToast(data.message); 
+                    generateCaptcha();
+                }
+            } catch (err) {
+                showToast("Terjadi kesalahan jaringan.");
+            } finally {
+                btn.innerText = "Daftar Akun"; btn.disabled = false;
+            }
+        });
+
+        document.getElementById('otpForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const otpCode = document.getElementById('otpInput').value;
+            const state = JSON.parse(localStorage.getItem('paymuRegState'));
+            if(!state) return resetRegistration();
+
+            const btn = document.getElementById('btnVerify');
+            btn.innerText = "Verifikasi..."; btn.disabled = true;
+
+            try {
+                const res = await fetch('/api/auth/register-verify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: state.regData.email, otpCode })
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    showToast("Pendaftaran Berhasil!", "success");
+                    localStorage.removeItem('paymuRegState');
+                    setTimeout(() => window.location.href = '/login', 1500);
+                } else {
+                    showToast(data.message);
+                }
+            } catch(err) {
+                showToast("Terjadi kesalahan jaringan.");
+            } finally {
+                btn.innerText = "Verifikasi Akun"; btn.disabled = false;
+            }
+        });
+
+        // Initialize state
+        window.onload = checkState;
+    </script>
+</body>
+</html>
