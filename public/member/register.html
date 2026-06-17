@@ -3,10 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Paymu - Payment Gateway</title>
+    
+    <title id="meta-title">Daftar Paymu - Payment Gateway</title>
+    <meta name="description" id="meta-desc" content="Paymu adalah solusi payment gateway modern tanpa potongan.">
+    <meta property="og:title" id="og-title" content="Daftar Paymu - Payment Gateway">
+    <meta property="og:description" id="og-desc" content="Daftar sekarang dan nikmati fitur payment gateway canggih.">
+    <meta property="og:image" id="og-image" content="https://via.placeholder.com/1200x630?text=PAYMU+OG+IMAGE">
+    <link rel="icon" id="favicon" href="https://via.placeholder.com/32?text=P" type="image/x-icon">
     
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
     
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
     <style>
         :root {
             --bg-color: #f0f0f0; 
@@ -14,18 +22,23 @@
             --accent: #fca311; 
             --text-main: #000000;
             --border-heavy: 3px solid #000;
-            --shadow-brutal: 5px 5px 0px #000;
+            --shadow-brutal: 6px 6px 0px #000;
             --radius: 12px;
             --transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --font-heading: 'Syne', sans-serif;
+            --font-body: 'Space Grotesk', sans-serif;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background-color: var(--bg-color); color: var(--text-main); font-family: 'Space Grotesk', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        body { background-color: var(--bg-color); color: var(--text-main); font-family: var(--font-body); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
         a { text-decoration: none; color: inherit; }
 
         .auth-container { background: #fff; width: 100%; max-width: 450px; border: var(--border-heavy); border-radius: var(--radius); box-shadow: 10px 10px 0px #000; padding: 40px 30px; position: relative; overflow: hidden; }
+        
+        /* Logo & Header Dinamis */
         .auth-header { text-align: center; margin-bottom: 30px; }
-        .auth-header h1 { font-family: 'Syne', sans-serif; font-size: 2.2rem; letter-spacing: -1px; margin-bottom: 5px; }
+        .dynamic-logo { max-height: 55px; margin: 0 auto 15px; display: none; object-fit: contain; }
+        .auth-header h1 { font-family: var(--font-heading); font-size: 2.2rem; letter-spacing: -1px; margin-bottom: 5px; text-transform: uppercase; }
         .auth-header p { font-weight: 600; color: #444; }
 
         /* Form Groups */
@@ -43,18 +56,17 @@
         .custom-option:last-child { border-bottom: none; }
         .custom-option:hover { background: var(--accent); }
 
-        /* Password Wrapper & SVG Icon */
+        /* Password Wrapper & SVG Icon Interaktif */
         .pwd-wrapper { position: relative; }
-        .toggle-pwd { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; display: flex; align-items: center; padding: 5px; }
-        .toggle-pwd svg { width: 22px; height: 22px; fill: none; stroke: #000; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .toggle-pwd { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; display: flex; align-items: center; padding: 5px; outline: none; }
+        .toggle-pwd svg { width: 22px; height: 22px; fill: none; stroke: #000; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s ease; }
+        .toggle-pwd:active svg { transform: scale(0.7); /* Efek tombol hidup */ }
 
-        /* Captcha Custom */
-        .captcha-box { display: flex; align-items: center; gap: 15px; background: #f8f8f8; border: 2px dashed #000; padding: 10px 15px; border-radius: 8px; font-weight: 700; }
-        .captcha-math { font-size: 1.2rem; background: var(--accent); padding: 5px 10px; border: 2px solid #000; border-radius: 6px; box-shadow: 2px 2px 0px #000; }
-        .captcha-input { width: 80px; padding: 8px; border: 2px solid #000; border-radius: 6px; text-align: center; font-weight: 700; font-size: 1.1rem; outline: none; }
+        /* reCAPTCHA Wrapper */
+        .recaptcha-wrapper { display: flex; justify-content: center; margin-bottom: 20px; overflow: hidden; border-radius: 8px; }
 
         /* Buttons */
-        .btn { width: 100%; padding: 14px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; text-transform: uppercase; border: 3px solid #000; border-radius: 8px; background: var(--primary); color: #fff; cursor: pointer; box-shadow: 4px 4px 0px #000; transition: var(--transition); display: block; text-align: center; margin-top: 10px; }
+        .btn { width: 100%; padding: 14px; font-family: var(--font-body); font-weight: 700; font-size: 1.1rem; text-transform: uppercase; border: 3px solid #000; border-radius: 8px; background: var(--primary); color: #fff; cursor: pointer; box-shadow: 4px 4px 0px #000; transition: var(--transition); display: block; text-align: center; margin-top: 10px; }
         .btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #000; }
         .btn:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px #000; }
         
@@ -72,6 +84,19 @@
         /* OTP Section */
         #otp-section { display: none; }
         .otp-timer { text-align: center; font-weight: 800; font-size: 1.5rem; color: #ff4757; margin: 15px 0; }
+
+        /* Footer Branding */
+        .auth-footer-brand {
+            margin-top: 30px;
+            padding-top: 20px;
+            text-align: center;
+            border-top: 2px dashed #000;
+            font-weight: 800;
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            color: #333;
+            letter-spacing: 0.5px;
+        }
     </style>
 </head>
 <body>
@@ -82,8 +107,9 @@
         
         <div id="register-section">
             <div class="auth-header">
-                <h1>Daftar Baru</h1>
-                <p>Bergabung dengan Paymu sekarang!</p>
+                <img src="" alt="Brand Logo" id="brand-logo" class="dynamic-logo">
+                <h1 id="brand-name">Daftar Baru</h1>
+                <p>Bergabung dengan <span id="brand-text-display">kami</span> sekarang!</p>
             </div>
             
             <form id="registerForm">
@@ -121,7 +147,7 @@
                     <label>Password</label>
                     <div class="pwd-wrapper">
                         <input type="password" id="password" class="form-control" placeholder="Minimal 6 karakter" required minlength="6">
-                        <button type="button" class="toggle-pwd" onclick="togglePassword('password')">
+                        <button type="button" class="toggle-pwd" onclick="togglePassword('password', this)">
                             <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
                         </button>
                     </div>
@@ -131,18 +157,14 @@
                     <label>Konfirmasi Password</label>
                     <div class="pwd-wrapper">
                         <input type="password" id="confirmPassword" class="form-control" placeholder="Ulangi password" required minlength="6">
-                        <button type="button" class="toggle-pwd" onclick="togglePassword('confirmPassword')">
+                        <button type="button" class="toggle-pwd" onclick="togglePassword('confirmPassword', this)">
                             <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
                         </button>
                     </div>
                 </div>
 
-                <div class="form-group">
-                    <label>Verifikasi Keamanan</label>
-                    <div class="captcha-box">
-                        <span class="captcha-math" id="mathQuestion">? + ? =</span>
-                        <input type="number" id="captchaAnswer" class="captcha-input" placeholder="?" required>
-                    </div>
+                <div class="recaptcha-wrapper">
+                    <div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div>
                 </div>
 
                 <button type="submit" class="btn" id="btnRegister">Daftar Akun</button>
@@ -170,9 +192,48 @@
             </form>
         </div>
 
+        <div class="auth-footer-brand">
+            PART OF JADELISTWO CORE
+        </div>
+
     </div>
 
     <script>
+        // === FETCH DYNAMIC SETTINGS ===
+        async function loadWebSettings() {
+            try {
+                const response = await fetch('/api/settings');
+                const result = await response.json();
+                
+                if (result.success && result.data) {
+                    const s = result.data;
+                    
+                    if(s.site_name) {
+                        document.getElementById('meta-title').innerText = `Daftar ${s.site_name} - Payment Gateway`;
+                        document.getElementById('og-title').content = `Daftar ${s.site_name} - Payment Gateway`;
+                        document.getElementById('brand-text-display').innerText = s.site_name;
+                    }
+                    if(s.description) {
+                        document.getElementById('meta-desc').content = s.description;
+                        document.getElementById('og-desc').content = s.description;
+                    }
+
+                    if(s.favicon_url) document.getElementById('favicon').href = s.favicon_url;
+                    if(s.og_image) document.getElementById('og-image').content = s.og_image;
+                    
+                    if(s.logo_url) {
+                        const logoEl = document.getElementById('brand-logo');
+                        const titleEl = document.getElementById('brand-name');
+                        logoEl.src = s.logo_url;
+                        logoEl.style.display = 'block';
+                        titleEl.style.display = 'none'; 
+                    }
+                }
+            } catch (error) {
+                console.error("Gagal load setting web:", error);
+            }
+        }
+
         // === TOAST NOTIFICATION ===
         function showToast(message, type = 'error') {
             const container = document.getElementById('toast-container');
@@ -188,13 +249,18 @@
             }, 3000);
         }
 
-        // === TOGGLE PASSWORD SVG ===
-        function togglePassword(id) {
+        // === TOGGLE PASSWORD SVG INTERAKTIF ===
+        function togglePassword(id, btnElement) {
             const input = document.getElementById(id);
+            const eyeOpenSVG = `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>`;
+            const eyeClosedSVG = `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>`;
+
             if (input.type === "password") {
-                input.type = "text";
+                input.type = "text"; // Tampilkan sandi
+                btnElement.innerHTML = `<svg viewBox="0 0 24 24">${eyeClosedSVG}</svg>`;
             } else {
-                input.type = "password";
+                input.type = "password"; // Sembunyikan sandi
+                btnElement.innerHTML = `<svg viewBox="0 0 24 24">${eyeOpenSVG}</svg>`;
             }
         }
 
@@ -223,16 +289,6 @@
                 contactOptions.classList.remove('open');
             }
         });
-
-        // === MATH CAPTCHA LOGIC ===
-        let correctCaptcha = 0;
-        function generateCaptcha() {
-            const num1 = Math.floor(Math.random() * 10) + 1;
-            const num2 = Math.floor(Math.random() * 10) + 1;
-            correctCaptcha = num1 + num2;
-            document.getElementById('mathQuestion').innerText = `${num1} + ${num2} =`;
-            document.getElementById('captchaAnswer').value = '';
-        }
 
         // === TIMER OTP LOGIC ===
         let timerInterval;
@@ -269,13 +325,10 @@
                     document.getElementById('otp-section').style.display = 'block';
                     startTimer(savedState.expiresAt);
                 }
-            } else {
-                generateCaptcha();
             }
         }
 
         function saveState(regData, expiresAt) {
-            // Menyimpan seluruh form data agar bisa di-resend
             localStorage.setItem('paymuRegState', JSON.stringify({ step: 2, regData, expiresAt }));
         }
 
@@ -283,7 +336,7 @@
             localStorage.removeItem('paymuRegState');
             document.getElementById('otp-section').style.display = 'none';
             document.getElementById('register-section').style.display = 'block';
-            generateCaptcha();
+            if (typeof grecaptcha !== 'undefined') grecaptcha.reset();
         }
 
         // === RESEND OTP LOGIC ===
@@ -292,7 +345,7 @@
             if(!state || !state.regData) return resetRegistration();
 
             const btnResend = document.getElementById('btnResend');
-            btnResend.innerText = "Mengirim Ulang...";
+            btnResend.innerText = "Mengirim...";
             btnResend.disabled = true;
 
             try {
@@ -330,19 +383,19 @@
             const contactNumber = document.getElementById('contactNumber').value;
             const password = document.getElementById('password').value;
             const confirm = document.getElementById('confirmPassword').value;
-            const captcha = parseInt(document.getElementById('captchaAnswer').value);
+            
+            const recaptchaResponse = grecaptcha.getResponse();
 
             if (!contactMethod) return showToast("Pilih metode kontak (WA/Tele)!");
             if (password !== confirm) return showToast("Password tidak cocok!");
-            if (captcha !== correctCaptcha) {
-                generateCaptcha();
-                return showToast("Jawaban matematika salah!");
+            if (recaptchaResponse.length === 0) {
+                return showToast("Harap centang verifikasi reCAPTCHA!");
             }
 
             const btn = document.getElementById('btnRegister');
             btn.innerText = "Memproses..."; btn.disabled = true;
 
-            const regData = { username, email, contactMethod, contactNumber, password };
+            const regData = { username, email, contactMethod, contactNumber, password, recaptchaToken: recaptchaResponse };
 
             try {
                 const res = await fetch('/api/auth/register-init', {
@@ -360,10 +413,11 @@
                     checkState();
                 } else {
                     showToast(data.message); 
-                    generateCaptcha();
+                    grecaptcha.reset(); 
                 }
             } catch (err) {
                 showToast("Terjadi kesalahan jaringan.");
+                grecaptcha.reset();
             } finally {
                 btn.innerText = "Daftar Akun"; btn.disabled = false;
             }
@@ -400,8 +454,10 @@
             }
         });
 
-        // Initialize state
-        window.onload = checkState;
+        window.onload = () => {
+            checkState();
+            loadWebSettings(); 
+        };
     </script>
 </body>
 </html>
