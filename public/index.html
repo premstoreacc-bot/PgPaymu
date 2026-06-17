@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Meta Tags Dinamis -->
+    <title id="meta-title">Paymu - Payment Gateway Modern & Dinamis</title>
+    <meta name="description" id="meta-desc" content="Paymu adalah solusi payment gateway tanpa potongan dengan sistem QRIS dinamis.">
+    <meta property="og:title" id="og-title" content="Paymu - Payment Gateway Modern">
+    <meta property="og:description" id="og-desc" content="Terima pembayaran dengan mudah, cepat, dan validasi otomatis.">
+    <meta property="og:image" id="og-image" content="https://via.placeholder.com/1200x630?text=PAYMU+OG+IMAGE">
+    <link rel="icon" id="favicon" href="https://via.placeholder.com/32?text=P" type="image/x-icon">
+
+    <!-- Google Fonts: Syne (Heading) & Space Grotesk (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================
+           NEO-BRUTALISM CSS VARIABLES & RESET
+        ========================================== */
+        :root {
+            --bg-color: #f0f0f0; 
+            --primary: #4361ee; 
+            --accent: #fca311; 
+            --wa-color: #25D366;
+            --tg-color: #0088cc;
+            --text-main: #000000;
+            --border-heavy: 3px solid #000;
+            --shadow-brutal: 6px 6px 0px #000;
+            --shadow-brutal-press: 2px 2px 0px #000;
+            --radius: 12px;
+            --transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+            
+            --font-heading: 'Syne', sans-serif;
+            --font-body: 'Space Grotesk', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            letter-spacing: -1px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        /* ==========================================
+           COMPONENTS & ANIMATIONS
+        ========================================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: var(--border-heavy);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-brutal);
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary { background-color: var(--primary); color: #fff; }
+        .btn-accent { background-color: var(--accent); color: #000; }
+        .btn-white { background-color: #fff; color: #000; }
+
+        .btn:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 4px 4px 0px #000;
+        }
+        .btn:active {
+            transform: translate(6px, 6px);
+            box-shadow: 0px 0px 0px #000;
+        }
+
+        .card {
+            background-color: #fff;
+            border: var(--border-heavy);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-brutal);
+            padding: 35px;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 10px 10px 0px #000;
+        }
+
+        /* ==========================================
+           HEADER / NAVBAR
+        ========================================== */
+        header {
+            background-color: #fff;
+            border-bottom: var(--border-heavy);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .menu-btn {
+            background: var(--accent);
+            border: 3px solid #000;
+            color: #000;
+            font-size: 1.8rem;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px #000;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .menu-btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px #000;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+        }
+
+        .logo-img { max-height: 40px; display: none; }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a { font-weight: 700; position: relative; }
+        
+        .nav-links a:not(.btn)::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -5px;
+            left: 0;
+            background-color: #000;
+            transition: width 0.3s;
+        }
+        .nav-links a:not(.btn):hover::after { width: 100%; }
+
+        /* ==========================================
+           MARQUEE (TEKS BERJALAN DINAMIS)
+        ========================================== */
+        .marquee-wrapper {
+            background: #000;
+            color: #fff;
+            padding: 10px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            border-bottom: var(--border-heavy);
+            display: flex;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ==========================================
+           SIDEBAR DINAMIS
+        ========================================== */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .sidebar-overlay.active { opacity: 1; visibility: visible; }
+
+        .sidebar {
+            position: fixed;
+            top: 0; left: -350px;
+            width: 320px; height: 100vh;
+            background-color: #fff;
+            border-right: var(--border-heavy);
+            box-shadow: 15px 0 0 rgba(0,0,0,0.2);
+            z-index: 999;
+            transition: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar.active { left: 0; }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #000;
+        }
+
+        .sidebar-title { font-size: 1.8rem; font-weight: 800; font-family: var(--font-heading); }
+
+        .close-btn {
+            background: #ff4757;
+            border: 3px solid #000;
+            color: #fff;
+            font-size: 1.5rem;
+            width: 45px; height: 45px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px #000;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .close-btn:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px #000; }
+
+        .sidebar-nav { display: flex; flex-direction: column; gap: 15px; }
+
+        .sidebar-nav a {
+            font-size: 1.3rem;
+            font-weight: 700;
+            padding: 12px 20px;
+            border: 3px solid transparent;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .sidebar-nav a:not(.btn):hover {
+            border: 3px solid #000;
+            background-color: var(--bg-color);
+            transform: translateX(10px);
+            box-shadow: 4px 4px 0px #000;
+        }
+
+        /* ==========================================
+           HERO SECTION
+        ========================================== */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            background: url('data:image/svg+xml;utf8,<svg width="20" height="20" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="2" fill="%23000" fill-opacity="0.1"/></svg>');
+            border-bottom: var(--border-heavy);
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            line-height: 1.05;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #000;
+            display: inline-block;
+            transform: rotate(-3deg);
+            background: var(--accent);
+            padding: 5px 15px;
+            border: var(--border-heavy);
+            border-radius: 8px;
+            box-shadow: 6px 6px 0px #000;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 650px;
+            margin: 0 auto 40px;
+            font-weight: 600;
+            color: #222;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ==========================================
+           CARA PENGGUNAAN
+        ========================================== */
+        .steps-section {
+            padding: 100px 0;
+            background-color: var(--primary);
+            color: #fff;
+            border-bottom: var(--border-heavy);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 60px;
+            color: #fff;
+            text-shadow: 4px 4px 0px #000;
+            -webkit-text-stroke: 1px #000;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 35px;
+        }
+
+        .step-card {
+            background: #fff;
+            color: #000;
+            position: relative;
+            padding-top: 45px;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -25px;
+            left: -20px;
+            background: var(--accent);
+            color: #000;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-family: var(--font-heading);
+            border: var(--border-heavy);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0px #000;
+            transform: rotate(-5deg);
+        }
+
+        .step-card h3 { font-size: 1.5rem; margin-bottom: 12px; }
+
+        /* ==========================================
+           FOOTER & CUSTOMER SERVICE
+        ========================================== */
+        footer {
+            background-color: #fff;
+            padding: 70px 0 30px;
+            border-top: var(--border-heavy);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand { display: flex; flex-direction: column; gap: 20px; }
+
+        .company-name {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 1.5rem;
+            padding: 8px 15px;
+            background: var(--accent);
+            border: 3px solid #000;
+            display: inline-block;
+            box-shadow: 4px 4px 0px #000;
+            width: fit-content;
+            transform: rotate(-2deg);
+        }
+
+        .footer-links h4 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            border-bottom: 4px solid #000;
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { font-weight: 700; font-size: 1.1rem; transition: var(--transition); }
+        .footer-links a:hover { color: var(--primary); padding-left: 8px; }
+
+        /* TOMBOL CUSTOMER SERVICE KHUSUS */
+        .cs-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .cs-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 20px;
+            border: 3px solid #000;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 4px 4px 0px #000;
+            transition: var(--transition);
+        }
+
+        .cs-btn.wa { background-color: var(--wa-color); color: #fff; }
+        .cs-btn.tg { background-color: var(--tg-color); color: #fff; }
+
+        .cs-btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #000; }
+        .cs-btn:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px #000; }
+
+        .cs-icon {
+            background: #fff;
+            border: 2px solid #000;
+            border-radius: 50%;
+            width: 36px; height: 36px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        
+        .cs-icon svg {
+            width: 20px;
+            height: 20px;
+            display: block;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 3px dashed #000;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links.desktop-only { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero-btns { flex-direction: column; }
+            .hero-btns .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- OVERLAY SIDEBAR -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- SIDEBAR MENU -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title" id="site-name-sidebar">PAYMU</div>
+            <button id="close-sidebar" class="close-btn">✖</button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#cara-pakai" class="sidebar-link">Cara Penggunaan</a>
+            <a href="/faq" class="sidebar-link">Bantuan / FAQ</a>
+            <a href="/documentaci" class="sidebar-link">API Dokumentasi</a>
+            <hr style="border: 2px solid #000; margin: 15px 0;">
+            <a href="/login" class="btn btn-white sidebar-link">Login Dashboard</a>
+            <a href="/register" class="btn btn-primary sidebar-link">Buat Akun Baru</a>
+        </nav>
+    </aside>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container nav-container">
+            <div class="nav-left">
+                <button id="open-sidebar" class="menu-btn">☰</button>
+                <div class="logo-area">
+                    <img src="" alt="Logo" class="logo-img" id="nav-logo">
+                    <span id="site-name-nav">PAYMU</span>
+                </div>
+            </div>
+            
+            <nav class="nav-links desktop-only">
+                <a href="#cara-pakai">Cara Kerja</a>
+                <a href="/faq">Bantuan</a>
+                <a href="/login" class="btn btn-white">Login</a>
+                <a href="/register" class="btn btn-primary">Daftar</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MARQUEE BERJALAN DINAMIS -->
+    <div class="marquee-wrapper">
+        <div class="marquee-content">
+            ✦ POTONGAN 0% FEE ✦ VALIDASI REAL-TIME OTOMATIS ✦ QRIS DINAMIS ✦ PENCAIRAN INSTAN KE REKENING ✦ API DEVELOPER FRIENDLY ✦ AMAN & TERPERCAYA ✦ POTONGAN 0% FEE ✦ VALIDASI REAL-TIME OTOMATIS ✦ QRIS DINAMIS ✦ PENCAIRAN INSTAN KE REKENING ✦
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <h1 id="hero-title">Revolusi Payment Gateway <br><span>Tanpa Potongan</span></h1>
+            <p id="hero-subtitle">Terima pembayaran via QRIS Dinamis langsung ke akun paymu Anda. Validasi otomatis, pintar, rapi, dan instan.</p>
+            <div class="hero-btns">
+                <a href="/register" class="btn btn-primary">Mulai Sekarang ➔</a>
+                <a href="#cara-pakai" class="btn btn-white">Pelajari Cara Kerja</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARA PENGGUNAAN -->
+    <section id="cara-pakai" class="steps-section">
+        <div class="container">
+            <h2 class="section-title">Bagaimana Ini Bekerja?</h2>
+            <div class="steps-grid">
+                
+                <div class="card step-card">
+                    <div class="step-number">1</div>
+                    <h3>Registrasi Cepat</h3>
+                    <p>Buat akun gratis dalam 1 menit. Akses dashboard Anda dan dapatkan <b>Secret API Key</b> khusus untuk integrasi sistem.</p>
+                </div>
+
+                <div class="card step-card">
+                    <div class="step-number">2</div>
+                    <h3>Setup Akun Anda</h3>
+                    <p>Sistem QRIS sudah kami sediakan otomatis Sistem kami akan menyulapnya menjadi QRIS dinamis ber-kode unik.</p>
+                </div>
+
+                <div class="card step-card">
+                    <div class="step-number">3</div>
+                    <h3>Integrasi API</h3>
+                    <p>Gunakan endpoint API kami yang sangat mudah dipahami untuk menghubungkan website / bot Anda dengan sistem checkout Paymu.</p>
+                </div>
+
+                <div class="card step-card">
+                    <div class="step-number">4</div>
+                    <h3>Auto-Validasi</h3>
+                    <p>Customer transfer sesuai nominal unik. Sistem pintar kami melacak mutasi masuk dan otomatis mengubah tagihan jadi "Success".</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                
+                <!-- Brand Info -->
+                <div class="footer-brand">
+                    <img src="" alt="Footer Logo" class="footer-logo-img" id="footer-logo">
+                    <div class="company-name">Paymu</div>
+                    <p style="font-weight: 700; font-size: 1.1rem; margin-top: -5px;">Part of PT JADELTWO CORE</p>
+                    <p style="font-size: 1rem; color: #444; line-height: 1.4;">
+                        Solusi payment gateway cerdas masa kini. Memangkas biaya admin demi keuntungan maksimal Anda.
+                    </p>
+                </div>
+                
+                <!-- Navigasi Cepat -->
+                <div class="footer-links">
+                    <h4>Pintasan</h4>
+                    <ul>
+                        <li><a href="/login">➔ Masuk Dashboard</a></li>
+                        <li><a href="/register">➔ Pendaftaran Akun</a></li>
+                        <li><a href="/documentaci">➔ Dokumentasi API</a></li>
+                        <li><a href="/faq">➔ Pusat Bantuan / FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Customer Service Interaktif -->
+                <div class="footer-links">
+                    <h4>Butuh Bantuan?</h4>
+                    <p style="margin-bottom: 15px; font-weight: 600;">Hubungi tim support kami yang online 24/7:</p>
+                    <div class="cs-buttons">
+                        <!-- Tombol WA dengan Icon SVG -->
+                        <a href="https://wa.me/6283136711869" target="_blank" class="cs-btn wa">
+                            <span class="cs-icon">
+                                <svg viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+                                </svg>
+                            </span> 
+                            WhatsApp CS
+                        </a>
+                        <!-- Tombol Telegram dengan Icon SVG -->
+                        <a href="https://t.me/cswarungnokos" target="_blank" class="cs-btn tg">
+                            <span class="cs-icon">
+                                <svg viewBox="0 0 24 24" fill="#0088cc" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                                </svg>
+                            </span> 
+                            Telegram CS
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="copyright">
+                &copy; <span id="current-year"></span> <span id="site-name-footer">Paymu</span>. Hak Cipta Dilindungi Oleh Undang-Undang.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // ==========================================
+        // LOGIKA SIDEBAR DINAMIS
+        // ==========================================
+        const openSidebarBtn = document.getElementById('open-sidebar');
+        const closeSidebarBtn = document.getElementById('close-sidebar');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        const sidebarLinks = document.querySelectorAll('.sidebar-link');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('active');
+            sidebarOverlay.classList.toggle('active');
+        }
+
+        openSidebarBtn.addEventListener('click', toggleSidebar);
+        closeSidebarBtn.addEventListener('click', toggleSidebar);
+        sidebarOverlay.addEventListener('click', toggleSidebar);
+
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                sidebar.classList.remove('active');
+                sidebarOverlay.classList.remove('active');
+            });
+        });
+
+        // ==========================================
+        // LOGIKA SETTINGS WEB DINAMIS
+        // ==========================================
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        async function loadWebSettings() {
+            try {
+                // Placeholder Data dari Database (Bisa diisi via Admin nanti)
+                const defaultSettings = {
+                    site_name: "Paymu",
+                    description: "Terima pembayaran via QRIS Dinamis langsung ke akun paymu Anda.",
+                    logo_url: "", 
+                    favicon_url: "",
+                    og_image: ""
+                };
+                applySettings(defaultSettings);
+            } catch (error) {
+                console.error("Gagal memuat pengaturan web:", error);
+            }
+        }
+
+        function applySettings(settings) {
+            if(settings.site_name) {
+                document.getElementById('site-name-nav').textContent = settings.site_name;
+                document.getElementById('site-name-sidebar').textContent = settings.site_name;
+                document.getElementById('site-name-footer').textContent = settings.site_name;
+                document.getElementById('meta-title').textContent = `${settings.site_name} - Payment Gateway Modern`;
+                document.getElementById('og-title').content = `${settings.site_name} - Payment Gateway`;
+                document.querySelector('.company-name').textContent = settings.site_name;
+            }
+
+            if(settings.description) {
+                document.getElementById('meta-desc').content = settings.description;
+                document.getElementById('og-desc').content = settings.description;
+            }
+
+            if(settings.logo_url && settings.logo_url !== "") {
+                const navLogo = document.getElementById('nav-logo');
+                const footerLogo = document.getElementById('footer-logo');
+                
+                navLogo.src = settings.logo_url;
+                navLogo.style.display = 'block';
+                document.getElementById('site-name-nav').style.display = 'none'; 
+
+                footerLogo.src = settings.logo_url;
+                footerLogo.style.display = 'block';
+                document.querySelector('.company-name').style.display = 'none'; 
+            }
+
+            if(settings.favicon_url) document.getElementById('favicon').href = settings.favicon_url;
+            if(settings.og_image) document.getElementById('og-image').content = settings.og_image;
+        }
+
+        document.addEventListener('DOMContentLoaded', loadWebSettings);
+    </script>
+</body>
+</html>
