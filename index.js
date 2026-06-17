@@ -224,15 +224,29 @@ app.post('/api/payment-webhook', async (req, res) => {
     }
 });
 
+
 // ==========================================
 // TAHAP 1: REQUEST REGISTER & KIRIM OTP
 // ==========================================
 app.post('/api/auth/register-init', async (req, res) => {
     try {
-        await connectDB();
-        const { username, email, contactMethod, contactNumber, password } = req.body;
+        const { username, email, contactMethod, contactNumber, password, recaptchaToken } = req.body;
 
-        // 1. Pengecekan Duplikat
+        // 1. VALIDASI RECAPTCHA KE GOOGLE
+        if (!recaptchaToken) {
+            return res.status(400).json({ success: false, message: 'Harap centang reCAPTCHA!' });
+        }
+
+        const verifyUrl = `https://www.google.com/recaptcha/api/siteverify?secret=${process.env.RECAPTCHA_SECRET_KEY}&response=${recaptchaToken}`;
+        const recaptchaRes = await axios.post(verifyUrl);
+        
+        if (!recaptchaRes.data.success) {
+            return res.status(400).json({ success: false, message: 'Validasi reCAPTCHA gagal, Anda terdeteksi sebagai bot.' });
+        }
+
+        // 2. LANJUT PENGECEKAN KE DATABASE
+        await connectDB();
+        
         const userExist = await User.findOne({ username });
         if (userExist) return res.status(400).json({ success: false, message: 'Username sudah digunakan!' });
 
@@ -242,17 +256,17 @@ app.post('/api/auth/register-init', async (req, res) => {
         const contactExist = await User.findOne({ contactNumber });
         if (contactExist) return res.status(400).json({ success: false, message: `Nomor ${contactMethod} sudah terdaftar!` });
 
-        // 2. Buat OTP 6 Digit Acak
+        // 3. Buat OTP 6 Digit Acak
         const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
 
-        // 3. Simpan Data Pendaftaran ke Memori (Expired 10 Menit)
+        // 4. Simpan Data Pendaftaran ke Memori (Expired 10 Menit)
         otpStore[email] = {
             otpCode,
             userData: { username, email, contactMethod, contactNumber, password },
             expiresAt: Date.now() + 10 * 60 * 1000 // 10 Menit
         };
 
-        // 4. Konfigurasi Pengiriman Email
+        // 5. Konfigurasi Pengiriman Email
         const transporter = nodemailer.createTransport({
             host: 'smtp.gmail.com', port: 465, secure: true,
             auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
@@ -283,6 +297,7 @@ app.post('/api/auth/register-init', async (req, res) => {
         res.status(500).json({ success: false, message: 'Gagal memproses pendaftaran. Coba lagi.' });
     }
 });
+
 
 // ==========================================
 // TAHAP 2: VERIFIKASI OTP & SIMPAN AKUN
