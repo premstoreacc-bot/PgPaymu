@@ -4,6 +4,9 @@ const cors = require('cors');
 const qrcode = require('qrcode');
 const path = require('path');
 const jwt = require('jsonwebtoken');
+const nodemailer = require('nodemailer');
+const axios = require('axios');
+const bcrypt = require('bcryptjs');
 require('dotenv').config();
 
 const app = express();
@@ -34,13 +37,36 @@ const connectDB = async () => {
 // 2. SCHEMA DATABASE
 // ==========================================
 const userSchema = new mongoose.Schema({
+    userId: { 
+        type: String, 
+        unique: true, 
+        // Otomatis membuat ID kombinasi huruf besar, huruf kecil, dan angka (10 digit)
+        default: () => {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let result = '';
+            for (let i = 0; i < 10; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+    },
     username: { type: String, required: true, unique: true },
+    email: { type: String, required: true, unique: true },
+    contactMethod: { type: String, enum: ['whatsapp', 'telegram'], required: true },
+    contactNumber: { type: String, required: true, unique: true },
     password: { type: String, required: true },
     balance: { type: Number, default: 0 },
     role: { type: String, default: 'member' }, // 'member' atau 'admin'
-    apiKey: { type: String, unique: true } // Kunci rahasia untuk API Gateway mereka
+    apiKey: { type: String, unique: true, sparse: true }, // Kunci rahasia untuk API Gateway mereka
+    
+    // Statistik Transaksi
+    totalTransactions: { type: Number, default: 0 }, // Total semua transaksi
+    totalSuccess: { type: Number, default: 0 },      // Total transaksi sukses
+    totalCancelled: { type: Number, default: 0 }     // Total transaksi batal
 });
+
 const User = mongoose.models.User || mongoose.model('User', userSchema);
+
 
 const transactionSchema = new mongoose.Schema({
     trxId: { type: String, unique: true },
@@ -53,6 +79,10 @@ const transactionSchema = new mongoose.Schema({
     createdAt: { type: Date, default: Date.now }
 });
 const Transaction = mongoose.models.Transaction || mongoose.model('Transaction', transactionSchema);
+
+
+// Penyimpanan OTP Sementara di Memori (Hanya berlaku selama server jalan)
+const otpStore = {};
 
 // ==========================================
 // 3. FUNGSI GENERATE QRIS DINAMIS
@@ -172,6 +202,125 @@ app.post('/api/payment-webhook', async (req, res) => {
 });
 
 // ==========================================
+// TAHAP 1: REQUEST REGISTER & KIRIM OTP
+// ==========================================
+app.post('/api/auth/register-init', async (req, res) => {
+    try {
+        await connectDB();
+        const { username, email, contactMethod, contactNumber, password } = req.body;
+
+        // 1. Pengecekan Duplikat
+        const userExist = await User.findOne({ username });
+        if (userExist) return res.status(400).json({ success: false, message: 'Username sudah digunakan!' });
+
+        const emailExist = await User.findOne({ email });
+        if (emailExist) return res.status(400).json({ success: false, message: 'Email sudah terdaftar!' });
+
+        const contactExist = await User.findOne({ contactNumber });
+        if (contactExist) return res.status(400).json({ success: false, message: `Nomor ${contactMethod} sudah terdaftar!` });
+
+        // 2. Buat OTP 6 Digit Acak
+        const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
+
+        // 3. Simpan Data Pendaftaran ke Memori (Expired 10 Menit)
+        otpStore[email] = {
+            otpCode,
+            userData: { username, email, contactMethod, contactNumber, password },
+            expiresAt: Date.now() + 10 * 60 * 1000 // 10 Menit
+        };
+
+        // 4. Konfigurasi Pengiriman Email
+        const transporter = nodemailer.createTransport({
+            host: 'smtp.gmail.com', port: 465, secure: true,
+            auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
+        });
+
+        const mailOptions = {
+            from: `"Paymu Security" <${process.env.SMTP_USER}>`,
+            to: email,
+            subject: 'Kode OTP Pendaftaran Paymu',
+            html: `
+                <div style="font-family:sans-serif; padding:20px; text-align:center;">
+                    <h2>Verifikasi Pendaftaran Paymu</h2>
+                    <p>Halo <b>${username}</b>,</p>
+                    <p>Kode OTP Anda adalah:</p>
+                    <h1 style="background:#fca311; color:#000; padding:10px; border-radius:8px; display:inline-block; border:3px solid #000;">
+                        ${otpCode}
+                    </h1>
+                    <p>Kode ini hanya berlaku selama 10 menit. Jangan berikan kepada siapapun!</p>
+                </div>
+            `
+        };
+
+        await transporter.sendMail(mailOptions);
+        res.json({ success: true, message: 'OTP berhasil dikirim ke email.' });
+
+    } catch (err) {
+        console.error("OTP Init Error:", err);
+        res.status(500).json({ success: false, message: 'Gagal memproses pendaftaran. Coba lagi.' });
+    }
+});
+
+// ==========================================
+// TAHAP 2: VERIFIKASI OTP & SIMPAN AKUN
+// ==========================================
+app.post('/api/auth/register-verify', async (req, res) => {
+    try {
+        const { email, otpCode } = req.body;
+        const record = otpStore[email];
+
+        if (!record) return res.status(400).json({ success: false, message: 'Sesi pendaftaran tidak ditemukan/kadaluarsa.' });
+        if (Date.now() > record.expiresAt) return res.status(400).json({ success: false, message: 'Kode OTP sudah kadaluarsa.' });
+        if (record.otpCode !== otpCode) return res.status(400).json({ success: false, message: 'Kode OTP salah!' });
+
+        // 1. OTP Benar, Simpan Akun ke MongoDB
+        await connectDB();
+        const { username, contactMethod, contactNumber, password } = record.userData;
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        const newUser = await User.create({
+            username, email,
+            contactMethod, contactNumber,
+            password: hashedPassword,
+            balance: 0, role: 'member'
+        });
+
+        // 2. Hapus OTP dari memori
+        delete otpStore[email];
+
+        // 3. Notifikasi Telegram ke Owner (Tampilan Rapi dalam Kotak)
+        const botToken = process.env.TELEGRAM_BOT_TOKEN;
+        const ownerId = process.env.TELEGRAM_OWNER_ID;
+
+        if (botToken && ownerId) {
+            const timeStr = new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" });
+            const tgMessage = `
+<b>🚀 NEW USER REGISTERED!</b>
+
+<pre><code class="language-info">
+👤 Username : ${username}
+📧 Email    : ${email}
+📱 ${contactMethod.toUpperCase()} : ${contactNumber}
+⏰ Waktu    : ${timeStr} WIB
+</code></pre>
+            `;
+
+            axios.post(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                chat_id: ownerId,
+                text: tgMessage,
+                parse_mode: 'HTML'
+            }).catch(e => console.error("Gagal kirim notif TG"));
+        }
+
+        res.json({ success: true, message: 'Pendaftaran berhasil! Silakan login.' });
+
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Terjadi kesalahan sistem.' });
+    }
+});
+
+
+// ==========================================
 // 6. ROUTING HALAMAN HTML (SINGLE FILE)
 // ==========================================
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
@@ -179,6 +328,7 @@ app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.ht
 // Member Area
 app.get('/member/dashboard', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'dashboard.html')));
 app.get('/member/deposit', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'deposit.html')));
+app.get('/member/register', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'register.html')));
 
 // Admin Area
 app.get('/admin/dashboard', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'dashboard.html')));
