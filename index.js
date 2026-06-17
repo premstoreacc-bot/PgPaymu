@@ -348,6 +348,7 @@ app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.ht
 app.get('/member/dashboard', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'dashboard.html')));
 app.get('/member/deposit', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'deposit.html')));
 app.get('/member/register', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'register.html')));
+app.get('/member/login', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'login.html')));
 
 // Admin Area
 app.get('/admin/dashboard', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'dashboard.html')));
