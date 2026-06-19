@@ -66,30 +66,36 @@ const userSchema = new mongoose.Schema({
 const User = mongoose.models.User || mongoose.model('User', userSchema);
 
 
+// ==========================================
+// 1. MODIFIKASI SKEMA DATABASE (TAMBAHAN FIELD)
+// ==========================================
+// Update skema pengaturan agar mendukung 2 QRIS
+const settingSchema = new mongoose.Schema({
+    _id: { type: String, default: 'web_settings' },
+    site_name: { type: String, default: 'Paymu' },
+    description: { type: String, default: 'Paymu - Solusi Payment Gateway Modern.' },
+    logo_url: { type: String, default: '' },
+    favicon_url: { type: String, default: 'https://files.catbox.moe/2ic08g.png' },
+    og_image: { type: String, default: 'https://files.catbox.moe/2ic08g.png' },
+    static_qris_1: { type: String, default: '' }, // QRIS Utama
+    static_qris_2: { type: String, default: '' }  // QRIS Cadangan
+});
+const Setting = mongoose.models.Setting || mongoose.model('Setting', settingSchema);
+
+// Update skema transaksi agar mendukung masa kedaluwarsa 24 jam
 const transactionSchema = new mongoose.Schema({
     trxId: { type: String, unique: true },
     userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
     type: { type: String, enum: ['deposit', 'payment'] },
     amount: Number, // Nominal bersih
-    fee: Number,    // Kode unik
+    fee: Number,    // Kode unik / biaya
     total: Number,  // Total tagihan (amount + fee)
-    status: { type: String, default: 'pending' },
-    createdAt: { type: Date, default: Date.now }
+    status: { type: String, default: 'pending' }, // pending, success, cancel
+    qrString: String, // String QRIS yang di-generate
+    createdAt: { type: Date, default: Date.now },
+    expiresAt: { type: Date } // Waktu kedaluwarsa (24 jam)
 });
 const Transaction = mongoose.models.Transaction || mongoose.model('Transaction', transactionSchema);
-
-// ==========================================
-// SCHEMA PENGATURAN WEB (SEO, LOGO, OG IMAGE DLL)
-// ==========================================
-const settingSchema = new mongoose.Schema({
-    _id: { type: String, default: 'web_settings' },
-    site_name: { type: String, default: 'Paymu' },
-    description: { type: String, default: 'Paymu - Solusi Payment Gateway Modern Tanpa Potongan Fee.' },
-    logo_url: { type: String, default: '' },
-    favicon_url: { type: String, default: 'https://via.placeholder.com/32?text=P' },
-    og_image: { type: String, default: 'https://via.placeholder.com/1200x630?text=PAYMU+PAYMENT+GATEWAY' }
-});
-const Setting = mongoose.models.Setting || mongoose.model('Setting', settingSchema);
 
 // Fungsi pembantu untuk memanggil pengaturan
 async function getWebSettings() {
@@ -134,8 +140,18 @@ const protect = async (req, res, next) => {
     }
 };
 
+// Fungsi pembantu untuk membuat ID Transaksi Alphanumeric Acak
+function generateAlphanumericTrxId(length = 12) {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    let result = '';
+    for (let i = 0; i < length; i++) {
+        result += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return result;
+}
+
 // ==========================================
-// 3. FUNGSI GENERATE QRIS DINAMIS
+// 2. FUNGSI GENERATE QRIS DINAMIS
 // ==========================================
 function crc16(str) {
     let crc = 0xFFFF;
@@ -150,6 +166,7 @@ function crc16(str) {
 }
 
 function generateDynamicQRIS(staticQRIS, amount) {
+    if (!staticQRIS) return '';
     let baseQRIS = staticQRIS.slice(0, -8); 
     let amountStr = amount.toString();
     let amountLen = amountStr.length.toString().padStart(2, '0');
@@ -170,51 +187,131 @@ const checkAuth = async (req, res, next) => {
     next();
 };
 
-app.post('/api/deposit/create', checkAuth, async (req, res) => {
+// ==========================================
+// 3. ENDPOINT: CREATE DEPOSIT (ALUR BARU)
+// ==========================================
+app.post('/api/deposit/create', protect, async (req, res) => {
     const { amount } = req.body; 
 
-    if (!amount || amount < 1000) {
-        return res.status(400).json({ success: false, message: "Minimal deposit Rp 1.000" });
+    // Minimal deposit Rp 500
+    if (!amount || amount < 500) {
+        return res.status(400).json({ success: false, message: "Minimal deposit adalah Rp 500" });
     }
 
     try {
-        const STATIC_QRIS = process.env.STATIC_QRIS; // Ambil dari Vercel Env
-        if (!STATIC_QRIS) return res.status(500).json({ success: false, message: 'Sistem QRIS belum disetting' });
+        await connectDB();
+        const settings = await Setting.findById('web_settings');
+        
+        // Cek ketersediaan QRIS di pengaturan database atau fallback ke Env Vercel
+        let qris1 = settings?.static_qris_1 || process.env.STATIC_QRIS || '';
+        let qris2 = settings?.static_qris_2 || '';
+        
+        let selectedStaticQRIS = '';
+        if (qris1 && qris2) {
+            // Jika kedua QRIS terisi, pilih secara acak (random)
+            selectedStaticQRIS = Math.random() < 0.5 ? qris1 : qris2;
+        } else {
+            // Jika hanya ada 1, gunakan yang tersedia
+            selectedStaticQRIS = qris1 || qris2;
+        }
 
-        // Generate Kode Unik 1 - 999
-        const uniqueCode = Math.floor(Math.random() * 999) + 1; 
-        const totalPay = amount + uniqueCode; 
+        if (!selectedStaticQRIS) {
+            return res.status(500).json({ success: false, message: 'Sistem pembayaran QRIS belum diaktifkan oleh admin.' });
+        }
 
-        // Generate QRIS
-        const dynamicQRISString = generateDynamicQRIS(STATIC_QRIS, totalPay);
+        // Aturan Biaya / Kode Unik Dinamis
+        let uniqueFee = 0;
+        if (amount >= 500 && amount <= 999) {
+            uniqueFee = Math.floor(Math.random() * (99 - 50 + 1)) + 50; // Rentang 50 - 99
+        } else if (amount >= 1000 && amount <= 20000000) {
+            uniqueFee = Math.floor(Math.random() * (500 - 100 + 1)) + 100; // Rentang 100 - 500
+        } else {
+            return res.status(400).json({ success: false, message: 'Nominal deposit melebihi batas maksimal.' });
+        }
+
+        const totalPay = amount + uniqueFee; 
+        const dynamicQRISString = generateDynamicQRIS(selectedStaticQRIS, totalPay);
         const qrImageBase64 = await qrcode.toDataURL(dynamicQRISString);
-        const trxId = `PG-${Date.now()}`;
+        const trxId = generateAlphanumericTrxId(14); // ID Transaksi kombinasi alphanumeric acak
 
-        await Transaction.create({
+        const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000); // Kadaluarsa dalam 24 Jam
+
+        const newTx = await Transaction.create({
             trxId: trxId,
             userId: req.user._id, 
             type: 'deposit', 
             amount: amount, 
-            fee: uniqueCode, 
+            fee: uniqueFee, 
             total: totalPay, 
-            status: 'pending'
+            status: 'pending',
+            qrString: dynamicQRISString,
+            expiresAt: expiresAt
         });
 
         res.json({ 
             success: true, 
-            trxId: trxId, 
-            qr_string: dynamicQRISString, 
-            qr_image: qrImageBase64, 
-            total: totalPay 
+            data: {
+                trxId: trxId, 
+                qr_image: qrImageBase64, 
+                amount: amount,
+                fee: uniqueFee,
+                total: totalPay,
+                expiresAt: expiresAt,
+                status: 'pending'
+            }
         });
 
     } catch (err) { 
-        res.status(500).json({ success: false, message: 'Gagal membuat deposit' }); 
+        console.error(err);
+        res.status(500).json({ success: false, message: 'Gagal memproses pembuatan tagihan deposit.' }); 
     }
 });
 
 // ==========================================
-// 5. ENDPOINT: WEBHOOK PAYHOOK
+// 4. ENDPOINT: CEK STATUS DEPOSIT & NOTIFIKASI TELEGRAM
+// ==========================================
+app.get('/api/deposit/status/:trxId', protect, async (req, res) => {
+    try {
+        await connectDB();
+        const trx = await Transaction.findOne({ trxId: req.params.trxId, userId: req.user._id });
+
+        if (!trx) {
+            return res.status(404).json({ success: false, message: 'Transaksi tidak ditemukan.' });
+        }
+
+        // Cek jika status pending sudah melewati batas kedaluwarsa 24 jam
+        if (trx.status === 'pending' && Date.now() > new Date(trx.expiresAt).getTime()) {
+            trx.status = 'cancel';
+            await trx.save();
+        }
+
+        res.json({ success: true, status: trx.status, data: trx });
+    } catch (error) {
+        res.status(500).json({ success: false, message: 'Gagal memeriksa status transaksi.' });
+    }
+});
+
+// Rute helper eksternal untuk halaman bayar spesifik (paymu.com/:trxId)
+app.get('/api/deposit/public-view/:trxId', async (req, res) => {
+    try {
+        await connectDB();
+        const trx = await Transaction.findOne({ trxId: req.params.trxId });
+        if (!trx) return res.status(404).json({ success: false, message: 'Transaksi tidak ditemukan.' });
+        
+        if (trx.status === 'pending' && Date.now() > new Date(trx.expiresAt).getTime()) {
+            trx.status = 'cancel';
+            await trx.save();
+        }
+
+        const qrImageBase64 = trx.status === 'pending' ? await qrcode.toDataURL(trx.qrString) : '';
+        res.json({ success: true, data: trx, qr_image: qrImageBase64 });
+    } catch (error) {
+        res.status(500).json({ success: false, message: 'Sistem gagal memuat data publik.' });
+    }
+});
+
+// ==========================================
+// 5. UPDATE ENDPOINT WEBHOOK (PENGIRIMAN NOTIFIKASI CHANNEL TELEGRAM)
 // ==========================================
 app.post('/api/payment-webhook', async (req, res) => {
     try {
@@ -222,34 +319,66 @@ app.post('/api/payment-webhook', async (req, res) => {
         const authHeader = req.headers['authorization'];
         const token = authHeader && authHeader.split(' ')[1];
 
-        // Validasi Token dari Aplikasi PayHook
         if (token !== process.env.PAYHOOK_TOKEN) {
             return res.status(401).json({ error: 'Unauthorized' });
         }
 
-        const { amount } = req.body; // Nominal mutasi masuk
-
-        // Cari transaksi PENDING yang totalnya persis dengan uang masuk
+        const { amount } = req.body; 
         const trx = await Transaction.findOne({ total: amount, type: 'deposit', status: 'pending' });
 
         if (trx) {
+            // Validasi apakah transaksi sudah kadaluarsa sebelum mutasi masuk
+            if (Date.now() > new Date(trx.expiresAt).getTime()) {
+                trx.status = 'cancel';
+                await trx.save();
+                return res.status(200).json({ status: 'expired', message: 'Transaksi sudah melewati batas waktu 24 jam.' });
+            }
+
             trx.status = 'success';
             await trx.save();
 
             const user = await User.findById(trx.userId);
             if (user) {
-                user.balance += trx.amount; // Tambah saldo tanpa kode unik
+                user.balance += trx.amount; 
                 await user.save();
+                
+                // NOTIFIKASI OTOMATIS KE CHANNEL TELEGRAM TARGET (-1003833430668)
+                const targetChannelId = "-1003833430668";
+                const botToken = process.env.TELEGRAM_BOT_TOKEN; 
+
+                if (botToken) {
+                    const timeStr = new Date(trx.createdAt).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" });
+                    const tgMessage = `
+<b>🔔 DEPOSIT BERHASIL DIKONFIRMASI!</b>
+
+<pre>
+🆔 ID TRX  : ${trx.trxId}
+👤 Merchant: ${user.username}
+💵 Nominal : Rp ${trx.amount.toLocaleString('id-ID')}
+➕ Kode Unik: Rp ${trx.fee.toLocaleString('id-ID')}
+💰 Total   : Rp ${trx.total.toLocaleString('id-ID')}
+⏰ Waktu   : ${timeStr} WIB
+✅ Status  : SUCCESS
+</pre>
+                    `;
+
+                    axios.post(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                        chat_id: targetChannelId,
+                        text: tgMessage,
+                        parse_mode: 'HTML'
+                    }).catch(e => console.error("Gagal mengirim laporan ke channel Telegram:", e.message));
+                }
             }
-            return res.status(200).json({ status: 'confirmed', message: 'Deposit otomatis sukses!' });
+            return res.status(200).json({ status: 'confirmed', message: 'Deposit otomatis berhasil diproses.' });
         } 
 
-        return res.status(200).json({ status: 'no_match', message: 'Mutasi tidak cocok dengan antrean deposit manapun.' });
+        return res.status(200).json({ status: 'no_match' });
         
     } catch (error) {
         res.status(500).json({ error: 'Server Error' });
     }
 });
+
 
 // ==========================================
 // ENDPOINT: REGISTER LANGSUNG (TANPA OTP)
