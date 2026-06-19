@@ -385,6 +385,32 @@ app.post('/api/auth/login', async (req, res) => {
 });
 
 
+// ==========================================
+// ENDPOINT: AMBIL PROFIL & SALDO USER
+// ==========================================
+app.get('/api/user/profile', protect, async (req, res) => {
+    try {
+        // req.user sudah berisi data user (termasuk balance) dari middleware protect di atas
+        res.json({ success: true, data: req.user });
+    } catch (error) {
+        res.status(500).json({ success: false, message: 'Gagal mengambil profil user.' });
+    }
+});
+
+// ==========================================
+// ENDPOINT: AMBIL RIWAYAT TRANSAKSI USER
+// ==========================================
+app.get('/api/transactions/history', protect, async (req, res) => {
+    try {
+        await connectDB();
+        // Cari semua transaksi milik user ini, urutkan dari yang terbaru (createdAt: -1)
+        const history = await Transaction.find({ userId: req.user._id }).sort({ createdAt: -1 });
+        
+        res.json({ success: true, data: history });
+    } catch (error) {
+        res.status(500).json({ success: false, message: 'Gagal mengambil riwayat transaksi.' });
+    }
+});
 
 
 // ==========================================
