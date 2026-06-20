@@ -8,7 +8,7 @@
     <meta name="description" id="meta-desc" content="Daftar merchant Paymu Payment Gateway.">
     <meta property="og:title" id="og-title" content="Daftar Akun - Paymu">
     <meta property="og:description" id="og-desc" content="Bergabung dengan kami sekarang.">
-    <meta property="og:image" id="og-image" content="https://files.catbox.moe/hksbz6.jpg">
+    <meta property="og:image" id="og-image" content="">
     <link rel="icon" id="favicon" href="" type="image/x-icon">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,12 +58,11 @@
             display: flex; flex-direction: column; gap: 20px;
         }
         
-        /* Header & Logo Dinamis */
+        /* Header & Logo Dinamis Diperbesar */
         .auth-header { text-align: center; margin-bottom: 10px; }
-        .dynamic-logo { max-height: 40px; margin: 0 auto 15px; display: none; object-fit: contain; }
         
-        /* Logo Default Fallback dari request pengguna */
-        .default-logo-fallback { max-height: 40px; margin: 0 auto 15px; display: block; object-fit: contain; }
+        .dynamic-logo { max-height: 65px; margin: 0 auto 20px; display: none; object-fit: contain; }
+        .default-logo-fallback { max-height: 65px; margin: 0 auto 20px; display: block; object-fit: contain; }
 
         .auth-header h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.5px; color: var(--text-main); }
         .auth-header p { font-weight: 500; color: var(--text-muted); font-size: 0.9rem; }
@@ -150,7 +149,7 @@
             .auth-container { padding: 30px 20px; border-radius: 16px; border: none; box-shadow: none; }
             body { background: var(--bg-card); padding: 10px; }
             .auth-header h1 { font-size: 1.4rem; }
-            .recaptcha-wrapper { transform: scale(0.9); transform-origin: center; } /* Mengecilkan captcha jika layar terlalu sempit */
+            .recaptcha-wrapper { transform: scale(0.9); transform-origin: center; } 
         }
     </style>
 </head>
@@ -162,9 +161,9 @@
         
         <div class="auth-header">
             <img src="" alt="Brand Logo" id="brand-logo" class="dynamic-logo">
-            <img src="https://files.catbox.moe/hksbz6.jpg" alt="Default Logo" id="default-logo" class="default-logo-fallback">
+            <img src="https://files.catbox.moe/j4r0pu.jpg" alt="Default Logo" id="default-logo" class="default-logo-fallback">
             
-            <h1>Daftar Merchant</h1>
+            <h1 id="brand-name">Daftar Merchant</h1>
             <p>Bergabung dengan <span id="brand-text-display">kami</span> sekarang</p>
         </div>
         
@@ -258,7 +257,8 @@
                     if(s.logo_url) {
                         document.getElementById('brand-logo').src = s.logo_url;
                         document.getElementById('brand-logo').style.display = 'block';
-                        document.getElementById('default-logo').style.display = 'none'; 
+                        document.getElementById('default-logo').style.display = 'none';
+                        document.getElementById('brand-name').style.display = 'none'; // Sembunyikan teks judul karena logo sudah mewakili
                     }
                 }
             } catch (error) {
