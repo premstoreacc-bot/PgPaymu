@@ -17,31 +17,25 @@
             /* Palet Warna Clean & Compact SaaS */
             --bg-body: #f8fafc;
             --bg-card: #ffffff;
-            
             --primary: #2563eb;
             --primary-hover: #1d4ed8;
             --primary-light: #eff6ff;
-            
             --success: #10b981;
             --success-light: #dcfce7;
-            
             --warning: #f59e0b;
             --warning-light: #fef3c7;
-            
             --danger: #ef4444;
             --danger-hover: #dc2626;
             --danger-light: #fef2f2;
-            
             --purple: #8b5cf6;
             --sky: #0ea5e9;
             --rose: #f43f5e;
-            
             --text-main: #0f172a;
             --text-muted: #64748b;
             --border-light: #e2e8f0;
             
-            --sidebar-width: 260px;
-            --radius-box: 14px;
+            --sidebar-width: 250px;
+            --radius-box: 12px;
             --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
@@ -57,24 +51,22 @@
         .sidebar { width: var(--sidebar-width); background: var(--bg-card); border-right: 1px solid var(--border-light); display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 1000; transition: transform 0.3s ease; }
         .sidebar-header { padding: 24px 20px 15px; display: flex; align-items: center; justify-content: space-between; }
         .brand-wrapper { display: flex; align-items: center; gap: 10px; width: 100%; }
-        
         .sidebar-logo { max-height: 28px; display: none; object-fit: contain; }
-        .sidebar-title { font-size: 1.35rem; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; display: block; }
-        
+        .sidebar-title { font-size: 1.25rem; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; display: block; }
         .close-sidebar { display: none; font-size: 1.5rem; color: var(--text-muted); cursor: pointer; }
 
         .sidebar-user { padding: 0 20px 15px; border-bottom: 1px solid var(--border-light); margin-bottom: 10px; }
-        .user-card { display: flex; align-items: center; gap: 12px; background: var(--bg-body); padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border-light); }
-        .u-icon { width: 38px; height: 38px; background: var(--primary-light); color: var(--primary); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 1.05rem; }
-        .u-info h4 { font-size: 0.9rem; color: var(--text-main); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 120px; margin-bottom: 2px; }
-        .u-info p { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+        .user-card { display: flex; align-items: center; gap: 12px; background: var(--bg-body); padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border-light); }
+        .u-icon { width: 34px; height: 34px; background: var(--primary-light); color: var(--primary); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 0.95rem; }
+        .u-info h4 { font-size: 0.85rem; color: var(--text-main); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 120px; margin-bottom: 2px; }
+        .u-info p { font-size: 0.7rem; color: var(--text-muted); font-weight: 500; }
 
-        .sidebar-nav { padding: 0 14px; display: flex; flex-direction: column; gap: 4px; flex-grow: 1; overflow-y: auto; }
-        .nav-label { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; padding: 16px 14px 6px; }
+        .sidebar-nav { padding: 0 12px; display: flex; flex-direction: column; gap: 4px; flex-grow: 1; overflow-y: auto; }
+        .nav-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; padding: 15px 12px 5px; }
         
-        .nav-item { display: flex; align-items: center; padding: 12px 14px; font-weight: 600; font-size: 0.9rem; border-radius: 10px; color: var(--text-muted); transition: var(--transition); }
+        .nav-item { display: flex; align-items: center; padding: 10px 14px; font-weight: 600; font-size: 0.85rem; border-radius: 10px; color: var(--text-muted); transition: var(--transition); }
         .nav-item:active { transform: scale(0.96); }
-        .nav-left { display: flex; align-items: center; gap: 14px; }
+        .nav-left { display: flex; align-items: center; gap: 12px; }
         
         /* Ikon Berwarna Spesifik Sidebar */
         .ic-dash { color: var(--primary); } 
@@ -85,7 +77,7 @@
         .ic-cs { color: var(--rose); }
         .ic-set { color: var(--warning); } 
 
-        .nav-item svg { width: 20px; height: 20px; stroke-width: 2.2; }
+        .nav-item svg { width: 18px; height: 18px; stroke-width: 2.2; }
         .nav-item:hover { background: var(--bg-body); color: var(--text-main); }
         .nav-item.active { background: var(--primary-light); color: var(--primary); }
 
@@ -99,12 +91,12 @@
         .nav-submenu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
         .nav-item-group.active .nav-submenu { grid-template-rows: 1fr; }
         
-        .submenu-inner { overflow: hidden; display: flex; flex-direction: column; padding-left: 24px; margin-top: 4px; }
-        .submenu-list { border-left: 1px solid var(--border-light); padding-left: 14px; padding-bottom: 4px; display: flex; flex-direction: column; gap: 6px; }
+        .submenu-inner { overflow: hidden; display: flex; flex-direction: column; padding-left: 22px; margin-top: 4px; }
+        .submenu-list { border-left: 1px solid var(--border-light); padding-left: 14px; padding-bottom: 4px; display: flex; flex-direction: column; gap: 4px; }
         
         .sub-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); border-radius: 8px; transition: var(--transition); }
         .sub-left { display: flex; align-items: center; gap: 12px; }
-        .sub-left svg { width: 18px; height: 18px; stroke-width: 2.2; }
+        .sub-left svg { width: 16px; height: 16px; stroke-width: 2.2; }
         .sub-item:hover { color: var(--text-main); background: var(--bg-body); }
         .sub-item.active { color: var(--primary); background: var(--primary-light); }
         
@@ -115,123 +107,123 @@
         /* ==========================================
            MAIN CONTAINER & TOP BAR
         ========================================== */
-        .main-content { margin-left: var(--sidebar-width); padding: 24px 32px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; gap: 24px; }
+        .main-content { margin-left: var(--sidebar-width); padding: 24px 32px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; gap: 20px; transition: margin-left 0.3s ease, width 0.3s ease; }
         
         .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
         .top-left { display: flex; align-items: center; gap: 16px; }
-        .menu-toggle { display: none; background: #fff; border: 1px solid var(--border-light); border-radius: 8px; padding: 8px; color: var(--text-main); cursor: pointer; }
-        .welcome-text h1 { font-size: 1.5rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.3px; }
+        .menu-toggle { display: none; background: #fff; border: 1px solid var(--border-light); border-radius: 8px; padding: 6px; color: var(--text-main); cursor: pointer; }
+        .welcome-text h1 { font-size: 1.3rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.3px; }
 
         .top-right { position: relative; }
-        .user-trigger { width: 42px; height: 42px; border-radius: 50%; background: #fff; border: 2px solid var(--border-light); display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 1.1rem; color: var(--primary); cursor: pointer; transition: var(--transition); }
-        .user-trigger:hover { border-color: var(--primary); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15); }
+        .user-trigger { width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 2px solid var(--border-light); display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1rem; color: var(--primary); cursor: pointer; transition: var(--transition); }
+        .user-trigger:hover { border-color: var(--primary); box-shadow: 0 4px 10px rgba(37, 99, 235, 0.1); }
         
-        .dropdown-menu { position: absolute; right: 0; top: 52px; width: 190px; background: #fff; border: 1px solid var(--border-light); border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); padding: 8px; display: none; flex-direction: column; gap: 4px; opacity: 0; transform: translateY(-10px); transition: var(--transition); z-index: 50; }
+        .dropdown-menu { position: absolute; right: 0; top: 50px; width: 190px; background: #fff; border: 1px solid var(--border-light); border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); padding: 6px; display: none; flex-direction: column; gap: 4px; opacity: 0; transform: translateY(-10px); transition: var(--transition); z-index: 50; }
         .dropdown-menu.show { display: flex; opacity: 1; transform: translateY(0); }
-        .dp-item { padding: 12px 14px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 10px; cursor: pointer; }
-        .dp-item svg { width: 18px; height: 18px; stroke-width: 2.2; }
+        .dp-item { padding: 10px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 10px; cursor: pointer; transition: var(--transition); }
+        .dp-item svg { width: 16px; height: 16px; stroke-width: 2.2; }
         .dp-item:hover { background: var(--bg-body); color: var(--text-main); }
         .dp-danger:hover { background: var(--danger-light); color: var(--danger); }
 
         /* ==========================================
-           CARD & FORM REKENING
+           CARD & FORM REKENING (PROPORSIONAL/SEDANG)
         ========================================== */
-        .page-grid { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 750px; margin: 0 auto; width: 100%; }
+        .page-grid { display: grid; grid-template-columns: 1fr; gap: 20px; max-width: 720px; margin: 0 auto; width: 100%; }
         
-        .card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-box); padding: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03); transition: var(--transition); }
-        .card:hover { border-color: #cbd5e1; box-shadow: 0 10px 15px -3px rgba(37,99,235,0.05); }
+        .card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-box); padding: 22px 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.02); transition: var(--transition); }
+        .card:hover { border-color: #cbd5e1; box-shadow: 0 6px 12px rgba(0,0,0,0.04); }
         
-        .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; border-bottom: 1px solid var(--border-light); padding-bottom: 16px; }
-        .ch-left { display: flex; align-items: center; gap: 12px; }
-        .ch-left svg { width: 22px; height: 22px; color: var(--primary); stroke-width: 2.5; }
-        .ch-left h3 { font-size: 1.15rem; font-weight: 800; color: var(--text-main); }
-        .limit-badge { background: var(--bg-body); padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 800; color: var(--text-muted); border: 1px solid var(--border-light); letter-spacing: 0.5px; }
+        .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; border-bottom: 1px dashed var(--border-light); padding-bottom: 15px; }
+        .ch-left { display: flex; align-items: center; gap: 10px; }
+        .ch-left svg { width: 20px; height: 20px; color: var(--primary); stroke-width: 2.5; }
+        .ch-left h3 { font-size: 1.05rem; font-weight: 700; color: var(--text-main); }
+        .limit-badge { background: var(--bg-body); padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); border: 1px solid var(--border-light); letter-spacing: 0.5px; }
 
-        .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; position: relative; }
-        .form-group label { font-size: 0.9rem; font-weight: 700; color: var(--text-main); }
+        .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; position: relative; }
+        .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--text-main); }
         
-        .input-control { width: 100%; padding: 14px 16px; background: var(--bg-body); border: 1px solid var(--border-light); border-radius: 10px; font-family: inherit; font-size: 0.95rem; font-weight: 600; color: var(--text-main); outline: none; transition: var(--transition); }
-        .input-control:focus { background: #fff; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(37,99,235,0.1); }
-        .input-control::placeholder { color: #94a3b8; font-weight: 500; }
+        .input-control { width: 100%; padding: 12px 14px; background: var(--bg-body); border: 1px solid var(--border-light); border-radius: 8px; font-family: inherit; font-size: 0.95rem; font-weight: 500; color: var(--text-main); outline: none; transition: var(--transition); }
+        .input-control:focus { background: #fff; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+        .input-control::placeholder { color: #94a3b8; font-weight: 400; }
 
         /* Custom Dropdown e-Wallet (Hanya Teks) */
-        .custom-select { width: 100%; padding: 14px 16px; background: var(--bg-body); border: 1px solid var(--border-light); border-radius: 10px; font-size: 0.95rem; font-weight: 700; color: var(--text-main); cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; position: relative; transition: var(--transition); }
+        .custom-select { width: 100%; padding: 12px 14px; background: var(--bg-body); border: 1px solid var(--border-light); border-radius: 8px; font-size: 0.95rem; font-weight: 600; color: var(--text-main); cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; position: relative; transition: var(--transition); }
         .custom-select:hover { border-color: var(--primary); }
-        .custom-select svg { width: 18px; height: 18px; color: var(--text-muted); transition: transform 0.3s; }
+        .custom-select svg { width: 16px; height: 16px; color: var(--text-muted); transition: transform 0.3s; }
         .custom-select.active svg { transform: rotate(180deg); color: var(--primary); }
         
         .selected-value { display: flex; align-items: center; }
         
-        .select-options { position: absolute; top: calc(100% + 5px); left: 0; right: 0; background: #fff; border: 1px solid var(--border-light); border-radius: 10px; box-shadow: 0 15px 30px rgba(0,0,0,0.1); z-index: 20; display: none; flex-direction: column; overflow: hidden; }
+        .select-options { position: absolute; top: calc(100% + 5px); left: 0; right: 0; background: #fff; border: 1px solid var(--border-light); border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); z-index: 20; display: none; flex-direction: column; overflow: hidden; }
         .select-options.show { display: flex; }
-        .option-item { padding: 14px 16px; font-size: 0.95rem; font-weight: 700; cursor: pointer; border-bottom: 1px solid var(--bg-body); transition: var(--transition); display: flex; align-items: center; }
+        .option-item { padding: 12px 14px; font-size: 0.9rem; font-weight: 600; cursor: pointer; border-bottom: 1px solid var(--bg-body); transition: var(--transition); display: flex; align-items: center; }
         .option-item:last-child { border-bottom: none; }
         .option-item:hover { background: var(--primary-light); color: var(--primary); }
 
         /* Button Save */
-        .btn { width: 100%; padding: 14px; border-radius: 10px; font-family: inherit; font-size: 0.95rem; font-weight: 800; transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 10px; cursor: pointer; border: none; letter-spacing: 0.5px; }
-        .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(37, 99, 235, 0.2); }
+        .btn { width: 100%; padding: 12px; border-radius: 8px; font-family: inherit; font-size: 0.9rem; font-weight: 700; transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 8px; cursor: pointer; border: none; letter-spacing: 0.5px; }
+        .btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2); }
         .btn:active:not(:disabled) { transform: translateY(0); box-shadow: none !important; }
         .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .btn svg { width: 20px; height: 20px; stroke-width: 2.5; }
-        .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15); }
+        .btn svg { width: 18px; height: 18px; stroke-width: 2.5; }
+        .btn-primary { background: var(--primary); color: #fff; }
 
         /* List Rekening Tersimpan (Tanpa Logo) */
-        .rek-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px; }
-        .rek-item { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; background: var(--bg-body); border: 1px solid var(--border-light); border-radius: 12px; transition: var(--transition); }
-        .rek-item:hover { border-color: #cbd5e1; background: #fff; box-shadow: 0 6px 15px rgba(0,0,0,0.03); transform: scale(1.01); }
+        .rek-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
+        .rek-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: var(--bg-body); border: 1px solid var(--border-light); border-radius: 10px; transition: var(--transition); }
+        .rek-item:hover { border-color: #cbd5e1; background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.03); transform: scale(1.01); }
         
         .rek-info { display: flex; flex-direction: column; gap: 4px; }
-        .rek-info h4 { font-size: 1rem; font-weight: 800; color: var(--text-main); }
-        .rek-info p { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+        .rek-info h4 { font-size: 0.95rem; font-weight: 700; color: var(--text-main); }
+        .rek-info p { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; text-transform: uppercase; }
         
-        .btn-del-rek { background: var(--danger-light); color: var(--danger); width: 40px; height: 40px; border-radius: 10px; display: flex; justify-content: center; align-items: center; transition: var(--transition); cursor: pointer; border: none; }
-        .btn-del-rek:hover { background: var(--danger); color: #fff; transform: scale(1.1); box-shadow: 0 4px 10px rgba(239,68,68,0.3); }
-        .btn-del-rek svg { width: 20px; height: 20px; stroke-width: 2.5; }
+        .btn-del-rek { background: var(--danger-light); color: var(--danger); width: 36px; height: 36px; border-radius: 8px; display: flex; justify-content: center; align-items: center; transition: var(--transition); cursor: pointer; border: none; }
+        .btn-del-rek:hover { background: var(--danger); color: #fff; transform: scale(1.1); box-shadow: 0 4px 10px rgba(239,68,68,0.2); }
+        .btn-del-rek svg { width: 18px; height: 18px; stroke-width: 2.5; }
 
-        .empty-rek { text-align: center; padding: 40px 10px; color: var(--text-muted); font-weight: 600; font-size: 0.9rem; border: 2px dashed var(--border-light); border-radius: 12px; margin-bottom: 20px; }
+        .empty-rek { text-align: center; padding: 30px 10px; color: var(--text-muted); font-weight: 500; font-size: 0.85rem; border: 1px dashed var(--border-light); border-radius: 10px; margin-bottom: 10px; }
 
-        /* Kotak Peringatan Elegan (Di Bawah List) */
-        .alert-box { background: var(--danger-light); border-radius: 12px; padding: 18px; display: flex; align-items: flex-start; gap: 14px; border: 1px solid #fca5a5; }
-        .alert-box svg { width: 26px; height: 26px; color: var(--danger); flex-shrink: 0; stroke-width: 2.5; margin-top: 2px; }
-        .alert-text h4 { font-size: 1rem; font-weight: 800; color: #991b1b; margin-bottom: 6px; }
-        .alert-text p { font-size: 0.85rem; color: #991b1b; line-height: 1.5; font-weight: 500; }
-        .alert-text p strong { font-weight: 700; }
+        /* Kotak Peringatan Dinamis Elegan */
+        .alert-box { background: var(--danger-light); border-radius: 10px; padding: 16px; display: flex; align-items: flex-start; gap: 12px; border: 1px solid #fca5a5; }
+        .alert-box svg { width: 22px; height: 22px; color: var(--danger); flex-shrink: 0; stroke-width: 2.5; margin-top: 2px; }
+        .alert-text h4 { font-size: 0.9rem; font-weight: 700; color: #991b1b; margin-bottom: 4px; }
+        .alert-text p { font-size: 0.8rem; color: #991b1b; line-height: 1.5; font-weight: 500; }
+        .alert-text p strong { font-weight: 700; text-decoration: underline; }
 
         /* Modal Custom Konfirmasi */
-        .custom-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.6); backdrop-filter: blur(4px); z-index: 9999; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease; }
-        .custom-modal { background: #fff; width: 90%; max-width: 380px; border-radius: 24px; padding: 35px 30px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2); transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .custom-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.5); backdrop-filter: blur(3px); z-index: 9999; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease; }
+        .custom-modal { background: #fff; width: 90%; max-width: 360px; border-radius: 20px; padding: 25px 20px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.15); transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .custom-modal-overlay.show { display: flex; opacity: 1; }
         .custom-modal-overlay.show .custom-modal { transform: scale(1); }
         
-        .modal-icon { width: 75px; height: 75px; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 20px; background: var(--danger-light); color: var(--danger); border: 4px solid #fecaca; }
-        .modal-icon svg { width: 36px; height: 36px; stroke-width: 2.5; }
-        .modal-title { font-size: 1.4rem; font-weight: 800; color: var(--text-main); margin-bottom: 12px; letter-spacing: -0.5px; }
-        .modal-desc { font-size: 0.95rem; color: var(--text-muted); font-weight: 600; margin-bottom: 25px; line-height: 1.5; }
+        .modal-icon { width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 16px; background: var(--danger-light); color: var(--danger); border: 3px solid #fecaca; }
+        .modal-icon svg { width: 28px; height: 28px; stroke-width: 2.5; }
+        .modal-title { font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px; letter-spacing: -0.5px; }
+        .modal-desc { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; margin-bottom: 20px; line-height: 1.5; }
         
-        .modal-actions { display: flex; gap: 12px; }
-        .btn-modal { flex: 1; padding: 14px; border-radius: 12px; font-weight: 800; font-size: 0.95rem; cursor: pointer; transition: var(--transition); border: none; letter-spacing: 0.5px; }
+        .modal-actions { display: flex; gap: 10px; }
+        .btn-modal { flex: 1; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: var(--transition); border: none; letter-spacing: 0.5px; }
         .btn-cancel { background: var(--bg-body); color: var(--text-main); border: 1px solid #cbd5e1; }
         .btn-cancel:hover { background: #e2e8f0; }
-        .btn-confirm-danger { background: var(--danger); color: #fff; box-shadow: 0 4px 10px rgba(239, 68, 68, 0.2); }
+        .btn-confirm-danger { background: var(--danger); color: #fff; box-shadow: 0 4px 10px rgba(239, 68, 68, 0.15); }
         .btn-confirm-danger:hover { background: var(--danger-hover); transform: translateY(-2px); }
 
         /* Footer */
-        .footer { text-align: center; padding: 20px 0; font-size: 0.8rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.5px; margin-top: auto; border-top: 1px solid var(--border-light); }
+        .footer { text-align: center; padding: 20px 0; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.5px; margin-top: auto; border-top: 1px solid var(--border-light); }
 
         /* Toast Rapi, Kecil & Dinamis */
         .toast-container { position: fixed; top: 20px; right: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
-        .toast { background: #ffffff; border: 1px solid var(--border-light); box-shadow: 0 4px 15px rgba(0,0,0,0.06); padding: 12px 16px; border-radius: 10px; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 10px; color: var(--text-main); transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); white-space: nowrap; }
+        .toast { background: #ffffff; border: 1px solid var(--border-light); box-shadow: 0 4px 15px rgba(0,0,0,0.06); padding: 10px 14px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; color: var(--text-main); transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); white-space: nowrap; }
         .toast.show { transform: translateX(0); }
-        .toast svg { width: 18px; height: 18px; stroke-width: 2.5; }
+        .toast svg { width: 16px; height: 16px; stroke-width: 2.5; }
 
         @media (max-width: 768px) {
             .sidebar { transform: translateX(-100%); }
             .sidebar.open { transform: translateX(0); }
             .sidebar-overlay.active { display: block; opacity: 1; }
-            .main-content { margin-left: 0; width: 100%; padding: 20px 16px; gap: 20px; }
+            .main-content { margin-left: 0; width: 100%; padding: 16px; gap: 16px; }
             .menu-toggle { display: block; }
-            .close-sidebar { display: block; }
+            .close-sidebar { display: block; background: none; border: none; font-size: 1.5rem; color: var(--text-muted); }
         }
     </style>
 </head>
@@ -245,8 +237,8 @@
             <div class="modal-title">Hapus Rekening</div>
             <div class="modal-desc">Apakah Anda yakin ingin menghapus rekening ini dari daftar secara permanen?</div>
             <div class="modal-actions">
-                <button class="btn-modal btn-cancel" onclick="closeModal()">BATAL</button>
-                <button class="btn-modal btn-confirm-danger" id="modal-confirm-btn">YA, HAPUS</button>
+                <button class="btn-modal btn-cancel" onclick="closeModal()">Batal</button>
+                <button class="btn-modal btn-confirm-danger" id="modal-confirm-btn">Ya, Hapus</button>
             </div>
         </div>
     </div>
@@ -257,10 +249,10 @@
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <div class="brand-wrapper">
-                <img src="" alt="Logo" class="sidebar-logo" id="sidebar-logo">
+                <img src="https://files.catbox.moe/hksbz6.jpg" alt="Logo" class="sidebar-logo" id="sidebar-logo" style="display: block;">
                 <span class="sidebar-title" id="sidebar-brand">PAYMU</span>
             </div>
-            <button class="close-sidebar" onclick="toggleSidebar()"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            <button class="close-sidebar" onclick="toggleSidebar()"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
         </div>
         <div class="sidebar-user">
             <div class="user-card">
@@ -289,7 +281,7 @@
                 </div>
             </a>
             
-            <div class="nav-label" style="margin-top: 10px;">Lainnya</div>
+            <div class="nav-label" style="margin-top: 5px;">Lainnya</div>
             <a href="/member/documentaci" class="nav-item">
                 <div class="nav-left">
                     <svg class="ic-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> API Dokumentasi
@@ -321,18 +313,18 @@
                 <div class="nav-submenu">
                     <div class="submenu-inner">
                         <div class="submenu-list">
-                            <a href="/member/profile" class="sub-item">
-                                <div class="sub-left">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                                    Profil & Akun
-                                </div>
-                            </a>
                             <a href="/member/pengaturan/rekening" class="sub-item active">
                                 <div class="sub-left">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="8" y1="14" x2="8" y2="14.01"></line><line x1="12" y1="14" x2="12" y2="14.01"></line><line x1="16" y1="14" x2="16" y2="14.01"></line></svg>
                                     Rekening e-Wallet
                                 </div>
                                 <span class="status-dot"></span>
+                            </a>
+                            <a href="/member/profile" class="sub-item">
+                                <div class="sub-left">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                    Profil & Akun
+                                </div>
                             </a>
                         </div>
                     </div>
@@ -345,13 +337,13 @@
         <div class="top-header">
             <div class="top-left">
                 <button class="menu-toggle" onclick="toggleSidebar()">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
                 </button>
                 <div class="welcome-text">
-                    <h1>Pengaturan Rekening</h1>
+                    <h1 id="welcome-text-greet">Pengaturan Rekening</h1>
                 </div>
             </div>
-
+            
             <div class="top-right">
                 <button class="user-trigger" id="top-user-initial" onclick="toggleDropdownUser()">M</button>
                 <div class="dropdown-menu" id="user-dropdown">
@@ -401,7 +393,7 @@
 
                     <button type="submit" class="btn btn-primary" id="btn-save">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
-                        SIMPAN REKENING E-WALLET
+                        SIMPAN REKENING
                     </button>
                 </form>
             </div>
@@ -423,7 +415,7 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
                     <div class="alert-text">
                         <h4>Peringatan Pencairan Dana</h4>
-                        <p>Harap pastikan <strong>Nomor E-Wallet</strong> dan <strong>Atas Nama</strong> yang Anda masukkan sudah benar dan sesuai. Kesalahan pada data rekening yang tersimpan dapat menyebabkan <strong>dana gagal masuk</strong> atau tertahan oleh pihak penyedia layanan dompet digital.</p>
+                        <p>Harap pastikan <strong>Nomor e-Wallet</strong> dan <strong>Atas Nama</strong> yang Anda masukkan sudah benar dan valid. Kesalahan pada data rekening dapat menyebabkan pencairan dana (Withdraw) tertunda atau gagal diproses oleh sistem.</p>
                     </div>
                 </div>
 
@@ -475,10 +467,10 @@
                         document.getElementById('sidebar-logo').style.display = 'block';
                         document.getElementById('sidebar-brand').style.display = 'none';
                     } else {
-                        // Fallback ke text jika tidak ada logo
-                        document.getElementById('sidebar-logo').style.display = 'none';
-                        document.getElementById('sidebar-brand').style.display = 'block';
-                        document.getElementById('sidebar-brand').innerText = sData.data.site_name;
+                        // Fallback ke logo default
+                        document.getElementById('sidebar-logo').src = "https://files.catbox.moe/hksbz6.jpg";
+                        document.getElementById('sidebar-logo').style.display = 'block';
+                        document.getElementById('sidebar-brand').style.display = 'none';
                     }
                 }
             } catch(e) {}
@@ -599,7 +591,7 @@
             } catch(e) {
                 showToast("Terjadi kesalahan sistem backend", "error");
             } finally {
-                btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg> SIMPAN REKENING E-WALLET`;
+                btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg> SIMPAN REKENING`;
                 btn.disabled = false;
             }
         });
@@ -671,7 +663,7 @@
                     
                     if (data.success) {
                         savedAccounts = data.data; 
-                        showToast("Rekening berhasil dihapus secara permanen.", "success");
+                        showToast("Rekening berhasil dihapus.", "success");
                         renderRekeningList();
                         closeModal();
                     } else {
