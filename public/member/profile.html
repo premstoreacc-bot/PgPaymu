@@ -33,8 +33,9 @@
             --text-main: #0f172a;
             --text-muted: #64748b;
             --border-light: #e2e8f0;
-            --sidebar-width: 250px;
-            --radius-box: 12px;
+            
+            --sidebar-width: 260px; /* Diubah menjadi 260px agar konsisten */
+            --radius-box: 14px;
             --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
@@ -52,23 +53,23 @@
         /* Logo di Tengah Sidebar */
         .sidebar-header { padding: 24px 20px 15px; display: flex; align-items: center; justify-content: center; position: relative; }
         .brand-wrapper { display: flex; align-items: center; justify-content: center; width: 100%; }
-        .sidebar-logo { max-height: 38px; display: block; object-fit: contain; }
+        .sidebar-logo { max-height: 45px; display: block; object-fit: contain; } /* Ukuran Logo Proposional */
         .sidebar-title { display: none; } 
         
         .close-sidebar { display: none; position: absolute; right: 20px; font-size: 1.5rem; color: var(--text-muted); cursor: pointer; }
 
-        .sidebar-user { padding: 0 16px 15px; border-bottom: 1px solid var(--border-light); margin-bottom: 8px; }
-        .user-card { display: flex; align-items: center; gap: 12px; background: var(--bg-body); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border-light); }
-        .u-icon { width: 34px; height: 34px; background: var(--primary-light); color: var(--primary); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 0.95rem; }
-        .u-info h4 { font-size: 0.85rem; color: var(--text-main); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 110px; margin-bottom: 2px; }
-        .u-info p { font-size: 0.7rem; color: var(--text-muted); font-weight: 500; }
+        .sidebar-user { padding: 0 20px 15px; border-bottom: 1px solid var(--border-light); margin-bottom: 10px; }
+        .user-card { display: flex; align-items: center; gap: 12px; background: var(--bg-body); padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border-light); }
+        .u-icon { width: 38px; height: 38px; background: var(--primary-light); color: var(--primary); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1.05rem; }
+        .u-info h4 { font-size: 0.9rem; color: var(--text-main); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 120px; margin-bottom: 2px; }
+        .u-info p { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
 
-        .sidebar-nav { padding: 0 12px; display: flex; flex-direction: column; gap: 4px; flex-grow: 1; overflow-y: auto; }
-        .nav-label { font-size: 0.65rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; padding: 12px 12px 4px; }
+        .sidebar-nav { padding: 0 14px; display: flex; flex-direction: column; gap: 4px; flex-grow: 1; overflow-y: auto; }
+        .nav-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; padding: 16px 14px 6px; }
         
-        .nav-item { display: flex; align-items: center; padding: 10px 14px; font-weight: 500; font-size: 0.85rem; border-radius: 8px; color: var(--text-muted); transition: var(--transition); }
+        .nav-item { display: flex; align-items: center; padding: 12px 14px; font-weight: 600; font-size: 0.9rem; border-radius: 10px; color: var(--text-muted); transition: var(--transition); }
         .nav-item:active { transform: scale(0.96); }
-        .nav-left { display: flex; align-items: center; gap: 12px; }
+        .nav-left { display: flex; align-items: center; gap: 14px; }
         
         /* Ikon Berwarna Spesifik Sidebar */
         .ic-dash { color: var(--primary); } 
@@ -79,26 +80,26 @@
         .ic-cs { color: var(--rose); }
         .ic-set { color: var(--warning); } 
 
-        .nav-item svg { width: 18px; height: 18px; stroke-width: 2.2; }
+        .nav-item svg { width: 20px; height: 20px; stroke-width: 2.2; }
         .nav-item:hover { background: var(--bg-body); color: var(--text-main); }
-        .nav-item.active { background: var(--primary-light); color: var(--primary); font-weight: 600; }
+        .nav-item.active { background: var(--primary-light); color: var(--primary); font-weight: 700; }
 
         /* ACCORDION PENGATURAN */
         .nav-item-group { display: flex; flex-direction: column; margin-bottom: 2px; }
         .nav-item.has-dropdown { justify-content: space-between; cursor: pointer; width: 100%; }
         .chevron-icon { width: 16px !important; height: 16px !important; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); color: var(--text-muted); }
         .nav-item-group.active .chevron-icon { transform: rotate(180deg); color: var(--primary); }
-        .nav-item-group.active .nav-item.has-dropdown { color: var(--primary); background: var(--primary-light); font-weight: 600; }
+        .nav-item-group.active .nav-item.has-dropdown { color: var(--primary); background: var(--primary-light); font-weight: 700; }
         
         .nav-submenu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
         .nav-item-group.active .nav-submenu { grid-template-rows: 1fr; }
         
-        .submenu-inner { overflow: hidden; display: flex; flex-direction: column; padding-left: 22px; margin-top: 4px; }
-        .submenu-list { border-left: 1px solid var(--border-light); padding-left: 14px; padding-bottom: 4px; display: flex; flex-direction: column; gap: 4px; }
+        .submenu-inner { overflow: hidden; display: flex; flex-direction: column; padding-left: 24px; margin-top: 4px; }
+        .submenu-list { border-left: 1px solid var(--border-light); padding-left: 14px; padding-bottom: 4px; display: flex; flex-direction: column; gap: 6px; }
         
-        .sub-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; font-size: 0.8rem; font-weight: 500; color: var(--text-muted); border-radius: 8px; transition: var(--transition); }
-        .sub-left { display: flex; align-items: center; gap: 10px; }
-        .sub-left svg { width: 16px; height: 16px; stroke-width: 2.2; }
+        .sub-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; font-size: 0.85rem; font-weight: 500; color: var(--text-muted); border-radius: 8px; transition: var(--transition); }
+        .sub-left { display: flex; align-items: center; gap: 12px; }
+        .sub-left svg { width: 18px; height: 18px; stroke-width: 2.2; }
         .sub-item:hover { color: var(--text-main); background: var(--bg-body); }
         .sub-item.active { color: var(--primary); background: var(--primary-light); font-weight: 600; }
         
@@ -109,132 +110,131 @@
         /* ==========================================
            MAIN CONTAINER & TOP BAR
         ========================================== */
-        .main-content { margin-left: var(--sidebar-width); padding: 24px 30px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; gap: 20px; }
+        .main-content { margin-left: var(--sidebar-width); padding: 24px 32px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; gap: 20px; }
         
         .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
         .top-left { display: flex; align-items: center; gap: 14px; }
         .menu-toggle { display: none; background: #fff; border: 1px solid var(--border-light); border-radius: 8px; padding: 6px; color: var(--text-main); cursor: pointer; }
-        .welcome-text h1 { font-size: 1.3rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.3px; }
+        .welcome-text h1 { font-size: 1.35rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.3px; }
 
         .top-right { position: relative; }
-        .user-trigger { width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 1px solid var(--border-light); display: flex; justify-content: center; align-items: center; font-weight: 600; font-size: 1rem; color: var(--primary); cursor: pointer; transition: var(--transition); }
+        .user-trigger { width: 42px; height: 42px; border-radius: 50%; background: #fff; border: 2px solid var(--border-light); display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1.05rem; color: var(--primary); cursor: pointer; transition: var(--transition); }
         .user-trigger:hover { border-color: var(--primary); box-shadow: 0 4px 10px rgba(37, 99, 235, 0.1); }
         
-        .dropdown-menu { position: absolute; right: 0; top: 48px; width: 180px; background: #fff; border: 1px solid var(--border-light); border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); padding: 6px; display: none; flex-direction: column; gap: 4px; opacity: 0; transform: translateY(-10px); transition: var(--transition); z-index: 50; }
+        .dropdown-menu { position: absolute; right: 0; top: 50px; width: 190px; background: #fff; border: 1px solid var(--border-light); border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); padding: 8px; display: none; flex-direction: column; gap: 4px; opacity: 0; transform: translateY(-10px); transition: var(--transition); z-index: 50; }
         .dropdown-menu.show { display: flex; opacity: 1; transform: translateY(0); }
-        .dp-item { padding: 10px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 500; color: var(--text-muted); display: flex; align-items: center; gap: 10px; cursor: pointer; }
-        .dp-item svg { width: 16px; height: 16px; stroke-width: 2.2; }
+        .dp-item { padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; font-weight: 500; color: var(--text-muted); display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .dp-item svg { width: 18px; height: 18px; stroke-width: 2.2; }
         .dp-item:hover { background: var(--bg-body); color: var(--text-main); }
         .dp-danger:hover { background: var(--danger-light); color: var(--danger); }
 
         /* ==========================================
            CARD & FORM COMPONENTS (SEDANG/COMPACT)
         ========================================== */
-        .profile-grid { display: grid; grid-template-columns: 1fr; gap: 20px; max-width: 700px; margin: 0 auto; width: 100%; }
+        .profile-grid { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 720px; margin: 0 auto; width: 100%; }
         
-        .card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-box); padding: 20px 24px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); transition: var(--transition); }
+        .card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-box); padding: 24px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); transition: var(--transition); }
         .card:hover { border-color: #cbd5e1; box-shadow: 0 6px 12px rgba(0,0,0,0.04); }
         
-        .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; border-bottom: 1px solid var(--border-light); padding-bottom: 12px; }
-        .card-header svg { width: 20px; height: 20px; color: var(--primary); stroke-width: 2.5; }
-        .card-header h3 { font-size: 1.05rem; font-weight: 600; color: var(--text-main); }
+        .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; border-bottom: 1px dashed var(--border-light); padding-bottom: 15px; }
+        .card-header svg { width: 22px; height: 22px; color: var(--primary); stroke-width: 2.5; }
+        .card-header h3 { font-size: 1.1rem; font-weight: 700; color: var(--text-main); }
 
-        .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; position: relative; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; position: relative; }
         .form-label-wrap { display: flex; justify-content: space-between; align-items: center; }
-        .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--text-main); }
+        .form-group label { font-size: 0.9rem; font-weight: 600; color: var(--text-main); }
         
         /* Validasi Indicator Real-time (Menyala Terus Saat Kurang) */
-        .val-msg { font-size: 0.75rem; font-weight: 600; display: none; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 6px; }
+        .val-msg { font-size: 0.75rem; font-weight: 600; display: none; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; }
         .val-msg.error { color: #991b1b; background: var(--danger-light); display: flex; border: 1px solid #fecaca; }
         .val-msg.success { color: #065f46; background: var(--success-light); display: flex; border: 1px solid #a7f3d0; }
-        .val-msg svg { width: 14px; height: 14px; stroke-width: 2.5; }
+        .val-msg svg { width: 16px; height: 16px; stroke-width: 2.5; }
 
-        .input-control { width: 100%; padding: 12px 14px; background: var(--bg-body); border: 1px solid var(--border-light); border-radius: 8px; font-family: inherit; font-size: 0.9rem; font-weight: 500; color: var(--text-main); outline: none; transition: var(--transition); }
+        .input-control { width: 100%; padding: 14px 16px; background: var(--bg-body); border: 1px solid var(--border-light); border-radius: 10px; font-family: inherit; font-size: 0.95rem; font-weight: 500; color: var(--text-main); outline: none; transition: var(--transition); }
         .input-control:focus { background: #fff; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
         .input-control:disabled, .input-control[readonly] { background: #f1f5f9; color: var(--text-muted); cursor: not-allowed; border-style: dashed; }
 
-        .input-desc { font-size: 0.75rem; color: var(--text-muted); font-weight: 400; margin-top: -2px; }
+        .input-desc { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; margin-top: -2px; }
 
         /* Input Group with Icon */
         .input-group { position: relative; display: flex; align-items: center; }
-        .input-group .input-control { padding-right: 42px; }
-        .btn-input-icon { position: absolute; right: 6px; background: none; border: none; color: var(--text-muted); display: flex; align-items: center; justify-content: center; padding: 6px; cursor: pointer; transition: var(--transition); border-radius: 6px; }
+        .input-group .input-control { padding-right: 48px; }
+        .btn-input-icon { position: absolute; right: 8px; background: none; border: none; color: var(--text-muted); display: flex; align-items: center; justify-content: center; padding: 6px; cursor: pointer; transition: var(--transition); border-radius: 8px; }
         .btn-input-icon:hover { color: var(--primary); background: var(--primary-light); }
-        .btn-input-icon svg { width: 18px; height: 18px; stroke-width: 2.2; }
+        .btn-input-icon svg { width: 20px; height: 20px; stroke-width: 2.2; }
 
         /* Buttons */
-        .btn { width: 100%; padding: 12px; border-radius: 8px; font-family: inherit; font-size: 0.9rem; font-weight: 600; transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 8px; cursor: pointer; border: none; letter-spacing: 0.5px; }
-        .btn:hover:not(:disabled) { transform: translateY(-1px); }
+        .btn { width: 100%; padding: 14px; border-radius: 10px; font-family: inherit; font-size: 0.95rem; font-weight: 700; transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 10px; cursor: pointer; border: none; letter-spacing: 0.5px; }
+        .btn:hover:not(:disabled) { transform: translateY(-2px); }
         .btn:active:not(:disabled) { transform: translateY(0); box-shadow: none !important; }
         .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .btn svg { width: 18px; height: 18px; stroke-width: 2.5; }
+        .btn svg { width: 20px; height: 20px; stroke-width: 2.5; }
 
-        .btn-primary { background: var(--primary); color: #fff; }
-        .btn-primary:hover:not(:disabled) { background: var(--primary-hover); box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15); }
+        .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15); }
+        .btn-primary:hover:not(:disabled) { background: var(--primary-hover); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25); }
         
-        .btn-danger { background: var(--danger); color: #fff; }
-        .btn-danger:hover:not(:disabled) { background: var(--danger-hover); box-shadow: 0 4px 10px rgba(239, 68, 68, 0.15); }
+        .btn-danger { background: var(--danger); color: #fff; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.15); }
+        .btn-danger:hover:not(:disabled) { background: var(--danger-hover); box-shadow: 0 6px 16px rgba(239, 68, 68, 0.25); }
 
         /* Info Akun Table */
-        .info-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px dashed var(--border-light); }
+        .info-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px dashed var(--border-light); }
         .info-row:last-child { border-bottom: none; padding-bottom: 0; }
-        .info-label { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
-        .info-val { font-size: 0.85rem; font-weight: 600; color: var(--text-main); }
+        .info-label { font-size: 0.9rem; font-weight: 600; color: var(--text-muted); }
+        .info-val { font-size: 0.95rem; font-weight: 700; color: var(--text-main); }
         
-        .badge-active { display: inline-flex; align-items: center; gap: 6px; background: var(--success-light); color: #065f46; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; border: 1px solid #6ee7b7; }
-        .badge-active svg { width: 12px; height: 12px; stroke-width: 3; }
+        .badge-active { display: inline-flex; align-items: center; gap: 6px; background: var(--success-light); color: #065f46; padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; border: 1px solid #6ee7b7; letter-spacing: 0.5px; }
+        .badge-active svg { width: 14px; height: 14px; stroke-width: 3; }
 
         /* Danger Zone (Hapus Akun) */
-        .danger-card { border: 1px solid #fca5a5; background: #fffcfc; }
+        .danger-card { border: 2px solid #fecaca; background: #fffcfc; }
         .danger-card .card-header h3 { color: var(--danger); }
         .danger-card .card-header svg { color: var(--danger); }
         
-        .alert-box { background: var(--danger-light); border-radius: 10px; padding: 16px; margin-bottom: 18px; display: flex; align-items: flex-start; gap: 12px; border: 1px solid #fecaca; }
-        .alert-box svg { width: 22px; height: 22px; color: var(--danger); flex-shrink: 0; stroke-width: 2.5; margin-top: 2px; }
-        .alert-text h4 { font-size: 0.9rem; font-weight: 600; color: #991b1b; margin-bottom: 4px; }
-        .alert-text p { font-size: 0.85rem; color: #991b1b; line-height: 1.4; font-weight: 400; }
-        .alert-text p strong { font-weight: 600; text-decoration: underline; }
+        .alert-box { background: var(--danger-light); border-radius: 12px; padding: 18px; margin-bottom: 24px; display: flex; align-items: flex-start; gap: 14px; border: 1px solid #fca5a5; }
+        .alert-box svg { width: 26px; height: 26px; color: var(--danger); flex-shrink: 0; stroke-width: 2.5; margin-top: 2px; }
+        .alert-text h4 { font-size: 1rem; font-weight: 700; color: #991b1b; margin-bottom: 6px; }
+        .alert-text p { font-size: 0.9rem; color: #991b1b; line-height: 1.5; font-weight: 500; }
+        .alert-text p strong { font-weight: 700; text-decoration: underline; }
 
         /* Modal Custom Konfirmasi */
-        .custom-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.5); backdrop-filter: blur(3px); z-index: 9999; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease; }
-        .custom-modal { background: #fff; width: 90%; max-width: 360px; border-radius: 20px; padding: 25px 20px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.15); transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .custom-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.6); backdrop-filter: blur(4px); z-index: 9999; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease; }
+        .custom-modal { background: #fff; width: 90%; max-width: 380px; border-radius: 24px; padding: 35px 30px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2); transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .custom-modal-overlay.show { display: flex; opacity: 1; }
         .custom-modal-overlay.show .custom-modal { transform: scale(1); }
         
-        .modal-icon { width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 16px; }
-        .modal-icon.warning { background: var(--warning-light); color: var(--warning); border: 3px solid #fde68a; }
-        .modal-icon.danger { background: var(--danger-light); color: var(--danger); border: 3px solid #fecaca; }
-        .modal-icon svg { width: 28px; height: 28px; stroke-width: 2.5; }
+        .modal-icon { width: 75px; height: 75px; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 20px; }
+        .modal-icon.warning { background: var(--warning-light); color: var(--warning); border: 4px solid #fde68a; }
+        .modal-icon.danger { background: var(--danger-light); color: var(--danger); border: 4px solid #fecaca; }
+        .modal-icon svg { width: 36px; height: 36px; stroke-width: 2.5; }
         
-        .modal-title { font-size: 1.15rem; font-weight: 600; color: var(--text-main); margin-bottom: 8px; letter-spacing: -0.3px; }
-        .modal-desc { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; margin-bottom: 20px; line-height: 1.5; }
+        .modal-title { font-size: 1.35rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px; letter-spacing: -0.3px; }
+        .modal-desc { font-size: 0.95rem; color: var(--text-muted); font-weight: 500; margin-bottom: 25px; line-height: 1.5; }
         
-        .modal-actions { display: flex; gap: 10px; }
-        .btn-modal { flex: 1; padding: 10px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: var(--transition); border: none; letter-spacing: 0.5px; }
+        .modal-actions { display: flex; gap: 12px; }
+        .btn-modal { flex: 1; padding: 14px; border-radius: 12px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: var(--transition); border: none; letter-spacing: 0.5px; }
         .btn-cancel { background: var(--bg-body); color: var(--text-main); border: 1px solid #cbd5e1; }
         .btn-cancel:hover { background: #e2e8f0; }
-        .btn-confirm-warn { background: var(--warning); color: #fff; box-shadow: 0 4px 10px rgba(245, 158, 11, 0.15); }
+        .btn-confirm-warn { background: var(--warning); color: #fff; box-shadow: 0 4px 10px rgba(245, 158, 11, 0.2); }
         .btn-confirm-warn:hover { background: #d97706; transform: translateY(-2px); }
-        .btn-confirm-danger { background: var(--danger); color: #fff; box-shadow: 0 4px 10px rgba(239, 68, 68, 0.15); }
+        .btn-confirm-danger { background: var(--danger); color: #fff; box-shadow: 0 4px 10px rgba(239, 68, 68, 0.2); }
         .btn-confirm-danger:hover { background: var(--danger-hover); transform: translateY(-2px); }
 
         /* Footer */
-        .footer { text-align: center; padding: 15px 0; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.5px; margin-top: auto; border-top: 1px solid var(--border-light); }
+        .footer { text-align: center; padding: 20px 0; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.5px; margin-top: auto; border-top: 1px solid var(--border-light); }
 
         /* Toast Rapi, Kecil & Dinamis */
         .toast-container { position: fixed; top: 20px; right: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
-        .toast { background: #ffffff; border: 1px solid var(--border-light); box-shadow: 0 4px 15px rgba(0,0,0,0.06); padding: 10px 14px; border-radius: 8px; font-weight: 600; font-size: 0.8rem; display: flex; align-items: center; gap: 8px; color: var(--text-main); transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); white-space: nowrap; }
+        .toast { background: #ffffff; border: 1px solid var(--border-light); box-shadow: 0 10px 30px rgba(0,0,0,0.08); padding: 12px 18px; border-radius: 12px; font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 12px; color: var(--text-main); transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); white-space: nowrap; }
         .toast.show { transform: translateX(0); }
-        .toast svg { width: 16px; height: 16px; stroke-width: 2.5; }
+        .toast svg { width: 20px; height: 20px; stroke-width: 2.5; }
 
         @media (max-width: 768px) {
             .sidebar { transform: translateX(-100%); }
             .sidebar.open { transform: translateX(0); }
             .sidebar-overlay.active { display: block; opacity: 1; }
-            .main-content { margin-left: 0; width: 100%; padding: 16px; gap: 16px; }
+            .main-content { margin-left: 0; width: 100%; padding: 20px 16px; gap: 20px; }
             .menu-toggle { display: block; }
-            .close-sidebar { display: block; background: none; border: none; font-size: 1.5rem; color: var(--text-muted); }
-            .welcome-text h1 { font-size: 1.15rem; }
+            .close-sidebar { display: block; }
         }
     </style>
 </head>
@@ -248,8 +248,8 @@
             <div class="modal-title" id="modal-title">Konfirmasi Aksi</div>
             <div class="modal-desc" id="modal-desc">Apakah Anda yakin ingin melanjutkan?</div>
             <div class="modal-actions">
-                <button class="btn-modal btn-cancel" onclick="closeModal()">Batal</button>
-                <button class="btn-modal btn-confirm-warn" id="modal-confirm-btn">Ya, Lanjutkan</button>
+                <button class="btn-modal btn-cancel" onclick="closeModal()">BATAL</button>
+                <button class="btn-modal btn-confirm-warn" id="modal-confirm-btn">YA, LANJUTKAN</button>
             </div>
         </div>
     </div>
@@ -330,13 +330,13 @@
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="8" y1="14" x2="8" y2="14.01"></line><line x1="12" y1="14" x2="12" y2="14.01"></line><line x1="16" y1="14" x2="16" y2="14.01"></line></svg>
                                     Rekening e-Wallet
                                 </div>
-                                <span class="status-dot"></span>
                             </a>
                             <a href="/member/profile" class="sub-item active">
                                 <div class="sub-left">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                                     Profil & Akun
                                 </div>
+                                <span class="status-dot"></span>
                             </a>
                         </div>
                     </div>
@@ -349,17 +349,17 @@
         <div class="top-header">
             <div class="top-left">
                 <button class="menu-toggle" onclick="toggleSidebar()">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
                 </button>
                 <div class="welcome-text">
-                    <h1>Pengaturan Akun</h1>
+                    <h1>Pengaturan Profil</h1>
                 </div>
             </div>
             <div class="top-right">
                 <button class="user-trigger" id="top-user-initial" onclick="toggleDropdownUser()">M</button>
                 <div class="dropdown-menu" id="user-dropdown">
                     <a href="/member/profile" class="dp-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Profil Saya</a>
-                    <a href="#" class="dp-item" onclick="logout(event)" style="color:var(--danger);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Logout Sesi</a>
+                    <a href="#" class="dp-item dp-danger" onclick="logout(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Logout Sesi</a>
                 </div>
             </div>
         </div>
@@ -368,8 +368,10 @@
             
             <div class="card">
                 <div class="card-header">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-                    <h3>Status Kepemilikan</h3>
+                    <div class="ch-left">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        <h3>Status Kepemilikan</h3>
+                    </div>
                 </div>
                 <div class="info-row">
                     <div class="info-label">Status Akun</div>
@@ -389,8 +391,10 @@
 
             <div class="card">
                 <div class="card-header">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                    <h3>Identitas Profil</h3>
+                    <div class="ch-left">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        <h3>Identitas Profil</h3>
+                    </div>
                 </div>
                 <form id="profileForm">
                     <div class="form-group">
@@ -416,8 +420,10 @@
 
             <div class="card">
                 <div class="card-header">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
-                    <h3>Konfigurasi Integrasi (API Key)</h3>
+                    <div class="ch-left">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+                        <h3>Konfigurasi Integrasi (API Key)</h3>
+                    </div>
                 </div>
                 <div class="form-group">
                     <label>Secret API Key Anda</label>
@@ -437,8 +443,10 @@
 
             <div class="card">
                 <div class="card-header">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                    <h3>Keamanan (Ganti Password)</h3>
+                    <div class="ch-left">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        <h3>Keamanan (Ganti Password)</h3>
+                    </div>
                 </div>
                 <form id="passwordForm">
                     <div class="form-group">
@@ -482,8 +490,10 @@
 
             <div class="card danger-card">
                 <div class="card-header">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-                    <h3>Hapus Akun Permanen</h3>
+                    <div class="ch-left">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        <h3>Hapus Akun Permanen</h3>
+                    </div>
                 </div>
                 
                 <div class="alert-box">
@@ -495,7 +505,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label style="color:var(--danger);">Ketik kata <strong style="color:var(--danger); font-size:1.05rem;">HAPUS</strong> untuk konfirmasi</label>
+                    <label style="color:var(--danger);">Ketik kata <strong style="color:var(--danger); font-size:1.05rem;">HAPUS</strong> untuk melanjutkan</label>
                     <input type="text" id="delete-confirm" class="input-control" placeholder="Ketik HAPUS huruf besar di sini">
                 </div>
                 
@@ -516,6 +526,7 @@
         // === STATE VARIABLES ===
         const token = localStorage.getItem('paymu_token');
         const role = localStorage.getItem('paymu_role');
+        const username = localStorage.getItem('paymu_username') || 'Member';
 
         const svgError = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
         const svgCheck = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
@@ -534,9 +545,9 @@
         function logout(e) { e.preventDefault(); localStorage.clear(); window.location.href = '/member/login'; }
 
         document.addEventListener('click', (e) => {
-            const btn = document.getElementById('top-user-initial');
-            const box = document.getElementById('user-dropdown');
-            if(btn && box && !btn.contains(e.target) && !box.contains(e.target)) box.classList.remove('show');
+            const btnTop = document.getElementById('top-user-initial');
+            const boxTop = document.getElementById('user-dropdown');
+            if(btnTop && boxTop && !btnTop.contains(e.target) && !boxTop.contains(e.target)) boxTop.classList.remove('show');
         });
 
         // TOAST COMPACT
@@ -592,7 +603,7 @@
                 if (pOld.length === 0) {
                     oldVal.className = 'val-msg error'; oldVal.innerHTML = `${svgError} Wajib diisi`;
                 } else {
-                    oldVal.className = 'val-msg success'; oldVal.innerHTML = `${svgCheck} Diterima`;
+                    oldVal.className = 'val-msg success'; oldVal.innerHTML = `${svgCheck} Terisi`;
                 }
             }
 
@@ -622,7 +633,6 @@
             }
         }
 
-        // Trigger validasi setiap ada perubahan input, fokus, atau blur
         ['input', 'focus', 'blur'].forEach(evt => {
             oldPass.addEventListener(evt, () => { isOldPassTouched = true; checkPasswords(); });
             newPass.addEventListener(evt, () => { isNewPassTouched = true; checkPasswords(); });
@@ -680,8 +690,12 @@
         // === FETCH INITIAL DATA ===
         async function initProfile() {
             try {
-                // Jangan load setting dari DB untuk sementara, agar bisa pakai logo catbox static
-                document.getElementById('sidebar-logo').style.display = 'block';
+                const fName = username.charAt(0).toUpperCase() + username.slice(1);
+                document.getElementById('sidebar-username').innerText = fName;
+                document.getElementById('sidebar-initial').innerText = fName.charAt(0);
+                document.getElementById('top-user-initial').innerText = fName.charAt(0);
+
+                await loadWebSettings();
 
                 // Ambil Data Profil
                 const pRes = await fetch('/api/user/profile', { headers: { 'Authorization': `Bearer ${token}` } });
@@ -689,12 +703,6 @@
                 
                 if (pData.success && pData.data) {
                     const u = pData.data;
-                    const fName = u.username.charAt(0).toUpperCase() + u.username.slice(1);
-                    
-                    document.getElementById('sidebar-username').innerText = fName;
-                    document.getElementById('sidebar-initial').innerText = fName.charAt(0);
-                    document.getElementById('top-user-initial').innerText = fName.charAt(0);
-                    
                     document.getElementById('p-userid').value = u.userId || 'Belum Digenerate';
                     document.getElementById('p-username').value = u.username;
                     document.getElementById('p-email').value = u.email;
@@ -710,6 +718,26 @@
             } catch (err) {
                 showToast("Gagal memuat profil dari server", "error");
             }
+        }
+
+        async function loadWebSettings() {
+            try {
+                const res = await fetch('/api/settings');
+                const result = await res.json();
+                if (result.success && result.data) {
+                    const s = result.data;
+                    if(s.site_name) {
+                        document.getElementById('meta-title').innerText = `Profil - ${s.site_name}`;
+                    }
+                    if(s.logo_url) {
+                        document.getElementById('sidebar-logo').src = s.logo_url;
+                        document.getElementById('sidebar-logo').style.display = 'block';
+                    } else {
+                        document.getElementById('sidebar-logo').src = "https://files.catbox.moe/hksbz6.jpg";
+                        document.getElementById('sidebar-logo').style.display = 'block';
+                    }
+                }
+            } catch(e){}
         }
 
         // === ACTION BUTTONS DENGAN BACKEND INTEGRATION ===
@@ -759,7 +787,7 @@
             if (newP.length < 6 || newP !== confP) return showToast("Periksa kembali form password baru Anda.", "error");
             
             const btn = document.getElementById('btn-save-pass');
-            btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> MEMERIKSA...`;
+            btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 16 14"></polyline></svg> MEMERIKSA...`;
             btn.disabled = true;
 
             try {
@@ -773,11 +801,9 @@
                 if(data.success) {
                     showToast("Password berhasil diganti!", "success");
                     document.getElementById('passwordForm').reset();
-                    // Reset indikator validasi agar hilang saat berhasil
                     isOldPassTouched = false; isNewPassTouched = false; isConfPassTouched = false;
                     oldVal.style.display = 'none'; newVal.style.display = 'none'; confVal.style.display = 'none';
                 } else {
-                    // Password lama salah atau error
                     showToast(data.message, "error");
                     oldVal.className = 'val-msg error'; oldVal.innerHTML = `${svgError} Password Salah`;
                 }
@@ -789,7 +815,7 @@
             }
         });
 
-        // 3. RESET API KEY (Via Modal Custom)
+        // 3. RESET API KEY
         function triggerResetApiKey() {
             openModal('warning', 'Konfirmasi Reset API', 'Apakah Anda yakin ingin Generate atau Reset ulang API Key Anda? \nKey lama akan langsung ditarik dan tidak bisa digunakan lagi untuk integrasi.', processResetApiKey);
         }
@@ -820,7 +846,7 @@
             }
         }
 
-        // 4. DELETE ACCOUNT (Via Modal Custom)
+        // 4. DELETE ACCOUNT 
         function triggerDeleteAccount() {
             if(delInput.value !== 'HAPUS') return;
             openModal('danger', 'Penghancuran Data Akun', 'PERINGATAN FINAL! \n\nAkun, saldo, dan seluruh riwayat transaksi Anda akan dihapus paksa dari server kami tanpa sisa. Proses ini 100% tidak dapat diputar kembali.', processDeleteAccount);
