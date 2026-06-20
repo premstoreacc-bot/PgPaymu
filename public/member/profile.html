@@ -11,7 +11,6 @@
     <meta property="og:image" id="og-image" content="">
     <link rel="icon" id="favicon" href="" type="image/x-icon">
     
-    <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -100,15 +99,15 @@
         /* ==========================================
            CARD & FORM COMPONENTS
         ========================================== */
-        .profile-grid { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 800px; margin: 0 auto; width: 100%; }
+        .profile-grid { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 700px; margin: 0 auto; width: 100%; }
         
-        .card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-box); padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
+        .card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-box); padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
         
-        .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; border-bottom: 1px solid var(--border-light); padding-bottom: 15px; }
-        .card-header svg { width: 20px; height: 20px; color: var(--primary); stroke-width: 2.5; }
-        .card-header h3 { font-size: 1.05rem; font-weight: 700; color: var(--text-main); }
+        .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid var(--border-light); padding-bottom: 15px; }
+        .card-header svg { width: 18px; height: 18px; color: var(--primary); stroke-width: 2.5; }
+        .card-header h3 { font-size: 1rem; font-weight: 700; color: var(--text-main); }
 
-        .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; position: relative; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; position: relative; }
         .form-label-wrap { display: flex; justify-content: space-between; align-items: center; }
         .form-group label { font-size: 0.85rem; font-weight: 700; color: var(--text-main); }
         
@@ -118,61 +117,62 @@
         .val-msg.success { color: var(--success); display: flex; }
         .val-msg svg { width: 14px; height: 14px; stroke-width: 2.5; }
 
-        .input-control { width: 100%; padding: 12px 14px; background: var(--bg-body); border: 1px solid var(--border-light); border-radius: 8px; font-family: inherit; font-size: 0.95rem; font-weight: 600; color: var(--text-main); outline: none; transition: var(--transition); }
+        .input-control { width: 100%; padding: 12px 14px; background: var(--bg-body); border: 1px solid var(--border-light); border-radius: 8px; font-family: inherit; font-size: 0.9rem; font-weight: 600; color: var(--text-main); outline: none; transition: var(--transition); }
         .input-control:focus { background: #fff; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
         .input-control:disabled, .input-control[readonly] { background: #f1f5f9; color: var(--text-muted); cursor: not-allowed; }
 
-        .input-desc { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; margin-top: -6px; }
+        .input-desc { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; margin-top: -4px; }
 
         /* Input Group with Icon */
         .input-group { position: relative; display: flex; align-items: center; }
         .input-group .input-control { padding-right: 45px; }
-        .btn-input-icon { position: absolute; right: 10px; background: none; border: none; color: var(--text-muted); display: flex; align-items: center; justify-content: center; padding: 5px; cursor: pointer; transition: var(--transition); }
+        .btn-input-icon { position: absolute; right: 8px; background: none; border: none; color: var(--text-muted); display: flex; align-items: center; justify-content: center; padding: 5px; cursor: pointer; transition: var(--transition); }
         .btn-input-icon:hover { color: var(--primary); }
         .btn-input-icon svg { width: 18px; height: 18px; stroke-width: 2; }
 
         /* Buttons */
-        .btn { width: 100%; padding: 12px; border-radius: 8px; font-family: inherit; font-size: 0.9rem; font-weight: 700; transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 8px; cursor: pointer; border: none; }
-        .btn:hover { transform: translateY(-1px); }
-        .btn:active { transform: translateY(0); box-shadow: none; }
-        .btn svg { width: 18px; height: 18px; stroke-width: 2.5; }
+        .btn { width: 100%; padding: 12px; border-radius: 8px; font-family: inherit; font-size: 0.85rem; font-weight: 700; transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 8px; cursor: pointer; border: none; }
+        .btn:hover:not(:disabled) { transform: translateY(-1px); }
+        .btn:active:not(:disabled) { transform: translateY(0); box-shadow: none; }
+        .btn:disabled { opacity: 0.7; cursor: not-allowed; }
+        .btn svg { width: 16px; height: 16px; stroke-width: 2.5; }
 
-        .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15); }
-        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover:not(:disabled) { background: var(--primary-hover); box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15); }
         
-        .btn-danger { background: var(--danger); color: #fff; box-shadow: 0 4px 10px rgba(239, 68, 68, 0.15); }
-        .btn-danger:hover { background: var(--danger-hover); }
-        .btn-danger:disabled { background: #fca5a5; cursor: not-allowed; transform: none; box-shadow: none; }
+        .btn-danger { background: var(--danger); color: #fff; }
+        .btn-danger:hover:not(:disabled) { background: var(--danger-hover); box-shadow: 0 4px 10px rgba(239, 68, 68, 0.15); }
 
         /* ==========================================
            SPECIFIC CARDS
         ========================================== */
         /* Info Akun Table */
-        .info-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border-light); }
+        .info-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px dashed var(--border-light); }
         .info-row:last-child { border-bottom: none; padding-bottom: 0; }
         .info-label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
-        .info-val { font-size: 0.9rem; font-weight: 700; color: var(--text-main); }
-        .badge-active { display: inline-flex; align-items: center; gap: 6px; background: var(--success-light); color: #065f46; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; border: 1px solid #6ee7b7; }
+        .info-val { font-size: 0.85rem; font-weight: 700; color: var(--text-main); }
+        .badge-active { display: inline-flex; align-items: center; gap: 6px; background: var(--success-light); color: #065f46; padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; border: 1px solid #6ee7b7; text-transform: uppercase; }
         .badge-active svg { width: 12px; height: 12px; stroke-width: 3; }
 
         /* Danger Zone (Hapus Akun) */
-        .danger-card { border: 1px solid var(--danger); }
+        .danger-card { border: 1px solid #fca5a5; background: #fffcfc; }
         .danger-card .card-header h3 { color: var(--danger); }
         .danger-card .card-header svg { color: var(--danger); }
         
-        .alert-box { background: var(--danger-light); border-radius: 8px; padding: 16px; margin-bottom: 20px; display: flex; align-items: flex-start; gap: 12px; }
-        .alert-box svg { width: 24px; height: 24px; color: var(--danger); flex-shrink: 0; stroke-width: 2.5; margin-top: 2px; }
-        .alert-text h4 { font-size: 0.9rem; font-weight: 700; color: #991b1b; margin-bottom: 5px; }
-        .alert-text p { font-size: 0.85rem; color: #991b1b; line-height: 1.5; font-weight: 500; }
+        .alert-box { background: var(--danger-light); border-radius: 8px; padding: 14px; margin-bottom: 16px; display: flex; align-items: flex-start; gap: 10px; border: 1px solid #fecaca; }
+        .alert-box svg { width: 20px; height: 20px; color: var(--danger); flex-shrink: 0; stroke-width: 2.5; margin-top: 2px; }
+        .alert-text h4 { font-size: 0.85rem; font-weight: 700; color: #991b1b; margin-bottom: 4px; }
+        .alert-text p { font-size: 0.8rem; color: #991b1b; line-height: 1.4; font-weight: 500; }
         .alert-text p strong { font-weight: 700; }
 
         /* Footer */
-        .footer { text-align: center; padding: 15px 0; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.5px; margin-top: auto; border-top: 1px solid var(--border-light); }
+        .footer { text-align: center; padding: 15px 0; font-size: 0.7rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.5px; margin-top: auto; border-top: 1px solid var(--border-light); }
 
-        /* Toast */
-        .toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
-        .toast { background: #ffffff; border: 1px solid var(--border-light); box-shadow: 0 10px 25px rgba(0,0,0,0.05); padding: 14px 18px; border-radius: 10px; font-weight: 600; font-size: 0.85rem; display: flex; align-items: center; gap: 10px; color: var(--text-main); transform: translateX(120%); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        /* Toast Rapi, Dinamis & Compact */
+        .toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+        .toast { background: #ffffff; border: 1px solid var(--border-light); box-shadow: 0 4px 15px rgba(0,0,0,0.05); padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 0.8rem; display: flex; align-items: center; gap: 8px; color: var(--text-main); transform: translateX(120%); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); white-space: nowrap; }
         .toast.show { transform: translateX(0); }
+        .toast svg { width: 16px; height: 16px; }
 
         @media (max-width: 768px) {
             .sidebar { transform: translateX(-100%); }
@@ -190,7 +190,6 @@
     <div class="toast-container" id="toast-container"></div>
     <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
 
-    <!-- SIDEBAR KIRI -->
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <div class="brand-wrapper">
@@ -256,7 +255,6 @@
         </nav>
     </aside>
 
-    <!-- MAIN CONTENT -->
     <main class="main-content">
         <div class="top-header">
             <div class="top-left">
@@ -278,7 +276,6 @@
 
         <div class="profile-grid">
             
-            <!-- 1. INFORMASI AKUN (INFO STATUS) -->
             <div class="card">
                 <div class="card-header">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
@@ -300,7 +297,6 @@
                 </div>
             </div>
 
-            <!-- 2. INFORMASI PROFIL FORM -->
             <div class="card">
                 <div class="card-header">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
@@ -314,7 +310,7 @@
                     </div>
                     <div class="form-group">
                         <label>Nama Username</label>
-                        <input type="text" id="p-username" class="input-control" required>
+                        <input type="text" id="p-username" class="input-control" required minlength="3">
                     </div>
                     <div class="form-group">
                         <label>Email Address</label>
@@ -328,7 +324,6 @@
                 </form>
             </div>
 
-            <!-- 3. KONFIGURASI API KEY -->
             <div class="card">
                 <div class="card-header">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
@@ -337,20 +332,19 @@
                 <div class="form-group">
                     <label>Secret API Key Anda</label>
                     <div class="input-group">
-                        <input type="password" id="api-key-input" class="input-control" value="MOHON_HUBUNGI_ADMIN_JIKA_KOSONG" readonly style="font-family: monospace; letter-spacing: 2px;">
+                        <input type="password" id="api-key-input" class="input-control" value="Belum_Digenerate" readonly style="font-family: monospace; letter-spacing: 1px;">
                         <button type="button" class="btn-input-icon" onclick="toggleVisibility('api-key-input')">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
                         </button>
                     </div>
-                    <p class="input-desc">Gunakan key ini untuk melakukan integrasi pembayaran dengan website Anda.</p>
+                    <p class="input-desc">Gunakan key ini untuk melakukan integrasi API.</p>
                 </div>
-                <button class="btn btn-danger" onclick="resetApiKey()" id="btn-reset-api" style="max-width: 250px;">
+                <button type="button" class="btn btn-danger" onclick="resetApiKey()" id="btn-reset-api" style="max-width: 200px;">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg>
-                    Reset API Key
+                    Generate / Reset API Key
                 </button>
             </div>
 
-            <!-- 4. GANTI PASSWORD -->
             <div class="card">
                 <div class="card-header">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
@@ -393,7 +387,6 @@
                 </form>
             </div>
 
-            <!-- 5. DANGER ZONE (HAPUS AKUN) -->
             <div class="card danger-card">
                 <div class="card-header">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
@@ -404,18 +397,18 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
                     <div class="alert-text">
                         <h4>Tindakan Permanen</h4>
-                        <p>Tindakan hapus akun ini <strong>tidak dapat dibatalkan</strong>. Semua data Anda, termasuk riwayat transaksi, saldo aktif, dan pengaturan profil akan <strong>terhapus secara permanen dari server kami</strong> tanpa dapat direstorasi. Harap pertimbangkan matang-matang.</p>
+                        <p>Tindakan hapus akun ini <strong>tidak dapat dibatalkan</strong>. Semua data Anda, termasuk riwayat transaksi, saldo aktif, dan pengaturan profil akan <strong>terhapus secara permanen dari server kami</strong>. Harap pertimbangkan dengan matang.</p>
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label style="color:var(--danger);">Ketik <strong style="color:var(--danger); font-size:1rem;">HAPUS</strong> untuk konfirmasi</label>
-                    <input type="text" id="delete-confirm" class="input-control" placeholder="HAPUS">
+                    <label style="color:var(--danger);">Ketik <strong style="color:var(--danger); font-size:0.95rem;">HAPUS</strong> untuk konfirmasi</label>
+                    <input type="text" id="delete-confirm" class="input-control" placeholder="Ketik HAPUS huruf besar">
                 </div>
                 
-                <button class="btn btn-danger" id="btn-delete" disabled onclick="deleteAccount()">
+                <button type="button" class="btn btn-danger" id="btn-delete" disabled onclick="deleteAccount()">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
-                    Hapus Akun Saya Secara Permanen
+                    Hapus Akun Secara Permanen
                 </button>
             </div>
 
@@ -447,12 +440,17 @@
             if(btn && box && !btn.contains(e.target) && !box.contains(e.target)) box.classList.remove('show');
         });
 
+        // TOAST COMPACT & SLIDE IN (Fixed Size)
         function showToast(msg, type='error') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             toast.className = `toast`;
-            toast.style.borderLeft = `4px solid ${type==='error'?'var(--danger)':'var(--success)'}`;
+            toast.style.borderLeft = `3px solid ${type==='error'?'var(--danger)':'var(--success)'}`;
             toast.innerHTML = `${type === 'error' ? svgError : svgCheck} <span>${msg}</span>`;
+            
+            // Pewarnaan Ikon khusus agar lebih match dengan border
+            toast.querySelector('svg').style.color = type === 'error' ? 'var(--danger)' : 'var(--success)';
+            
             container.appendChild(toast);
             setTimeout(() => toast.classList.add('show'), 10);
             setTimeout(() => { toast.classList.remove('show'); setTimeout(()=>toast.remove(),400); }, 3000);
@@ -482,7 +480,7 @@
 
             if (p1.length > 0) {
                 if (p1.length < 6) {
-                    newVal.className = 'val-msg error'; newVal.innerHTML = `${svgError} Kurang 6 huruf`;
+                    newVal.className = 'val-msg error'; newVal.innerHTML = `${svgError} Min 6 huruf`;
                 } else {
                     newVal.className = 'val-msg success'; newVal.innerHTML = `${svgCheck} Aman`;
                 }
@@ -514,7 +512,6 @@
         // === FETCH INITIAL DATA ===
         async function initProfile() {
             try {
-                // Settings Header
                 const sRes = await fetch('/api/settings');
                 const sData = await sRes.json();
                 if(sData.success && sData.data && sData.data.site_name) {
@@ -522,7 +519,7 @@
                     document.getElementById('sidebar-brand').innerText = sData.data.site_name;
                 }
 
-                // Profile Data
+                // Ambil Data Profil
                 const pRes = await fetch('/api/user/profile', { headers: { 'Authorization': `Bearer ${token}` } });
                 const pData = await pRes.json();
                 
@@ -534,78 +531,156 @@
                     document.getElementById('sidebar-initial').innerText = fName.charAt(0);
                     document.getElementById('top-user-initial').innerText = fName.charAt(0);
                     
-                    document.getElementById('p-userid').value = u.userId || 'Tidak Diketahui';
+                    document.getElementById('p-userid').value = u.userId || 'Belum Digenerate';
                     document.getElementById('p-username').value = u.username;
                     document.getElementById('p-email').value = u.email;
                     if(u.apiKey) document.getElementById('api-key-input').value = u.apiKey;
 
-                    // Hitung Tanggal Bergabung
                     if(u.createdAt) {
                         const dateObj = new Date(u.createdAt);
                         const dStr = dateObj.toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric' });
-                        const tStr = dateObj.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+                        const tStr = dateObj.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
                         document.getElementById('join-date').innerText = `${dStr} (${tStr} WIB)`;
                     }
                 }
             } catch (err) {
-                showToast("Gagal memuat data profil", "error");
+                showToast("Gagal memuat profil dari server", "error");
             }
         }
 
-        // === ACTION BUTTONS (MOCK/INTEGRATION READY) ===
+        // === ACTION BUTTONS DENGAN BACKEND INTEGRATION ===
+        
+        // 1. UBAH PROFIL (USERNAME)
         document.getElementById('profileForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const btn = document.getElementById('btn-save-profile');
-            btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Menyimpan...`;
+            const newUsername = document.getElementById('p-username').value;
             
-            // Note: Update backend endpoint if exists. For now simulate success.
-            setTimeout(() => {
-                showToast("Informasi profil berhasil diperbarui!", "success");
+            btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Menyimpan...`;
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('/api/user/update-profile', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({ username: newUsername })
+                });
+                const data = await res.json();
+                
+                if(data.success) {
+                    showToast("Profil berhasil diperbarui!", "success");
+                    localStorage.setItem('paymu_username', data.data.username);
+                    const fName = data.data.username.charAt(0).toUpperCase() + data.data.username.slice(1);
+                    document.getElementById('sidebar-username').innerText = fName;
+                    document.getElementById('sidebar-initial').innerText = fName.charAt(0);
+                    document.getElementById('top-user-initial').innerText = fName.charAt(0);
+                } else {
+                    showToast(data.message, "error");
+                }
+            } catch(e) {
+                showToast("Terjadi kesalahan jaringan", "error");
+            } finally {
                 btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg> Simpan Profil`;
-            }, 1000);
+                btn.disabled = false;
+            }
         });
 
+        // 2. GANTI PASSWORD
         document.getElementById('passwordForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            if (newPass.value.length < 6 || newPass.value !== confPass.value) {
-                return showToast("Periksa kembali form password baru Anda.", "error");
-            }
+            const oldPass = document.getElementById('old-pass').value;
+            const newP = newPass.value;
+            const confP = confPass.value;
+
+            if (newP.length < 6 || newP !== confP) return showToast("Periksa kembali password baru Anda.", "error");
+            
             const btn = document.getElementById('btn-save-pass');
             btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Memeriksa...`;
-            
-            // Note: Send fetch to backend to verify old password and set new.
-            setTimeout(() => {
-                // If old password wrong: showToast("Password lama tidak cocok!", "error");
-                showToast("Password berhasil diperbarui!", "success");
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('/api/user/change-password', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({ oldPassword: oldPass, newPassword: newP })
+                });
+                const data = await res.json();
+                
+                if(data.success) {
+                    showToast("Password berhasil diganti!", "success");
+                    document.getElementById('passwordForm').reset();
+                    newVal.style.display = 'none'; confVal.style.display = 'none';
+                } else {
+                    showToast(data.message, "error");
+                }
+            } catch(e) {
+                showToast("Terjadi kesalahan jaringan", "error");
+            } finally {
                 btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Ganti Password`;
-                document.getElementById('passwordForm').reset();
-                newVal.style.display = 'none'; confVal.style.display = 'none';
-            }, 1200);
+                btn.disabled = false;
+            }
         });
 
-        function resetApiKey() {
-            if(confirm("Apakah Anda yakin ingin mereset API Key? Key lama Anda tidak akan bisa digunakan lagi.")) {
+        // 3. RESET API KEY
+        async function resetApiKey() {
+            if(confirm("Apakah Anda yakin ingin Generate/Reset API Key?\nKey lama Anda otomatis tidak bisa digunakan lagi.")) {
                 const btn = document.getElementById('btn-reset-api');
-                btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Mereset...`;
+                btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Memproses...`;
+                btn.disabled = true;
                 
-                // Note: Connect to backend reset API Key logic
-                setTimeout(() => {
-                    showToast("API Key berhasil di-reset!", "success");
-                    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg> Reset API Key`;
-                }, 1000);
+                try {
+                    const res = await fetch('/api/user/reset-apikey', {
+                        method: 'POST',
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    const data = await res.json();
+                    
+                    if(data.success) {
+                        showToast("API Key berhasil diperbarui!", "success");
+                        document.getElementById('api-key-input').value = data.apiKey;
+                    } else {
+                        showToast(data.message, "error");
+                    }
+                } catch(e) {
+                    showToast("Terjadi kesalahan jaringan", "error");
+                } finally {
+                    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg> Generate / Reset API Key`;
+                    btn.disabled = false;
+                }
             }
         }
 
-        function deleteAccount() {
+        // 4. DELETE ACCOUNT (DANGER ZONE)
+        async function deleteAccount() {
             if(delInput.value !== 'HAPUS') return;
-            delBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Menghapus...`;
-            delBtn.disabled = true;
+            
+            if(confirm("PERINGATAN TERAKHIR!\nAkun dan riwayat Anda akan musnah tanpa sisa. Lanjutkan?")) {
+                delBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Menghapus...`;
+                delBtn.disabled = true;
 
-            // Send fetch request to backend to delete user permanently
-            setTimeout(() => {
-                localStorage.clear();
-                window.location.href = '/member/register';
-            }, 2000);
+                try {
+                    const res = await fetch('/api/user/delete-account', {
+                        method: 'DELETE',
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    const data = await res.json();
+                    
+                    if(data.success) {
+                        showToast("Akun Anda telah dihapus secara permanen.", "success");
+                        setTimeout(() => {
+                            localStorage.clear();
+                            window.location.href = '/member/register';
+                        }, 2000);
+                    } else {
+                        showToast(data.message, "error");
+                        delBtn.disabled = false;
+                    }
+                } catch(e) {
+                    showToast("Sistem gagal menghapus akun", "error");
+                    delBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg> Hapus Akun Secara Permanen`;
+                    delBtn.disabled = false;
+                }
+            }
         }
 
         window.onload = initProfile;
