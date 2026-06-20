@@ -60,11 +60,40 @@
         
         /* Header & Logo Dinamis (Diperbesar) */
         .auth-header { text-align: center; margin-bottom: 10px; }
+        
         .dynamic-logo { max-height: 65px; width: auto; margin: 0 auto 20px; display: none; object-fit: contain; }
         .default-logo-fallback { max-height: 65px; width: auto; margin: 0 auto 20px; display: block; object-fit: contain; }
 
         .auth-header h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.5px; color: var(--text-main); }
         .auth-header p { font-weight: 500; color: var(--text-muted); font-size: 0.9rem; }
+
+        /* Quick Login Section (SaaS Style) */
+        #quick-login-section { display: none; margin-bottom: 5px; }
+        .quick-user-card { 
+            background: var(--primary-light); 
+            border: 1px solid #bfdbfe; 
+            border-radius: 12px; 
+            padding: 16px; 
+            display: flex; align-items: center; gap: 15px; 
+            cursor: pointer; transition: var(--transition);
+        }
+        .quick-user-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1); }
+        .quick-user-card:active { transform: translateY(0); }
+        
+        .user-avatar { 
+            width: 48px; height: 48px; background: var(--primary); color: #fff; 
+            border-radius: 50%; display: flex; justify-content: center; align-items: center; 
+            font-size: 1.2rem; font-weight: 700; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+        }
+        .q-info { flex-grow: 1; }
+        .quick-welcome { font-size: 0.95rem; font-weight: 700; color: var(--text-main); }
+        .quick-desc { font-size: 0.75rem; font-weight: 500; color: var(--primary); margin-top: 2px; }
+        .q-arrow svg { width: 20px; height: 20px; color: var(--primary); stroke-width: 2.5; }
+
+        .divider { display: flex; align-items: center; text-align: center; color: var(--text-muted); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; margin: 5px 0; display: none; }
+        .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--border-light); }
+        .divider:not(:empty)::before { margin-right: .5em; }
+        .divider:not(:empty)::after { margin-left: .5em; }
 
         /* Form Groups */
         .form-group { position: relative; }
@@ -101,31 +130,14 @@
             background: var(--primary); color: #ffffff; cursor: pointer; 
             transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 8px;
         }
-        .btn:hover { background: var(--primary-hover); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); transform: translateY(-1px); }
-        .btn:active { transform: translateY(1px); box-shadow: none; }
+        .btn:hover:not(:disabled) { background: var(--primary-hover); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); transform: translateY(-1px); }
+        .btn:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
+        .btn:disabled { background: #94a3b8; cursor: not-allowed; opacity: 0.8; }
         .btn svg { width: 18px; height: 18px; }
-
-        .btn-outline { background: var(--bg-body); border: 1px solid var(--border-light); color: var(--text-main); margin-top: 12px; }
-        .btn-outline:hover { background: #f1f5f9; border-color: #cbd5e1; transform: translateY(-1px); box-shadow: none; }
         
         .login-link { display: block; text-align: center; margin-top: 10px; font-weight: 500; font-size: 0.9rem; color: var(--text-muted); }
         .login-link span { color: var(--primary); font-weight: 600; transition: var(--transition); }
         .login-link:hover span { color: var(--primary-hover); text-decoration: underline; }
-
-        /* Quick Login Section Baru */
-        #quick-login-section { display: none; text-align: center; margin-bottom: 10px; }
-        .quick-user-card { 
-            background: #f8fafc; border: 1px solid var(--border-light); border-radius: 12px; 
-            padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; 
-            margin-bottom: 20px; 
-        }
-        .user-avatar { 
-            width: 60px; height: 60px; background: var(--primary-light); color: var(--primary); 
-            border-radius: 50%; display: flex; justify-content: center; align-items: center; 
-            font-size: 1.5rem; font-weight: 700; 
-        }
-        .quick-welcome { font-size: 1.1rem; font-weight: 700; color: var(--text-main); }
-        .quick-desc { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
 
         /* Custom Toast */
         .toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
@@ -139,8 +151,7 @@
 
         /* Footer Branding */
         .auth-footer-brand {
-            margin-top: 10px; text-align: center;
-            font-weight: 700; font-size: 0.75rem; color: var(--text-muted);
+            margin-top: 10px; text-align: center; font-weight: 700; font-size: 0.75rem; color: var(--text-muted);
             letter-spacing: 1px; display: flex; flex-direction: column; align-items: center; gap: 8px;
         }
 
@@ -160,27 +171,26 @@
         
         <div class="auth-header">
             <img src="" alt="Brand Logo" id="brand-logo" class="dynamic-logo">
-            <img src="https://files.catbox.moe/hksbz6.jpg" alt="paymu" id="default-logo" class="default-logo-fallback">
+            <img src="https://files.catbox.moe/hksbz6.jpg" alt="Default Logo" id="default-logo" class="default-logo-fallback">
             
             <h1 id="brand-name">Masuk Akun</h1>
             <p id="brand-desc">Masuk untuk mengelola akun Anda</p>
         </div>
         
         <div id="quick-login-section">
-            <div class="quick-user-card">
+            <div class="quick-user-card" onclick="doQuickLogin()">
                 <div class="user-avatar" id="quick-initial">U</div>
-                <div class="quick-welcome" id="quick-username">Username</div>
-                <div class="quick-desc">Sesi perangkat Anda masih tersimpan</div>
+                <div class="q-info">
+                    <div class="quick-welcome" id="quick-username">Username</div>
+                    <div class="quick-desc">Lanjutkan sebagai profil ini</div>
+                </div>
+                <div class="q-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </div>
             </div>
-            
-            <button onclick="doQuickLogin()" class="btn">
-                Lanjutkan Masuk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </button>
-            <button onclick="switchAccount()" class="btn btn-outline">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> 
-                Ganti Akun Lain
-            </button>
         </div>
+
+        <div class="divider" id="divider-text">Atau login manual</div>
 
         <form id="normal-login-form" style="display: flex; flex-direction: column; gap: 16px;">
             <div class="form-group">
@@ -217,8 +227,9 @@
     </div>
 
     <script>
-        // === VARIABEL RATE LIMIT ===
-        let lastLoginAttempt = 0;
+        // === VARIABEL RATE LIMIT & ANIMASI COUNTDOWN ===
+        let isLocked = false;
+        let countdownTimer;
 
         // === FETCH DYNAMIC SETTINGS ===
         async function loadWebSettings() {
@@ -249,12 +260,10 @@
                         document.getElementById('brand-desc').style.display = 'none';
                     }
                 }
-            } catch (error) {
-                console.error("Gagal load setting web:", error);
-            }
+            } catch (error) { console.error("Gagal load setting web:", error); }
         }
 
-        // === TOAST NOTIFICATION (SaaS Style) ===
+        // === TOAST NOTIFICATION ===
         function showToast(message, type = 'error') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
@@ -269,13 +278,10 @@
             container.appendChild(toast);
             
             setTimeout(() => toast.classList.add('show'), 10);
-            setTimeout(() => {
-                toast.classList.remove('show');
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
+            setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 3000);
         }
 
-        // === TOGGLE PASSWORD SVG INTERAKTIF ===
+        // === TOGGLE PASSWORD SVG ===
         function togglePassword(id, btnElement) {
             const input = document.getElementById(id);
             const eyeOpenSVG = `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>`;
@@ -297,10 +303,9 @@
             const role = localStorage.getItem('paymu_role');
 
             if (token && username && role) {
-                document.getElementById('normal-login-form').style.display = 'none';
                 document.getElementById('quick-login-section').style.display = 'block';
+                document.getElementById('divider-text').style.display = 'flex';
                 
-                // Kapitalisasi username
                 const formattedName = username.charAt(0).toUpperCase() + username.slice(1);
                 document.getElementById('quick-username').innerText = formattedName;
                 document.getElementById('quick-initial').innerText = formattedName.charAt(0);
@@ -316,26 +321,33 @@
             }
         }
 
-        function switchAccount() {
-            localStorage.removeItem('paymu_token');
-            localStorage.removeItem('paymu_username');
-            localStorage.removeItem('paymu_role');
-            
-            document.getElementById('quick-login-section').style.display = 'none';
-            document.getElementById('normal-login-form').style.display = 'flex';
-            if (typeof grecaptcha !== 'undefined') grecaptcha.reset();
+        // === FUNGSI LOCK BUTTON (RATE LIMIT ANIMASI) ===
+        function lockLoginButton() {
+            isLocked = true;
+            const btn = document.getElementById('btnLogin');
+            let secondsLeft = 5;
+            btn.disabled = true;
+
+            countdownTimer = setInterval(() => {
+                btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Tunggu (${secondsLeft}s)...`;
+                secondsLeft--;
+
+                if (secondsLeft < 0) {
+                    clearInterval(countdownTimer);
+                    isLocked = false;
+                    btn.disabled = false;
+                    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg> Masuk Dashboard`;
+                }
+            }, 1000);
         }
 
         // === FORM SUBMISSION ===
         document.getElementById('normal-login-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             
-            // Validasi Rate Limit (Maks 1x per 5 detik)
-            const now = Date.now();
-            if (now - lastLoginAttempt < 5000) {
-                return showToast("Harap tunggu 5 detik sebelum mencoba lagi.", "error");
+            if (isLocked) {
+                return showToast("Harap tunggu jeda waktu selesai.", "error");
             }
-            lastLoginAttempt = now;
 
             const username = document.getElementById('username').value;
             const password = document.getElementById('password').value;
@@ -374,13 +386,12 @@
                 } else {
                     showToast(data.message, "error"); 
                     grecaptcha.reset(); 
+                    lockLoginButton(); // Kunci tombol 5 detik jika gagal
                 }
             } catch (err) {
                 showToast("Terjadi kesalahan jaringan sistem.", "error");
                 grecaptcha.reset();
-            } finally {
-                btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg> Masuk Dashboard`; 
-                btn.disabled = false;
+                lockLoginButton(); // Kunci tombol 5 detik jika error jaringan
             }
         });
 
