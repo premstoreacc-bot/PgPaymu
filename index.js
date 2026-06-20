@@ -599,6 +599,9 @@ app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.ht
 // Member Area
 app.get('/member/dashboard', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'dashboard.html')));
 app.get('/member/deposit', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'deposit.html')));
+app.get('/member/mutasi', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'mutasi.html')));
+
+// daftar dan login
 app.get('/member/register', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'register.html')));
 app.get('/member/login', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'login.html')));
 
