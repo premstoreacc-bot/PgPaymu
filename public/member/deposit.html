@@ -4,11 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <title id="meta-title">Deposit Saldo - Paymu Payment Gateway</title>
+    <title id="meta-title">Deposit Saldo - Paymu</title>
     <meta name="description" id="meta-desc" content="Halaman isi ulang deposit saldo merchant Paymu.">
     <meta property="og:title" id="og-title" content="Deposit Saldo - Paymu">
     <meta property="og:description" id="og-desc" content="Isi ulang saldo instan melalui platform Paymu.">
-    <meta property="og:image" id="og-image" content="">
     <link rel="icon" id="favicon" href="" type="image/x-icon">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,7 +61,7 @@
         .brand-wrapper { display: flex; align-items: center; justify-content: center; width: 100%; }
         
         .sidebar-logo { max-height: 45px; width: auto; display: block; object-fit: contain; }
-        .sidebar-title { display: none; font-size: 1.35rem; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; } /* Disembunyikan jika ada logo */
+        .sidebar-title { display: none; font-size: 1.35rem; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; } 
         
         .close-sidebar { display: none; font-size: 1.5rem; color: var(--text-muted); cursor: pointer; }
 
@@ -79,7 +78,7 @@
         .nav-item:active { transform: scale(0.96); }
         .nav-left { display: flex; align-items: center; gap: 14px; }
         
-        /* Ikon Berwarna Spesifik Sidebar */
+        /* Ikon Berwarna Spesifik Sidebar (Mewarisi Dashboard) */
         .ic-dash { color: var(--primary); } 
         .ic-depo { color: var(--success); } 
         .ic-mut { color: var(--purple); } 
@@ -123,7 +122,7 @@
         .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
         .top-left { display: flex; align-items: center; gap: 16px; }
         .menu-toggle { display: none; background: #fff; border: 1px solid var(--border-light); border-radius: 8px; padding: 8px; color: var(--text-main); cursor: pointer; }
-        .welcome-text h1 { font-size: 1.4rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.3px; }
+        .welcome-text h1 { font-size: 1.5rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.3px; }
         .welcome-text p { color: var(--text-muted); font-size: 0.9rem; margin-top: 2px; font-weight: 500; }
 
         .top-right { position: relative; }
@@ -152,9 +151,9 @@
         .input-control::placeholder { color: #cbd5e1; font-weight: 400; }
         .input-control:focus { background: #fff; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(37,99,235,0.1); }
         
-        .btn-submit { width: 100%; padding: 14px; background: var(--primary); color: #fff; border-radius: 10px; font-size: 0.95rem; font-weight: 800; transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 10px; cursor: pointer; border: none; letter-spacing: 0.5px; }
+        .btn-submit { width: 100%; padding: 14px; background: var(--primary); color: #fff; border-radius: 10px; font-size: 0.95rem; font-weight: 800; transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 10px; cursor: pointer; border: none; letter-spacing: 0.5px; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15); }
         .btn-submit svg { width: 20px; height: 20px; stroke-width: 2.5; }
-        .btn-submit:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 6px 15px rgba(37, 99, 235, 0.2); }
+        .btn-submit:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25); }
         .btn-submit:active:not(:disabled) { transform: translateY(0); box-shadow: none !important; }
         .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
 
@@ -166,14 +165,15 @@
         .qris-box { background: #fff; border: 2px solid var(--border-light); padding: 15px; border-radius: 16px; display: inline-block; box-shadow: 0 8px 24px rgba(0,0,0,0.04); }
         .qris-box img { max-width: 220px; height: 220px; display: block; }
         
-        .detail-bill { width: 100%; max-width: 380px; background: var(--bg-body); border: 1px solid var(--border-light); padding: 18px; border-radius: 12px; text-align: left; margin: 10px 0; }
+        .detail-bill { width: 100%; max-width: 380px; background: var(--bg-body); border: 1px dashed var(--border-light); padding: 18px; border-radius: 12px; text-align: left; margin: 10px 0; }
         .bill-row { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; }
         .bill-row.total { border-top: 1px dashed #cbd5e1; padding-top: 12px; margin-top: 12px; font-weight: 800; color: var(--text-main); font-size: 1.1rem; }
 
         /* Cek Status Button Animated */
-        .btn-status { background: var(--bg-card); color: var(--primary); border: 2px solid var(--primary); padding: 12px 24px; font-size: 0.95rem; font-weight: 700; border-radius: 10px; transition: var(--transition); display: flex; align-items: center; gap: 8px; }
+        .btn-status { background: var(--bg-card); color: var(--primary); border: 2px solid var(--primary); padding: 12px 24px; font-size: 0.95rem; font-weight: 800; border-radius: 10px; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; width: 100%; max-width: 380px; }
         .btn-status:hover { background: var(--primary-light); box-shadow: 0 4px 10px rgba(37,99,235,0.1); }
         .btn-status:active { transform: scale(0.96); }
+        .btn-status svg { width: 20px; height: 20px; stroke-width: 2.5; }
 
         /* Success Presentation */
         #success-view { display: none; text-align: center; flex-direction: column; align-items: center; padding: 40px 20px; }
@@ -218,11 +218,12 @@
         .page-btn.disabled { opacity: 0.4; cursor: not-allowed; }
 
         /* Footer */
-        .footer { text-align: center; padding: 20px 0; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.5px; border-top: 1px solid var(--border-light); margin-top: 10px; }
+        .footer { text-align: center; padding: 20px 0; font-size: 0.8rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.5px; border-top: 1px solid var(--border-light); margin-top: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .footer img { max-height: 20px; display: block; filter: grayscale(100%); opacity: 0.5; }
 
-        /* Toast Rapi & Dinamis */
+        /* Toast Rapi, Kecil & Dinamis */
         .toast-container { position: fixed; top: 20px; right: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
-        .toast { background: #ffffff; border: 1px solid var(--border-light); box-shadow: 0 4px 15px rgba(0,0,0,0.06); padding: 12px 18px; border-radius: 10px; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 10px; color: var(--text-main); transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); white-space: nowrap; }
+        .toast { background: #ffffff; border: 1px solid var(--border-light); box-shadow: 0 4px 15px rgba(0,0,0,0.06); padding: 12px 16px; border-radius: 10px; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 10px; color: var(--text-main); transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); white-space: nowrap; }
         .toast.show { transform: translateX(0); }
         .toast svg { width: 18px; height: 18px; stroke-width: 2.5; }
 
@@ -247,7 +248,6 @@
         <div class="sidebar-header">
             <div class="brand-wrapper">
                 <img src="https://files.catbox.moe/hksbz6.jpg" alt="Logo" class="sidebar-logo" id="sidebar-logo" style="display: block;">
-                <span class="sidebar-title" id="sidebar-brand">PAYMU</span>
             </div>
             <button class="close-sidebar" onclick="toggleSidebar()"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
         </div>
@@ -312,18 +312,18 @@
                 <div class="nav-submenu">
                     <div class="submenu-inner">
                         <div class="submenu-list">
-                            <a href="/member/profile" class="sub-item">
-                                <div class="sub-left">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                                    Profil & Akun
-                                </div>
-                            </a>
                             <a href="/member/pengaturan/rekening" class="sub-item">
                                 <div class="sub-left">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="8" y1="14" x2="8" y2="14.01"></line><line x1="12" y1="14" x2="12" y2="14.01"></line><line x1="16" y1="14" x2="16" y2="14.01"></line></svg>
                                     Rekening e-Wallet
                                 </div>
                                 <span class="status-dot"></span>
+                            </a>
+                            <a href="/member/profile" class="sub-item">
+                                <div class="sub-left">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                    Profil & Akun
+                                </div>
                             </a>
                         </div>
                     </div>
@@ -333,6 +333,7 @@
     </aside>
 
     <main class="main-content">
+        
         <div class="top-header">
             <div class="top-left">
                 <button class="menu-toggle" onclick="toggleSidebar()">
@@ -385,7 +386,7 @@
                     <div class="bill-row total"><span>Total Transfer:</span><span id="bill-total" style="color:var(--primary);"></span></div>
                 </div>
 
-                <button class="btn btn-primary" id="btnCheckStatus" onclick="checkActiveTrxStatus()" style="max-width: 380px;">
+                <button class="btn btn-status" id="btnCheckStatus" onclick="checkActiveTrxStatus()">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
                     PERIKSA STATUS PEMBAYARAN
                 </button>
@@ -461,7 +462,9 @@
             if (hour >= 4 && hour < 11) greetTime = 'Pagi';
             else if (hour >= 11 && hour < 15) greetTime = 'Siang';
             else if (hour >= 15 && hour < 18) greetTime = 'Sore';
-            // Boleh ditambah sapaan di sini jika ingin merubah teks H1
+            
+            // Opsional: Ganti teks header
+            // document.getElementById('welcome-text-greet').innerText = `Halo, Selamat ${greetTime} ${formattedName}!`;
         }
 
         // === UI INTERACTIONS ===
@@ -482,14 +485,16 @@
             if(btnTop && boxTop && !btnTop.contains(e.target) && !boxTop.contains(e.target)) boxTop.classList.remove('show');
         });
 
+        // Toast Modern & Clean
         function showToast(msg, type='error') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             toast.className = `toast`;
             toast.style.borderLeft = `3px solid ${type==='error'?'var(--danger)':'var(--success)'}`;
+            
             toast.innerHTML = `${type === 'error' ? svgError : svgCheck} <span>${msg}</span>`;
             toast.querySelector('svg').style.color = type === 'error' ? 'var(--danger)' : 'var(--success)';
-            
+
             container.appendChild(toast);
             setTimeout(() => toast.classList.add('show'), 10);
             setTimeout(() => { toast.classList.remove('show'); setTimeout(()=>toast.remove(),400); }, 3000);
@@ -588,10 +593,10 @@
                         showToast("Deposit berhasil dikonfirmasi!", "success");
                         loadDepositHistory();
                     } else if (result.status === 'cancel') {
-                        showToast("Transaksi ini terdeteksi telah dibatalkan atau kedaluwarsa.", "error");
+                        showToast("Transaksi ini terdeteksi telah dibatalkan atau expired.", "error");
                         setTimeout(() => resetDepositForm(), 2000);
                     } else {
-                        showToast("Pembayaran belum masuk. Harap transfer sesuai nominal total hingga digit terakhir.", "error");
+                        showToast("Pembayaran belum masuk. Harap transfer sesuai nominal total.", "error");
                     }
                 }
             } catch(e) {
@@ -651,7 +656,6 @@
                 if (st === 'success' || st === 'completed') {
                     statusBadge = `<span class="badge bg-success"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Sukses</span>`;
                 } else if (st === 'pending' || st === 'waiting') {
-                    // Tombol Bayar diarahkan ke paymu.com/{idTrx}
                     statusBadge = `<button class="btn-pay-table" onclick="window.open('https://paymu.com/${t.trxId}', '_blank')">
                         <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg> Bayar
                     </button>`;
@@ -712,18 +716,15 @@
                     const s = result.data;
                     if(s.site_name) {
                         document.getElementById('meta-title').innerText = `Deposit Saldo - ${s.site_name}`;
-                        document.getElementById('sidebar-brand').innerText = s.site_name;
                     }
-                    // Load Logo Sidebar
+                    
                     if(s.logo_url) {
                         document.getElementById('sidebar-logo').src = s.logo_url;
                         document.getElementById('sidebar-logo').style.display = 'block';
-                        document.getElementById('sidebar-brand').style.display = 'none';
                     } else {
-                        // Jika logo kosong, gunakan catbox default ini
+                        // Logo default dari server
                         document.getElementById('sidebar-logo').src = "https://files.catbox.moe/hksbz6.jpg";
                         document.getElementById('sidebar-logo').style.display = 'block';
-                        document.getElementById('sidebar-brand').style.display = 'none';
                     }
                 }
             } catch(e){}
