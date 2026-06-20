@@ -55,18 +55,36 @@ const userSchema = new mongoose.Schema({
     password: { type: String, required: true },
     balance: { type: Number, default: 0 },
     role: { type: String, default: 'member' }, // 'member' atau 'admin'
-    apiKey: { type: String, unique: true, sparse: true }, // Kunci rahasia untuk API Gateway mereka
+    apiKey: { type: String, unique: true, sparse: true }, // Kunci rahasia API
     
     // Waktu Terdaftar (Tanggal, Bulan, Tahun, Jam, Menit, Detik)
     createdAt: { type: Date, default: Date.now },
 
+    // Tempat penyimpanan rekening e-Wallet (Maksimal 4 akun)
+    accounts: {
+        type: [{
+            id: { type: String },
+            bank: { type: String, enum: ['OVO', 'DANA', 'GoPay', 'ShopeePay'], required: true },
+            number: { type: String, required: true },
+            name: { type: String, required: true },
+            createdAt: { type: Date, default: Date.now }
+        }],
+        validate: [arrayLimit, 'Maksimal hanya 4 rekening yang diizinkan.']
+    },
+
     // Statistik Transaksi
-    totalTransactions: { type: Number, default: 0 }, // Total semua transaksi
-    totalSuccess: { type: Number, default: 0 },      // Total transaksi sukses
-    totalCancelled: { type: Number, default: 0 }     // Total transaksi batal
+    totalTransactions: { type: Number, default: 0 },
+    totalSuccess: { type: Number, default: 0 },
+    totalCancelled: { type: Number, default: 0 }
 });
 
+// Fungsi pembantu untuk melimit array rekening maksimal 4
+function arrayLimit(val) {
+    return val.length <= 4;
+}
+
 const User = mongoose.models.User || mongoose.model('User', userSchema);
+
 
 
 // ==========================================
