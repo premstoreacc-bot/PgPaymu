@@ -592,6 +592,101 @@ app.get('/api/transactions/history', protect, async (req, res) => {
 
 
 // ==========================================
+// 6. ENDPOINT: PENGATURAN & AKSI PROFIL MEMBER
+// ==========================================
+
+// A. UBAH USERNAME (PROFIL)
+app.post('/api/user/update-profile', protect, async (req, res) => {
+    try {
+        const { username } = req.body;
+        if (!username || username.length < 3) {
+            return res.status(400).json({ success: false, message: 'Username minimal 3 karakter.' });
+        }
+
+        // Cek apakah username dipakai orang lain
+        const existing = await User.findOne({ username, _id: { $ne: req.user._id } });
+        if (existing) {
+            return res.status(400).json({ success: false, message: 'Username sudah digunakan orang lain.' });
+        }
+
+        const user = await User.findById(req.user._id);
+        user.username = username;
+        await user.save();
+
+        res.json({ success: true, message: 'Profil berhasil diperbarui.', data: { username: user.username } });
+    } catch (error) {
+        res.status(500).json({ success: false, message: 'Gagal memperbarui profil.' });
+    }
+});
+
+// B. GENERATE / RESET API KEY BARU
+app.post('/api/user/reset-apikey', protect, async (req, res) => {
+    try {
+        const user = await User.findById(req.user._id);
+        
+        // Generate random string 32 karakter
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        let newKey = 'PM-';
+        for (let i = 0; i < 29; i++) {
+            newKey += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+
+        user.apiKey = newKey;
+        await user.save();
+
+        res.json({ success: true, message: 'API Key berhasil diperbarui!', apiKey: newKey });
+    } catch (error) {
+        res.status(500).json({ success: false, message: 'Gagal mereset API Key.' });
+    }
+});
+
+// C. UBAH PASSWORD
+app.post('/api/user/change-password', protect, async (req, res) => {
+    try {
+        const { oldPassword, newPassword } = req.body;
+        
+        if (!oldPassword || !newPassword || newPassword.length < 6) {
+            return res.status(400).json({ success: false, message: 'Data tidak valid atau password baru terlalu pendek.' });
+        }
+
+        const user = await User.findById(req.user._id); // Ambil lengkap dengan password untuk diverifikasi
+        
+        // Verifikasi password lama
+        const isMatch = await bcrypt.compare(oldPassword, user.password);
+        if (!isMatch) {
+            return res.status(401).json({ success: false, message: 'Password saat ini salah.' });
+        }
+
+        // Hash dan simpan password baru
+        const hashedNewPass = await bcrypt.hash(newPassword, 10);
+        user.password = hashedNewPass;
+        await user.save();
+
+        res.json({ success: true, message: 'Password berhasil diganti.' });
+    } catch (error) {
+        res.status(500).json({ success: false, message: 'Gagal memproses pergantian password.' });
+    }
+});
+
+// D. HAPUS AKUN PERMANEN
+app.delete('/api/user/delete-account', protect, async (req, res) => {
+    try {
+        const userId = req.user._id;
+
+        // Hapus semua riwayat transaksi yang terkait dengan user ini
+        await Transaction.deleteMany({ userId: userId });
+        
+        // Hapus akun user
+        await User.findByIdAndDelete(userId);
+
+        res.json({ success: true, message: 'Akun Anda telah dihapus secara permanen.' });
+    } catch (error) {
+        res.status(500).json({ success: false, message: 'Sistem gagal menghapus akun.' });
+    }
+});
+
+
+// ==========================================
 // 6. ROUTING HALAMAN HTML (SINGLE FILE)
 // ==========================================
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
