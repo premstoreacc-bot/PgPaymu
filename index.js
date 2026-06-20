@@ -57,6 +57,9 @@ const userSchema = new mongoose.Schema({
     role: { type: String, default: 'member' }, // 'member' atau 'admin'
     apiKey: { type: String, unique: true, sparse: true }, // Kunci rahasia untuk API Gateway mereka
     
+    // Waktu Terdaftar (Tanggal, Bulan, Tahun, Jam, Menit, Detik)
+    createdAt: { type: Date, default: Date.now },
+
     // Statistik Transaksi
     totalTransactions: { type: Number, default: 0 }, // Total semua transaksi
     totalSuccess: { type: Number, default: 0 },      // Total transaksi sukses
