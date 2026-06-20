@@ -4,11 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <title id="meta-title">Pengaturan Rekening - Paymu Payment Gateway</title>
-    <meta name="description" id="meta-desc" content="Kelola akun bank dan e-wallet pencairan dana Anda.">
+    <title id="meta-title">Pengaturan Rekening - Paymu</title>
+    <meta name="description" id="meta-desc" content="Kelola akun bank dan e-wallet Anda.">
     <link rel="icon" id="favicon" href="" type="image/x-icon">
     
-    <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -22,9 +21,7 @@
             --primary-hover: #1d4ed8;
             --primary-light: #eff6ff;
             --success: #10b981;
-            --success-light: #dcfce7;
             --warning: #f59e0b;
-            --warning-light: #fef3c7;
             --danger: #ef4444;
             --danger-hover: #dc2626;
             --danger-light: #fef2f2;
@@ -48,7 +45,6 @@
         .sidebar { width: var(--sidebar-width); background: var(--bg-card); border-right: 1px solid var(--border-light); display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 1000; transition: transform 0.3s ease; }
         .sidebar-header { padding: 20px 18px 15px; display: flex; align-items: center; justify-content: space-between; }
         .brand-wrapper { display: flex; align-items: center; justify-content: center; width: 100%; }
-        
         .sidebar-logo { max-height: 45px; width: auto; display: block; object-fit: contain; }
         .close-sidebar { display: none; font-size: 1.5rem; color: var(--text-muted); cursor: pointer; }
 
@@ -102,6 +98,10 @@
         .menu-toggle { display: none; background: #fff; border: 1px solid var(--border-light); border-radius: 8px; padding: 6px; color: var(--text-main); cursor: pointer; }
         .welcome-text h1 { font-size: 1.35rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.3px; }
 
+        /* CENTER LOGO */
+        .center-logo-container { position: absolute; left: 50%; transform: translateX(-50%); display: none; }
+        .center-logo { max-height: 38px; width: auto; object-fit: contain; }
+
         .top-right { position: relative; }
         .user-trigger { width: 38px; height: 38px; border-radius: 50%; background: #fff; border: 1px solid var(--border-light); display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 1rem; color: var(--primary); cursor: pointer; transition: var(--transition); }
         .user-trigger:hover { border-color: var(--primary); box-shadow: 0 4px 10px rgba(37, 99, 235, 0.1); }
@@ -111,6 +111,7 @@
         .dp-item { padding: 10px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 10px; cursor: pointer; }
         .dp-item svg { width: 16px; height: 16px; stroke-width: 2.2; }
         .dp-item:hover { background: var(--bg-body); color: var(--text-main); }
+        .dp-danger:hover { background: var(--danger-light); color: var(--danger); }
 
         /* ==========================================
            CARD & FORM REKENING
@@ -120,80 +121,87 @@
         .card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-box); padding: 24px; box-shadow: 0 2px 5px rgba(0,0,0,0.02); transition: var(--transition); }
         .card:hover { border-color: #cbd5e1; box-shadow: 0 8px 15px -3px rgba(37,99,235,0.05); }
         
-        .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; border-bottom: 1px solid var(--border-light); padding-bottom: 12px; }
+        .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; border-bottom: 1px dashed var(--border-light); padding-bottom: 15px; }
         .ch-left { display: flex; align-items: center; gap: 10px; }
-        .ch-left svg { width: 20px; height: 20px; color: var(--primary); stroke-width: 2.5; }
-        .ch-left h3 { font-size: 1.05rem; font-weight: 800; color: var(--text-main); }
-        .limit-badge { background: var(--bg-body); padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); border: 1px solid var(--border-light); }
+        .ch-left svg { width: 22px; height: 22px; color: var(--primary); stroke-width: 2.5; }
+        .ch-left h3 { font-size: 1.1rem; font-weight: 800; color: var(--text-main); }
+        .limit-badge { background: var(--bg-body); padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 800; color: var(--text-muted); border: 1px solid var(--border-light); letter-spacing: 0.5px; }
 
-        .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; position: relative; }
-        .form-group label { font-size: 0.85rem; font-weight: 700; color: var(--text-main); }
+        .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; position: relative; }
+        .form-group label { font-size: 0.9rem; font-weight: 700; color: var(--text-main); }
         
-        .input-control { width: 100%; padding: 12px 14px; background: var(--bg-body); border: 1px solid var(--border-light); border-radius: 8px; font-family: inherit; font-size: 0.9rem; font-weight: 600; color: var(--text-main); outline: none; transition: var(--transition); }
+        .input-control { width: 100%; padding: 14px 16px; background: var(--bg-body); border: 1px solid var(--border-light); border-radius: 10px; font-family: inherit; font-size: 0.95rem; font-weight: 600; color: var(--text-main); outline: none; transition: var(--transition); }
         .input-control:focus { background: #fff; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
         .input-control::placeholder { color: #94a3b8; font-weight: 500; }
 
-        /* Custom Dropdown e-Wallet */
-        .custom-select { width: 100%; padding: 12px 14px; background: var(--bg-body); border: 1px solid var(--border-light); border-radius: 8px; font-size: 0.9rem; font-weight: 600; color: var(--text-main); cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; position: relative; transition: var(--transition); }
+        /* Custom Dropdown e-Wallet dengan Logo Besar */
+        .custom-select { width: 100%; padding: 12px 16px; background: var(--bg-body); border: 1px solid var(--border-light); border-radius: 10px; font-size: 0.95rem; font-weight: 700; color: var(--text-main); cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; position: relative; transition: var(--transition); }
         .custom-select:hover { border-color: var(--primary); }
-        .custom-select svg { width: 16px; height: 16px; color: var(--text-muted); transition: transform 0.3s; }
+        .custom-select svg { width: 18px; height: 18px; color: var(--text-muted); transition: transform 0.3s; }
         .custom-select.active svg { transform: rotate(180deg); color: var(--primary); }
         
-        .select-options { position: absolute; top: calc(100% + 5px); left: 0; right: 0; background: #fff; border: 1px solid var(--border-light); border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); z-index: 20; display: none; flex-direction: column; overflow: hidden; }
+        .selected-value { display: flex; align-items: center; gap: 12px; }
+        .wallet-logo { width: 28px; height: 28px; object-fit: contain; border-radius: 6px; }
+        
+        .select-options { position: absolute; top: calc(100% + 5px); left: 0; right: 0; background: #fff; border: 1px solid var(--border-light); border-radius: 10px; box-shadow: 0 15px 30px rgba(0,0,0,0.1); z-index: 20; display: none; flex-direction: column; overflow: hidden; }
         .select-options.show { display: flex; }
-        .option-item { padding: 12px 14px; font-size: 0.9rem; font-weight: 600; cursor: pointer; border-bottom: 1px solid var(--bg-body); transition: var(--transition); display: flex; align-items: center; gap: 10px; }
+        .option-item { padding: 14px 16px; font-size: 0.95rem; font-weight: 700; cursor: pointer; border-bottom: 1px solid var(--bg-body); transition: var(--transition); display: flex; align-items: center; gap: 12px; }
         .option-item:last-child { border-bottom: none; }
         .option-item:hover { background: var(--primary-light); color: var(--primary); }
 
-        /* Button */
-        .btn { width: 100%; padding: 12px; border-radius: 8px; font-family: inherit; font-size: 0.9rem; font-weight: 800; transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 8px; cursor: pointer; border: none; letter-spacing: 0.5px; }
+        /* Button Save */
+        .btn { width: 100%; padding: 14px; border-radius: 10px; font-family: inherit; font-size: 0.95rem; font-weight: 800; transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 10px; cursor: pointer; border: none; letter-spacing: 0.5px; }
         .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(37, 99, 235, 0.2); }
-        .btn:active:not(:disabled) { transform: translateY(0); box-shadow: none; }
+        .btn:active:not(:disabled) { transform: translateY(0); box-shadow: none !important; }
         .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .btn svg { width: 18px; height: 18px; stroke-width: 2.5; }
+        .btn svg { width: 20px; height: 20px; stroke-width: 2.5; }
         .btn-primary { background: var(--primary); color: #fff; }
 
-        /* List Rekening Tersimpan */
-        .rek-list { display: flex; flex-direction: column; gap: 12px; }
-        .rek-item { display: flex; justify-content: space-between; align-items: center; padding: 16px; background: var(--bg-body); border: 1px solid var(--border-light); border-radius: 10px; transition: var(--transition); }
-        .rek-item:hover { border-color: #cbd5e1; background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.02); }
+        /* List Rekening Tersimpan (Logo Besar) */
+        .rek-list { display: flex; flex-direction: column; gap: 16px; }
+        .rek-item { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; background: var(--bg-body); border: 1px solid var(--border-light); border-radius: 12px; transition: var(--transition); }
+        .rek-item:hover { border-color: #cbd5e1; background: #fff; box-shadow: 0 6px 15px rgba(0,0,0,0.03); transform: scale(1.01); }
         
-        .rek-info { display: flex; align-items: center; gap: 14px; }
-        .rek-logo { width: 42px; height: 42px; background: #fff; border-radius: 8px; border: 1px solid var(--border-light); display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 0.75rem; color: var(--primary); }
-        .rek-detail h4 { font-size: 0.9rem; font-weight: 800; color: var(--text-main); margin-bottom: 2px; }
-        .rek-detail p { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+        .rek-info { display: flex; align-items: center; gap: 16px; }
+        /* Logo Bank Wrapper */
+        .rek-logo-wrap { width: 48px; height: 48px; background: #fff; border-radius: 10px; border: 1px solid var(--border-light); display: flex; justify-content: center; align-items: center; overflow: hidden; padding: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+        .rek-logo-wrap img { width: 100%; height: 100%; object-fit: contain; }
         
-        .btn-del-rek { background: var(--danger-light); color: var(--danger); width: 34px; height: 34px; border-radius: 8px; display: flex; justify-content: center; align-items: center; transition: var(--transition); cursor: pointer; border: none; }
-        .btn-del-rek:hover { background: var(--danger); color: #fff; }
-        .btn-del-rek svg { width: 16px; height: 16px; stroke-width: 2.5; }
+        .rek-detail h4 { font-size: 1rem; font-weight: 800; color: var(--text-main); margin-bottom: 4px; }
+        .rek-detail p { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+        
+        .btn-del-rek { background: var(--danger-light); color: var(--danger); width: 38px; height: 38px; border-radius: 10px; display: flex; justify-content: center; align-items: center; transition: var(--transition); cursor: pointer; border: none; }
+        .btn-del-rek:hover { background: var(--danger); color: #fff; transform: scale(1.1); box-shadow: 0 4px 10px rgba(239,68,68,0.3); }
+        .btn-del-rek svg { width: 18px; height: 18px; stroke-width: 2.5; }
 
-        .empty-rek { text-align: center; padding: 30px 10px; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; }
+        .empty-rek { text-align: center; padding: 40px 10px; color: var(--text-muted); font-weight: 600; font-size: 0.9rem; border: 2px dashed var(--border-light); border-radius: 12px; }
 
         /* Modal Custom Konfirmasi */
         .custom-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.6); backdrop-filter: blur(3px); z-index: 9999; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease; }
-        .custom-modal { background: #fff; width: 90%; max-width: 360px; border-radius: 20px; padding: 25px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.2); transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .custom-modal { background: #fff; width: 90%; max-width: 380px; border-radius: 24px; padding: 30px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2); transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .custom-modal-overlay.show { display: flex; opacity: 1; }
         .custom-modal-overlay.show .custom-modal { transform: scale(1); }
         
-        .modal-icon { width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 16px; background: var(--danger-light); color: var(--danger); border: 3px solid #fecaca; }
-        .modal-icon svg { width: 28px; height: 28px; stroke-width: 2.5; }
-        .modal-title { font-size: 1.15rem; font-weight: 800; color: var(--text-main); margin-bottom: 8px; }
-        .modal-desc { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; margin-bottom: 20px; }
-        .modal-actions { display: flex; gap: 10px; }
-        .btn-modal { flex: 1; padding: 10px; border-radius: 8px; font-weight: 800; font-size: 0.85rem; cursor: pointer; transition: var(--transition); border: none; }
+        .modal-icon { width: 70px; height: 70px; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 16px; background: var(--danger-light); color: var(--danger); border: 4px solid #fecaca; }
+        .modal-icon svg { width: 32px; height: 32px; stroke-width: 2.5; }
+        .modal-title { font-size: 1.25rem; font-weight: 800; color: var(--text-main); margin-bottom: 8px; }
+        .modal-desc { font-size: 0.9rem; color: var(--text-muted); font-weight: 600; margin-bottom: 24px; line-height: 1.5; }
+        
+        .modal-actions { display: flex; gap: 12px; }
+        .btn-modal { flex: 1; padding: 12px; border-radius: 10px; font-weight: 800; font-size: 0.9rem; cursor: pointer; transition: var(--transition); border: none; }
         .btn-cancel { background: var(--bg-body); color: var(--text-main); border: 1px solid #cbd5e1; }
         .btn-cancel:hover { background: #e2e8f0; }
-        .btn-confirm-danger { background: var(--danger); color: #fff; }
+        .btn-confirm-danger { background: var(--danger); color: #fff; box-shadow: 0 4px 10px rgba(239, 68, 68, 0.2); }
         .btn-confirm-danger:hover { background: var(--danger-hover); transform: translateY(-2px); }
 
         /* Footer */
-        .footer { text-align: center; padding: 20px 0; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.5px; margin-top: auto; border-top: 1px solid var(--border-light); }
+        .footer { text-align: center; padding: 20px 0; font-size: 0.8rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.5px; margin-top: auto; border-top: 1px solid var(--border-light); }
 
         /* Toast Rapi, Kecil & Dinamis */
         .toast-container { position: fixed; top: 20px; right: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
-        .toast { background: #ffffff; border: 1px solid var(--border-light); box-shadow: 0 4px 15px rgba(0,0,0,0.06); padding: 10px 14px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; display: flex; align-items: center; gap: 8px; color: var(--text-main); transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); white-space: nowrap; }
+        .toast { background: #ffffff; border: 1px solid var(--border-light); box-shadow: 0 4px 15px rgba(0,0,0,0.06); padding: 12px 16px; border-radius: 10px; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 10px; color: var(--text-main); transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); white-space: nowrap; }
         .toast.show { transform: translateX(0); }
-        .toast svg { width: 16px; height: 16px; stroke-width: 2.5; }
+        .toast svg { width: 18px; height: 18px; stroke-width: 2.5; }
 
         @media (max-width: 768px) {
             .sidebar { transform: translateX(-100%); }
@@ -202,19 +210,19 @@
             .main-content { margin-left: 0; width: 100%; padding: 20px 16px; gap: 20px; }
             .menu-toggle { display: block; }
             .close-sidebar { display: block; }
+            .center-logo-container { display: block; } /* Munculkan logo di tengah atas pada layar HP */
         }
     </style>
 </head>
 <body>
 
-    <!-- Modal Hapus -->
     <div class="custom-modal-overlay" id="modal-overlay">
         <div class="custom-modal">
             <div class="modal-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
             </div>
             <div class="modal-title">Hapus Rekening</div>
-            <div class="modal-desc">Apakah Anda yakin ingin menghapus rekening ini dari daftar?</div>
+            <div class="modal-desc">Apakah Anda yakin ingin menghapus rekening ini dari daftar secara permanen?</div>
             <div class="modal-actions">
                 <button class="btn-modal btn-cancel" onclick="closeModal()">BATAL</button>
                 <button class="btn-modal btn-confirm-danger" id="modal-confirm-btn">YA, HAPUS</button>
@@ -225,11 +233,9 @@
     <div class="toast-container" id="toast-container"></div>
     <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
 
-    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <div class="brand-wrapper">
-                <!-- Logo Default dari Catbox -->
                 <img src="https://files.catbox.moe/hksbz6.jpg" alt="Logo" class="sidebar-logo" id="sidebar-logo">
             </div>
             <button class="close-sidebar" onclick="toggleSidebar()"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
@@ -263,7 +269,6 @@
             
             <div class="nav-label" style="margin-top: 5px;">Lainnya</div>
             
-            <!-- ACCORDION PENGATURAN -->
             <div class="nav-item-group active" id="group-pengaturan">
                 <button class="nav-item has-dropdown" onclick="toggleDropdown('group-pengaturan')">
                     <div class="nav-left">
@@ -296,12 +301,9 @@
                     </div>
                 </div>
             </div>
-            <!-- AKHIR ACCORDION -->
-
-        </nav>
+            </nav>
     </aside>
 
-    <!-- MAIN CONTENT -->
     <main class="main-content">
         <div class="top-header">
             <div class="top-left">
@@ -312,44 +314,58 @@
                     <h1>Pengaturan Rekening</h1>
                 </div>
             </div>
+
+            <div class="center-logo-container">
+                <img src="https://files.catbox.moe/hksbz6.jpg" alt="Logo" class="center-logo" id="top-center-logo">
+            </div>
+
             <div class="top-right">
                 <button class="user-trigger" id="top-user-initial" onclick="toggleDropdownUser()">M</button>
                 <div class="dropdown-menu" id="user-dropdown">
                     <a href="/member/profile" class="dp-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Profil Saya</a>
-                    <a href="#" class="dp-item" onclick="logout(event)" style="color:var(--danger);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Logout Sesi</a>
+                    <a href="#" class="dp-item dp-danger" onclick="logout(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Logout Sesi</a>
                 </div>
             </div>
         </div>
 
         <div class="page-grid">
             
-            <!-- FORM TAMBAH REKENING -->
             <div class="card">
                 <div class="card-header">
                     <div class="ch-left">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="8" y1="14" x2="8" y2="14.01"></line></svg>
-                        <h3>Tambah Rekening / e-Wallet</h3>
+                        <h3>Tambah e-Wallet Tujuan</h3>
                     </div>
                 </div>
                 
                 <form id="rekForm">
                     <div class="form-group">
                         <label>Pilih Penyedia Layanan</label>
-                        <!-- Custom Select -->
                         <div class="custom-select" id="bank-select" onclick="toggleCustomSelect()">
-                            <span id="selected-bank">Pilih e-Wallet</span>
+                            <div class="selected-value" id="selected-bank-container">
+                                <span style="color: var(--text-muted); font-weight:500;">Pilih Platform e-Wallet</span>
+                            </div>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            
                             <div class="select-options" id="bank-options">
-                                <div class="option-item" onclick="selectBank('OVO', event)">OVO</div>
-                                <div class="option-item" onclick="selectBank('DANA', event)">DANA</div>
-                                <div class="option-item" onclick="selectBank('GoPay', event)">GoPay</div>
-                                <div class="option-item" onclick="selectBank('ShopeePay', event)">ShopeePay</div>
+                                <div class="option-item" onclick="selectBank('OVO', 'https://upload.wikimedia.org/wikipedia/commons/e/eb/Logo_OVO.svg', event)">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/eb/Logo_OVO.svg" class="wallet-logo" alt="OVO"> OVO
+                                </div>
+                                <div class="option-item" onclick="selectBank('DANA', 'https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_dana_blue.svg', event)">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_dana_blue.svg" class="wallet-logo" alt="DANA"> DANA
+                                </div>
+                                <div class="option-item" onclick="selectBank('GoPay', 'https://upload.wikimedia.org/wikipedia/commons/8/86/Gopay_logo.svg', event)">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/86/Gopay_logo.svg" class="wallet-logo" alt="GoPay"> GoPay
+                                </div>
+                                <div class="option-item" onclick="selectBank('ShopeePay', 'https://upload.wikimedia.org/wikipedia/commons/f/fe/ShopeePay_Logo.png', event)">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/fe/ShopeePay_Logo.png" class="wallet-logo" alt="ShopeePay" style="transform: scale(1.3);"> ShopeePay
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label>Nomor Rekening / HP</label>
+                        <label>Nomor Akun / HP</label>
                         <input type="number" id="rek-number" class="input-control" placeholder="Contoh: 081234567890" required>
                     </div>
 
@@ -360,24 +376,22 @@
 
                     <button type="submit" class="btn btn-primary" id="btn-save">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
-                        SIMPAN REKENING
+                        SIMPAN REKENING E-WALLET
                     </button>
                 </form>
             </div>
 
-            <!-- LIST REKENING TERSIMPAN -->
             <div class="card">
                 <div class="card-header">
                     <div class="ch-left">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-                        <h3>Rekening Tersimpan</h3>
+                        <h3>Daftar Tersimpan</h3>
                     </div>
                     <div class="limit-badge"><span id="rek-count">0</span> / 4 Slot</div>
                 </div>
                 
                 <div class="rek-list" id="rek-list-container">
-                    <!-- Data diload lewat JS -->
-                    <div class="empty-rek">Belum ada rekening/e-wallet yang ditambahkan.</div>
+                    <div class="empty-rek">Sedang memuat data...</div>
                 </div>
             </div>
 
@@ -395,7 +409,8 @@
         const username = localStorage.getItem('paymu_username') || 'Member';
         
         let selectedBankVal = '';
-        let savedAccounts = JSON.parse(localStorage.getItem('paymu_rek_list')) || [];
+        let selectedBankLogo = '';
+        let savedAccounts = [];
         const MAX_ACCOUNTS = 4;
         let accountToDelete = null;
 
@@ -405,13 +420,33 @@
         if (!token || role !== 'member') window.location.href = '/member/login';
 
         // === INITIALIZATION ===
-        function initPage() {
+        async function initPage() {
             const fName = username.charAt(0).toUpperCase() + username.slice(1);
             document.getElementById('sidebar-username').innerText = fName;
             document.getElementById('sidebar-initial').innerText = fName.charAt(0);
             document.getElementById('top-user-initial').innerText = fName.charAt(0);
             
-            renderRekeningList();
+            await fetchAccountsFromBackend();
+        }
+
+        // === FETCH DATA FROM BACKEND ===
+        async function fetchAccountsFromBackend() {
+            try {
+                const res = await fetch('/api/user/get-accounts', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    savedAccounts = data.data;
+                    renderRekeningList();
+                } else {
+                    document.getElementById('rek-list-container').innerHTML = `<div class="empty-rek">Gagal memuat data rekening.</div>`;
+                }
+            } catch (err) {
+                showToast("Terjadi kesalahan jaringan", "error");
+                document.getElementById('rek-list-container').innerHTML = `<div class="empty-rek">Tidak dapat terhubung ke server.</div>`;
+            }
         }
 
         // === UI INTERACTIONS ===
@@ -421,12 +456,10 @@
         function logout(e) { e.preventDefault(); localStorage.clear(); window.location.href = '/member/login'; }
 
         document.addEventListener('click', (e) => {
-            // Close top dropdown
             const btnTop = document.getElementById('top-user-initial');
             const boxTop = document.getElementById('user-dropdown');
             if(btnTop && boxTop && !btnTop.contains(e.target) && !boxTop.contains(e.target)) boxTop.classList.remove('show');
             
-            // Close custom select bank
             const selectBank = document.getElementById('bank-select');
             if(selectBank && !selectBank.contains(e.target)) {
                 selectBank.classList.remove('active');
@@ -453,17 +486,20 @@
             document.getElementById('bank-options').classList.toggle('show');
         }
 
-        function selectBank(val, e) {
+        function selectBank(val, logoUrl, e) {
             e.stopPropagation();
             selectedBankVal = val;
-            document.getElementById('selected-bank').innerText = val;
-            document.getElementById('selected-bank').style.color = 'var(--text-main)';
+            selectedBankLogo = logoUrl;
+            
+            const container = document.getElementById('selected-bank-container');
+            container.innerHTML = `<img src="${logoUrl}" class="wallet-logo" alt="${val}"> <span>${val}</span>`;
+            
             document.getElementById('bank-select').classList.remove('active');
             document.getElementById('bank-options').classList.remove('show');
         }
 
-        // === CRUD REKENING LOGIC ===
-        document.getElementById('rekForm').addEventListener('submit', (e) => {
+        // === ADD REKENING LOGIC (TO BACKEND) ===
+        document.getElementById('rekForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             
             if (savedAccounts.length >= MAX_ACCOUNTS) {
@@ -480,26 +516,43 @@
             btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> MEMPROSES...`;
             btn.disabled = true;
 
-            // Simulasi proses delay server
-            setTimeout(() => {
-                const newAcc = { id: Date.now(), bank: selectedBankVal, number: number, name: name };
-                savedAccounts.push(newAcc);
-                localStorage.setItem('paymu_rek_list', JSON.stringify(savedAccounts));
+            try {
+                const res = await fetch('/api/user/add-account', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({ bank: selectedBankVal, number: number, name: name })
+                });
                 
-                showToast("Rekening berhasil ditambahkan!", "success");
-                
-                // Reset Form
-                document.getElementById('rekForm').reset();
-                selectedBankVal = '';
-                document.getElementById('selected-bank').innerText = 'Pilih e-Wallet';
-                document.getElementById('selected-bank').style.color = 'var(--text-muted)';
-                
-                renderRekeningList();
-                
-                btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg> SIMPAN REKENING`;
+                const data = await res.json();
+
+                if (data.success) {
+                    savedAccounts = data.data; // Update local array dengan data terbaru dari server
+                    showToast("Rekening berhasil ditambahkan!", "success");
+                    
+                    document.getElementById('rekForm').reset();
+                    selectedBankVal = '';
+                    selectedBankLogo = '';
+                    document.getElementById('selected-bank-container').innerHTML = `<span style="color: var(--text-muted); font-weight:500;">Pilih Platform e-Wallet</span>`;
+                    
+                    renderRekeningList();
+                } else {
+                    showToast(data.message, "error");
+                }
+            } catch(e) {
+                showToast("Terjadi kesalahan sistem backend", "error");
+            } finally {
+                btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg> SIMPAN REKENING E-WALLET`;
                 btn.disabled = false;
-            }, 800);
+            }
         });
+
+        // Mapping logo untuk render list
+        const logoMap = {
+            'OVO': 'https://upload.wikimedia.org/wikipedia/commons/e/eb/Logo_OVO.svg',
+            'DANA': 'https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_dana_blue.svg',
+            'GoPay': 'https://upload.wikimedia.org/wikipedia/commons/8/86/Gopay_logo.svg',
+            'ShopeePay': 'https://upload.wikimedia.org/wikipedia/commons/f/fe/ShopeePay_Logo.png'
+        };
 
         function renderRekeningList() {
             const container = document.getElementById('rek-list-container');
@@ -508,6 +561,7 @@
             countTxt.innerText = savedAccounts.length;
             container.innerHTML = '';
 
+            // Handle Input Disabling jika Limit
             if (savedAccounts.length >= MAX_ACCOUNTS) {
                 document.getElementById('rekForm').querySelectorAll('input, button').forEach(el => el.disabled = true);
                 document.getElementById('bank-select').style.pointerEvents = 'none';
@@ -526,15 +580,20 @@
             savedAccounts.forEach(acc => {
                 const item = document.createElement('div');
                 item.className = 'rek-item';
+                
+                const logoImg = logoMap[acc.bank] || '';
+                
                 item.innerHTML = `
                     <div class="rek-info">
-                        <div class="rek-logo">${acc.bank.substring(0,3).toUpperCase()}</div>
+                        <div class="rek-logo-wrap">
+                            <img src="${logoImg}" alt="${acc.bank}">
+                        </div>
                         <div class="rek-detail">
                             <h4>${acc.bank} - ${acc.number}</h4>
-                            <p>a/n ${acc.name.toUpperCase()}</p>
+                            <p>a/n ${acc.name}</p>
                         </div>
                     </div>
-                    <button class="btn-del-rek" onclick="confirmDelete(${acc.id})" title="Hapus Rekening">
+                    <button class="btn-del-rek" onclick="confirmDelete('${acc.id}')" title="Hapus Rekening">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                     </button>
                 `;
@@ -542,7 +601,7 @@
             });
         }
 
-        // === DELETE MODAL LOGIC ===
+        // === DELETE MODAL LOGIC (TO BACKEND) ===
         function confirmDelete(id) {
             accountToDelete = id;
             document.getElementById('modal-overlay').classList.add('show');
@@ -553,13 +612,34 @@
             accountToDelete = null;
         }
 
-        document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+        document.getElementById('modal-confirm-btn').addEventListener('click', async () => {
             if (accountToDelete) {
-                savedAccounts = savedAccounts.filter(acc => acc.id !== accountToDelete);
-                localStorage.setItem('paymu_rek_list', JSON.stringify(savedAccounts));
-                showToast("Rekening dihapus dari daftar.", "success");
-                renderRekeningList();
-                closeModal();
+                const btn = document.getElementById('modal-confirm-btn');
+                const origText = btn.innerText;
+                btn.innerText = "MENGHAPUS...";
+                btn.disabled = true;
+
+                try {
+                    const res = await fetch(`/api/user/delete-account/${accountToDelete}`, {
+                        method: 'DELETE',
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    const data = await res.json();
+                    
+                    if (data.success) {
+                        savedAccounts = data.data; // Update local array dengan response server
+                        showToast("Rekening berhasil dihapus secara permanen.", "success");
+                        renderRekeningList();
+                        closeModal();
+                    } else {
+                        showToast(data.message, "error");
+                    }
+                } catch(e) {
+                    showToast("Gagal menghapus rekening karena error jaringan", "error");
+                } finally {
+                    btn.innerText = origText;
+                    btn.disabled = false;
+                }
             }
         });
 
