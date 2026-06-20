@@ -381,47 +381,64 @@ app.post('/api/payment-webhook', async (req, res) => {
 
 
 // ==========================================
-// ENDPOINT: REGISTER LANGSUNG (TANPA OTP)
+// ENDPOINT: REGISTER LANGSUNG (TANPA OTP) - FIXED
 // ==========================================
 app.post('/api/auth/register', async (req, res) => {
     try {
         const { username, email, password, recaptchaToken } = req.body;
 
-        // 1. VALIDASI RECAPTCHA KE GOOGLE
+        // 1. VALIDASI DATA KOSONG
+        if (!username || !email || !password) {
+            return res.status(400).json({ success: false, message: 'Harap lengkapi semua kolom form!' });
+        }
+
+        // 2. VALIDASI RECAPTCHA KE GOOGLE
         if (!recaptchaToken) {
-            return res.status(400).json({ success: false, message: 'Harap centang reCAPTCHA!' });
+            return res.status(400).json({ success: false, message: 'Harap selesaikan verifikasi reCAPTCHA!' });
         }
 
-        const verifyUrl = `https://www.google.com/recaptcha/api/siteverify?secret=${process.env.RECAPTCHA_SECRET_KEY}&response=${recaptchaToken}`;
-        const recaptchaRes = await axios.post(verifyUrl);
+        try {
+            const verifyUrl = `https://www.google.com/recaptcha/api/siteverify?secret=${process.env.RECAPTCHA_SECRET_KEY}&response=${recaptchaToken}`;
+            const recaptchaRes = await axios.post(verifyUrl);
 
-        if (!recaptchaRes.data.success) {
-            return res.status(400).json({ success: false, message: 'Validasi reCAPTCHA gagal, Anda terdeteksi sebagai bot.' });
+            if (!recaptchaRes.data.success) {
+                return res.status(400).json({ success: false, message: 'Verifikasi reCAPTCHA gagal. Silakan muat ulang halaman.' });
+            }
+        } catch (captchaErr) {
+            console.error("Captcha Error:", captchaErr.message);
+            return res.status(500).json({ success: false, message: 'Sistem Google reCAPTCHA sedang tidak merespon.' });
         }
 
-        // 2. PENGECEKAN DUPLIKAT DI DATABASE
+        // 3. PENGECEKAN DUPLIKAT DI DATABASE
         await connectDB();
 
-        // Pesan error di bawah ini sengaja ditulis mengandung kata "Username" dan "Email" 
-        // agar fitur validasi Real-Time di Frontend (Input merah/hijau) bisa mendeteksinya
         const userExist = await User.findOne({ username });
-        if (userExist) return res.status(400).json({ success: false, message: 'Username sudah digunakan!' });
+        if (userExist) return res.status(400).json({ success: false, message: 'Username sudah terdaftar!' });
 
         const emailExist = await User.findOne({ email });
         if (emailExist) return res.status(400).json({ success: false, message: 'Email sudah terdaftar!' });
 
-        // 3. HASH PASSWORD & SIMPAN AKUN KE MONGODB
+        // 4. HASH PASSWORD & GENERATE CUSTOM USER ID (FIXED)
         const hashedPassword = await bcrypt.hash(password, 10);
+        
+        // Buat ID Manual agar dijamin tidak undefined
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        let generatedUserId = '';
+        for (let i = 0; i < 10; i++) {
+            generatedUserId += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
 
+        // 5. SIMPAN AKUN KE MONGODB
         const newUser = await User.create({
-            username, 
-            email,
+            userId: generatedUserId, // Masukkan secara eksplisit
+            username: username, 
+            email: email,
             password: hashedPassword,
             balance: 0, 
             role: 'member'
         });
 
-        // 4. NOTIFIKASI TELEGRAM KE OWNER
+        // 6. NOTIFIKASI TELEGRAM KE OWNER
         const botToken = process.env.TELEGRAM_BOT_TOKEN;
         const ownerId = process.env.TELEGRAM_OWNER_ID;
 
@@ -439,7 +456,7 @@ app.post('/api/auth/register', async (req, res) => {
 </code></pre>
             `;
 
-            // Eksekusi pengiriman notifikasi di background agar tidak memperlambat respon ke user
+            // Eksekusi pengiriman notifikasi di background 
             axios.post(`https://api.telegram.org/bot${botToken}/sendMessage`, {
                 chat_id: ownerId,
                 text: tgMessage,
@@ -447,14 +464,17 @@ app.post('/api/auth/register', async (req, res) => {
             }).catch(e => console.error("Gagal kirim notif TG:", e.message));
         }
 
-        // 5. BERIKAN RESPON SUKSES KE FRONTEND
-        res.json({ success: true, message: 'Pendaftaran berhasil! Mengalihkan...' });
+        // 7. BERIKAN RESPON SUKSES KE FRONTEND
+        return res.json({ success: true, message: 'Pendaftaran berhasil! Mengalihkan...' });
 
     } catch (err) {
-        console.error("Register Error:", err);
-        res.status(500).json({ success: false, message: 'Terjadi kesalahan sistem backend.' });
+        // Log ini akan masuk ke layar terminal Vercel jika terjadi error krusial
+        console.error("🔥 Register Krusial Error:", err);
+        return res.status(500).json({ success: false, message: 'Terjadi kesalahan internal pada sistem backend.' });
     }
 });
+
+       
 
 
 // ==========================================
