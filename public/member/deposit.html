@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <title id="meta-title">Deposit Saldo - Paymu</title>
+    <title id="meta-title">Deposit Saldo - Paymu Payment Gateway</title>
     <meta name="description" id="meta-desc" content="Halaman isi ulang deposit saldo merchant Paymu.">
     <meta property="og:title" id="og-title" content="Deposit Saldo - Paymu">
     <meta property="og:description" id="og-desc" content="Isi ulang saldo instan melalui platform Paymu.">
+    <meta property="og:image" id="og-image" content="">
     <link rel="icon" id="favicon" href="" type="image/x-icon">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +32,7 @@
             --warning-light: #fef3c7;
             
             --danger: #ef4444;
-            --danger-light: #fee2e2;
+            --danger-light: #fef2f2;
             --danger-hover: #dc2626;
             
             --purple: #8b5cf6;
@@ -61,7 +62,7 @@
         .brand-wrapper { display: flex; align-items: center; justify-content: center; width: 100%; }
         
         .sidebar-logo { max-height: 45px; width: auto; display: block; object-fit: contain; }
-        .sidebar-title { display: none; font-size: 1.35rem; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; } 
+        .sidebar-title { display: none; font-size: 1.35rem; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; }
         
         .close-sidebar { display: none; font-size: 1.5rem; color: var(--text-muted); cursor: pointer; }
 
@@ -78,7 +79,7 @@
         .nav-item:active { transform: scale(0.96); }
         .nav-left { display: flex; align-items: center; gap: 14px; }
         
-        /* Ikon Berwarna Spesifik Sidebar (Mewarisi Dashboard) */
+        /* Ikon Berwarna Spesifik Sidebar */
         .ic-dash { color: var(--primary); } 
         .ic-depo { color: var(--success); } 
         .ic-mut { color: var(--purple); } 
@@ -109,8 +110,6 @@
         .sub-left svg { width: 18px; height: 18px; stroke-width: 2.2; }
         .sub-item:hover { color: var(--text-main); background: var(--bg-body); }
         .sub-item.active { color: var(--primary); background: var(--primary-light); }
-        
-        .status-dot { width: 6px; height: 6px; background-color: var(--warning); border-radius: 50%; box-shadow: 0 0 4px rgba(245, 158, 11, 0.4); }
 
         .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.5); backdrop-filter: blur(2px); z-index: 990; opacity: 0; transition: opacity 0.3s; }
 
@@ -151,7 +150,8 @@
         .input-control::placeholder { color: #cbd5e1; font-weight: 400; }
         .input-control:focus { background: #fff; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(37,99,235,0.1); }
         
-        .btn-submit { width: 100%; padding: 14px; background: var(--primary); color: #fff; border-radius: 10px; font-size: 0.95rem; font-weight: 800; transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 10px; cursor: pointer; border: none; letter-spacing: 0.5px; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15); }
+        /* Button Make Deposit */
+        .btn-submit { width: 100%; padding: 14px; background: var(--primary); color: #fff; border-radius: 10px; font-family: inherit; font-size: 0.95rem; font-weight: 800; transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 10px; cursor: pointer; border: none; letter-spacing: 0.5px; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15); }
         .btn-submit svg { width: 20px; height: 20px; stroke-width: 2.5; }
         .btn-submit:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25); }
         .btn-submit:active:not(:disabled) { transform: translateY(0); box-shadow: none !important; }
@@ -217,9 +217,15 @@
         .page-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15); }
         .page-btn.disabled { opacity: 0.4; cursor: not-allowed; }
 
+        /* Alert Warning / Danger Area */
+        .alert-box { background: var(--danger-light); border-radius: 12px; padding: 18px; margin-top: 24px; display: flex; align-items: flex-start; gap: 14px; border: 1px solid #fca5a5; }
+        .alert-box svg { width: 26px; height: 26px; color: var(--danger); flex-shrink: 0; stroke-width: 2.5; margin-top: 2px; }
+        .alert-text h4 { font-size: 1rem; font-weight: 800; color: #991b1b; margin-bottom: 6px; }
+        .alert-text p { font-size: 0.85rem; color: #991b1b; line-height: 1.5; font-weight: 600; }
+        .alert-text p strong { font-weight: 800; text-decoration: underline; }
+
         /* Footer */
-        .footer { text-align: center; padding: 20px 0; font-size: 0.8rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.5px; border-top: 1px solid var(--border-light); margin-top: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-        .footer img { max-height: 20px; display: block; filter: grayscale(100%); opacity: 0.5; }
+        .footer { text-align: center; padding: 20px 0; font-size: 0.8rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.5px; margin-top: auto; border-top: 1px solid var(--border-light); }
 
         /* Toast Rapi, Kecil & Dinamis */
         .toast-container { position: fixed; top: 20px; right: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
@@ -233,7 +239,7 @@
             .sidebar-overlay.active { display: block; opacity: 1; }
             .main-content { margin-left: 0; width: 100%; padding: 20px 16px; gap: 20px; }
             .menu-toggle { display: block; }
-            .close-sidebar { display: block; }
+            .close-sidebar { display: block; background: none; border: none; font-size: 1.5rem; color: var(--text-muted); }
             .welcome-text h1 { font-size: 1.25rem; }
             .qris-box img { max-width: 180px; height: 180px; }
         }
@@ -333,7 +339,6 @@
     </aside>
 
     <main class="main-content">
-        
         <div class="top-header">
             <div class="top-left">
                 <button class="menu-toggle" onclick="toggleSidebar()">
@@ -355,13 +360,14 @@
         </div>
 
         <div class="deposit-grid">
+            
             <div class="card" id="form-view">
                 <form id="depositForm">
                     <div class="form-group">
                         <label>Nominal Deposit (IDR)</label>
                         <input type="number" id="amount" class="input-control" placeholder="Minimal Rp 500" required min="500">
                     </div>
-                    <button type="submit" class="btn btn-primary" id="btn-submit-depo">
+                    <button type="submit" class="btn-submit" id="btn-submit-depo">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                         BUAT INVOICE PEMBAYARAN
                     </button>
@@ -398,7 +404,7 @@
                 </div>
                 <h2>Deposit Berhasil!</h2>
                 <p>Saldo otomatis telah ditambahkan ke dalam e-wallet akun merchant Anda.</p>
-                <button class="btn btn-primary" style="max-width: 250px;" onclick="resetDepositForm()">
+                <button class="btn-submit" style="max-width: 250px;" onclick="resetDepositForm()">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                     DEPOSIT LAGI
                 </button>
@@ -425,6 +431,15 @@
                 </table>
             </div>
             <div class="pagination-container" id="pagination"></div>
+
+            <div class="alert-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                <div class="alert-text">
+                    <h4>Peringatan Status Transaksi</h4>
+                    <p>Mohon transfer <strong>sesuai nominal total (beserta angka unik terakhir)</strong> agar deposit masuk secara instan. Deposit akan dibatalkan otomatis (Expired) jika melewati batas waktu 24 jam.</p>
+                </div>
+            </div>
+
         </div>
 
         <div class="footer">
@@ -441,7 +456,6 @@
         let activeTrxId = null;
         let countdownInterval = null;
         
-        // State Paginasi Riwayat
         let trxHistoryList = [];
         let currentPage = 1;
         const rowsPerPage = 10;
@@ -456,15 +470,6 @@
             document.getElementById('sidebar-username').innerText = formattedName;
             document.getElementById('sidebar-initial').innerText = formattedName.charAt(0);
             document.getElementById('top-user-initial').innerText = formattedName.charAt(0);
-
-            const hour = new Date().getHours();
-            let greetTime = 'Malam';
-            if (hour >= 4 && hour < 11) greetTime = 'Pagi';
-            else if (hour >= 11 && hour < 15) greetTime = 'Siang';
-            else if (hour >= 15 && hour < 18) greetTime = 'Sore';
-            
-            // Opsional: Ganti teks header
-            // document.getElementById('welcome-text-greet').innerText = `Halo, Selamat ${greetTime} ${formattedName}!`;
         }
 
         // === UI INTERACTIONS ===
@@ -478,23 +483,20 @@
 
         function logout(e) { e.preventDefault(); localStorage.clear(); window.location.href = '/member/login'; }
 
-        // Tutup dropdown otomatis jika di-klik bagian luarnya
         document.addEventListener('click', (e) => {
             const btnTop = document.getElementById('top-user-initial');
             const boxTop = document.getElementById('user-dropdown');
             if(btnTop && boxTop && !btnTop.contains(e.target) && !boxTop.contains(e.target)) boxTop.classList.remove('show');
         });
 
-        // Toast Modern & Clean
         function showToast(msg, type='error') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             toast.className = `toast`;
             toast.style.borderLeft = `3px solid ${type==='error'?'var(--danger)':'var(--success)'}`;
-            
             toast.innerHTML = `${type === 'error' ? svgError : svgCheck} <span>${msg}</span>`;
             toast.querySelector('svg').style.color = type === 'error' ? 'var(--danger)' : 'var(--success)';
-
+            
             container.appendChild(toast);
             setTimeout(() => toast.classList.add('show'), 10);
             setTimeout(() => { toast.classList.remove('show'); setTimeout(()=>toast.remove(),400); }, 3000);
@@ -593,10 +595,10 @@
                         showToast("Deposit berhasil dikonfirmasi!", "success");
                         loadDepositHistory();
                     } else if (result.status === 'cancel') {
-                        showToast("Transaksi ini terdeteksi telah dibatalkan atau expired.", "error");
+                        showToast("Transaksi ini terdeteksi telah dibatalkan atau kedaluwarsa.", "error");
                         setTimeout(() => resetDepositForm(), 2000);
                     } else {
-                        showToast("Pembayaran belum masuk. Harap transfer sesuai nominal total.", "error");
+                        showToast("Pembayaran belum masuk. Harap transfer sesuai nominal total hingga digit terakhir.", "error");
                     }
                 }
             } catch(e) {
@@ -617,7 +619,7 @@
             loadDepositHistory();
         }
 
-        // === LOAD RIWAYAT TRANSAKSI & LOGIKA PAGINASI (MAX 10 BARIS) ===
+        // === LOAD RIWAYAT TRANSAKSI ===
         async function loadDepositHistory() {
             try {
                 const res = await fetch('/api/transactions/history', {
@@ -722,7 +724,6 @@
                         document.getElementById('sidebar-logo').src = s.logo_url;
                         document.getElementById('sidebar-logo').style.display = 'block';
                     } else {
-                        // Logo default dari server
                         document.getElementById('sidebar-logo').src = "https://files.catbox.moe/hksbz6.jpg";
                         document.getElementById('sidebar-logo').style.display = 'block';
                     }
