@@ -688,6 +688,68 @@ app.delete('/api/user/delete-account', protect, async (req, res) => {
     }
 });
 
+// ==========================================
+// ENDPOINT: PENGATURAN REKENING USER
+// ==========================================
+
+// A. Tambah Rekening Baru
+app.post('/api/user/add-account', protect, async (req, res) => {
+    try {
+        const { bank, number, name } = req.body;
+        
+        if (!bank || !number || !name) {
+            return res.status(400).json({ success: false, message: 'Harap lengkapi semua data rekening.' });
+        }
+
+        const user = await User.findById(req.user._id);
+
+        if (user.accounts && user.accounts.length >= 4) {
+            return res.status(400).json({ success: false, message: 'Batas maksimal 4 rekening telah tercapai.' });
+        }
+
+        const newAccount = {
+            id: Date.now().toString(),
+            bank,
+            number,
+            name
+        };
+
+        user.accounts.push(newAccount);
+        await user.save();
+
+        res.json({ success: true, message: 'Rekening berhasil disimpan!', data: user.accounts });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ success: false, message: 'Gagal menyimpan rekening ke database.' });
+    }
+});
+
+// B. Ambil Daftar Rekening
+app.get('/api/user/get-accounts', protect, async (req, res) => {
+    try {
+        const user = await User.findById(req.user._id).select('accounts');
+        res.json({ success: true, data: user.accounts || [] });
+    } catch (error) {
+        res.status(500).json({ success: false, message: 'Gagal mengambil data rekening.' });
+    }
+});
+
+// C. Hapus Rekening
+app.delete('/api/user/delete-account/:id', protect, async (req, res) => {
+    try {
+        const user = await User.findById(req.user._id);
+        
+        // Filter out the account to delete
+        user.accounts = user.accounts.filter(acc => acc.id !== req.params.id);
+        await user.save();
+
+        res.json({ success: true, message: 'Rekening berhasil dihapus.', data: user.accounts });
+    } catch (error) {
+        res.status(500).json({ success: false, message: 'Gagal menghapus rekening.' });
+    }
+});
+
+
 
 // ==========================================
 // 6. ROUTING HALAMAN HTML (SINGLE FILE)
