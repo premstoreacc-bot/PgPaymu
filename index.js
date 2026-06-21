@@ -973,6 +973,95 @@ Mohon segera diproses.`;
 });
 
 
+// index.js (atau file router Anda)
+const Announcement = require('./models/Announcement'); // Import Schema Baru
+
+// ==========================================
+// ENDPOINT 1: AMBIL INFORMASI (UNTUK DASHBOARD MEMBER)
+// ==========================================
+// Path sesuai fetch di dashboard.html: /api/announcements
+// Rute ini public/dijaga protect (tergantung preferensi), 
+// karena isinya info publik sistem.
+app.get('/api/announcements', async (req, res) => {
+    try {
+        // Ambil info yang aktif, urutkan terbaru (DESC), batasi maksimal 10
+        const announcements = await Announcement.find({ isActive: true })
+            .sort({ createdAt: -1 }) // Terbaru di atas
+            .limit(10); // Batasi maksimal 10 sesuai permintaan
+
+        res.json({ success: true, data: announcements });
+    } catch (error) {
+        console.error("Error Fetch Announcements:", error);
+        res.status(500).json({ success: false, message: 'Gagal memuat papan informasi.' });
+    }
+});
+
+// ==========================================
+// ENDPOINT 2: ADD INFORMASI BARU (KHUSUS ADMIN)
+// ==========================================
+// Path: POST /api/admin/announcements
+// Dijaga ketat oleh protect dan adminOnly middleware
+app.post('/api/admin/announcements', protect, adminOnly, async (req, res) => {
+    try {
+        const { title, content } = req.body;
+
+        // 1. Validasi Input Dasar
+        if (!title || !content) {
+            return res.status(400).json({ success: false, message: 'Judul dan isi informasi wajib diisi.' });
+        }
+
+        if (title.length > 200) {
+            return res.status(400).json({ success: false, message: 'Judul terlalu panjang (maksimal 200 karakter).' });
+        }
+
+        // 2. Buat dan Simpan Data
+        const newAnnouncement = new Announcement({
+            title,
+            content,
+            createdBy: req.user._id // Catat ID admin yang membuat
+        });
+
+        await newAnnouncement.save();
+
+        res.status(201).json({ 
+            success: true, 
+            message: 'Informasi/Pengumuman baru berhasil dipublish.', 
+            data: newAnnouncement 
+        });
+
+    } catch (error) {
+        console.error("Error Create Announcement:", error);
+        // Tangani error validasi mongoose jika ada
+        if (error.name === 'ValidationError') {
+            const messages = Object.values(error.errors).map(val => val.message);
+            return res.status(400).json({ success: false, message: messages.join(', ') });
+        }
+        res.status(500).json({ success: false, message: 'Sistem gagal menambahkan informasi.' });
+    }
+});
+
+
+// ==========================================
+// ENDPOINT 3: HAPUS INFORMASI (KHUSUS ADMIN)
+// ==========================================
+// Path: DELETE /api/admin/announcements/:id
+// Untuk manajemen data admin jika info sudah tidak relevan
+app.delete('/api/admin/announcements/:id', protect, adminOnly, async (req, res) => {
+    try {
+        const result = await Announcement.findByIdAndDelete(req.params.id);
+        
+        if (!result) {
+            return res.status(404).json({ success: false, message: 'Data informasi tidak ditemukan.' });
+        }
+
+        res.json({ success: true, message: 'Informasi berhasil dihapus permanen.' });
+    } catch (error) {
+        console.error("Error Delete Announcement:", error);
+        res.status(500).json({ success: false, message: 'Gagal menghapus data.' });
+    }
+});
+
+// (Opsional) Endpoint untuk Update/Edit berita jika diperlukan Admin
 
 
 
