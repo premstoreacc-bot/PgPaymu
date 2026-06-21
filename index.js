@@ -971,11 +971,8 @@ Dana telah sukses ditransfer ke rekening merchant. Terimakasih!`;
 });
 
 
-
-
-
 // ==========================================
-// ENDPOINT 1: PENARIKAN DANA (CREATE WITHDRAW)
+// ENDPOINT 1: PENARIKAN DANA (CREATE WITHDRAW) - FIX SALDO AMAN & NOTIF RAPI
 // ==========================================
 app.post('/api/withdraw/create', protect, async (req, res) => {
     try {
@@ -998,55 +995,71 @@ app.post('/api/withdraw/create', protect, async (req, res) => {
         const selectedAccount = user.accounts.find(acc => acc.id === accountId);
         
         if (!selectedAccount) {
-            return res.status(400).json({ success: false, message: 'Rekening tujuan tidak ditemukan atau tidak valid' });
+            return res.status(400).json({ success: false, message: 'Rekening tujuan tidak valid atau tidak ditemukan.' });
         }
 
         // 3. Cek Saldo Mencukupi
         if (user.balance < totalDeduction) {
             return res.status(400).json({ 
                 success: false, 
-                message: `Saldo tidak cukup. Saldo Anda: Rp ${user.balance}, Total dibutuhkan: Rp ${totalDeduction} (Termasuk Fee Rp 1.000)` 
+                message: `Saldo tidak cukup. Saldo Anda: Rp ${user.balance}, Total dibutuhkan: Rp ${totalDeduction}` 
             });
         }
 
-        // 4. Potong Saldo Sementara (Hold Balance)
+        // 4. Potong Saldo Sementara
         user.balance -= totalDeduction;
         await user.save();
 
-        // 5. Buat Record Transaksi
-        const trxId = 'WD-' + Date.now() + Math.floor(Math.random() * 1000);
-        const newWithdraw = new Transaction({
-            trxId: trxId,
-            userId: user._id,
-            type: 'withdraw',
-            amount: withdrawAmount,
-            fee: withdrawFee,
-            total: totalDeduction,
-            status: 'pending',
-            details: {
-                bank: selectedAccount.bank,
-                number: selectedAccount.number,
-                name: selectedAccount.name
-            }
-        });
+        let newWithdraw;
+        
+        // 5. Coba Buat Record Transaksi (Dibungkus Try-Catch Khusus untuk Rollback)
+        try {
+            const trxId = 'WD-' + Date.now() + Math.floor(Math.random() * 1000);
+            newWithdraw = new Transaction({
+                trxId: trxId,
+                userId: user._id,
+                type: 'withdraw',
+                amount: withdrawAmount,
+                fee: withdrawFee,
+                total: totalDeduction,
+                status: 'pending',
+                details: {
+                    bank: selectedAccount.bank,
+                    number: selectedAccount.number,
+                    name: selectedAccount.name
+                }
+            });
 
-        await newWithdraw.save();
+            await newWithdraw.save();
+        } catch (trxError) {
+            // JIKA GAGAL MENYIMPAN TRANSAKSI -> ROLLBACK (KEMBALIKAN) SALDO!
+            user.balance += totalDeduction;
+            await user.save();
+            console.error("Gagal save transaksi, saldo di-rollback:", trxError);
+            return res.status(500).json({ success: false, message: 'Gagal membuat transaksi. Saldo Anda telah dikembalikan.' });
+        }
 
-        // 6. Kirim Notifikasi Telegram (Notifikasi ada pengajuan baru ke Admin)
+        // 6. Kirim Notifikasi Telegram (Format HTML & Pre yang Rapi)
+        const timeStr = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' });
         const waText = `
-🔔 PENGAJUAN WITHDRAW BARU
-\`\`\`text
-ID Trx    : ${trxId}
-Merchant  : ${maskPrivasi(user.username)}
-Bank/E-W  : ${selectedAccount.bank}
-Rekening  : ${maskPrivasi(selectedAccount.number)}
-Penerima  : ${maskPrivasi(selectedAccount.name)}
-Nominal   : Rp ${withdrawAmount.toLocaleString('id-ID')}
-\`\`\`
-Mohon segera diproses.`;
+<b>🔔 PENGAJUAN WITHDRAW BARU</b>
 
-        // Panggil fungsi notifikasi (Tanpa tombol untuk admin)
-        await sendTelegramNotification(waText); 
+<pre>
+ID Trx     : ${newWithdraw.trxId}
+Merchant   : ${maskPrivasi(user.username)}
+---------------------------
+Bank/E-W   : ${selectedAccount.bank}
+Rekening   : ${maskPrivasi(selectedAccount.number)}
+Penerima   : ${maskPrivasi(selectedAccount.name)}
+---------------------------
+Nominal    : Rp ${withdrawAmount.toLocaleString('id-ID')}
+Total      : Rp ${totalDeduction.toLocaleString('id-ID')}
+Waktu      : ${timeStr} WIB
+</pre>
+Mohon segera diproses di halaman Admin.`.trim();
+
+        // Panggil fungsi notifikasi dengan parameter 'HTML' agar tag <pre> terbaca
+        await sendTelegramNotification(waText, {}, 'HTML'); 
 
         res.json({ success: true, message: 'Pengajuan penarikan dana berhasil dibuat dan sedang diproses.', data: newWithdraw });
 
@@ -1055,6 +1068,7 @@ Mohon segera diproses.`;
         res.status(500).json({ success: false, message: 'Sistem gagal memproses penarikan dana.' });
     }
 });
+
 
 // ==========================================
 // ENDPOINT 1: AMBIL INFORMASI (UNTUK DASHBOARD MEMBER)
