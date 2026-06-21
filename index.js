@@ -128,6 +128,41 @@ async function getWebSettings() {
 }
 
 
+const announcementSchema = new mongoose.Schema({
+    title: {
+        type: String,
+        required: [true, 'Judul informasi wajib diisi'],
+        trim: true,
+        maxlength: [200, 'Judul tidak boleh lebih dari 200 karakter']
+    },
+    content: {
+        type: String,
+        required: [true, 'Isi informasi mentah (raw text) wajib diisi'],
+        trim: true
+        // Frontend akan menangani formatting auto-link, PAYMU merah, dll
+    },
+    isActive: {
+        type: Boolean,
+        default: true, // Untuk fitur 'draft' atau menyembunyikan info tanpa menghapus
+    },
+    // Menambahkan info admin yang membuat (Opsional tapi direkomendasikan)
+    createdBy: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User', 
+    }
+}, { 
+    timestamps: true // Otomatis membuat createdAt dan updatedAt
+});
+
+// Indexing createdAt untuk pengurutan cepat (Newest First)
+announcementSchema.index({ createdAt: -1 });
+
+const Announcement = mongoose.model('Announcement', announcementSchema);
+
+module.exports = Announcement;
+
+
+
 
 // Penyimpanan OTP Sementara di Memori (Hanya berlaku selama server jalan)
 const otpStore = {};
