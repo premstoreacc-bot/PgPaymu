@@ -8,7 +8,6 @@
     <meta name="description" id="meta-desc" content="Halaman penarikan dana merchant Paymu.">
     <link rel="icon" id="favicon" href="" type="image/x-icon">
     
-    <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -57,8 +56,8 @@
         .top-nav { background: var(--bg-card); border-bottom: 1px solid var(--border-light); padding: 16px 30px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
         
         .nav-left { display: flex; align-items: center; gap: 16px; }
-        .btn-back { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text-main); font-size: 0.95rem; padding: 8px 14px; border-radius: 8px; transition: var(--transition); border: 1px solid var(--border-light); background: var(--bg-body); }
-        .btn-back:hover { background: var(--border-light); transform: translateX(-2px); }
+        .btn-back { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text-main); font-size: 0.95rem; padding: 10px 16px; border-radius: 10px; transition: var(--transition); border: 1px solid var(--border-light); background: var(--bg-body); }
+        .btn-back:hover { background: #e2e8f0; transform: translateX(-2px); }
         .btn-back svg { width: 18px; height: 18px; stroke-width: 2.5; }
 
         .top-right { position: relative; }
@@ -67,34 +66,34 @@
         
         .dropdown-menu { position: absolute; right: 0; top: 52px; width: 190px; background: #fff; border: 1px solid var(--border-light); border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); padding: 8px; display: none; flex-direction: column; gap: 4px; opacity: 0; transform: translateY(-10px); transition: var(--transition); z-index: 50; }
         .dropdown-menu.show { display: flex; opacity: 1; transform: translateY(0); }
-        .dp-item { padding: 12px 14px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .dp-item { padding: 12px 14px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 10px; cursor: pointer; transition: var(--transition); }
         .dp-item svg { width: 18px; height: 18px; stroke-width: 2.2; }
         .dp-item:hover { background: var(--bg-body); color: var(--text-main); }
         .dp-danger:hover { background: var(--danger-light); color: var(--danger); }
 
         /* ==========================================
-           MAIN CONTENT
+           MAIN CONTENT - UKURAN COMPACT & PROPOSIONAL
         ========================================== */
-        .main-container { padding: 30px; display: flex; flex-direction: column; gap: 20px; max-width: 760px; margin: 0 auto; width: 100%; flex-grow: 1; }
+        .main-container { padding: 30px; display: flex; flex-direction: column; gap: 20px; max-width: 720px; /* Ukuran Sedang */ margin: 0 auto; width: 100%; flex-grow: 1; }
 
         /* Card Base Tipis & Elegan */
-        .card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-box); padding: 20px 24px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); transition: var(--transition); }
+        .card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-box); padding: 22px 24px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); transition: var(--transition); }
         .card:hover { border-color: #cbd5e1; box-shadow: 0 6px 12px rgba(0,0,0,0.04); }
 
-        /* Saldo Banner - Hijau Tipis */
-        .banner-saldo { display: flex; align-items: center; gap: 16px; border: 1px solid #a7f3d0; background: var(--success-light); }
-        .bs-icon { width: 48px; height: 48px; background: #fff; color: var(--success); border-radius: 12px; display: flex; justify-content: center; align-items: center; box-shadow: 0 2px 5px rgba(16, 185, 129, 0.1); }
+        /* Saldo Banner - Hijau Tipis & Lebar */
+        .banner-saldo { display: flex; align-items: center; gap: 16px; border: 1px solid #a7f3d0; background: var(--success-light); padding: 20px 24px; border-radius: var(--radius-box); margin-bottom: 5px; }
+        .bs-icon { width: 46px; height: 46px; background: #fff; color: var(--success); border-radius: 12px; display: flex; justify-content: center; align-items: center; box-shadow: 0 2px 5px rgba(16, 185, 129, 0.1); }
         .bs-icon svg { width: 24px; height: 24px; stroke-width: 2.2; }
         .bs-text span { font-size: 0.85rem; color: #065f46; font-weight: 600; display: block; margin-bottom: 2px; }
-        .bs-text h2 { font-size: 1.8rem; font-weight: 800; color: #064e3b; letter-spacing: -0.5px; }
+        .bs-text h2 { font-size: 1.7rem; font-weight: 800; color: #064e3b; letter-spacing: -0.5px; }
 
-        /* Info Total Penarikan Biru & Hijau */
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: -4px; }
-        .mini-card { display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 12px; }
-        .mc-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; justify-content: center; align-items: center; background: #fff; }
+        /* Info Total Penarikan Biru & Hijau (Berjejer atau Stack di Mobile) */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 5px; }
+        .mini-card { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 12px; }
+        .mc-icon { width: 42px; height: 42px; border-radius: 10px; display: flex; justify-content: center; align-items: center; background: #fff; flex-shrink: 0; }
         .mc-icon svg { width: 20px; height: 20px; stroke-width: 2.5; }
-        .mc-text span { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-        .mc-text h3 { font-size: 1.1rem; font-weight: 800; margin-top: 2px; }
+        .mc-text span { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px; line-height: 1.2; }
+        .mc-text h3 { font-size: 1.2rem; font-weight: 800; }
 
         .mc-blue { background: var(--primary-light); border: 1px solid #bfdbfe; }
         .mc-blue .mc-icon { color: var(--primary); }
@@ -106,59 +105,57 @@
         .mc-green .mc-text span { color: #065f46; }
         .mc-green .mc-text h3 { color: #064e3b; }
 
-        /* Grid Status Penarikan */
-        .status-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: -4px; }
-        .stat-box { background: var(--bg-body); border: 1px solid var(--border-light); padding: 14px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
-        .stat-box .sb-val { font-size: 1.25rem; font-weight: 800; }
+        /* Grid Status Penarikan (Sukses, Pending, Batal) */
+        .status-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 5px; }
+        .stat-box { background: var(--bg-card); border: 1px solid var(--border-light); padding: 16px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; transition: var(--transition); }
+        .stat-box:hover { border-color: #cbd5e1; box-shadow: 0 4px 10px rgba(0,0,0,0.03); transform: translateY(-2px); }
+        .stat-box .sb-val { font-size: 1.35rem; font-weight: 800; }
         .stat-box .sb-lbl { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
         
-        .sb-suc svg { color: var(--success); width: 22px; height: 22px; stroke-width: 2.5; }
+        .sb-suc svg { color: var(--success); width: 24px; height: 24px; stroke-width: 2.5; }
         .sb-suc .sb-val { color: var(--success); }
         
-        .sb-pen svg { color: var(--warning); width: 22px; height: 22px; stroke-width: 2.5; }
+        .sb-pen svg { color: var(--warning); width: 24px; height: 24px; stroke-width: 2.5; }
         .sb-pen .sb-val { color: var(--warning); }
         
-        .sb-fail svg { color: var(--danger); width: 22px; height: 22px; stroke-width: 2.5; }
+        .sb-fail svg { color: var(--danger); width: 24px; height: 24px; stroke-width: 2.5; }
         .sb-fail .sb-val { color: var(--danger); }
 
-        /* Info Box Biru */
-        .info-box { background: var(--primary-light); border: 1px solid #bfdbfe; border-radius: 12px; padding: 18px 20px; }
+        /* Info Box Biru Tipis */
+        .info-box { background: var(--primary-light); border: 1px solid #bfdbfe; border-radius: 12px; padding: 18px 22px; margin-bottom: 5px; }
         .info-header { display: flex; align-items: center; gap: 10px; color: #1e40af; margin-bottom: 12px; font-weight: 800; font-size: 0.95rem; }
         .info-header svg { width: 20px; height: 20px; stroke-width: 2.5; }
-        .info-list { list-style: none; padding-left: 6px; }
-        .info-list li { position: relative; padding-left: 16px; font-size: 0.85rem; font-weight: 600; color: #1e3a8a; margin-bottom: 6px; line-height: 1.4; }
+        .info-list { list-style: none; padding-left: 6px; margin: 0; }
+        .info-list li { position: relative; padding-left: 16px; font-size: 0.85rem; font-weight: 600; color: #1e3a8a; margin-bottom: 6px; line-height: 1.5; }
+        .info-list li:last-child { margin-bottom: 0; }
         .info-list li::before { content: "•"; position: absolute; left: 0; color: var(--primary); font-weight: 900; }
-        .info-list li span { color: var(--primary); font-weight: 700; }
+        .info-list li span { color: var(--primary); font-weight: 800; }
 
-        /* Form Area */
-        .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid var(--border-light); padding-bottom: 14px; }
-        .card-header svg { width: 20px; height: 20px; color: var(--primary); stroke-width: 2.5; }
-        .card-header h3 { font-size: 1.05rem; font-weight: 700; color: var(--text-main); }
+        /* Form Area Header */
+        .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; border-bottom: 1px dashed var(--border-light); padding-bottom: 14px; }
+        .card-header svg { width: 22px; height: 22px; color: var(--primary); stroke-width: 2.5; }
+        .card-header h3 { font-size: 1.1rem; font-weight: 800; color: var(--text-main); }
 
-        /* Panel Warning: Rekening Belum Diatur */
-        .no-rek-panel { background: var(--warning-light); border: 2px dashed #fcd34d; border-radius: 12px; padding: 30px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-        .no-rek-icon { width: 60px; height: 60px; background: #fff; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: var(--warning); box-shadow: 0 4px 10px rgba(245, 158, 11, 0.15); }
-        .no-rek-icon svg { width: 30px; height: 30px; stroke-width: 2.2; }
-        .no-rek-panel h4 { font-size: 1.1rem; font-weight: 800; color: #92400e; }
-        .no-rek-panel p { font-size: 0.85rem; color: #92400e; font-weight: 500; max-width: 80%; line-height: 1.5; margin-bottom: 5px; }
-        .btn-purple { background: var(--purple); color: #fff; padding: 12px 24px; border-radius: 8px; font-weight: 700; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px; transition: var(--transition); text-decoration: none; border: none; }
-        .btn-purple:hover { background: #7c3aed; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3); }
-        .btn-purple svg { width: 18px; height: 18px; stroke-width: 2.5; }
+        /* Panel Warning KUNING (Rekening Belum Diatur) */
+        .no-rek-panel { background: var(--warning-light); border: 2px dashed #fcd34d; border-radius: 14px; padding: 35px 25px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+        .no-rek-icon { width: 65px; height: 65px; background: #fff; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #d97706; box-shadow: 0 4px 10px rgba(245, 158, 11, 0.15); }
+        .no-rek-icon svg { width: 32px; height: 32px; stroke-width: 2.2; }
+        .no-rek-panel h4 { font-size: 1.15rem; font-weight: 800; color: #92400e; margin: 0; }
+        .no-rek-panel p { font-size: 0.85rem; color: #92400e; font-weight: 500; max-width: 85%; line-height: 1.5; margin: 0 0 5px 0; }
+        
+        .btn-purple { background: var(--purple); color: #fff; padding: 14px 28px; border-radius: 10px; font-weight: 800; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 10px; transition: var(--transition); text-decoration: none; border: none; letter-spacing: 0.5px; }
+        .btn-purple:hover { background: #7c3aed; transform: translateY(-2px); box-shadow: 0 6px 15px rgba(139, 92, 246, 0.3); }
+        .btn-purple svg { width: 20px; height: 20px; stroke-width: 2.5; }
 
-        /* Form Inputs */
+        /* Form Inputs (Custom Select & Input) */
         .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; position: relative; }
         .form-group label { font-size: 0.85rem; font-weight: 700; color: var(--text-main); }
         
         .input-control { width: 100%; padding: 14px 16px; background: var(--bg-body); border: 1px solid var(--border-light); border-radius: 10px; font-family: inherit; font-size: 0.95rem; font-weight: 600; color: var(--text-main); outline: none; transition: var(--transition); }
-        .input-control:focus { background: #fff; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+        .input-control:focus { background: #fff; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(37,99,235,0.1); }
         .input-control::placeholder { color: #cbd5e1; font-weight: 500; }
 
-        /* Validasi Indicator Real-time Nominal */
-        .val-msg-nominal { position: absolute; right: 0; top: 0; font-size: 0.75rem; font-weight: 700; display: none; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px; }
-        .val-msg-nominal.error { color: #991b1b; background: var(--danger-light); display: flex; border: 1px solid #fecaca; }
-        .val-msg-nominal.success { color: #065f46; background: var(--success-light); display: flex; border: 1px solid #a7f3d0; }
-        
-        /* Custom Select Account */
+        /* Custom Select Account - Dinamis & Rapi */
         .custom-select { width: 100%; padding: 14px 16px; background: var(--bg-body); border: 1px solid var(--border-light); border-radius: 10px; font-size: 0.95rem; font-weight: 600; color: var(--text-main); cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; position: relative; transition: var(--transition); }
         .custom-select:hover { border-color: var(--primary); }
         .custom-select svg.chevron { width: 18px; height: 18px; color: var(--text-muted); transition: transform 0.3s; }
@@ -166,7 +163,7 @@
         
         .selected-value { display: flex; flex-direction: column; gap: 2px; }
         .sv-bank { font-weight: 800; color: var(--text-main); }
-        .sv-desc { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+        .sv-desc { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
         
         .select-options { position: absolute; top: calc(100% + 5px); left: 0; right: 0; background: #fff; border: 1px solid var(--border-light); border-radius: 10px; box-shadow: 0 15px 30px rgba(0,0,0,0.1); z-index: 20; display: none; flex-direction: column; overflow: hidden; max-height: 250px; overflow-y: auto; }
         .select-options.show { display: flex; }
@@ -174,8 +171,15 @@
         .option-item:last-child { border-bottom: none; }
         .option-item:hover { background: var(--primary-light); }
         .opt-bank { font-size: 0.9rem; font-weight: 800; color: var(--text-main); }
-        .opt-desc { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
+        .opt-desc { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
 
+        /* Validasi Indicator Real-time Nominal (Di Samping Label) */
+        .val-msg-nominal { position: absolute; right: 0; top: 0; font-size: 0.75rem; font-weight: 800; display: none; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.5px; }
+        .val-msg-nominal.error { color: #991b1b; background: var(--danger-light); display: flex; border: 1px solid #fecaca; }
+        .val-msg-nominal.success { color: #065f46; background: var(--success-light); display: flex; border: 1px solid #a7f3d0; }
+        .val-msg-nominal svg { width: 14px; height: 14px; stroke-width: 3; }
+
+        /* Button Tarik Dana */
         .btn-submit { width: 100%; padding: 14px; background: var(--primary); color: #fff; border-radius: 10px; font-size: 0.95rem; font-weight: 800; transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 10px; cursor: pointer; border: none; letter-spacing: 0.5px; margin-top: 10px; }
         .btn-submit svg { width: 20px; height: 20px; stroke-width: 2.5; }
         .btn-submit:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 6px 15px rgba(37, 99, 235, 0.25); }
@@ -186,37 +190,40 @@
         .table-responsive { overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; min-width: 650px; }
         th { text-align: left; padding: 14px 16px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--border-light); background: #fdfdfd; letter-spacing: 0.5px; }
-        td { padding: 16px; border-bottom: 1px solid var(--border-light); font-size: 0.85rem; font-weight: 600; color: var(--text-main); vertical-align: middle; }
+        td { padding: 16px; border-bottom: 1px dashed var(--border-light); font-size: 0.85rem; font-weight: 600; color: var(--text-main); vertical-align: middle; }
         tr:last-child td { border-bottom: none; }
         tr:hover td { background: var(--bg-body); }
         
-        .t-bank { font-weight: 800; color: var(--text-main); display: block; margin-bottom: 2px; }
-        .t-rek { font-size: 0.8rem; color: var(--text-muted); font-family: monospace; }
-        .t-name { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; text-transform: uppercase; }
+        .t-bank { font-weight: 800; color: var(--text-main); display: block; margin-bottom: 4px; font-size: 0.95rem; }
+        .t-rek { font-size: 0.8rem; color: var(--text-muted); font-family: monospace; font-weight: 700; }
+        .t-name { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; display: block; margin-top: 2px; }
         
-        .stat-wrap { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+        /* Status Badges dengan Icon Dinamis (Non Emoji) */
+        .stat-wrap { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
         .s-suc { background: var(--success-light); color: #065f46; border: 1px solid #6ee7b7; }
         .s-pen { background: var(--warning-light); color: #92400e; border: 1px solid #fde68a; }
         .s-can { background: var(--danger-light); color: #991b1b; border: 1px solid #fecaca; }
         .stat-wrap svg { width: 14px; height: 14px; stroke-width: 3; }
 
-        .empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); }
-        .empty-state svg { width: 45px; height: 45px; stroke: #cbd5e1; margin-bottom: 10px; }
+        .empty-state { text-align: center; padding: 50px 20px; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .empty-state svg { width: 45px; height: 45px; stroke: #cbd5e1; }
+        .empty-state p { font-weight: 700; font-size: 0.9rem; color: var(--text-main); margin: 0; }
+        .empty-state span { font-weight: 500; font-size: 0.8rem; }
 
         .pagination-container { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 25px; }
-        .page-btn { padding: 8px 14px; border: 1px solid var(--border-light); background: #fff; font-size: 0.85rem; font-weight: 700; color: var(--text-muted); border-radius: 8px; transition: var(--transition); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .page-btn { padding: 10px 16px; border: 1px solid var(--border-light); background: #fff; font-size: 0.9rem; font-weight: 700; color: var(--text-muted); border-radius: 8px; transition: var(--transition); cursor: pointer; display: flex; align-items: center; justify-content: center; }
         .page-btn:hover:not(.disabled) { background: var(--bg-body); color: var(--text-main); border-color: #cbd5e1; }
         .page-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15); }
         .page-btn.disabled { opacity: 0.4; cursor: not-allowed; }
 
-        /* Peringatan Bawah & Footer */
-        .alert-box { background: var(--danger-light); border-radius: 12px; padding: 18px; margin-top: 10px; display: flex; align-items: flex-start; gap: 14px; border: 1px solid #fca5a5; }
+        /* Peringatan Bawah & Footer (MERAH PASTEL) */
+        .alert-box { background: var(--danger-light); border-radius: 12px; padding: 18px 22px; margin-top: 5px; display: flex; align-items: flex-start; gap: 14px; border: 1px solid #fca5a5; }
         .alert-box svg { width: 26px; height: 26px; color: var(--danger); flex-shrink: 0; stroke-width: 2.5; margin-top: 2px; }
         .alert-text h4 { font-size: 0.95rem; font-weight: 800; color: #991b1b; margin-bottom: 6px; }
-        .alert-text p { font-size: 0.85rem; color: #991b1b; line-height: 1.5; font-weight: 600; }
+        .alert-text p { font-size: 0.85rem; color: #991b1b; line-height: 1.5; font-weight: 600; margin: 0; }
         
         .footer { text-align: center; padding: 25px 0 10px; font-size: 0.8rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.5px; display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: auto; }
-        .footer-logo { max-height: 40px; display: block; filter: grayscale(100%); opacity: 0.6; transition: var(--transition); }
+        .footer-logo { max-height: 45px; display: block; filter: grayscale(100%); opacity: 0.6; transition: var(--transition); }
         .footer-logo:hover { filter: grayscale(0%); opacity: 1; }
 
         /* Toast Rapi, Kecil & Dinamis */
@@ -230,6 +237,7 @@
             .grid-2 { grid-template-columns: 1fr; }
             .status-grid { grid-template-columns: 1fr; }
             .top-nav { padding: 12px 15px; }
+            .btn-back span { display: none; } /* Sembunyikan teks dashboard di hp agar ringkas */
         }
     </style>
 </head>
@@ -237,12 +245,11 @@
 
     <div class="toast-container" id="toast-container"></div>
 
-    <!-- TOP NAVIGASI -->
     <nav class="top-nav">
         <div class="nav-left">
             <a href="/member/dashboard" class="btn-back">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-                Dashboard
+                <span>Dashboard</span>
             </a>
         </div>
         <div class="top-right">
@@ -254,10 +261,8 @@
         </div>
     </nav>
 
-    <!-- MAIN CONTENT -->
     <div class="main-container">
         
-        <!-- Saldo Banner -->
         <div class="card banner-saldo">
             <div class="bs-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>
@@ -268,7 +273,6 @@
             </div>
         </div>
 
-        <!-- Total Penarikan Box -->
         <div class="grid-2">
             <div class="mini-card mc-blue">
                 <div class="mc-icon">
@@ -290,7 +294,6 @@
             </div>
         </div>
 
-        <!-- Status Box -->
         <div class="status-grid">
             <div class="stat-box sb-suc">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -309,7 +312,6 @@
             </div>
         </div>
 
-        <!-- Info Penarikan -->
         <div class="info-box">
             <div class="info-header">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
@@ -322,14 +324,12 @@
             </ul>
         </div>
 
-        <!-- AREA FORM -->
         <div class="card">
             <div class="card-header">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
                 <h3>Formulir Penarikan</h3>
             </div>
 
-            <!-- Panel Belum Ada Rekening -->
             <div id="no-rek-view" class="no-rek-panel" style="display: none;">
                 <div class="no-rek-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="8" y1="14" x2="8" y2="14.01"></line></svg>
@@ -342,7 +342,6 @@
                 </a>
             </div>
 
-            <!-- Form Withdraw Asli -->
             <form id="withdrawForm" style="display: none;">
                 <div class="form-group">
                     <label>Pilih Rekening Tujuan</label>
@@ -353,8 +352,7 @@
                         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                         
                         <div class="select-options" id="account-options">
-                            <!-- Diload via Javascript -->
-                        </div>
+                            </div>
                     </div>
                 </div>
 
@@ -373,7 +371,6 @@
             </form>
         </div>
 
-        <!-- RIWAYAT PENARIKAN -->
         <div class="card">
             <div class="card-header">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
@@ -390,8 +387,7 @@
                         </tr>
                     </thead>
                     <tbody id="table-body">
-                        <!-- Iterasi di-render via Javascript -->
-                    </tbody>
+                        </tbody>
                 </table>
             </div>
             <div class="pagination-container" id="pagination"></div>
@@ -401,7 +397,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
             <div class="alert-text">
                 <h4>Peringatan Pencairan Dana</h4>
-                <p>Status "Pending" berarti pengajuan Anda sedang dalam antrean pengecekan Admin. Jangan melakukan spam pengajuan jika riwayat masih pending. Jika ditolak, dana akan otomatis dikembalikan ke saldo aktif Anda.</p>
+                <p>Status "Pending" berarti pengajuan Anda sedang dalam antrean pengecekan Admin. <strong>Jangan melakukan pengajuan ganda/spam</strong> jika riwayat Anda masih berstatus pending. Jika pengajuan ditolak/gagal, saldo dana akan otomatis dikembalikan ke akun Anda.</p>
             </div>
         </div>
 
@@ -550,7 +546,7 @@
             document.getElementById('account-options').classList.remove('show');
         }
 
-        // === REAL-TIME NOMINAL VALIDATION ===
+        // === REAL-TIME NOMINAL VALIDATION (DI SAMPING INPUT) ===
         const amtInput = document.getElementById('wd-amount');
         const amtAlert = document.getElementById('nominal-alert');
 
@@ -562,13 +558,13 @@
                 amtAlert.style.display = 'flex';
                 if (val < 10000) {
                     amtAlert.className = 'val-msg-nominal error';
-                    amtAlert.innerHTML = `${svgError} Min. Rp 10.000`;
+                    amtAlert.innerHTML = `${svgError} Min Rp 10.000`;
                 } else if (totalDeduction > userBalance) {
                     amtAlert.className = 'val-msg-nominal error';
-                    amtAlert.innerHTML = `${svgError} Saldo kurang (Inc. Fee)`;
+                    amtAlert.innerHTML = `${svgError} Saldo Tidak Cukup`;
                 } else {
                     amtAlert.className = 'val-msg-nominal success';
-                    amtAlert.innerHTML = `${svgCheck} Saldo Mencukupi`;
+                    amtAlert.innerHTML = `${svgCheck} Saldo Aman`;
                 }
             } else {
                 amtAlert.style.display = 'none';
@@ -606,7 +602,7 @@
                     document.getElementById('selected-acc-container').innerHTML = `<span style="color: var(--text-muted); font-weight:500;">Pilih E-Wallet Anda</span>`;
                     amtAlert.style.display = 'none';
                     
-                    await fetchUserProfile(); // Update saldo UI
+                    await fetchUserProfile(); // Update saldo UI yg sudah terpotong
                     await loadWithdrawHistory(); // Update Tabel
                 } else {
                     showToast(responseData.message, "error");
@@ -654,7 +650,7 @@
             tbody.innerHTML = '';
 
             if (trxHistoryList.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="3" class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg><br>Belum ada riwayat penarikan dana.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="3" class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg><p style="margin-top:8px;">Belum ada riwayat penarikan dana.</p></td></tr>`;
                 document.getElementById('pagination').innerHTML = '';
                 return;
             }
