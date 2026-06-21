@@ -154,7 +154,7 @@
 
         /* Pagination Neo Brutalism */
         .pagination { display: flex; justify-content: center; gap: 10px; margin-top: 25px; }
-        .btn-page { background: #fff; border: 2px solid #000; padding: 10px 15px; font-weight: 800; box-shadow: 2px 2px 0px #000; transition: transform 0.1s; }
+        .btn-page { background: #fff; border: 2px solid #000; padding: 10px 15px; font-weight: 800; box-shadow: 2px 2px 0px #000; transition: transform 0.1s; cursor: pointer; }
         .btn-page:active:not(:disabled) { transform: translate(2px,2px); box-shadow: 0px 0px 0px #000; }
         .btn-page:disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; box-shadow: none; }
 
@@ -221,6 +221,7 @@
             </div>
         </div>
 
+        <!-- ================= STATISTIK CARDS ================= -->
         <div class="stats-grid">
             <div class="stat-box box-blue">
                 <div class="sb-head"><span class="sb-title">Total User Terdaftar</span><div class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg></div></div>
@@ -263,6 +264,7 @@
             </div>
         </div>
 
+        <!-- ================= KONTROL FILTER & SEARCH ================= -->
         <div class="control-panel">
             <div class="search-wrap">
                 <div class="search-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
@@ -270,6 +272,7 @@
             </div>
             
             <div class="filter-group">
+                <!-- Select Tipe Transaksi -->
                 <div class="neo-select" id="sel-type" onclick="toggleSelect('type')">
                     <div class="ns-trigger"><span id="lbl-type">Semua Tipe</span> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
                     <div class="ns-options" id="opt-type">
@@ -279,6 +282,7 @@
                     </div>
                 </div>
 
+                <!-- Select Status -->
                 <div class="neo-select" id="sel-status" onclick="toggleSelect('status')">
                     <div class="ns-trigger"><span id="lbl-status">Semua Status</span> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
                     <div class="ns-options" id="opt-status">
@@ -291,6 +295,7 @@
             </div>
         </div>
 
+        <!-- ================= TABEL RIWAYAT LEBAR (HORIZONTAL SCROLL) ================= -->
         <div class="table-wrapper">
             <table>
                 <thead>
@@ -303,14 +308,16 @@
                         <th>Biaya (Fee)</th>
                         <th>Total Tagihan</th>
                         <th>Waktu (WIB)</th>
-                        <th>Aksi</th>
+                        <th>Aksi Status</th>
                     </tr>
                 </thead>
                 <tbody id="table-body">
-                    </tbody>
+                    <!-- Javascript Data Rendering -->
+                </tbody>
             </table>
         </div>
         
+        <!-- Pagination Controls -->
         <div class="pagination" id="pagination"></div>
 
     </main>
@@ -375,11 +382,8 @@
         const fmtRp = (n) => new Intl.NumberFormat('id-ID', { style:'currency', currency:'IDR', minimumFractionDigits:0 }).format(n||0);
 
         // === FETCH DATA ===
-        // CATATAN PENTING: Anda perlu membuat endpoint GET /api/admin/transactions di backend Anda
-        // Endpoint ini harus melakukan populate userId agar mendapatkan username.
         async function loadAdminData() {
             try {
-                // Gunakan dummy fetch untuk sementara. NANTI HUBUNGKAN KE API ASLI
                 const res = await fetch('/api/admin/transactions', { headers: { 'Authorization': `Bearer ${token}` } });
                 const result = await res.json();
                 if(result.success) {
@@ -418,7 +422,6 @@
             document.getElementById('st-depo').innerText = fmtRp(totDepo);
             document.getElementById('st-wd').innerText = fmtRp(totWd);
 
-            // Fetch Data Users
             fetch('/api/admin/users/stats', { headers: { 'Authorization': `Bearer ${token}` } })
             .then(r => r.json())
             .then(res => {
@@ -434,13 +437,10 @@
             const query = document.getElementById('searchInput').value.toLowerCase();
             
             filteredData = allData.filter(t => {
-                // Pencarian via ID atau Username (Asumsi username di-populate di objek userId)
                 const uname = t.userId?.username ? t.userId.username.toLowerCase() : '';
                 const idMatch = t.trxId.toLowerCase().includes(query) || uname.includes(query);
-                
                 const typeMatch = filterType === 'all' || t.type === filterType;
                 
-                // Normalisasi status string
                 let nStatus = t.status.toLowerCase();
                 if(nStatus==='completed') nStatus='success';
                 if(nStatus==='waiting') nStatus='pending';
@@ -493,13 +493,13 @@
                     infoDetail += `<div style="font-size:0.75rem; color:#4b5563; margin-top:4px;"><b>${t.details.bank}</b>: ${t.details.number}<br>a/n ${t.details.name}</div>`;
                 }
 
-                // Action Button (Hanya jika Withdraw Pending)
+                // Action Button (Semua Transaksi Pending)
                 let actBtn = '-';
-                if(t.type === 'withdraw' && (st === 'pending' || st === 'waiting')) {
+                if(st === 'pending' || st === 'waiting') {
                     actBtn = `
                         <div style="display:flex; gap:5px;">
-                            <button onclick="accWithdraw('${t.trxId}')" style="background:var(--neo-success); color:#fff; border:2px solid #000; padding:6px; border-radius:4px; box-shadow:2px 2px 0 #000;" title="ACC Withdraw">✔</button>
-                            <button onclick="rejWithdraw('${t.trxId}')" style="background:var(--neo-danger); color:#fff; border:2px solid #000; padding:6px; border-radius:4px; box-shadow:2px 2px 0 #000;" title="Tolak Withdraw">✖</button>
+                            <button onclick="updateTrxStatus('${t.trxId}', '${t.type}', 'success')" style="background:var(--neo-success); color:#fff; border:2px solid #000; padding:6px; border-radius:4px; box-shadow:2px 2px 0 #000; cursor:pointer;" title="Setujui Transaksi (ACC)">✔</button>
+                            <button onclick="updateTrxStatus('${t.trxId}', '${t.type}', 'cancel')" style="background:var(--neo-danger); color:#fff; border:2px solid #000; padding:6px; border-radius:4px; box-shadow:2px 2px 0 #000; cursor:pointer;" title="Batalkan Transaksi">✖</button>
                         </div>
                     `;
                 }
@@ -544,32 +544,37 @@
         }
 
         // === ACTION API CALLS ===
-        async function accWithdraw(id) {
-            if(!confirm("Yakin ACC Penarikan ini?")) return;
-            try {
-                const res = await fetch('/api/admin/withdraw/update-status', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                    body: JSON.stringify({ trxId: id, status: 'success' })
-                });
-                const data = await res.json();
-                if(data.success) { showToast("Withdraw berhasil di ACC", "success"); loadAdminData(); }
-                else showToast(data.message, "error");
-            } catch(e) { showToast("Jaringan Error", "error"); }
-        }
+        async function updateTrxStatus(id, type, status) {
+            const actionLabel = status === 'success' ? 'MENYETUJUI (ACC)' : 'MENOLAK/MEMBATALKAN';
+            if(!confirm(`Yakin ingin ${actionLabel} transaksi ${type.toUpperCase()} ini?`)) return;
 
-        async function rejWithdraw(id) {
-            if(!confirm("TOLAK Penarikan dan KEMBALIKAN saldo merchant?")) return;
+            // Pisahkan endpoint berdasarkan tipe transaksi
+            let endpoint = '';
+            if (type === 'withdraw') {
+                endpoint = '/api/admin/withdraw/update-status';
+            } else if (type === 'deposit') {
+                endpoint = '/api/admin/deposit/update-status'; // Backend endpoint required
+            } else {
+                return showToast("Tipe transaksi tidak valid", "error");
+            }
+
             try {
-                const res = await fetch('/api/admin/withdraw/update-status', {
+                const res = await fetch(endpoint, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                    body: JSON.stringify({ trxId: id, status: 'cancel' })
+                    body: JSON.stringify({ trxId: id, status: status })
                 });
                 const data = await res.json();
-                if(data.success) { showToast("Withdraw ditolak, saldo dikembalikan", "success"); loadAdminData(); }
-                else showToast(data.message, "error");
-            } catch(e) { showToast("Jaringan Error", "error"); }
+                
+                if(data.success) { 
+                    showToast(`Transaksi berhasil diupdate menjadi ${status.toUpperCase()}`, "success"); 
+                    loadAdminData(); // Refresh data tabel & statistik
+                } else {
+                    showToast(data.message, "error");
+                }
+            } catch(e) { 
+                showToast("Jaringan Error", "error"); 
+            }
         }
 
         window.onload = loadAdminData;
