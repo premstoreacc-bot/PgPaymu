@@ -209,6 +209,37 @@ const checkAuth = async (req, res, next) => {
 };
 
 // ==========================================
+// 1. MIDDLEWARE KHUSUS ADMIN
+// ==========================================
+const adminOnly = (req, res, next) => {
+    // Memastikan user sudah login (protect) DAN memiliki role 'admin'
+    if (req.user && req.user.role === 'admin') {
+        next(); 
+    } else {
+        return res.status(403).json({ 
+            success: false, 
+            message: 'Akses Ditolak: Rute ini hanya dapat dieksekusi oleh Admin.' 
+        });
+    }
+};
+
+// ==========================================
+// 2. FUNGSI PEMBANTU: SENSOR PRIVASI
+// ==========================================
+function maskPrivasi(text) {
+    if (!text) return '';
+    const str = text.toString();
+    
+    if (str.length <= 2) {
+        return str.charAt(0) + '*';
+    }
+    if (str.length <= 4) {
+        return str.charAt(0) + '*'.repeat(str.length - 2) + str.slice(-1);
+    }
+    return str.slice(0, 2) + '*'.repeat(str.length - 4) + str.slice(-2);
+}
+
+// ==========================================
 // 3. ENDPOINT: CREATE DEPOSIT (ALUR BARU)
 // ==========================================
 app.post('/api/deposit/create', protect, async (req, res) => {
