@@ -780,6 +780,7 @@ app.get('/member/deposit', (req, res) => res.sendFile(path.join(__dirname, 'publ
 app.get('/member/mutasi', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'mutasi.html')));
 app.get('/member/profile', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'profile.html')));
 app.get('/member/pengaturan/rekening', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'rekening.html')));
+app.get('/member/withdraw', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'withdraw.html')));
 
 // daftar dan login
 app.get('/member/register', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'register.html')));
