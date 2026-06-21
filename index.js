@@ -107,7 +107,7 @@ const Setting = mongoose.models.Setting || mongoose.model('Setting', settingSche
 const transactionSchema = new mongoose.Schema({
     trxId: { type: String, unique: true },
     userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
-    type: { type: String, enum: ['deposit', 'payment'] },
+    type: { type: String, enum: ['deposit', 'payment', 'withdraw'] },
     amount: Number, // Nominal bersih
     fee: Number,    // Kode unik / biaya
     total: Number,  // Total tagihan (amount + fee)
