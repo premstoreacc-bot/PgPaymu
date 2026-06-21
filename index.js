@@ -159,8 +159,6 @@ announcementSchema.index({ createdAt: -1 });
 
 const Announcement = mongoose.model('Announcement', announcementSchema);
 
-module.exports = Announcement;
-
 
 
 
@@ -273,6 +271,28 @@ function maskPrivasi(text) {
     }
     return str.slice(0, 2) + '*'.repeat(str.length - 4) + str.slice(-2);
 }
+
+// ==========================================
+// FUNGSI PEMBANTU: KIRIM TELEGRAM
+// ==========================================
+async function sendTelegramNotification(text, options = {}, parseMode = 'Markdown') {
+    const botToken = process.env.TELEGRAM_BOT_TOKEN;
+    const chatId = process.env.TELEGRAM_OWNER_ID || "8439294209"; 
+    
+    if (!botToken) return; // Jika token tidak ada di .env, skip notif
+
+    try {
+        await axios.post(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+            chat_id: chatId,
+            text: text,
+            parse_mode: parseMode,
+            ...options // Untuk memasukkan tombol inline keyboard
+        });
+    } catch (error) {
+        console.error("Gagal kirim notif TG:", error.message);
+    }
+}
+
 
 // ==========================================
 // 3. ENDPOINT: CREATE DEPOSIT (ALUR BARU)
@@ -1122,3 +1142,5 @@ app.get('/admin/dashboard', (req, res) => res.sendFile(path.join(__dirname, 'pub
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`🚀 Sistem Payment Gateway siap di port ${PORT}`));
+
+module.exports = app;
