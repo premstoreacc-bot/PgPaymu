@@ -597,27 +597,46 @@ app.get('/api/settings', async (req, res) => {
 });
 
 // ==========================================
-// ENDPOINT: UPDATE SETTING WEB (UNTUK ADMIN NANTI)
+// ENDPOINT: UPDATE PENGATURAN WEB (KHUSUS ADMIN)
 // ==========================================
-app.post('/api/admin/settings', async (req, res) => {
-    // Nanti tambahkan middleware cek admin di sini
+app.post('/api/admin/settings', protect, adminOnly, async (req, res) => {
     try {
-        await connectDB();
-        const { site_name, description, logo_url, favicon_url, og_image } = req.body;
+        const { 
+            site_name, 
+            description, 
+            logo_url, 
+            favicon_url, 
+            og_image, 
+            static_qris_1, 
+            static_qris_2 
+        } = req.body;
         
+        // Memanggil fungsi getWebSettings() yang sudah ada di index.js
         const settings = await getWebSettings();
-        if (site_name) settings.site_name = site_name;
-        if (description) settings.description = description;
+        
+        // Update data (memperbolehkan string kosong jika admin ingin mengosongkan)
+        if (site_name !== undefined) settings.site_name = site_name;
+        if (description !== undefined) settings.description = description;
         if (logo_url !== undefined) settings.logo_url = logo_url;
         if (favicon_url !== undefined) settings.favicon_url = favicon_url;
         if (og_image !== undefined) settings.og_image = og_image;
+        if (static_qris_1 !== undefined) settings.static_qris_1 = static_qris_1;
+        if (static_qris_2 !== undefined) settings.static_qris_2 = static_qris_2;
         
         await settings.save();
-        res.json({ success: true, message: 'Pengaturan website berhasil diperbarui!', data: settings });
-    } catch (err) {
-        res.status(500).json({ success: false, message: 'Gagal menyimpan pengaturan.' });
+        
+        res.json({ 
+            success: true, 
+            message: 'Pengaturan website berhasil diperbarui secara global!', 
+            data: settings 
+        });
+        
+    } catch (error) {
+        console.error("Error Update Settings:", error);
+        res.status(500).json({ success: false, message: 'Sistem gagal menyimpan pengaturan web.' });
     }
 });
+
 
 // ==========================================
 // ENDPOINT: LOGIN & ROLE-BASED REDIRECT
