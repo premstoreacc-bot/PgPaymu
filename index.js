@@ -768,6 +768,182 @@ app.delete('/api/user/delete-account/:id', protect, async (req, res) => {
 });
 
 
+// ==========================================
+// 3. ENDPOINT ADMIN: UPDATE STATUS WITHDRAW
+// ==========================================
+// Tambahkan middleware adminOnly setelah protect
+app.post('/api/admin/withdraw/update-status', protect, adminOnly, async (req, res) => {
+    try {
+        const { trxId, status } = req.body; 
+
+        // Cari transaksi berdasarkan ID
+        const trx = await Transaction.findOne({ trxId: trxId, type: 'withdraw' });
+        
+        if (!trx) {
+            return res.status(404).json({ success: false, message: 'Transaksi tidak ditemukan.' });
+        }
+
+        if (trx.status !== 'pending') {
+            return res.status(400).json({ success: false, message: 'Transaksi ini sudah diproses sebelumnya.' });
+        }
+
+        const user = await User.findById(trx.userId);
+
+        // Jika Di-ACC (SUKSES)
+        if (status === 'success') {
+            trx.status = 'success';
+            await trx.save();
+
+            const timeStr = new Date().toLocaleString('id-ID', { 
+                timeZone: 'Asia/Jakarta', 
+                day: '2-digit', month: 'short', year: 'numeric', 
+                hour: '2-digit', minute: '2-digit' 
+            });
+
+            // Teks Notifikasi (Data disensor, tanpa bintang di judul)
+            const teleText = `
+✅ PENARIKAN DANA BERHASIL
+\`\`\`text
+ID Trx    : ${trx.trxId}
+Merchant  : ${maskPrivasi(user.username)}
+Bank/E-W  : ${trx.details.bank}
+Rekening  : ${maskPrivasi(trx.details.number)}
+Penerima  : ${maskPrivasi(trx.details.name)}
+-------------------------
+Nominal   : Rp ${trx.amount.toLocaleString('id-ID')}
+Biaya     : Rp ${trx.fee.toLocaleString('id-ID')}
+Total     : Rp ${trx.total.toLocaleString('id-ID')}
+Waktu     : ${timeStr} WIB
+\`\`\`
+Dana telah sukses ditransfer ke rekening merchant. Terimakasih!`;
+
+            // Tombol Inline Keyboard Telegram
+            const teleOptions = {
+                reply_markup: {
+                    inline_keyboard: [
+                        [
+                            { text: '📢 Channel Paymu', url: 'https://t.me/channelpaymu' },
+                            { text: '💬 CS Paymu', url: 'https://wa.me/6283136711869' }
+                        ]
+                    ]
+                }
+            };
+
+            await sendTelegramNotification(teleText, teleOptions);
+
+            return res.json({ success: true, message: 'Penarikan disetujui dan notifikasi Telegram dikirim.' });
+
+        } 
+        // Jika Ditolak (CANCEL / REJECT)
+        else if (status === 'cancel') {
+            trx.status = 'cancel';
+            await trx.save();
+
+            // Kembalikan saldo utuh ke user
+            user.balance += trx.total;
+            await user.save();
+
+            return res.json({ success: true, message: 'Penarikan ditolak. Saldo dikembalikan ke Merchant.' });
+        } 
+        
+        else {
+            return res.status(400).json({ success: false, message: 'Status tidak valid.' });
+        }
+
+    } catch (error) {
+        console.error("Error Update Withdraw:", error);
+        res.status(500).json({ success: false, message: 'Sistem gagal memperbarui status penarikan.' });
+    }
+});
+
+
+
+
+// ==========================================
+// ENDPOINT 1: PENARIKAN DANA (CREATE WITHDRAW)
+// ==========================================
+app.post('/api/withdraw/create', protect, async (req, res) => {
+    try {
+        const { amount, accountId } = req.body;
+        
+        const withdrawAmount = parseInt(amount);
+        const withdrawFee = 1000; // Biaya Admin Flat
+        const totalDeduction = withdrawAmount + withdrawFee;
+
+        // 1. Validasi Input
+        if (!withdrawAmount || withdrawAmount < 10000) {
+            return res.status(400).json({ success: false, message: 'Minimal penarikan adalah Rp 10.000' });
+        }
+        if (!accountId) {
+            return res.status(400).json({ success: false, message: 'Harap pilih rekening tujuan penarikan' });
+        }
+
+        // 2. Ambil Data User & Cek Rekening
+        const user = await User.findById(req.user._id);
+        const selectedAccount = user.accounts.find(acc => acc.id === accountId);
+        
+        if (!selectedAccount) {
+            return res.status(400).json({ success: false, message: 'Rekening tujuan tidak ditemukan atau tidak valid' });
+        }
+
+        // 3. Cek Saldo Mencukupi
+        if (user.balance < totalDeduction) {
+            return res.status(400).json({ 
+                success: false, 
+                message: `Saldo tidak cukup. Saldo Anda: Rp ${user.balance}, Total dibutuhkan: Rp ${totalDeduction} (Termasuk Fee Rp 1.000)` 
+            });
+        }
+
+        // 4. Potong Saldo Sementara (Hold Balance)
+        user.balance -= totalDeduction;
+        await user.save();
+
+        // 5. Buat Record Transaksi
+        const trxId = 'WD-' + Date.now() + Math.floor(Math.random() * 1000);
+        const newWithdraw = new Transaction({
+            trxId: trxId,
+            userId: user._id,
+            type: 'withdraw',
+            amount: withdrawAmount,
+            fee: withdrawFee,
+            total: totalDeduction,
+            status: 'pending',
+            details: {
+                bank: selectedAccount.bank,
+                number: selectedAccount.number,
+                name: selectedAccount.name
+            }
+        });
+
+        await newWithdraw.save();
+
+        // 6. Kirim Notifikasi Telegram (Notifikasi ada pengajuan baru ke Admin)
+        const waText = `
+🔔 PENGAJUAN WITHDRAW BARU
+\`\`\`text
+ID Trx    : ${trxId}
+Merchant  : ${maskPrivasi(user.username)}
+Bank/E-W  : ${selectedAccount.bank}
+Rekening  : ${maskPrivasi(selectedAccount.number)}
+Penerima  : ${maskPrivasi(selectedAccount.name)}
+Nominal   : Rp ${withdrawAmount.toLocaleString('id-ID')}
+\`\`\`
+Mohon segera diproses.`;
+
+        // Panggil fungsi notifikasi (Tanpa tombol untuk admin)
+        await sendTelegramNotification(waText); 
+
+        res.json({ success: true, message: 'Pengajuan penarikan dana berhasil dibuat dan sedang diproses.', data: newWithdraw });
+
+    } catch (error) {
+        console.error("Error Withdraw:", error);
+        res.status(500).json({ success: false, message: 'Sistem gagal memproses penarikan dana.' });
+    }
+});
+
+
+
+
 
 // ==========================================
 // 6. ROUTING HALAMAN HTML (SINGLE FILE)
