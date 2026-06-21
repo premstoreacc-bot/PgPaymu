@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan Website - Admin Paymu</title>
+    
+    <!-- Google Fonts: Space Grotesk (Neo Brutalism) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Neo Brutalism Palette */
+            --bg-base: #f0f4f8; 
+            --bg-card: #ffffff;
+            --main-border: 3px solid #111827; 
+            
+            --brutal-shadow: 4px 4px 0px #111827;
+            --brutal-shadow-sm: 2px 2px 0px #111827;
+            
+            --neo-primary: #3b82f6;
+            --neo-success: #10b981;
+            --neo-warning: #f59e0b;
+            --neo-danger: #ef4444;
+            --neo-purple: #8b5cf6;
+            
+            --text-dark: #111827;
+            --text-gray: #4b5563;
+            
+            --sidebar-width: 260px;
+            --transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --font-main: 'Space Grotesk', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg-base); color: var(--text-dark); font-family: var(--font-main); display: flex; min-height: 100vh; overflow-x: hidden; }
+
+        button { font-family: inherit; cursor: pointer; outline: none; border: none; background: none; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+
+        /* ==========================================
+           SIDEBAR NEO BRUTALISM
+        ========================================== */
+        .sidebar { width: var(--sidebar-width); background: #e0e7ff; border-right: var(--main-border); display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 1000; transition: transform 0.3s ease; }
+        
+        .sidebar-header { padding: 25px 20px 20px; display: flex; align-items: center; justify-content: center; position: relative; border-bottom: var(--main-border); background: var(--neo-primary); color: white; }
+        .sidebar-logo { max-height: 40px; display: block; object-fit: contain; filter: brightness(0) invert(1); }
+        .close-sidebar { display: none; position: absolute; right: 15px; font-size: 1.5rem; color: #fff; font-weight: bold; }
+
+        .sidebar-user { padding: 15px 20px; border-bottom: var(--main-border); background: #fff; }
+        .user-card { display: flex; align-items: center; gap: 12px; }
+        .u-icon { width: 40px; height: 40px; background: var(--text-dark); color: #fff; border-radius: 5px; display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 1.2rem; border: 2px solid #000; }
+        .u-info h4 { font-size: 0.95rem; font-weight: 800; text-transform: uppercase; }
+        .u-info p { font-size: 0.75rem; font-weight: 600; color: var(--text-gray); }
+
+        .sidebar-nav { padding: 15px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1; overflow-y: auto; }
+        
+        .nav-item { display: flex; align-items: center; padding: 12px 16px; font-weight: 700; font-size: 0.9rem; border-radius: 8px; color: var(--text-dark); border: 2px solid transparent; transition: var(--transition); }
+        .nav-item svg { width: 20px; height: 20px; stroke-width: 2.5; margin-right: 12px; }
+        
+        .nav-item:hover { background: #fff; border: 2px solid var(--text-dark); box-shadow: 3px 3px 0px var(--text-dark); transform: translate(-2px, -2px); }
+        .nav-item.active { background: var(--text-dark); color: #fff; }
+
+        .btn-logout { margin: 15px; background: var(--neo-danger); color: #fff; border: var(--main-border); padding: 12px; border-radius: 8px; font-weight: 800; text-transform: uppercase; display: flex; justify-content: center; align-items: center; gap: 8px; box-shadow: var(--brutal-shadow); }
+        .btn-logout:active { box-shadow: 0px 0px 0px #000; transform: translate(4px, 4px); }
+
+        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 990; }
+
+        /* ==========================================
+           MAIN CONTENT
+        ========================================== */
+        .main-content { margin-left: var(--sidebar-width); padding: 30px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; gap: 25px; max-width: 900px; }
+
+        .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+        .menu-toggle { display: none; background: #fff; border: var(--main-border); border-radius: 8px; padding: 8px; box-shadow: var(--brutal-shadow-sm); }
+        .welcome-text h1 { font-size: 2rem; font-weight: 900; text-transform: uppercase; letter-spacing: -1px; }
+        .welcome-text p { font-size: 0.95rem; font-weight: 600; color: var(--text-gray); margin-top: 5px; }
+
+        /* Neo Brutalism Cards */
+        .card { background: var(--bg-card); border: var(--main-border); border-radius: 12px; padding: 25px 30px; box-shadow: var(--brutal-shadow); }
+        .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 25px; border-bottom: 3px solid #000; padding-bottom: 15px; }
+        .card-header svg { width: 26px; height: 26px; color: var(--neo-primary); stroke-width: 2.5; }
+        .card-header h2 { font-size: 1.3rem; font-weight: 800; text-transform: uppercase; }
+
+        /* ==========================================
+           FORM INPUTS NEO BRUTALISM
+        ========================================== */
+        .form-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        @media (min-width: 768px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+        
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group.full { grid-column: 1 / -1; }
+        
+        .form-label { font-size: 0.95rem; font-weight: 800; color: var(--text-dark); text-transform: uppercase; }
+        
+        .form-control { width: 100%; padding: 14px 16px; background: #fff; border: 2px solid #000; border-radius: 8px; font-family: inherit; font-size: 0.95rem; font-weight: 600; color: var(--text-dark); outline: none; transition: var(--transition); box-shadow: var(--brutal-shadow-sm); }
+        .form-control:focus { box-shadow: 4px 4px 0px var(--neo-primary); transform: translate(-2px, -2px); border-color: var(--neo-primary); }
+        .form-control::placeholder { color: #9ca3af; font-weight: 500; text-transform: none; }
+        
+        textarea.form-control { resize: vertical; min-height: 100px; }
+        
+        .input-helper { font-size: 0.8rem; font-weight: 600; color: var(--text-gray); margin-top: 2px; }
+
+        /* Save Button */
+        .btn-save { width: 100%; background: var(--neo-success); color: #fff; border: var(--main-border); padding: 16px; border-radius: 10px; font-size: 1.1rem; font-weight: 900; text-transform: uppercase; display: flex; justify-content: center; align-items: center; gap: 10px; box-shadow: var(--brutal-shadow); transition: var(--transition); margin-top: 15px; letter-spacing: 1px; }
+        .btn-save svg { width: 22px; height: 22px; stroke-width: 3; }
+        .btn-save:hover:not(:disabled) { background: #059669; transform: translate(-2px, -2px); box-shadow: 6px 6px 0px #000; }
+        .btn-save:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: 0px 0px 0px #000; }
+        .btn-save:disabled { background: #cbd5e1; cursor: not-allowed; box-shadow: 2px 2px 0px #000; transform: none; }
+
+        /* ==========================================
+           CUSTOM TOAST NEO BRUTALISM
+        ========================================== */
+        .toast-container { position: fixed; top: 20px; right: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 10px; }
+        .toast { background: #fff; border: 3px solid #000; box-shadow: var(--brutal-shadow); padding: 16px 20px; font-weight: 800; font-size: 0.9rem; display: flex; align-items: center; gap: 12px; color: var(--text-dark); transform: translateX(150%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .toast.show { transform: translateX(0); }
+        .t-icon { display: flex; justify-content: center; align-items: center; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #000; }
+        .toast.success .t-icon { background: var(--neo-success); color: #fff; }
+        .toast.error .t-icon { background: var(--neo-danger); color: #fff; }
+
+        /* ==========================================
+           CUSTOM POPUP MODAL NEO BRUTALISM
+        ========================================== */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 9999; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s; }
+        .modal-overlay.show { display: flex; opacity: 1; }
+        
+        .modal-box { background: #fff; width: 90%; max-width: 400px; border: var(--main-border); border-radius: 16px; padding: 30px; box-shadow: 8px 8px 0px #000; text-align: center; transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .modal-overlay.show .modal-box { transform: scale(1); }
+        
+        .modal-icon { width: 70px; height: 70px; background: var(--neo-warning); border: 3px solid #000; border-radius: 12px; margin: 0 auto 20px; display: flex; justify-content: center; align-items: center; box-shadow: 3px 3px 0px #000; }
+        .modal-icon svg { width: 35px; height: 35px; stroke-width: 2.5; }
+        
+        .modal-title { font-size: 1.5rem; font-weight: 900; text-transform: uppercase; margin-bottom: 10px; }
+        .modal-desc { font-size: 0.95rem; font-weight: 600; color: var(--text-gray); margin-bottom: 25px; line-height: 1.5; }
+        
+        .modal-actions { display: flex; gap: 15px; }
+        .btn-mdl { flex: 1; padding: 12px; font-weight: 800; font-size: 0.95rem; border: 2px solid #000; border-radius: 8px; cursor: pointer; text-transform: uppercase; box-shadow: 2px 2px 0px #000; transition: var(--transition); }
+        .btn-mdl:active { transform: translate(2px,2px); box-shadow: 0px 0px 0px #000; }
+        .btn-cancel { background: #e2e8f0; color: #000; }
+        .btn-confirm { background: var(--neo-primary); color: #fff; }
+
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .sidebar-overlay.active { display: block; }
+            .main-content { margin-left: 0; width: 100%; padding: 20px; }
+            .menu-toggle { display: block; }
+            .welcome-text h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOAST -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- MODAL KONFIRMASI -->
+    <div class="modal-overlay" id="confirm-modal">
+        <div class="modal-box">
+            <div class="modal-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            </div>
+            <div class="modal-title">Simpan Perubahan?</div>
+            <div class="modal-desc">Pastikan semua URL gambar dan pengaturan QRIS sudah benar sebelum menyimpan.</div>
+            <div class="modal-actions">
+                <button class="btn-mdl btn-cancel" onclick="closeModal()">Batal</button>
+                <button class="btn-mdl btn-confirm" onclick="processSaveSettings()">Ya, Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2 style="font-weight: 900; letter-spacing: 2px;">ADMIN.CORE</h2>
+            <button class="close-sidebar" onclick="toggleSidebar()">✖</button>
+        </div>
+        <div class="sidebar-user">
+            <div class="user-card">
+                <div class="u-icon">A</div>
+                <div class="u-info">
+                    <h4>Super Admin</h4>
+                    <p>Root Access</p>
+                </div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/admin/dashboard" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg> Dashboard Utama
+            </a>
+            <a href="/admin/kelolamember" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg> Kelola Member
+            </a>
+            <a href="/admin/settingweb" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg> Pengaturan Web
+            </a>
+            <a href="/admin/setinformasi" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg> Set Informasi Berita
+            </a>
+        </nav>
+        <button class="btn-logout" onclick="logout()">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> LOGOUT
+        </button>
+    </aside>
+
+    <main class="main-content">
+        <div class="top-header">
+            <div style="display:flex; align-items:center; gap:15px;">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+                <div class="welcome-text">
+                    <h1>Pengaturan Web</h1>
+                    <p>Kelola identitas, SEO, dan konfigurasi API Payment Anda.</p>
+                </div>
+            </div>
+        </div>
+
+        <form id="settingForm">
+            <!-- KARTU 1: IDENTITAS & SEO -->
+            <div class="card">
+                <div class="card-header">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    <h2>Identitas & SEO Website</h2>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label class="form-label">Nama Situs (Site Name)</label>
+                        <input type="text" id="site_name" class="form-control" placeholder="Contoh: Paymu Payment Gateway" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label class="form-label">Deskripsi Situs (SEO Desc)</label>
+                        <textarea id="description" class="form-control" placeholder="Tuliskan deskripsi singkat untuk keperluan SEO Google..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">URL Logo Utama</label>
+                        <input type="url" id="logo_url" class="form-control" placeholder="https://files.catbox.moe/logo.png">
+                        <span class="input-helper">Digunakan di Sidebar dan Login.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">URL Favicon</label>
+                        <input type="url" id="favicon_url" class="form-control" placeholder="https://files.catbox.moe/icon.ico">
+                        <span class="input-helper">Ikon kecil di tab browser.</span>
+                    </div>
+
+                    <div class="form-group full">
+                        <label class="form-label">URL OG Image (Thumbnail Link)</label>
+                        <input type="url" id="og_image" class="form-control" placeholder="https://files.catbox.moe/banner.png">
+                        <span class="input-helper">Gambar yang muncul saat link website dibagikan di WhatsApp/Telegram.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KARTU 2: KONFIGURASI PEMBAYARAN -->
+            <div class="card">
+                <div class="card-header">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                    <h2>Konfigurasi QRIS Dinamis</h2>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label class="form-label">Data String QRIS Utama (1)</label>
+                        <textarea id="static_qris_1" class="form-control" placeholder="Paste data mentah string QRIS statis dari bank Anda di sini..."></textarea>
+                        <span class="input-helper">Sistem akan memotong dan merubahnya menjadi QRIS dinamis.</span>
+                    </div>
+
+                    <div class="form-group full">
+                        <label class="form-label">Data String QRIS Cadangan (2) - Opsional</label>
+                        <textarea id="static_qris_2" class="form-control" placeholder="Paste data mentah string QRIS cadangan (jika ada)..."></textarea>
+                        <span class="input-helper">Jika diisi, sistem akan menggunakan salah satu secara acak (Random/Rotasi).</span>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="btn-save" onclick="openModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                SIMPAN PENGATURAN
+            </button>
+        </form>
+
+    </main>
+
+    <script>
+        // === CEK LOGIN ADMIN ===
+        const token = localStorage.getItem('paymu_token');
+        const role = localStorage.getItem('paymu_role');
+        if (!token || role !== 'admin') {
+            localStorage.clear();
+            window.location.href = '/member/login';
+        }
+
+        // UI ACTIONS
+        function toggleSidebar() { 
+            document.getElementById('sidebar').classList.toggle('open'); 
+            document.getElementById('sidebar-overlay').classList.toggle('active'); 
+        }
+        function logout() { 
+            localStorage.clear(); 
+            window.location.href = '/member/login'; 
+        }
+
+        // TOAST COSTUM
+        function showToast(msg, type='success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icon = type === 'success' ? '✔' : '✖';
+            toast.innerHTML = `<div class="t-icon">${icon}</div> <span>${msg}</span>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => { toast.classList.remove('show'); setTimeout(()=>toast.remove(),400); }, 3000);
+        }
+
+        // MODAL ACTIONS
+        function openModal() {
+            // Validasi sederhana form required
+            if(!document.getElementById('site_name').value || !document.getElementById('description').value) {
+                return showToast("Nama Web dan Deskripsi wajib diisi!", "error");
+            }
+            document.getElementById('confirm-modal').classList.add('show');
+        }
+        function closeModal() {
+            document.getElementById('confirm-modal').classList.remove('show');
+        }
+
+        // === FETCH DATA (LOAD SETTINGS) ===
+        async function loadSettings() {
+            try {
+                const res = await fetch('/api/settings');
+                const result = await res.json();
+                
+                if (result.success && result.data) {
+                    const s = result.data;
+                    document.getElementById('site_name').value = s.site_name || '';
+                    document.getElementById('description').value = s.description || '';
+                    document.getElementById('logo_url').value = s.logo_url || '';
+                    document.getElementById('favicon_url').value = s.favicon_url || '';
+                    document.getElementById('og_image').value = s.og_image || '';
+                    document.getElementById('static_qris_1').value = s.static_qris_1 || '';
+                    document.getElementById('static_qris_2').value = s.static_qris_2 || '';
+                }
+            } catch(e) {
+                showToast("Gagal memuat pengaturan dari server.", "error");
+            }
+        }
+
+        // === SAVE DATA (POST TO BACKEND) ===
+        async function processSaveSettings() {
+            closeModal();
+            const btn = document.querySelector('.btn-save');
+            btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> MENYIMPAN...`;
+            btn.disabled = true;
+
+            const payload = {
+                site_name: document.getElementById('site_name').value,
+                description: document.getElementById('description').value,
+                logo_url: document.getElementById('logo_url').value,
+                favicon_url: document.getElementById('favicon_url').value,
+                og_image: document.getElementById('og_image').value,
+                static_qris_1: document.getElementById('static_qris_1').value,
+                static_qris_2: document.getElementById('static_qris_2').value
+            };
+
+            try {
+                const res = await fetch('/api/admin/settings', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}` 
+                    },
+                    body: JSON.stringify(payload)
+                });
+                
+                const data = await res.json();
+                if(data.success) {
+                    showToast("Pengaturan Web berhasil disimpan!", "success");
+                } else {
+                    showToast(data.message || "Gagal menyimpan data.", "error");
+                }
+            } catch(e) {
+                showToast("Terjadi kesalahan jaringan.", "error");
+            } finally {
+                btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg> SIMPAN PENGATURAN`;
+                btn.disabled = false;
+            }
+        }
+
+        // Init on load
+        window.onload = loadSettings;
+    </script>
+</body>
+</html>
