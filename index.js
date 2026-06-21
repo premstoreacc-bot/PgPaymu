@@ -904,10 +904,11 @@ app.post('/api/admin/withdraw/update-status', protect, adminOnly, async (req, re
                 hour: '2-digit', minute: '2-digit' 
             });
 
-            // Teks Notifikasi (Data disensor, tanpa bintang di judul)
+            // Teks Notifikasi dengan format HTML dan <pre>
             const teleText = `
-✅ PENARIKAN DANA BERHASIL
-\`\`\`text
+<b>✅ PENARIKAN DANA BERHASIL</b>
+
+<pre>
 ID Trx    : ${trx.trxId}
 Merchant  : ${maskPrivasi(user.username)}
 Bank/E-W  : ${trx.details.bank}
@@ -918,22 +919,31 @@ Nominal   : Rp ${trx.amount.toLocaleString('id-ID')}
 Biaya     : Rp ${trx.fee.toLocaleString('id-ID')}
 Total     : Rp ${trx.total.toLocaleString('id-ID')}
 Waktu     : ${timeStr} WIB
-\`\`\`
+</pre>
 Dana telah sukses ditransfer ke rekening merchant. Terimakasih!`;
 
-            // Tombol Inline Keyboard Telegram
-            const teleOptions = {
-                reply_markup: {
+            // NOTIFIKASI OTOMATIS KE CHANNEL TELEGRAM TARGET
+            const targetChannelId = "-1003833430668";
+            const botToken = process.env.TELEGRAM_BOT_TOKEN; 
+
+            if (botToken) {
+                // Konfigurasi Tombol Inline Keyboard Telegram
+                const teleOptions = {
                     inline_keyboard: [
                         [
                             { text: '📢 Channel Paymu', url: 'https://t.me/channelpaymu' },
                             { text: '💬 CS Paymu', url: 'https://wa.me/6283136711869' }
                         ]
                     ]
-                }
-            };
+                };
 
-            await sendTelegramNotification(teleText, teleOptions);
+                axios.post(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                    chat_id: targetChannelId,
+                    text: teleText,
+                    parse_mode: 'HTML',
+                    reply_markup: teleOptions
+                }).catch(e => console.error("Gagal mengirim laporan ke channel Telegram:", e.message));
+            }
 
             return res.json({ success: true, message: 'Penarikan disetujui dan notifikasi Telegram dikirim.' });
 
@@ -959,6 +969,7 @@ Dana telah sukses ditransfer ke rekening merchant. Terimakasih!`;
         res.status(500).json({ success: false, message: 'Sistem gagal memperbarui status penarikan.' });
     }
 });
+
 
 
 
@@ -1163,6 +1174,83 @@ app.get('/api/admin/users/stats', protect, adminOnly, async (req, res) => {
     }
 });
 
+// ==========================================
+// ENDPOINT ADMIN: UPDATE STATUS DEPOSIT
+// ==========================================
+app.post('/api/admin/deposit/update-status', protect, adminOnly, async (req, res) => {
+    try {
+        const { trxId, status } = req.body; 
+
+        const trx = await Transaction.findOne({ trxId: trxId, type: 'deposit' });
+        if (!trx) return res.status(404).json({ success: false, message: 'Transaksi tidak ditemukan.' });
+        if (trx.status !== 'pending') return res.status(400).json({ success: false, message: 'Transaksi ini sudah diproses.' });
+
+        const user = await User.findById(trx.userId);
+
+        if (status === 'success') {
+            trx.status = 'success';
+            await trx.save();
+            
+            // Tambahkan balance ke user
+            user.balance += trx.amount;
+            await user.save();
+
+            // NOTIFIKASI OTOMATIS KE CHANNEL TELEGRAM TARGET (-1003833430668)
+            const targetChannelId = "-1003833430668";
+            const botToken = process.env.TELEGRAM_BOT_TOKEN; 
+
+            if (botToken) {
+                const timeStr = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' });
+                const tgMessage = `
+<b>✅ DEPOSIT BERHASIL</b>
+
+<pre>
+ID Trx     : ${trx.trxId}
+Merchant   : ${user.username}
+---------------------------
+Nominal    : Rp ${trx.amount.toLocaleString('id-ID')}
+Kode Unik  : Rp ${trx.fee.toLocaleString('id-ID')}
+Total      : Rp ${trx.total.toLocaleString('id-ID')}
+---------------------------
+Waktu      : ${timeStr} WIB
+Status     : SUCCESS
+</pre>
+Saldo otomatis masuk ke akun merchant.`.trim();
+
+
+                // Konfigurasi Tombol Inline Keyboard Telegram
+                const teleOptions = {
+                    inline_keyboard: [
+                        [
+                            { text: '📢 Channel Paymu', url: 'https://t.me/channelpaymu' },
+                            { text: '💬 CS Paymu', url: 'https://wa.me/6283136711869' }
+                        ]
+                    ]
+                };
+
+                axios.post(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                    chat_id: targetChannelId,
+                    text: tgMessage,
+                    parse_mode: 'HTML',
+                    reply_markup: teleOptions
+                }).catch(e => console.error("Gagal mengirim laporan ke channel Telegram:", e.message));
+            }
+            
+            return res.json({ success: true, message: 'Deposit disetujui, saldo masuk ke user dan notifikasi terkirim ke Channel.' });
+
+        } else if (status === 'cancel') {
+            trx.status = 'cancel';
+            await trx.save();
+            return res.json({ success: true, message: 'Deposit ditolak dan dibatalkan.' });
+        } else {
+            return res.status(400).json({ success: false, message: 'Status tidak valid.' });
+        }
+
+    } catch (error) {
+        console.error("Error Update Deposit:", error);
+        res.status(500).json({ success: false, message: 'Gagal memperbarui status deposit.' });
+    }
+});
 
 
 // ==========================================
