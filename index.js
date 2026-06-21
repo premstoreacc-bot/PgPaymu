@@ -157,8 +157,7 @@ const announcementSchema = new mongoose.Schema({
 // Indexing createdAt untuk pengurutan cepat (Newest First)
 announcementSchema.index({ createdAt: -1 });
 
-const Announcement = mongoose.model('Announcement', announcementSchema);
-
+const Announcement = mongoose.models.Announcement || mongoose.model('Announcement', announcementSchema);
 
 
 
@@ -1026,10 +1025,6 @@ Mohon segera diproses.`;
         res.status(500).json({ success: false, message: 'Sistem gagal memproses penarikan dana.' });
     }
 });
-
-
-// index.js (atau file router Anda)
-const Announcement = require('./models/Announcement'); // Import Schema Baru
 
 // ==========================================
 // ENDPOINT 1: AMBIL INFORMASI (UNTUK DASHBOARD MEMBER)
