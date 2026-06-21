@@ -6,9 +6,6 @@
     
     <title id="meta-title">Dashboard - Paymu Payment Gateway</title>
     <meta name="description" id="meta-desc" content="Dashboard merchant Paymu.">
-    <meta property="og:title" id="og-title" content="Dashboard - Paymu">
-    <meta property="og:description" id="og-desc" content="Kelola transaksi payment gateway Anda.">
-    <meta property="og:image" id="og-image" content="">
     <link rel="icon" id="favicon" href="" type="image/x-icon">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,298 +16,204 @@
 
     <style>
         :root {
-            /* Palet Warna Clean & Soft */
+            /* Palet Warna Clean & Soft SaaS */
             --bg-body: #f8fafc;
             --bg-card: #ffffff;
             
             --primary: #2563eb;
+            --primary-hover: #1d4ed8;
             --primary-light: #eff6ff;
+            
             --success: #10b981;
             --success-light: #dcfce7;
+            
             --warning: #f59e0b;
             --warning-light: #fef3c7;
+            
             --danger: #ef4444;
             --danger-light: #fee2e2;
+            --danger-hover: #dc2626;
+            
             --purple: #8b5cf6;
-            --purple-light: #ede9fe;
             --sky: #0ea5e9;
-            --sky-light: #e0f2fe;
             --rose: #f43f5e;
-            --rose-light: #ffe4e6;
             
             --text-main: #0f172a;
             --text-muted: #64748b;
             --border-light: #e2e8f0;
             
-            --sidebar-width: 250px;
-            --radius-box: 16px;
+            --sidebar-width: 260px;
+            --radius-box: 14px;
             --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            --font-main: 'Inter', sans-serif;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body { 
-            background-color: var(--bg-body); 
-            color: var(--text-main); 
-            font-family: var(--font-main); 
-            display: flex; 
-            min-height: 100vh;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
+        body { background-color: var(--bg-body); color: var(--text-main); font-family: 'Inter', sans-serif; display: flex; flex-direction: column; min-height: 100vh; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 
-        a { text-decoration: none; color: inherit; }
         button { font-family: inherit; cursor: pointer; outline: none; border: none; background: none; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
 
         /* ==========================================
-           SIDEBAR
+           SIDEBAR COMPACT & ACCORDION
         ========================================== */
-        .sidebar {
-            width: var(--sidebar-width);
-            background: var(--bg-card);
-            border-right: 1px solid var(--border-light);
-            display: flex; flex-direction: column;
-            position: fixed; height: 100vh; z-index: 1000;
-            transition: transform 0.3s ease;
-        }
-
-        .sidebar-header {
-            padding: 24px 20px 15px;
-            display: flex; align-items: center; justify-content: space-between;
-        }
-        .brand-wrapper { display: flex; align-items: center; gap: 10px; }
-        .sidebar-logo { max-height: 28px; display: none; }
-        .sidebar-title { font-size: 1.25rem; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; }
-        .close-sidebar { display: none; font-size: 1.5rem; color: var(--text-muted); }
-
-        /* User Profil di Atas Sidebar */
-        .sidebar-user {
-            padding: 0 20px 15px;
-            border-bottom: 1px solid var(--border-light);
-            margin-bottom: 10px;
-        }
-        .user-card {
-            display: flex; align-items: center; gap: 12px;
-            background: var(--bg-body); padding: 10px 12px; border-radius: 12px;
-            border: 1px solid var(--border-light);
-        }
-        .u-icon { width: 34px; height: 34px; background: var(--primary-light); color: var(--primary); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 0.95rem; }
-        .u-info h4 { font-size: 0.85rem; color: var(--text-main); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 120px; }
-        .u-info p { font-size: 0.75rem; color: var(--text-muted); }
-
-        .sidebar-nav {
-            padding: 0 12px;
-            display: flex; flex-direction: column; gap: 4px;
-            flex-grow: 1; overflow-y: auto;
-        }
-        .nav-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; padding: 15px 12px 5px; }
-
-        .nav-item {
-            display: flex; align-items: center;
-            padding: 10px 14px; font-weight: 600; font-size: 0.85rem;
-            border-radius: 10px; color: var(--text-muted);
-            transition: var(--transition);
-        }
-        .nav-item:active { transform: scale(0.96); } /* Efek klik membal */
-        .nav-left { display: flex; align-items: center; gap: 12px; }
+        .sidebar { width: var(--sidebar-width); background: var(--bg-card); border-right: 1px solid var(--border-light); display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 1000; transition: transform 0.3s ease; }
+        .sidebar-header { padding: 24px 20px 15px; display: flex; align-items: center; justify-content: space-between; }
+        .brand-wrapper { display: flex; align-items: center; justify-content: center; width: 100%; }
         
-        /* Ikon Berwarna Spesifik */
-        .ic-dash { color: var(--primary); }
-        .ic-depo { color: var(--success); }
-        .ic-mut { color: var(--purple); }
-        .ic-doc { color: var(--text-muted); }
-        .ic-prof { color: var(--warning); }
-        .ic-chan { color: var(--sky); }
+        .sidebar-logo { max-height: 45px; display: block; object-fit: contain; }
+        .sidebar-title { display: none; } 
+        
+        .close-sidebar { display: none; font-size: 1.5rem; color: var(--text-muted); cursor: pointer; position: absolute; right: 15px; }
+
+        .sidebar-user { padding: 0 20px 15px; border-bottom: 1px solid var(--border-light); margin-bottom: 10px; }
+        .user-card { display: flex; align-items: center; gap: 12px; background: var(--bg-body); padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border-light); }
+        .u-icon { width: 38px; height: 38px; background: var(--primary-light); color: var(--primary); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 1.05rem; }
+        .u-info h4 { font-size: 0.9rem; color: var(--text-main); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 120px; margin-bottom: 2px; }
+        .u-info p { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+
+        .sidebar-nav { padding: 0 14px; display: flex; flex-direction: column; gap: 4px; flex-grow: 1; overflow-y: auto; }
+        .nav-label { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; padding: 16px 14px 6px; }
+        
+        .nav-item { display: flex; align-items: center; padding: 12px 14px; font-weight: 600; font-size: 0.9rem; border-radius: 10px; color: var(--text-muted); transition: var(--transition); }
+        .nav-item:active { transform: scale(0.96); }
+        .nav-left { display: flex; align-items: center; gap: 14px; }
+        
+        /* Ikon Berwarna Spesifik Sidebar */
+        .ic-dash { color: var(--primary); } 
+        .ic-depo { color: var(--success); } 
+        .ic-mut { color: var(--purple); } 
+        .ic-doc { color: var(--text-muted); } 
+        .ic-chan { color: var(--sky); } 
         .ic-cs { color: var(--rose); }
+        .ic-set { color: var(--warning); } 
 
-        .nav-item svg { width: 18px; height: 18px; stroke-width: 2.2; }
-        
+        .nav-item svg { width: 20px; height: 20px; stroke-width: 2.2; }
         .nav-item:hover { background: var(--bg-body); color: var(--text-main); }
-        .nav-item.active { background: var(--primary-light); color: var(--primary); }
+        .nav-item.active { background: var(--primary-light); color: var(--primary); font-weight: 700; }
 
-        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.4); backdrop-filter: blur(3px); z-index: 999; opacity: 0; transition: opacity 0.3s; }
+        /* ACCORDION PENGATURAN */
+        .nav-item-group { display: flex; flex-direction: column; margin-bottom: 2px; }
+        .nav-item.has-dropdown { justify-content: space-between; cursor: pointer; width: 100%; }
+        .chevron-icon { width: 16px !important; height: 16px !important; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); color: var(--text-muted); }
+        .nav-item-group.active .chevron-icon { transform: rotate(180deg); color: var(--primary); }
+        .nav-item-group.active .nav-item.has-dropdown { color: var(--primary); background: var(--primary-light); font-weight: 700; }
+        
+        .nav-submenu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .nav-item-group.active .nav-submenu { grid-template-rows: 1fr; }
+        
+        .submenu-inner { overflow: hidden; display: flex; flex-direction: column; padding-left: 24px; margin-top: 4px; }
+        .submenu-list { border-left: 1px solid var(--border-light); padding-left: 14px; padding-bottom: 4px; display: flex; flex-direction: column; gap: 6px; }
+        
+        .sub-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; font-size: 0.85rem; font-weight: 500; color: var(--text-muted); border-radius: 8px; transition: var(--transition); }
+        .sub-left { display: flex; align-items: center; gap: 12px; }
+        .sub-left svg { width: 18px; height: 18px; stroke-width: 2.2; }
+        .sub-item:hover { color: var(--text-main); background: var(--bg-body); }
+        .sub-item.active { color: var(--primary); background: var(--primary-light); font-weight: 600; }
+        
+        .status-dot { width: 6px; height: 6px; background-color: var(--warning); border-radius: 50%; box-shadow: 0 0 4px rgba(245, 158, 11, 0.4); }
 
-       /* ==========================================
-   SIDEBAR DROPDOWN (ACCORDION)
-========================================== */
-.nav-item-group {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 2px;
-}
-
-.nav-item.has-dropdown {
-    justify-content: space-between;
-    cursor: pointer;
-    background: transparent;
-    width: 100%;
-    border: none;
-    text-align: left;
-    font-family: inherit;
-}
-
-/* Animasi Putar Panah */
-.chevron-icon {
-    width: 16px !important;
-    height: 16px !important;
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    color: var(--text-muted);
-}
-.nav-item-group.active .chevron-icon {
-    transform: rotate(180deg);
-}
-
-/* Animasi Slide Submenu (Modern Grid Method) */
-.nav-submenu {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.nav-item-group.active .nav-submenu {
-    grid-template-rows: 1fr;
-}
-
-.submenu-inner {
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding-left: 22px; /* Jarak agar menjorok ke dalam */
-    margin-top: 4px;
-}
-
-/* Garis Vertikal & Item Submenu */
-.submenu-list {
-    border-left: 1px solid var(--border-light);
-    padding-left: 15px;
-    padding-bottom: 8px;
-    padding-top: 4px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.sub-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 12px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    border-radius: 8px;
-    text-decoration: none;
-    transition: var(--transition);
-}
-.sub-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-.sub-left svg {
-    width: 18px;
-    height: 18px;
-    stroke-width: 2;
-    opacity: 0.8;
-}
-
-.sub-item:hover {
-    color: var(--text-main);
-    background: var(--bg-body);
-}
-.sub-item.active {
-    color: var(--primary);
-    background: var(--primary-light);
-}
-
-/* Titik Kuning (Status Dot) */
-.status-dot {
-    width: 8px;
-    height: 8px;
-    background-color: var(--warning);
-    border-radius: 50%;
-    box-shadow: 0 0 6px rgba(245, 158, 11, 0.4);
-}
-
+        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.5); backdrop-filter: blur(2px); z-index: 990; opacity: 0; transition: opacity 0.3s; }
 
         /* ==========================================
-           MAIN CONTENT & TOP BAR
+           MAIN CONTAINER & TOP BAR
         ========================================== */
-        .main-content {
-            margin-left: var(--sidebar-width);
-            padding: 24px 32px; 
-            width: calc(100% - var(--sidebar-width));
-            display: flex; flex-direction: column; gap: 20px;
-        }
-
+        .main-content { margin-left: var(--sidebar-width); padding: 24px 32px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; gap: 20px; flex-grow: 1; }
+        
         .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
         .top-left { display: flex; align-items: center; gap: 16px; }
-        .menu-toggle { display: none; background: #fff; border: 1px solid var(--border-light); border-radius: 8px; padding: 6px; color: var(--text-main); }
+        .menu-toggle { display: none; background: #fff; border: 1px solid var(--border-light); border-radius: 8px; padding: 8px; color: var(--text-main); cursor: pointer; }
         
-        .welcome-text h1 { font-size: 1.3rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.3px; }
-        .welcome-text p { color: var(--text-muted); font-size: 0.85rem; margin-top: 2px; font-weight: 500; }
+        .welcome-text h1 { font-size: 1.4rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.3px; }
+        .welcome-text p { color: var(--text-muted); font-size: 0.9rem; margin-top: 2px; font-weight: 500; }
 
-        /* Top Right User Dropdown */
+        /* CENTER LOGO MOBILE */
+        .center-logo-container { position: absolute; left: 50%; transform: translateX(-50%); display: none; }
+        .center-logo { max-height: 38px; width: auto; object-fit: contain; }
+
         .top-right { position: relative; }
-        .user-trigger { 
-            width: 40px; height: 40px; border-radius: 50%; 
-            background: #fff; border: 2px solid var(--border-light); 
-            display: flex; justify-content: center; align-items: center; 
-            font-weight: 700; color: var(--primary); cursor: pointer;
-            transition: var(--transition);
-        }
-        .user-trigger:hover { border-color: var(--primary); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15); }
+        .user-trigger { width: 42px; height: 42px; border-radius: 50%; background: #fff; border: 2px solid var(--border-light); display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 1.1rem; color: var(--primary); cursor: pointer; transition: var(--transition); }
+        .user-trigger:hover { border-color: var(--primary); box-shadow: 0 4px 10px rgba(37, 99, 235, 0.1); }
         
-        .dropdown-menu {
-            position: absolute; right: 0; top: 50px; width: 200px;
-            background: #fff; border: 1px solid var(--border-light);
-            border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-            padding: 8px; display: none; flex-direction: column; gap: 4px;
-            opacity: 0; transform: translateY(-10px); transition: var(--transition); z-index: 50;
-        }
+        .dropdown-menu { position: absolute; right: 0; top: 52px; width: 190px; background: #fff; border: 1px solid var(--border-light); border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); padding: 8px; display: none; flex-direction: column; gap: 4px; opacity: 0; transform: translateY(-10px); transition: var(--transition); z-index: 50; }
         .dropdown-menu.show { display: flex; opacity: 1; transform: translateY(0); }
-        .dp-item { padding: 10px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 10px; transition: var(--transition); }
-        .dp-item svg { width: 16px; height: 16px; }
+        .dp-item { padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .dp-item svg { width: 18px; height: 18px; stroke-width: 2.2; }
         .dp-item:hover { background: var(--bg-body); color: var(--text-main); }
-        .dp-logout:hover { background: var(--danger-light); color: var(--danger); }
+        .dp-danger:hover { background: var(--danger-light); color: var(--danger); }
 
         /* Cards Base */
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-light);
-            border-radius: var(--radius-box);
-            padding: 20px;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
-        }
+        .card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-box); padding: 22px 24px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); transition: var(--transition); }
+        .card:hover { border-color: #cbd5e1; box-shadow: 0 6px 12px rgba(0,0,0,0.04); }
 
+        /* ==========================================
+           PAPAN PENGUMUMAN / BERITA (ANNOUNCEMENT)
+        ========================================== */
+        .news-wrapper { background: var(--primary-light); border: 1px solid #bfdbfe; border-radius: var(--radius-box); padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+        .news-header { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; font-weight: 800; color: #1e3a8a; }
+        .news-header svg { width: 22px; height: 22px; color: var(--primary); stroke-width: 2.5; }
+        
+        .news-list { display: flex; flex-direction: column; gap: 16px; }
+        .news-item { background: #fff; border-radius: 10px; padding: 18px; border: 1px solid #bfdbfe; position: relative; }
+        
+        .news-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .news-badge { background: var(--primary); color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+        .news-date { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
+        
+        /* Konten Berita Default Tipe Truncated */
+        .news-content { position: relative; max-height: 80px; overflow: hidden; transition: max-height 0.4s ease; }
+        .news-content.expanded { max-height: 500px; overflow-y: auto; padding-right: 5px; }
+        /* Efek Fade Out Putih di Bawah */
+        .news-content::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 40px; background: linear-gradient(transparent, #ffffff); transition: opacity 0.3s; }
+        .news-content.expanded::after { opacity: 0; pointer-events: none; }
+        
+        .news-title { font-size: 1.05rem; font-weight: 800; color: var(--text-main); margin-bottom: 8px; line-height: 1.4; display: none; }
+        .news-content.expanded .news-title { display: block; }
+        
+        .news-body { font-size: 0.9rem; color: var(--text-main); font-weight: 500; line-height: 1.6; white-space: pre-wrap; }
+        
+        /* Auto Link Styling */
+        .news-body a.auto-link { color: var(--primary); font-weight: 700; text-decoration: underline; }
+        .news-body a.auto-link:hover { color: var(--primary-hover); }
+        .news-body .hl-paymu { color: var(--danger); font-weight: 800; }
+        .news-body .hl-bold { font-weight: 800; color: var(--text-main); }
+        
+        /* Tombol Baca Selengkapnya */
+        .btn-readmore { background: var(--bg-body); border: 1px solid var(--border-light); color: var(--text-main); font-size: 0.8rem; font-weight: 700; padding: 8px 16px; border-radius: 8px; margin-top: 12px; display: inline-block; cursor: pointer; transition: var(--transition); }
+        .btn-readmore:hover { background: #e2e8f0; }
+
+        /* Scrollbar Berita */
+        .news-content.expanded::-webkit-scrollbar { width: 5px; }
+        .news-content.expanded::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 5px; }
+
+        /* ==========================================
+           DASHBOARD WIDGETS
+        ========================================== */
         /* Saldo Banner */
         .saldo-wrapper { display: flex; justify-content: space-between; align-items: center; }
         .s-left { display: flex; gap: 14px; align-items: center; }
-        .s-icon { width: 44px; height: 44px; background: var(--primary-light); color: var(--primary); border-radius: 12px; display: flex; justify-content: center; align-items: center; }
-        .s-icon svg { width: 20px; height: 20px; stroke-width: 2.2; }
-        .s-text span { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
-        .s-text h2 { font-size: 1.6rem; font-weight: 800; color: var(--text-main); margin-top: 2px; letter-spacing: -0.5px; }
+        .s-icon { width: 48px; height: 48px; background: var(--primary-light); color: var(--primary); border-radius: 12px; display: flex; justify-content: center; align-items: center; }
+        .s-icon svg { width: 22px; height: 22px; stroke-width: 2.5; }
+        .s-text span { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 2px; }
+        .s-text h2 { font-size: 1.7rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.5px; }
         
-        .btn-tarik { background: var(--primary); color: #fff; padding: 8px 16px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; transition: var(--transition); }
-        .btn-tarik svg { width: 16px; height: 16px; }
-        .btn-tarik:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2); }
-        .btn-tarik:active { transform: translateY(0); }
+        .btn-tarik { background: var(--primary); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; transition: var(--transition); letter-spacing: 0.5px; }
+        .btn-tarik svg { width: 18px; height: 18px; stroke-width: 2.5; }
+        .btn-tarik:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 6px 15px rgba(37, 99, 235, 0.25); }
 
         /* Grid Statistik (Enam Kotak Sedang) */
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-        .stat-card { display: flex; flex-direction: column; gap: 12px; padding: 18px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 4px; }
+        .stat-card { display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; transition: var(--transition); }
+        .stat-card:hover { transform: translateY(-2px); }
         
         .st-header { display: flex; align-items: center; gap: 12px; }
-        .st-icon { width: 34px; height: 34px; border-radius: 10px; display: flex; justify-content: center; align-items: center; }
+        .st-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; justify-content: center; align-items: center; }
         .st-icon svg { width: 18px; height: 18px; stroke-width: 2.5; }
-        .st-title { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
+        .st-title { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); }
         
-        .st-val { font-size: 1.4rem; font-weight: 700; color: var(--text-main); line-height: 1; }
-        .st-sub { font-size: 0.8rem; font-weight: 600; display: flex; align-items: center; gap: 6px; margin-top: 4px; }
-        .st-sub svg { width: 14px; height: 14px; }
+        .st-val { font-size: 1.45rem; font-weight: 800; color: var(--text-main); line-height: 1; letter-spacing: -0.5px; }
+        .st-sub { font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+        .st-sub svg { width: 16px; height: 16px; stroke-width: 2.5; }
 
-        /* Warnai Kotak Statistik */
         .c-success .st-icon { background: var(--success-light); color: var(--success); }
         .c-success .st-sub { color: var(--success); }
         .c-warning .st-icon { background: var(--warning-light); color: var(--warning); }
@@ -320,54 +223,58 @@
 
         /* Chart Area */
         .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-        .chart-header h3 { font-size: 1rem; font-weight: 700; color: var(--text-main); }
-        .chart-container { height: 250px; width: 100%; }
+        .chart-header h3 { font-size: 1.1rem; font-weight: 800; color: var(--text-main); }
+        .chart-container { height: 260px; width: 100%; }
 
-        /* Tabel Transaksi Sedang & Rapi */
+        /* Tabel Transaksi & Rapi */
         .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-        .card-header h3 { font-size: 1rem; font-weight: 700; }
-        .link-primary { color: var(--primary); font-weight: 600; font-size: 0.85rem; display: flex; align-items: center; gap: 4px; }
-        .link-primary:hover { text-decoration: underline; }
+        .card-header h3 { font-size: 1.1rem; font-weight: 800; }
+        .link-primary { color: var(--primary); font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 4px; transition: var(--transition); }
+        .link-primary:hover { text-decoration: underline; color: var(--primary-hover); }
 
         .table-responsive { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; min-width: 600px; }
-        th { text-align: left; padding: 12px 14px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--border-light); background: #fdfdfd; }
-        td { padding: 14px; border-bottom: 1px solid var(--border-light); font-size: 0.85rem; font-weight: 600; color: var(--text-main); }
-        tr:last-child td { border-bottom: none; }
-        tr:hover td { background: var(--bg-body); }
+        table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 650px; }
+        th { text-align: left; padding: 14px 16px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); border-bottom: 2px solid var(--bg-body); background: var(--bg-card); letter-spacing: 0.5px; }
+        td { padding: 16px; border-bottom: 1px solid var(--border-light); font-size: 0.9rem; font-weight: 600; color: var(--text-main); vertical-align: middle; }
+        /* Efek Striping Lembut pada Table Row */
+        tbody tr:nth-child(even) td { background-color: #f8fafc; }
+        tbody tr:hover td { background-color: #f1f5f9; }
         
-        .ref-id { color: var(--primary); font-family: monospace; font-size: 0.9rem; }
+        .ref-id { color: var(--primary); font-family: monospace; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.5px; }
         
-        .badge { padding: 4px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; display: inline-block; }
-        .bg-success { background: var(--success-light); color: #166534; }
-        .bg-pending { background: var(--warning-light); color: #92400e; }
-        .bg-cancel { background: var(--danger-light); color: #991b1b; }
+        .badge { padding: 6px 12px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; display: inline-block; letter-spacing: 0.5px; }
+        .bg-success { background: var(--success-light); color: #065f46; border: 1px solid #6ee7b7; }
+        .bg-pending { background: var(--warning-light); color: #92400e; border: 1px solid #fde68a; }
+        .bg-cancel { background: var(--danger-light); color: #991b1b; border: 1px solid #fecaca; }
 
-        .empty-state { text-align: center; padding: 30px; color: var(--text-muted); }
-        .empty-state svg { width: 32px; height: 32px; stroke: var(--border-light); margin-bottom: 10px; }
+        .empty-state { text-align: center; padding: 40px; color: var(--text-muted); font-weight: 600; }
+        .empty-state svg { width: 40px; height: 40px; stroke: #cbd5e1; margin-bottom: 10px; }
 
-        /* Status Transaksi (Tengah Bawah) Berwarna */
+        /* Status Transaksi (Tengah Bawah) */
         .status-summary { padding: 24px; text-align: center; }
-        .status-summary h3 { text-align: left; font-size: 1rem; font-weight: 700; margin-bottom: 25px; }
+        .status-summary h3 { text-align: left; font-size: 1.05rem; font-weight: 800; margin-bottom: 25px; }
         
         .status-grid-3 { display: flex; justify-content: space-between; }
         .sg-col { flex: 1; border-right: 1px solid var(--border-light); }
         .sg-col:last-child { border-right: none; }
-        .sg-title { font-size: 0.8rem; font-weight: 600; margin-bottom: 8px; color: var(--text-muted); }
-        .sg-val { font-size: 1.8rem; font-weight: 800; line-height: 1; }
+        .sg-title { font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; color: var(--text-muted); }
+        .sg-val { font-size: 1.8rem; font-weight: 800; line-height: 1; letter-spacing: -0.5px; }
         
         .t-suc { color: var(--success); }
         .t-pen { color: var(--warning); }
         .t-exp { color: var(--danger); }
 
-        /* Footer */
-        .footer { text-align: center; padding: 15px 0; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.5px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-        .footer img { max-height: 20px; display: block; filter: grayscale(100%); opacity: 0.5; }
+        /* Peringatan Merah Elegan (Bawah) */
+        .alert-box { background: var(--danger-light); border-radius: 12px; padding: 18px 22px; display: flex; align-items: flex-start; gap: 14px; border: 1px solid #fca5a5; }
+        .alert-box svg { width: 26px; height: 26px; color: var(--danger); flex-shrink: 0; stroke-width: 2.5; margin-top: 2px; }
+        .alert-text h4 { font-size: 0.95rem; font-weight: 800; color: #991b1b; margin-bottom: 6px; }
+        .alert-text p { font-size: 0.85rem; color: #991b1b; line-height: 1.5; font-weight: 600; margin: 0; }
+        .alert-text p strong { font-weight: 800; text-decoration: underline; }
 
-        /* Toast */
-        .toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
-        .toast { background: #fff; border: 1px solid var(--border-light); box-shadow: 0 4px 15px rgba(0,0,0,0.05); padding: 14px 18px; border-radius: 10px; font-weight: 600; font-size: 0.85rem; display: flex; align-items: center; gap: 10px; transform: translateX(120%); transition: transform 0.3s; color: var(--text-main); }
-        .toast.show { transform: translateX(0); }
+        /* Footer */
+        .footer { text-align: center; padding: 25px 0 10px; font-size: 0.8rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.5px; display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: auto; }
+        .footer-logo { max-height: 45px; display: block; filter: grayscale(100%); opacity: 0.6; transition: var(--transition); }
+        .footer-logo:hover { filter: grayscale(0%); opacity: 1; }
 
         @media (max-width: 1024px) {
             .stats-grid { grid-template-columns: repeat(2, 1fr); }
@@ -377,26 +284,25 @@
             .sidebar { transform: translateX(-100%); }
             .sidebar.open { transform: translateX(0); }
             .sidebar-overlay.active { display: block; opacity: 1; }
-            .main-content { margin-left: 0; width: 100%; padding: 16px; gap: 16px; }
+            .main-content { margin-left: 0; width: 100%; padding: 20px 16px; gap: 20px; }
             .menu-toggle { display: block; }
             .close-sidebar { display: block; }
             .stats-grid { grid-template-columns: 1fr; }
-            .welcome-text h1 { font-size: 1.2rem; }
+            .welcome-text h1 { font-size: 1.25rem; }
+            .center-logo-container { display: block; }
         }
     </style>
 </head>
 <body>
 
-    <div class="toast-container" id="toast-container"></div>
     <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
 
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <div class="brand-wrapper">
-                <img src="" alt="Logo" class="sidebar-logo" id="sidebar-logo">
-                <span class="sidebar-title" id="sidebar-brand">PAYMU</span>
+                <img src="https://files.catbox.moe/hksbz6.jpg" alt="Logo" class="sidebar-logo" id="sidebar-logo" style="display: block;">
             </div>
-            <button class="close-sidebar" onclick="toggleSidebar()"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            <button class="close-sidebar" onclick="toggleSidebar()"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
         </div>
 
         <div class="sidebar-user">
@@ -437,12 +343,7 @@
                     API Dokumentasi
                 </div>
             </a>
-            <a href="/member/profile" class="nav-item">
-                <div class="nav-left">
-                    <svg class="ic-prof" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                    Pengaturan Profil
-                </div>
-            </a>
+            
             <a href="https://t.me/channelpaymu" target="_blank" class="nav-item">
                 <div class="nav-left">
                     <svg class="ic-chan" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
@@ -455,31 +356,40 @@
                     Customer Service
                 </div>
             </a>
+
             <div class="nav-item-group" id="group-pengaturan">
-    <button class="nav-item has-dropdown" onclick="toggleDropdown('group-pengaturan')">
-        <div class="nav-left">
-            <svg class="ic-prof" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <circle cx="12" cy="12" r="3"></circle>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-            </svg>
-            Pengaturan
-        </div>
-        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-    </button>
-    
-    <div class="nav-submenu">
-        <div class="submenu-inner">
-            <div class="submenu-list">
-                <a href="/member/pengaturan/rekening" class="sub-item">
-                    <div class="sub-left">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="8" y1="14" x2="8" y2="14.01"></line><line x1="12" y1="14" x2="12" y2="14.01"></line><line x1="16" y1="14" x2="16" y2="14.01"></line></svg>
-                        Rekening
+                <button class="nav-item has-dropdown" onclick="toggleDropdownGroup('group-pengaturan')">
+                    <div class="nav-left">
+                        <svg class="ic-set" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                        Pengaturan
                     </div>
-                    <span class="status-dot"></span>
-                </a>
-        </nav>
+                    <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                
+                <div class="nav-submenu">
+                    <div class="submenu-inner">
+                        <div class="submenu-list">
+                            <a href="/member/pengaturan/rekening" class="sub-item">
+                                <div class="sub-left">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="8" y1="14" x2="8" y2="14.01"></line><line x1="12" y1="14" x2="12" y2="14.01"></line><line x1="16" y1="14" x2="16" y2="14.01"></line></svg>
+                                    Rekening e-Wallet
+                                </div>
+                                <span class="status-dot"></span>
+                            </a>
+                            <a href="/member/profile" class="sub-item">
+                                <div class="sub-left">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                    Profil & Akun
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </nav>
     </aside>
 
     <main class="main-content">
@@ -487,28 +397,41 @@
         <div class="top-header">
             <div class="top-left">
                 <button class="menu-toggle" onclick="toggleSidebar()">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
                 </button>
                 <div class="welcome-text">
-                    <h1 id="welcome-text">Halo, [Nama]!</h1>
+                    <h1 id="welcome-text-greet">Halo, [Nama]!</h1>
                     <p>Ringkasan aktivitas pembayaran Anda hari ini.</p>
                 </div>
             </div>
+
+            <div class="center-logo-container">
+                <img src="https://files.catbox.moe/hksbz6.jpg" alt="Logo" class="center-logo" id="top-center-logo">
+            </div>
             
             <div class="top-right">
-                <button class="user-trigger" id="top-user-initial" onclick="toggleDropdown()">U</button>
+                <button class="user-trigger" id="top-user-initial" onclick="toggleDropdownUser()">U</button>
                 <div class="dropdown-menu" id="user-dropdown">
                     <a href="/member/profile" class="dp-item">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Profil Saya
                     </a>
-                    <a href="#" class="dp-item dp-logout" onclick="logout(event)">
+                    <a href="#" class="dp-item dp-danger" onclick="logout(event)">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Logout Sesi
                     </a>
                 </div>
             </div>
         </div>
 
-        <div class="card">
+        <div class="news-wrapper" id="news-section" style="display: none;">
+            <div class="news-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg>
+                Berita & Pembaruan Terbaru
+            </div>
+            <div class="news-list" id="news-container">
+                </div>
+        </div>
+
+        <div class="card" style="margin-top: 5px;">
             <div class="saldo-wrapper">
                 <div class="s-left">
                     <div class="s-icon">
@@ -596,7 +519,7 @@
         <div class="card">
             <div class="card-header">
                 <h3>Transaksi Terbaru</h3>
-                <a href="/member/mutasi" class="link-primary">Lihat Semua <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></a>
+                <a href="/member/mutasi" class="link-primary">Lihat Semua <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg></a>
             </div>
             <div class="table-responsive">
                 <table>
@@ -611,7 +534,7 @@
                     </thead>
                     <tbody id="table-body">
                         <tr><td colspan="5" class="empty-state">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
                             <br>Memuat data...
                         </td></tr>
                     </tbody>
@@ -634,6 +557,14 @@
                     <div class="sg-title">Expired/Batal</div>
                     <div class="sg-val t-exp" id="bot-batal">0</div>
                 </div>
+            </div>
+        </div>
+
+        <div class="alert-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <div class="alert-text">
+                <h4>Peringatan Rekapitulasi Data</h4>
+                <p>Data rekapitulasi pada Dashboard mungkin membutuhkan waktu hingga <strong>1-3 menit</strong> untuk tersinkronisasi penuh dengan server mutasi utama. Harap periksa secara berkala.</p>
             </div>
         </div>
 
@@ -665,7 +596,7 @@
             else if (hour >= 11 && hour < 15) timeGreet = 'Siang';
             else if (hour >= 15 && hour < 18) timeGreet = 'Sore';
             
-            document.getElementById('welcome-text').innerText = `Halo, Selamat ${timeGreet} ${formattedName}!`;
+            document.getElementById('welcome-text-greet').innerText = `Halo, Selamat ${timeGreet} ${formattedName}!`;
         }
 
         // === UI INTERACTIONS ===
@@ -674,7 +605,7 @@
             document.getElementById('sidebar-overlay').classList.toggle('active');
         }
 
-        function toggleDropdown() {
+        function toggleDropdownUser() {
             document.getElementById('user-dropdown').classList.toggle('show');
         }
 
@@ -688,20 +619,10 @@
         });
         
         // === FUNGSI TOGGLE ACCORDION SIDEBAR ===
-  function toggleDropdown(groupId) {
-    const groupElement = document.getElementById(groupId);
-    
-    // Opsional: Jika ingin menu lain otomatis tertutup saat satu menu dibuka
-    /*
-    document.querySelectorAll('.nav-item-group').forEach(el => {
-        if(el.id !== groupId) el.classList.remove('active');
-    });
-    */
-
-    // Menambah atau menghapus class 'active' yang akan memicu animasi CSS Grid
-    groupElement.classList.toggle('active');
-}
-
+        function toggleDropdownGroup(groupId) {
+            const groupElement = document.getElementById(groupId);
+            groupElement.classList.toggle('active');
+        }
 
         function logout(e) {
             e.preventDefault();
@@ -709,20 +630,32 @@
             window.location.href = '/member/login';
         }
 
-        function showToast(msg, type='error') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = `toast`;
-            toast.style.borderLeft = `4px solid ${type==='error'?'#ef4444':'#10b981'}`;
+        // FUNGSI AUTO-LINK UNTUK BERITA
+        function formatNewsBody(text) {
+            // Ubah link jadi HTML <a>
+            let formatted = text.replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" class="auto-link">$1</a>');
             
-            const icon = type === 'error' 
-                ? `<svg width="18" height="18" fill="none" stroke="#ef4444" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`
-                : `<svg width="18" height="18" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
+            // Highlight PAYMU (Merah)
+            formatted = formatted.replace(/\b(PAYMU)\b/gi, '<span class="hl-paymu">PAYMU</span>');
             
-            toast.innerHTML = `${icon} <span>${msg}</span>`;
-            container.appendChild(toast);
-            setTimeout(() => toast.classList.add('show'), 10);
-            setTimeout(() => { toast.classList.remove('show'); setTimeout(()=>toast.remove(),400); }, 3000);
+            // Highlight Nomor HP (Biru & Klik)
+            formatted = formatted.replace(/\b(08\d{8,11})\b/g, '<a href="tel:$1" class="auto-link">$1</a>');
+            
+            // Highlight Text di antara # (Bold)
+            formatted = formatted.replace(/#([^#]+)#/g, '<span class="hl-bold">$1</span>');
+
+            return formatted;
+        }
+
+        function toggleReadMore(btnElement) {
+            const contentBox = btnElement.previousElementSibling;
+            contentBox.classList.toggle('expanded');
+            
+            if(contentBox.classList.contains('expanded')) {
+                btnElement.innerText = "Sembunyikan";
+            } else {
+                btnElement.innerText = "Baca Selengkapnya";
+            }
         }
 
         // === API CALLS & DATA PROCESSING ===
@@ -734,19 +667,64 @@
                     const s = sData.data;
                     if(s.site_name) {
                         document.getElementById('meta-title').innerText = `Dashboard ${s.site_name}`;
-                        document.getElementById('sidebar-brand').innerText = s.site_name;
                     }
                     if(s.favicon_url) document.getElementById('favicon').href = s.favicon_url;
                     if(s.logo_url) {
                         document.getElementById('sidebar-logo').src = s.logo_url;
                         document.getElementById('sidebar-logo').style.display = 'block';
-                        document.getElementById('sidebar-brand').style.display = 'none';
+                        document.getElementById('top-center-logo').src = s.logo_url;
                         document.getElementById('footer-logo').src = s.logo_url;
-                        document.getElementById('footer-logo').style.display = 'block';
+                    } else {
+                        document.getElementById('sidebar-logo').src = "https://files.catbox.moe/hksbz6.jpg";
+                        document.getElementById('sidebar-logo').style.display = 'block';
+                        document.getElementById('top-center-logo').src = "https://files.catbox.moe/hksbz6.jpg";
+                        document.getElementById('footer-logo').src = "https://files.catbox.moe/hksbz6.jpg";
                     }
                 }
             } catch(e){}
 
+            // Fetch News/Announcements
+            try {
+                const newsRes = await fetch('/api/announcements'); // Ganti URL sesuai endpoint backend admin Anda
+                const newsData = await newsRes.json();
+                
+                if(newsData.success && newsData.data.length > 0) {
+                    const section = document.getElementById('news-section');
+                    const container = document.getElementById('news-container');
+                    section.style.display = 'flex';
+                    container.innerHTML = '';
+                    
+                    // Render max 10
+                    const maxNews = newsData.data.slice(0, 10);
+                    
+                    maxNews.forEach(news => {
+                        const dateObj = new Date(news.createdAt);
+                        const timeStr = dateObj.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
+                        const dateStr = dateObj.toLocaleDateString('id-ID', { weekday:'long', day:'2-digit', month:'short', year:'numeric' });
+                        
+                        const bodyHtml = formatNewsBody(news.content);
+
+                        const div = document.createElement('div');
+                        div.className = 'news-item';
+                        div.innerHTML = `
+                            <div class="news-meta">
+                                <span class="news-badge">Info</span>
+                                <span class="news-date">${timeStr} | ${dateStr}</span>
+                            </div>
+                            <div class="news-content">
+                                <div class="news-title">${news.title}</div>
+                                <div class="news-body">${bodyHtml}</div>
+                            </div>
+                            <button class="btn-readmore" onclick="toggleReadMore(this)">Baca Selengkapnya</button>
+                        `;
+                        container.appendChild(div);
+                    });
+                }
+            } catch(e) {
+                console.log("No news fetched or endpoint not ready.");
+            }
+
+            // Fetch Trx Data
             try {
                 const opt = { headers: { 'Authorization': `Bearer ${token}` } };
                 const [profRes, trxRes] = await Promise.all([
@@ -856,7 +834,8 @@
             
             if(showData.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="5" class="empty-state">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg><br>Belum ada transaksi saat ini.
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    <br>Belum ada transaksi terbaru saat ini.
                 </td></tr>`;
             } else {
                 showData.forEach(t => {
@@ -871,8 +850,8 @@
                     let tr = document.createElement('tr');
                     tr.innerHTML = `
                         <td><span class="ref-id">${t.trxId}</span></td>
-                        <td>${formatRp(t.total)}</td>
-                        <td style="color:var(--success); font-weight:700;">+ ${formatRp(t.amount)}</td>
+                        <td style="font-weight: 800; color: var(--text-main);">${formatRp(t.total)}</td>
+                        <td style="color:var(--success); font-weight:800;">+ ${formatRp(t.amount)}</td>
                         <td>${badge}</td>
                         <td style="color:var(--text-muted); font-size:0.8rem;">${timeStr} WIB</td>
                     `;
