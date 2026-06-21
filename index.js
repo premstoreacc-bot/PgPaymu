@@ -1114,6 +1114,37 @@ app.delete('/api/admin/announcements/:id', protect, adminOnly, async (req, res) 
 // (Opsional) Endpoint untuk Update/Edit berita jika diperlukan Admin
 
 
+// Endpoint untuk mengambil SEMUA transaksi sistem untuk Admin
+app.get('/api/admin/transactions', protect, adminOnly, async (req, res) => {
+    try {
+        // Ambil semua transaksi dan sertakan detail username dari relasi userId
+        const history = await Transaction.find({}).sort({ createdAt: -1 }).populate('userId', 'username');
+        res.json({ success: true, data: history });
+    } catch (error) {
+        res.status(500).json({ success: false, message: 'Gagal mengambil riwayat transaksi global.' });
+    }
+});
+
+// Endpoint untuk mengambil Total User dan Total Saldo Gabungan
+app.get('/api/admin/users/stats', protect, adminOnly, async (req, res) => {
+    try {
+        const totalUsers = await User.countDocuments({ role: 'member' });
+        
+        // Aggregate untuk menjumlahkan semua balance user
+        const balanceAgg = await User.aggregate([
+            { $match: { role: 'member' } },
+            { $group: { _id: null, totalBalance: { $sum: "$balance" } } }
+        ]);
+
+        const totalBalance = balanceAgg.length > 0 ? balanceAgg[0].totalBalance : 0;
+
+        res.json({ success: true, data: { totalUsers, totalBalance } });
+    } catch (error) {
+        res.status(500).json({ success: false, message: 'Gagal memuat statistik user.' });
+    }
+});
+
+
 
 // ==========================================
 // 6. ROUTING HALAMAN HTML (SINGLE FILE)
