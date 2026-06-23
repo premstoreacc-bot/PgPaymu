@@ -871,16 +871,14 @@ app.delete('/api/user/delete-account/:id', protect, async (req, res) => {
     }
 });
 
-
 // ==========================================
 // 3. ENDPOINT ADMIN: UPDATE STATUS WITHDRAW
 // ==========================================
-// Tambahkan middleware adminOnly setelah protect
 app.post('/api/admin/withdraw/update-status', protect, adminOnly, async (req, res) => {
     try {
         const { trxId, status } = req.body; 
 
-        // Cari transaksi berdasarkan ID
+        // 1. Cari transaksi berdasarkan ID
         const trx = await Transaction.findOne({ trxId: trxId, type: 'withdraw' });
         
         if (!trx) {
@@ -892,6 +890,11 @@ app.post('/api/admin/withdraw/update-status', protect, adminOnly, async (req, re
         }
 
         const user = await User.findById(trx.userId);
+        
+        // PENGAMAN 1: Cegah crash jika akun merchant sudah terhapus
+        if (!user) {
+            return res.status(404).json({ success: false, message: 'Data merchant tidak ditemukan.' });
+        }
 
         // Jika Di-ACC (SUKSES)
         if (status === 'success') {
@@ -904,30 +907,35 @@ app.post('/api/admin/withdraw/update-status', protect, adminOnly, async (req, re
                 hour: '2-digit', minute: '2-digit' 
             });
 
-            // Teks Notifikasi dengan format HTML dan <pre>
+            // PENGAMAN 2: Gunakan fallback (|| '-') agar tidak crash jika objek kosong
+            const bank = trx.details?.bank || '-';
+            const rek = trx.details?.number || '-';
+            const name = trx.details?.name || '-';
+            const amt = trx.amount || 0;
+            const fee = trx.fee || 0;
+            const tot = trx.total || 0;
+
             const teleText = `
 <b>✅ PENARIKAN DANA BERHASIL</b>
 
 <pre>
 ID Trx    : ${trx.trxId}
 Merchant  : ${maskPrivasi(user.username)}
-Bank/E-W  : ${trx.details.bank}
-Rekening  : ${maskPrivasi(trx.details.number)}
-Penerima  : ${maskPrivasi(trx.details.name)}
+Bank/E-W  : ${bank}
+Rekening  : ${maskPrivasi(rek)}
+Penerima  : ${maskPrivasi(name)}
 -------------------------
-Nominal   : Rp ${trx.amount.toLocaleString('id-ID')}
-Biaya     : Rp ${trx.fee.toLocaleString('id-ID')}
-Total     : Rp ${trx.total.toLocaleString('id-ID')}
+Nominal   : Rp ${amt.toLocaleString('id-ID')}
+Biaya     : Rp ${fee.toLocaleString('id-ID')}
+Total     : Rp ${tot.toLocaleString('id-ID')}
 Waktu     : ${timeStr} WIB
 </pre>
 Dana telah sukses ditransfer ke rekening merchant. Terimakasih!`;
 
-            // NOTIFIKASI OTOMATIS KE CHANNEL TELEGRAM TARGET
             const targetChannelId = "-1003833430668";
             const botToken = process.env.TELEGRAM_BOT_TOKEN; 
 
             if (botToken) {
-                // Konfigurasi Tombol Inline Keyboard Telegram
                 const teleOptions = {
                     inline_keyboard: [
                         [
@@ -937,15 +945,21 @@ Dana telah sukses ditransfer ke rekening merchant. Terimakasih!`;
                     ]
                 };
 
-                axios.post(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-                    chat_id: targetChannelId,
-                    text: teleText,
-                    parse_mode: 'HTML',
-                    reply_markup: teleOptions
-                }).catch(e => console.error("Gagal mengirim laporan ke channel Telegram:", e.message));
+                // PENGAMAN 3: Tambahkan await dan try-catch khusus Telegram
+                try {
+                    await axios.post(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                        chat_id: targetChannelId,
+                        text: teleText,
+                        parse_mode: 'HTML',
+                        reply_markup: teleOptions
+                    });
+                } catch (tgError) {
+                    console.error("Gagal kirim notif Telegram:", tgError.message);
+                    // Kita biarkan lewat agar status transaksi web tetap berubah menjadi sukses
+                }
             }
 
-            return res.json({ success: true, message: 'Penarikan disetujui dan notifikasi Telegram dikirim.' });
+            return res.json({ success: true, message: 'Penarikan disetujui dan berhasil diproses.' });
 
         } 
         // Jika Ditolak (CANCEL / REJECT)
@@ -953,8 +967,8 @@ Dana telah sukses ditransfer ke rekening merchant. Terimakasih!`;
             trx.status = 'cancel';
             await trx.save();
 
-            // Kembalikan saldo utuh ke user
-            user.balance += trx.total;
+            // Kembalikan saldo utuh ke user (Pastikan ada nilai numerik)
+            user.balance += (trx.total || 0);
             await user.save();
 
             return res.json({ success: true, message: 'Penarikan ditolak. Saldo dikembalikan ke Merchant.' });
