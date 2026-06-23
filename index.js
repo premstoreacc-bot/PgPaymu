@@ -1303,6 +1303,8 @@ app.get('/member/login', (req, res) => res.sendFile(path.join(__dirname, 'public
 app.get('/admin/dashboard', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'dashboard.html')));
 app.get('/admin/settingweb', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'settingweb.html')));
 app.get('/admin/riwayatwd', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'riwayatwd.html')));
+app.get('/admin/setinformasi', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'setinformasi.html')));
+
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`🚀 Sistem Payment Gateway siap di port ${PORT}`));
