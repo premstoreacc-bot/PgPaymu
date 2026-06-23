@@ -17,7 +17,7 @@ app.use(cors());
 app.use(express.static(path.join(__dirname, 'public')));
 
 // ==========================================
-// 1. KONEKSI MONGODB
+// 1. KONEKSI MONGODB 
 // ==========================================
 let isConnected = false;
 const connectDB = async () => {
