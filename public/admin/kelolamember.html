@@ -66,7 +66,7 @@
         .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 990; }
 
         /* ==========================================
-           MAIN CONTENT & SEARCH
+           MAIN CONTENT
         ========================================== */
         .main-content { margin-left: var(--sidebar-width); padding: 30px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; gap: 25px; }
 
@@ -74,21 +74,25 @@
         .menu-toggle { display: none; background: #fff; border: var(--main-border); border-radius: 8px; padding: 8px; box-shadow: var(--brutal-shadow-sm); }
         .welcome-text h1 { font-size: 1.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: -1px; }
 
+        /* ==========================================
+           FILTER & SEARCH BAR
+        ========================================== */
         .control-panel { display: flex; flex-wrap: wrap; gap: 15px; justify-content: space-between; align-items: center; background: #fff; border: var(--main-border); padding: 15px; border-radius: 12px; box-shadow: var(--brutal-shadow-sm); }
+        
         .search-wrap { display: flex; flex-grow: 1; min-width: 250px; border: 2px solid #000; border-radius: 8px; overflow: hidden; }
         .search-input { width: 100%; border: none; padding: 12px 15px; font-family: inherit; font-weight: 600; font-size: 0.95rem; outline: none; }
         .search-btn { background: var(--text-dark); color: #fff; padding: 0 15px; display: flex; align-items: center; }
 
         /* ==========================================
-           TABEL MEMBER (DIPERBARUI)
+           TABEL MEMBER (UKURAN SEDANG / COMPACT)
         ========================================== */
         .table-wrapper { width: 100%; overflow-x: auto; border: var(--main-border); border-radius: 12px; box-shadow: var(--brutal-shadow); background: #fff; }
-        table { width: 100%; border-collapse: collapse; min-width: 1300px; } 
+        table { width: 100%; border-collapse: collapse; min-width: 1100px; } 
         
-        th { background: #e2e8f0; padding: 12px 15px; text-align: left; font-size: 0.75rem; font-weight: 900; text-transform: uppercase; border-bottom: var(--main-border); border-right: 2px solid #cbd5e1; letter-spacing: 0.5px; }
+        th { background: #e2e8f0; padding: 14px 16px; text-align: left; font-size: 0.75rem; font-weight: 900; text-transform: uppercase; border-bottom: var(--main-border); border-right: 2px solid #cbd5e1; letter-spacing: 0.5px; }
         th:last-child { border-right: none; }
         
-        td { padding: 12px 15px; border-bottom: 2px solid #cbd5e1; border-right: 2px solid #cbd5e1; font-weight: 600; font-size: 0.85rem; vertical-align: middle; }
+        td { padding: 14px 16px; border-bottom: 2px solid #cbd5e1; border-right: 2px solid #cbd5e1; font-weight: 600; font-size: 0.85rem; vertical-align: middle; }
         td:last-child { border-right: none; }
         
         tbody tr:hover { background: #f8fafc; }
@@ -107,15 +111,15 @@
         
         .u-balance { font-size: 1.1rem; font-weight: 900; color: var(--neo-success); }
 
-        /* Statistik Box Modern */
+        /* Statistik Box Compact */
         .stat-box-sm { display: flex; flex-direction: column; gap: 4px; font-size: 0.75rem; background: #f8fafc; padding: 8px; border-radius: 6px; border: 1px solid #cbd5e1; }
         .stat-row { display: flex; justify-content: space-between; gap: 15px; padding-bottom: 4px; border-bottom: 1px dashed #cbd5e1; }
         .stat-row:last-child { border-bottom: none; padding-bottom: 0; }
         .st-val { font-weight: 800; font-family: monospace; font-size: 0.85rem;}
 
-        /* Action Buttons Grid */
-        .action-grid { display: flex; gap: 6px; flex-wrap: wrap; }
-        .btn-act { width: 34px; height: 34px; display: flex; justify-content: center; align-items: center; border: 2px solid #000; border-radius: 6px; box-shadow: 2px 2px 0 #000; cursor: pointer; transition: transform 0.1s; }
+        /* Action Buttons Grid (Ukuran Sedang seperti Dashboard) */
+        .action-grid { display: flex; gap: 5px; flex-wrap: wrap; }
+        .btn-act { border: 2px solid #000; padding: 6px; border-radius: 4px; box-shadow: 2px 2px 0 #000; cursor: pointer; transition: transform 0.1s; display: flex; justify-content: center; align-items: center; }
         .btn-act:active { transform: translate(2px,2px); box-shadow: none; }
         .btn-act svg { width: 16px; height: 16px; stroke-width: 2.5; }
         
@@ -124,9 +128,9 @@
         .act-clear { background: var(--neo-purple); color: #fff; }
         .act-delete { background: var(--neo-danger); color: #fff; }
 
-        /* Pagination */
-        .pagination { display: flex; justify-content: center; gap: 10px; margin-top: 25px; }
-        .btn-page { background: #fff; border: 2px solid #000; padding: 10px 15px; font-weight: 800; box-shadow: 2px 2px 0px #000; transition: transform 0.1s; cursor: pointer; }
+        /* Pagination Angka */
+        .pagination { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 25px; }
+        .btn-page { background: #fff; border: 2px solid #000; padding: 8px 14px; font-weight: 800; font-size: 0.85rem; box-shadow: 2px 2px 0px #000; transition: transform 0.1s; cursor: pointer; border-radius: 6px; }
         .btn-page:active:not(:disabled) { transform: translate(2px,2px); box-shadow: 0px 0px 0px #000; }
         .btn-page:disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; box-shadow: none; }
 
@@ -306,7 +310,7 @@
         let allUsers = [];
         let filteredUsers = [];
         let currentPage = 1;
-        const rowsPerPage = 15;
+        const rowsPerPage = 20; // FIX: Maksimal 20 list user
         let selectedUserId = null;
 
         // UI ACTIONS
@@ -347,14 +351,14 @@
                 title.innerText = 'Hapus Riwayat Trx?';
                 desc.innerText = 'Tindakan ini akan menghapus SEMUA riwayat transaksi (Deposit/WD) milik pengguna secara permanen.';
                 btn.innerText = 'Ya, Bersihkan';
-                // PERBAIKAN PADA ENDPOINT: MENGGUNAKAN USER ID DI URL MENGHINDARI ERROR
+                // MENGIRIM _id MONGODB ASLI SESUAI PERMINTAAN BACKEND
                 btn.onclick = () => execAction(`/api/admin/users/${id}/history`, 'DELETE');
             } 
             else if (actionType === 'delete') {
                 title.innerText = 'Hapus Akun?';
                 desc.innerText = 'Tindakan ini PERMANEN. Akun, saldo, dan riwayat akan musnah tidak dapat dikembalikan.';
                 btn.innerText = 'Ya, Hapus Akun';
-                // PERBAIKAN PADA ENDPOINT: MENGGUNAKAN USER ID DI URL MENGHINDARI ERROR
+                // MENGIRIM _id MONGODB ASLI SESUAI PERMINTAAN BACKEND
                 btn.onclick = () => execAction(`/api/admin/users/${id}`, 'DELETE');
             }
             document.getElementById('global-modal').classList.add('show');
@@ -410,7 +414,7 @@
 
                 const tr = document.createElement('tr');
                 
-                // PERBAIKAN PENTING DI SINI: MENGGUNAKAN u.userId (Custom ID 10 karakter) BUKAN u._id MONGODB
+                // PENGAMANAN ID: Kita gunakan u._id (24 karakter MongoDB) agar backend tidak menampilkan "User tidak ditemukan"
                 tr.innerHTML = `
                     <td>
                         <span class="u-id">ID: ${u.userId}</span>
@@ -433,10 +437,10 @@
                     <td style="font-size:0.8rem; font-weight:700;">${dateStr}</td>
                     <td>
                         <div class="action-grid">
-                            <button class="btn-act act-wallet" onclick="promptBalance('${u.userId}')" title="Kelola Saldo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg></button>
-                            <button class="btn-act act-reset" onclick="promptAction('reset', '${u.userId}')" title="Reset Password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></button>
-                            <button class="btn-act act-clear" onclick="promptAction('clear', '${u.userId}')" title="Bersihkan Riwayat Trx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><polyline points="21 3 21 8 16 8"></polyline></svg></button>
-                            <button class="btn-act act-delete" onclick="promptAction('delete', '${u.userId}')" title="Hapus Akun Permanen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
+                            <button class="btn-act act-wallet" onclick="promptBalance('${u._id}')" title="Kelola Saldo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg></button>
+                            <button class="btn-act act-reset" onclick="promptAction('reset', '${u._id}')" title="Reset Password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></button>
+                            <button class="btn-act act-clear" onclick="promptAction('clear', '${u._id}')" title="Bersihkan Riwayat Trx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><polyline points="21 3 21 8 16 8"></polyline></svg></button>
+                            <button class="btn-act act-delete" onclick="promptAction('delete', '${u._id}')" title="Hapus Akun Permanen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
                         </div>
                     </td>
                 `;
@@ -446,6 +450,7 @@
             renderPagination();
         }
 
+        // FUNGSI PAGINASI ANGKA (1, 2, 3...)
         function renderPagination() {
             const container = document.getElementById('pagination');
             container.innerHTML = '';
@@ -458,6 +463,19 @@
             btnPrev.disabled = currentPage === 1;
             btnPrev.onclick = () => renderTablePage(currentPage - 1);
             container.appendChild(btnPrev);
+
+            // Generate Angka Halaman
+            for (let i = 1; i <= totalPages; i++) {
+                const btnNum = document.createElement('button');
+                btnNum.className = 'btn-page';
+                if (i === currentPage) {
+                    btnNum.style.background = 'var(--text-dark)';
+                    btnNum.style.color = '#fff';
+                }
+                btnNum.innerText = i;
+                btnNum.onclick = () => renderTablePage(i);
+                container.appendChild(btnNum);
+            }
 
             const btnNext = document.createElement('button');
             btnNext.className = 'btn-page';
@@ -474,7 +492,7 @@
                 const res = await fetch(url, {
                     method: method,
                     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                    // Cukup kirim userId di body, untuk delete sudah di handle di URL
+                    // Kirim userId dengan MONGODB _id Asli
                     body: method === 'POST' ? JSON.stringify({ userId: selectedUserId }) : null 
                 });
                 const data = await res.json();
@@ -494,6 +512,7 @@
                 const res = await fetch('/api/admin/users/update-balance', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    // Kirim userId dengan MONGODB _id Asli
                     body: JSON.stringify({ userId: selectedUserId, amount: parseInt(amount), action: action })
                 });
                 const data = await res.json();
