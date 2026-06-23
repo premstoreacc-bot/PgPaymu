@@ -66,7 +66,7 @@
         .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 990; }
 
         /* ==========================================
-           MAIN CONTENT
+           MAIN CONTENT & SEARCH
         ========================================== */
         .main-content { margin-left: var(--sidebar-width); padding: 30px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; gap: 25px; }
 
@@ -74,20 +74,16 @@
         .menu-toggle { display: none; background: #fff; border: var(--main-border); border-radius: 8px; padding: 8px; box-shadow: var(--brutal-shadow-sm); }
         .welcome-text h1 { font-size: 1.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: -1px; }
 
-        /* ==========================================
-           FILTER & SEARCH BAR
-        ========================================== */
         .control-panel { display: flex; flex-wrap: wrap; gap: 15px; justify-content: space-between; align-items: center; background: #fff; border: var(--main-border); padding: 15px; border-radius: 12px; box-shadow: var(--brutal-shadow-sm); }
-        
         .search-wrap { display: flex; flex-grow: 1; min-width: 250px; border: 2px solid #000; border-radius: 8px; overflow: hidden; }
         .search-input { width: 100%; border: none; padding: 12px 15px; font-family: inherit; font-weight: 600; font-size: 0.95rem; outline: none; }
         .search-btn { background: var(--text-dark); color: #fff; padding: 0 15px; display: flex; align-items: center; }
 
         /* ==========================================
-           TABEL MEMBER (COMPACT & RAPI)
+           TABEL MEMBER (DIPERBARUI)
         ========================================== */
         .table-wrapper { width: 100%; overflow-x: auto; border: var(--main-border); border-radius: 12px; box-shadow: var(--brutal-shadow); background: #fff; }
-        table { width: 100%; border-collapse: collapse; min-width: 1200px; } 
+        table { width: 100%; border-collapse: collapse; min-width: 1300px; } 
         
         th { background: #e2e8f0; padding: 12px 15px; text-align: left; font-size: 0.75rem; font-weight: 900; text-transform: uppercase; border-bottom: var(--main-border); border-right: 2px solid #cbd5e1; letter-spacing: 0.5px; }
         th:last-child { border-right: none; }
@@ -100,7 +96,7 @@
 
         /* Styling Komponen Tabel */
         .u-id { font-family: monospace; font-size: 0.85rem; font-weight: 800; background: #f1f5f9; padding: 4px 6px; border-radius: 4px; border: 1px solid #000; display: inline-block; margin-bottom: 4px; }
-        .u-name { font-weight: 800; color: var(--neo-primary); font-size: 0.95rem; }
+        .u-name { font-weight: 800; color: var(--neo-primary); font-size: 0.95rem; text-transform: uppercase; }
         .u-email { font-size: 0.75rem; color: var(--text-gray); }
         
         .u-role { font-size: 0.7rem; font-weight: 800; padding: 4px 8px; border-radius: 4px; border: 2px solid #000; text-transform: uppercase; display: inline-block; }
@@ -111,14 +107,15 @@
         
         .u-balance { font-size: 1.1rem; font-weight: 900; color: var(--neo-success); }
 
-        .stat-box-sm { display: flex; flex-direction: column; gap: 3px; font-size: 0.75rem; }
-        .stat-row { display: flex; justify-content: space-between; gap: 15px; padding-bottom: 3px; border-bottom: 1px dashed #cbd5e1; }
-        .stat-row:last-child { border-bottom: none; }
-        .st-val { font-weight: 800; }
+        /* Statistik Box Modern */
+        .stat-box-sm { display: flex; flex-direction: column; gap: 4px; font-size: 0.75rem; background: #f8fafc; padding: 8px; border-radius: 6px; border: 1px solid #cbd5e1; }
+        .stat-row { display: flex; justify-content: space-between; gap: 15px; padding-bottom: 4px; border-bottom: 1px dashed #cbd5e1; }
+        .stat-row:last-child { border-bottom: none; padding-bottom: 0; }
+        .st-val { font-weight: 800; font-family: monospace; font-size: 0.85rem;}
 
         /* Action Buttons Grid */
         .action-grid { display: flex; gap: 6px; flex-wrap: wrap; }
-        .btn-act { width: 32px; height: 32px; display: flex; justify-content: center; align-items: center; border: 2px solid #000; border-radius: 6px; box-shadow: 2px 2px 0 #000; cursor: pointer; transition: transform 0.1s; }
+        .btn-act { width: 34px; height: 34px; display: flex; justify-content: center; align-items: center; border: 2px solid #000; border-radius: 6px; box-shadow: 2px 2px 0 #000; cursor: pointer; transition: transform 0.1s; }
         .btn-act:active { transform: translate(2px,2px); box-shadow: none; }
         .btn-act svg { width: 16px; height: 16px; stroke-width: 2.5; }
         
@@ -284,7 +281,7 @@
                         <th>Identitas Merchant</th>
                         <th>Role & Akses API</th>
                         <th>Saldo Tersedia</th>
-                        <th>Statistik Trx</th>
+                        <th>Statistik Transaksi</th>
                         <th>Waktu Daftar</th>
                         <th>Aksi Utama</th>
                     </tr>
@@ -350,12 +347,14 @@
                 title.innerText = 'Hapus Riwayat Trx?';
                 desc.innerText = 'Tindakan ini akan menghapus SEMUA riwayat transaksi (Deposit/WD) milik pengguna secara permanen.';
                 btn.innerText = 'Ya, Bersihkan';
+                // PERBAIKAN PADA ENDPOINT: MENGGUNAKAN USER ID DI URL MENGHINDARI ERROR
                 btn.onclick = () => execAction(`/api/admin/users/${id}/history`, 'DELETE');
             } 
             else if (actionType === 'delete') {
                 title.innerText = 'Hapus Akun?';
                 desc.innerText = 'Tindakan ini PERMANEN. Akun, saldo, dan riwayat akan musnah tidak dapat dikembalikan.';
                 btn.innerText = 'Ya, Hapus Akun';
+                // PERBAIKAN PADA ENDPOINT: MENGGUNAKAN USER ID DI URL MENGHINDARI ERROR
                 btn.onclick = () => execAction(`/api/admin/users/${id}`, 'DELETE');
             }
             document.getElementById('global-modal').classList.add('show');
@@ -410,6 +409,8 @@
                 const apiKeyDisplay = u.apiKey ? u.apiKey.substring(0, 15) + '...' : 'Belum Generate API';
 
                 const tr = document.createElement('tr');
+                
+                // PERBAIKAN PENTING DI SINI: MENGGUNAKAN u.userId (Custom ID 10 karakter) BUKAN u._id MONGODB
                 tr.innerHTML = `
                     <td>
                         <span class="u-id">ID: ${u.userId}</span>
@@ -423,18 +424,19 @@
                     <td><div class="u-balance">${fmtRp(u.balance)}</div></td>
                     <td>
                         <div class="stat-box-sm">
-                            <div class="stat-row"><span>Total Trx:</span><span class="st-val">${u.totalTransactions || 0}</span></div>
-                            <div class="stat-row"><span>Sukses:</span><span class="st-val" style="color:var(--neo-success)">${u.totalSuccess || 0}</span></div>
-                            <div class="stat-row"><span>Gagal:</span><span class="st-val" style="color:var(--neo-danger)">${u.totalCancelled || 0}</span></div>
+                            <div class="stat-row"><span>Semua Trx:</span><span class="st-val">${u.totalTransactions || 0}</span></div>
+                            <div class="stat-row"><span>Depo Sukses:</span><span class="st-val" style="color:var(--neo-success)">${u.depositSuccess || 0}</span></div>
+                            <div class="stat-row"><span>WD Sukses:</span><span class="st-val" style="color:var(--neo-purple)">${u.wdSuccess || 0}</span></div>
+                            <div class="stat-row"><span>Trx Batal:</span><span class="st-val" style="color:var(--neo-danger)">${u.totalCancelled || 0}</span></div>
                         </div>
                     </td>
                     <td style="font-size:0.8rem; font-weight:700;">${dateStr}</td>
                     <td>
                         <div class="action-grid">
-                            <button class="btn-act act-wallet" onclick="promptBalance('${u._id}')" title="Kelola Saldo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg></button>
-                            <button class="btn-act act-reset" onclick="promptAction('reset', '${u._id}')" title="Reset Password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></button>
-                            <button class="btn-act act-clear" onclick="promptAction('clear', '${u._id}')" title="Bersihkan Riwayat Trx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><polyline points="21 3 21 8 16 8"></polyline></svg></button>
-                            <button class="btn-act act-delete" onclick="promptAction('delete', '${u._id}')" title="Hapus Akun Permanen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
+                            <button class="btn-act act-wallet" onclick="promptBalance('${u.userId}')" title="Kelola Saldo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg></button>
+                            <button class="btn-act act-reset" onclick="promptAction('reset', '${u.userId}')" title="Reset Password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></button>
+                            <button class="btn-act act-clear" onclick="promptAction('clear', '${u.userId}')" title="Bersihkan Riwayat Trx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><polyline points="21 3 21 8 16 8"></polyline></svg></button>
+                            <button class="btn-act act-delete" onclick="promptAction('delete', '${u.userId}')" title="Hapus Akun Permanen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
                         </div>
                     </td>
                 `;
@@ -472,7 +474,8 @@
                 const res = await fetch(url, {
                     method: method,
                     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                    body: method === 'POST' ? JSON.stringify({ userId: selectedUserId }) : null
+                    // Cukup kirim userId di body, untuk delete sudah di handle di URL
+                    body: method === 'POST' ? JSON.stringify({ userId: selectedUserId }) : null 
                 });
                 const data = await res.json();
                 if(data.success) { showToast(data.message, "success"); loadUsers(); }
