@@ -1288,15 +1288,10 @@ Saldo otomatis masuk ke akun merchant.`.trim();
 // 1. Ambil Semua Daftar Member (DENGAN KALKULASI STATISTIK REAL-TIME)
 app.get('/api/admin/users', protect, adminOnly, async (req, res) => {
     try {
-        // Ambil data user menggunakan .lean() agar objeknya bisa dimodifikasi bebas
         const users = await User.find({}).sort({ createdAt: -1 }).lean();
-        
-        // Ambil semua data transaksi untuk dihitung
         const allTrx = await Transaction.find({});
 
-        // Gabungkan dan hitung statistik secara langsung (100% Akurat)
         const usersWithStats = users.map(user => {
-            // Filter transaksi khusus untuk user ini
             const userTransactions = allTrx.filter(t => t.userId.toString() === user._id.toString());
             
             let depositSuccess = 0;
@@ -1314,14 +1309,13 @@ app.get('/api/admin/users', protect, adminOnly, async (req, res) => {
                 }
             });
 
-            // Timpa nilai 0 dari database dengan perhitungan real-time
             return {
                 ...user,
                 totalTransactions: userTransactions.length,
                 totalSuccess: totalSuccess,
                 totalCancelled: totalCancelled,
-                depositSuccess: depositSuccess, // Info tambahan deposit sukses
-                wdSuccess: wdSuccess            // Info tambahan wd sukses
+                depositSuccess: depositSuccess, 
+                wdSuccess: wdSuccess            
             };
         });
 
@@ -1332,18 +1326,36 @@ app.get('/api/admin/users', protect, adminOnly, async (req, res) => {
     }
 });
 
-// 2. Tambah/Kurangi Saldo (Update Balance) - FIX PENGAMAN ANGKA
+// ========================================================
+// FUNGSI PENGAMAN: CARI USER MENGGUNAKAN 2 JENIS ID
+// (Membaca MongoDB _id ATAU Custom 10-Digit userId)
+// ========================================================
+const findUserSafe = async (identifier) => {
+    if (!identifier) return null;
+    let user = null;
+    // Jika formatnya mirip MongoDB ObjectID (24 Karakter Hex)
+    if (/^[0-9a-fA-F]{24}$/.test(identifier)) {
+        user = await User.findById(identifier);
+    }
+    // Jika tidak ketemu atau formatnya 10 karakter custom
+    if (!user) {
+        user = await User.findOne({ userId: identifier });
+    }
+    return user;
+};
+
+// 2. Tambah/Kurangi Saldo (Update Balance)
 app.post('/api/admin/users/update-balance', protect, adminOnly, async (req, res) => {
     try {
         const { userId, amount, action } = req.body;
         
-        // PENGAMAN: Paksa konversi ke angka murni (Number) agar tidak error/NaN
         const numAmount = Number(amount);
         if (!numAmount || numAmount <= 0) {
             return res.status(400).json({ success: false, message: 'Nominal saldo tidak valid.' });
         }
 
-        const user = await User.findById(userId);
+        // Gunakan fungsi pencari aman
+        const user = await findUserSafe(userId);
         if (!user) return res.status(404).json({ success: false, message: 'User tidak ditemukan.' });
 
         if (action === 'add') {
@@ -1369,20 +1381,19 @@ app.post('/api/admin/users/update-balance', protect, adminOnly, async (req, res)
 app.post('/api/admin/users/reset-password', protect, adminOnly, async (req, res) => {
     try {
         const { userId } = req.body;
-        const user = await User.findById(userId);
-        if (!user) return res.status(404).json({ success: false, message: 'User tidak ditemukan' });
+        
+        // Gunakan fungsi pencari aman
+        const user = await findUserSafe(userId);
+        if (!user) return res.status(404).json({ success: false, message: 'User tidak ditemukan.' });
 
-        // Generate Password Sementara (8 Karakter Acak)
         const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
         let newTempPassword = '';
         for (let i = 0; i < 8; i++) newTempPassword += chars.charAt(Math.floor(Math.random() * chars.length));
 
-        // Hash & Simpan ke DB
         const hashedPassword = await bcrypt.hash(newTempPassword, 10);
         user.password = hashedPassword;
         await user.save();
 
-        // Setup Nodemailer
         const transporter = nodemailer.createTransport({
             service: 'gmail',
             auth: {
@@ -1428,18 +1439,21 @@ app.post('/api/admin/users/reset-password', protect, adminOnly, async (req, res)
 // 4. Bersihkan (Hapus) Riwayat Transaksi Member
 app.delete('/api/admin/users/:id/history', protect, adminOnly, async (req, res) => {
     try {
-        await Transaction.deleteMany({ userId: req.params.id });
+        // Gunakan fungsi pencari aman (karena req.params.id bisa saja ID custom)
+        const user = await findUserSafe(req.params.id);
+        if (!user) return res.status(404).json({ success: false, message: 'User tidak ditemukan.' });
+
+        // Pastikan menghapus menggunakan MongoDB _id yang asli
+        await Transaction.deleteMany({ userId: user._id });
         
-        const user = await User.findById(req.params.id);
-        if(user) {
-            user.totalTransactions = 0;
-            user.totalSuccess = 0;
-            user.totalCancelled = 0;
-            await user.save();
-        }
+        user.totalTransactions = 0;
+        user.totalSuccess = 0;
+        user.totalCancelled = 0;
+        await user.save();
 
         res.json({ success: true, message: 'Semua riwayat transaksi pengguna berhasil dibersihkan.' });
     } catch (err) {
+        console.error("Error Clear History:", err);
         res.status(500).json({ success: false, message: 'Gagal menghapus riwayat.' });
     }
 });
@@ -1447,14 +1461,23 @@ app.delete('/api/admin/users/:id/history', protect, adminOnly, async (req, res) 
 // 5. Hapus Akun Permanen
 app.delete('/api/admin/users/:id', protect, adminOnly, async (req, res) => {
     try {
-        await Transaction.deleteMany({ userId: req.params.id }); 
-        await User.findByIdAndDelete(req.params.id); 
+        // Gunakan fungsi pencari aman
+        const user = await findUserSafe(req.params.id);
+        if (!user) return res.status(404).json({ success: false, message: 'User tidak ditemukan.' });
+
+        // Hapus history dulu dengan _id MongoDB murni
+        await Transaction.deleteMany({ userId: user._id }); 
+        
+        // Hapus akunnya
+        await User.findByIdAndDelete(user._id); 
         
         res.json({ success: true, message: 'Akun member dan seluruh riwayatnya berhasil dihapus secara permanen.' });
     } catch (err) {
+        console.error("Error Delete Account:", err);
         res.status(500).json({ success: false, message: 'Gagal menghapus akun.' });
     }
 });
+
 
 
 
