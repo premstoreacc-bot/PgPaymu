@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set Informasi Berita - Admin Paymu</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Neo Brutalism Palette */
+            --bg-base: #f0f4f8; 
+            --bg-card: #ffffff;
+            --main-border: 3px solid #111827; 
+            
+            --brutal-shadow: 4px 4px 0px #111827;
+            --brutal-shadow-sm: 2px 2px 0px #111827;
+            
+            --neo-primary: #3b82f6;
+            --neo-success: #10b981;
+            --neo-warning: #f59e0b;
+            --neo-danger: #ef4444;
+            --neo-purple: #8b5cf6;
+            
+            --text-dark: #111827;
+            --text-gray: #4b5563;
+            
+            --sidebar-width: 260px;
+            --transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --font-main: 'Space Grotesk', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg-base); color: var(--text-dark); font-family: var(--font-main); display: flex; min-height: 100vh; overflow-x: hidden; }
+
+        button { font-family: inherit; cursor: pointer; outline: none; border: none; background: none; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+
+        /* ==========================================
+           SIDEBAR NEO BRUTALISM
+        ========================================== */
+        .sidebar { width: var(--sidebar-width); background: #e0e7ff; border-right: var(--main-border); display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 1000; transition: transform 0.3s ease; }
+        
+        .sidebar-header { padding: 25px 20px 20px; display: flex; align-items: center; justify-content: center; position: relative; border-bottom: var(--main-border); background: var(--neo-primary); color: white; }
+        .close-sidebar { display: none; position: absolute; right: 15px; font-size: 1.5rem; color: #fff; font-weight: bold; }
+
+        .sidebar-user { padding: 15px 20px; border-bottom: var(--main-border); background: #fff; }
+        .user-card { display: flex; align-items: center; gap: 12px; }
+        .u-icon { width: 40px; height: 40px; background: var(--text-dark); color: #fff; border-radius: 5px; display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 1.2rem; border: 2px solid #000; }
+        .u-info h4 { font-size: 0.95rem; font-weight: 800; text-transform: uppercase; }
+        .u-info p { font-size: 0.75rem; font-weight: 600; color: var(--text-gray); }
+
+        .sidebar-nav { padding: 15px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1; overflow-y: auto; }
+        
+        .nav-item { display: flex; align-items: center; padding: 12px 16px; font-weight: 700; font-size: 0.85rem; border-radius: 8px; color: var(--text-dark); border: 2px solid transparent; transition: var(--transition); text-transform: uppercase; }
+        .nav-item svg { width: 20px; height: 20px; stroke-width: 2.5; margin-right: 12px; }
+        
+        .nav-item:hover { background: #fff; border: 2px solid var(--text-dark); box-shadow: 3px 3px 0px var(--text-dark); transform: translate(-2px, -2px); }
+        .nav-item.active { background: var(--text-dark); color: #fff; }
+
+        .btn-logout { margin: 15px; background: var(--neo-danger); color: #fff; border: var(--main-border); padding: 12px; border-radius: 8px; font-weight: 800; text-transform: uppercase; display: flex; justify-content: center; align-items: center; gap: 8px; box-shadow: var(--brutal-shadow); }
+        .btn-logout:active { box-shadow: 0px 0px 0px #000; transform: translate(4px, 4px); }
+
+        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 990; }
+
+        /* ==========================================
+           MAIN CONTENT
+        ========================================== */
+        .main-content { margin-left: var(--sidebar-width); padding: 30px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; gap: 25px; max-width: 900px; }
+
+        .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+        .menu-toggle { display: none; background: #fff; border: var(--main-border); border-radius: 8px; padding: 8px; box-shadow: var(--brutal-shadow-sm); }
+        .welcome-text h1 { font-size: 2rem; font-weight: 900; text-transform: uppercase; letter-spacing: -1px; }
+        .welcome-text p { font-size: 0.95rem; font-weight: 600; color: var(--text-gray); margin-top: 5px; }
+
+        /* Neo Brutalism Cards */
+        .card { background: var(--bg-card); border: var(--main-border); border-radius: 12px; padding: 25px 30px; box-shadow: var(--brutal-shadow); }
+        .card-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 25px; border-bottom: 3px solid #000; padding-bottom: 15px; }
+        .card-header-left { display: flex; align-items: center; gap: 12px; }
+        .card-header-left svg { width: 26px; height: 26px; color: var(--neo-primary); stroke-width: 2.5; }
+        .card-header h2 { font-size: 1.3rem; font-weight: 800; text-transform: uppercase; }
+
+        /* ==========================================
+           FORM INPUTS NEO BRUTALISM
+        ========================================== */
+        .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+        .form-label { font-size: 0.95rem; font-weight: 800; color: var(--text-dark); text-transform: uppercase; }
+        
+        .form-control { width: 100%; padding: 14px 16px; background: #fff; border: 2px solid #000; border-radius: 8px; font-family: inherit; font-size: 0.95rem; font-weight: 600; color: var(--text-dark); outline: none; transition: var(--transition); box-shadow: var(--brutal-shadow-sm); }
+        .form-control:focus { box-shadow: 4px 4px 0px var(--neo-primary); transform: translate(-2px, -2px); border-color: var(--neo-primary); }
+        .form-control::placeholder { color: #9ca3af; font-weight: 500; text-transform: none; }
+        
+        textarea.form-control { resize: vertical; min-height: 120px; }
+        
+        .input-helper { font-size: 0.8rem; font-weight: 600; color: var(--text-gray); margin-top: 4px; line-height: 1.5; padding: 8px; background: var(--bg-base); border: 2px dashed #cbd5e1; border-radius: 6px; }
+
+        /* Buttons */
+        .btn-add { background: var(--neo-success); color: #fff; border: var(--main-border); padding: 14px 20px; border-radius: 8px; font-size: 1rem; font-weight: 900; text-transform: uppercase; display: inline-flex; align-items: center; gap: 8px; box-shadow: var(--brutal-shadow); transition: var(--transition); letter-spacing: 0.5px; }
+        .btn-add svg { width: 20px; height: 20px; stroke-width: 3; }
+        .btn-add:hover:not(:disabled) { background: #059669; transform: translate(-2px, -2px); box-shadow: 6px 6px 0px #000; }
+        .btn-add:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 0px 0px 0px #000; }
+
+        /* ==========================================
+           LIST INFORMASI NEO BRUTALISM
+        ========================================== */
+        .info-list { display: flex; flex-direction: column; gap: 15px; }
+        .info-card { background: #fff; border: var(--main-border); border-radius: 10px; padding: 20px; box-shadow: var(--brutal-shadow-sm); display: flex; flex-direction: column; gap: 10px; transition: transform 0.2s; }
+        .info-card:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0px #000; }
+        
+        .ic-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; border-bottom: 2px dashed #cbd5e1; padding-bottom: 10px; }
+        .ic-title { font-size: 1.1rem; font-weight: 800; color: var(--text-dark); margin-bottom: 4px; line-height: 1.3; word-break: break-word; }
+        .ic-date { font-size: 0.75rem; font-weight: 700; color: var(--text-gray); text-transform: uppercase; background: #e2e8f0; padding: 4px 8px; border-radius: 4px; border: 1px solid #000; white-space: nowrap; }
+        
+        .ic-body { font-size: 0.9rem; font-weight: 500; color: var(--text-dark); line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+        
+        .btn-del { align-self: flex-start; background: var(--neo-danger); color: #fff; border: 2px solid #000; padding: 8px 12px; border-radius: 6px; font-weight: 800; font-size: 0.8rem; text-transform: uppercase; box-shadow: 2px 2px 0 #000; cursor: pointer; transition: transform 0.1s; display: flex; align-items: center; gap: 6px; margin-top: 10px; }
+        .btn-del:active { transform: translate(2px,2px); box-shadow: none; }
+        .btn-del svg { width: 16px; height: 16px; stroke-width: 2.5; }
+
+        .empty-state { text-align: center; padding: 40px; font-weight: 700; color: var(--text-gray); border: 2px dashed #000; border-radius: 10px; background: #f8fafc; }
+
+        /* ==========================================
+           CUSTOM TOAST & MODAL
+        ========================================== */
+        .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 10px; }
+        .toast { background: #fff; border: 3px solid #000; box-shadow: var(--brutal-shadow); padding: 16px 20px; font-weight: 800; font-size: 0.9rem; display: flex; align-items: center; gap: 12px; color: var(--text-dark); transform: translateX(150%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .toast.show { transform: translateX(0); }
+        .t-icon { display: flex; justify-content: center; align-items: center; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #000; }
+        .toast.success .t-icon { background: var(--neo-success); color: #fff; }
+        .toast.error .t-icon { background: var(--neo-danger); color: #fff; }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 9999; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s; }
+        .modal-overlay.show { display: flex; opacity: 1; }
+        
+        .modal-box { background: #fff; width: 90%; max-width: 400px; border: var(--main-border); border-radius: 16px; padding: 30px; box-shadow: 8px 8px 0px #000; text-align: center; transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .modal-overlay.show .modal-box { transform: scale(1); }
+        
+        .modal-icon { width: 70px; height: 70px; background: var(--neo-danger); color: #fff; border: 3px solid #000; border-radius: 12px; margin: 0 auto 20px; display: flex; justify-content: center; align-items: center; box-shadow: 3px 3px 0px #000; }
+        .modal-icon svg { width: 35px; height: 35px; stroke-width: 2.5; }
+        
+        .modal-title { font-size: 1.5rem; font-weight: 900; text-transform: uppercase; margin-bottom: 10px; }
+        .modal-desc { font-size: 0.95rem; font-weight: 600; color: var(--text-gray); margin-bottom: 25px; line-height: 1.5; }
+        
+        .modal-actions { display: flex; gap: 15px; }
+        .btn-mdl { flex: 1; padding: 12px; font-weight: 800; font-size: 0.95rem; border: 2px solid #000; border-radius: 8px; cursor: pointer; text-transform: uppercase; box-shadow: 2px 2px 0px #000; transition: var(--transition); }
+        .btn-mdl:active { transform: translate(2px,2px); box-shadow: 0px 0px 0px #000; }
+        .btn-cancel { background: #e2e8f0; color: #000; }
+        .btn-confirm { background: var(--neo-danger); color: #fff; }
+
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .sidebar-overlay.active { display: block; }
+            .main-content { margin-left: 0; width: 100%; padding: 20px; }
+            .menu-toggle { display: block; }
+            .welcome-text h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <div class="modal-overlay" id="confirm-modal">
+        <div class="modal-box">
+            <div class="modal-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+            </div>
+            <div class="modal-title">Hapus Informasi?</div>
+            <div class="modal-desc">Informasi yang dihapus tidak akan ditampilkan lagi di halaman dashboard member. Tindakan ini permanen.</div>
+            <div class="modal-actions">
+                <button class="btn-mdl btn-cancel" onclick="closeModal()">Batal</button>
+                <button class="btn-mdl btn-confirm" id="btn-confirm-delete">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2 style="font-weight: 900; letter-spacing: 2px;">ADMIN.CORE</h2>
+            <button class="close-sidebar" onclick="toggleSidebar()">✖</button>
+        </div>
+        <div class="sidebar-user">
+            <div class="user-card">
+                <div class="u-icon">A</div>
+                <div class="u-info">
+                    <h4>Super Admin</h4>
+                    <p>Root Access</p>
+                </div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/admin/dashboard" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg> 
+                Riwayat Deposit
+            </a>
+            <a href="/admin/riwayatwd" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg> 
+                Riwayat Withdraw
+            </a>
+            <a href="/admin/totalsemuatrx" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg> 
+                Total Semua Trx
+            </a>
+            
+            <hr style="border:1px solid #cbd5e1; margin: 10px 0;">
+
+            <a href="/admin/kelolamember" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> Kelola Member
+            </a>
+            <a href="/admin/settingweb" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg> Pengaturan Web
+            </a>
+            <a href="/admin/setinformasi" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg> Set Informasi Berita
+            </a>
+        </nav>
+        <button class="btn-logout" onclick="logout()">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> LOGOUT
+        </button>
+    </aside>
+
+    <main class="main-content">
+        <div class="top-header">
+            <div style="display:flex; align-items:center; gap:15px;">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+                <div class="welcome-text">
+                    <h1>Kelola Informasi</h1>
+                    <p>Kirim pembaruan dan berita penting ke dashboard merchant.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-header-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                    <h2>Buat Pengumuman Baru</h2>
+                </div>
+            </div>
+            
+            <form id="announcementForm">
+                <div class="form-group">
+                    <label class="form-label">Judul Informasi (Maks. 200 Karakter)</label>
+                    <input type="text" id="infoTitle" class="form-control" placeholder="Contoh: Pemeliharaan Sistem Bank..." required maxlength="200">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Isi Berita / Konten</label>
+                    <textarea id="infoContent" class="form-control" placeholder="Ketik isi pengumuman di sini..." required></textarea>
+                    <div class="input-helper">
+                        <strong>Tips Auto-Format:</strong><br>
+                        - Link otomatis biru: <code>https://webanda.com</code><br>
+                        - Nomor otomatis klik: <code>081234567890</code><br>
+                        - Kata <code>PAYMU</code> otomatis tebal merah.<br>
+                        - Apit kata dengan <code>#</code> untuk <b>#Tebal Hitam#</b>.
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-add" id="btn-submit">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    PUBLISH INFORMASI
+                </button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-header-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    <h2>Daftar Informasi Aktif (Maks 10)</h2>
+                </div>
+            </div>
+            
+            <div class="info-list" id="info-list-container">
+                <div class="empty-state">Sedang memuat data...</div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // === CEK LOGIN ADMIN ===
+        const token = localStorage.getItem('paymu_token');
+        const role = localStorage.getItem('paymu_role');
+        if (!token || role !== 'admin') {
+            localStorage.clear();
+            window.location.href = '/member/login';
+        }
+
+        // UI ACTIONS
+        function toggleSidebar() { 
+            document.getElementById('sidebar').classList.toggle('open'); 
+            document.getElementById('sidebar-overlay').classList.toggle('active'); 
+        }
+        function logout() { 
+            localStorage.clear(); 
+            window.location.href = '/member/login'; 
+        }
+
+        // TOAST COSTUM
+        function showToast(msg, type='success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icon = type === 'success' ? '✔' : '✖';
+            toast.innerHTML = `<div class="t-icon">${icon}</div> <span>${msg}</span>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => { toast.classList.remove('show'); setTimeout(()=>toast.remove(),400); }, 3000);
+        }
+
+        // MODAL ACTIONS
+        let deleteIdTarget = null;
+        function openDeleteModal(id) {
+            deleteIdTarget = id;
+            document.getElementById('confirm-modal').classList.add('show');
+        }
+        function closeModal() {
+            document.getElementById('confirm-modal').classList.remove('show');
+            deleteIdTarget = null;
+        }
+
+        document.getElementById('btn-confirm-delete').addEventListener('click', async () => {
+            if(deleteIdTarget) {
+                await processDelete(deleteIdTarget);
+                closeModal();
+            }
+        });
+
+        // === LOAD DATA ===
+        async function loadAnnouncements() {
+            const container = document.getElementById('info-list-container');
+            try {
+                const res = await fetch('/api/announcements');
+                const result = await res.json();
+                
+                container.innerHTML = '';
+
+                if (result.success && result.data.length > 0) {
+                    result.data.forEach(info => {
+                        const dateObj = new Date(info.createdAt);
+                        const dateStr = dateObj.toLocaleString('id-ID', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }) + ' WIB';
+                        
+                        const card = document.createElement('div');
+                        card.className = 'info-card';
+                        card.innerHTML = `
+                            <div class="ic-header">
+                                <div class="ic-title">${info.title}</div>
+                                <div class="ic-date">${dateStr}</div>
+                            </div>
+                            <div class="ic-body">${info.content}</div>
+                            <button class="btn-del" onclick="openDeleteModal('${info._id}')">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                                HAPUS
+                            </button>
+                        `;
+                        container.appendChild(card);
+                    });
+                } else {
+                    container.innerHTML = '<div class="empty-state">Belum ada pengumuman yang aktif saat ini.</div>';
+                }
+            } catch(e) {
+                container.innerHTML = '<div class="empty-state">Gagal terhubung ke server.</div>';
+            }
+        }
+
+        // === ADD DATA ===
+        document.getElementById('announcementForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btn-submit');
+            const title = document.getElementById('infoTitle').value;
+            const content = document.getElementById('infoContent').value;
+
+            btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> MEMPROSES...`;
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('/api/admin/announcements', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ title, content })
+                });
+                
+                const data = await res.json();
+                if(data.success) {
+                    showToast("Informasi berhasil dipublish!", "success");
+                    document.getElementById('announcementForm').reset();
+                    loadAnnouncements();
+                } else {
+                    showToast(data.message, "error");
+                }
+            } catch(err) {
+                showToast("Terjadi kesalahan jaringan.", "error");
+            } finally {
+                btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> PUBLISH INFORMASI`;
+                btn.disabled = false;
+            }
+        });
+
+        // === DELETE DATA ===
+        async function processDelete(id) {
+            try {
+                const res = await fetch(`/api/admin/announcements/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                
+                if(data.success) {
+                    showToast("Informasi berhasil dihapus.", "success");
+                    loadAnnouncements();
+                } else {
+                    showToast(data.message, "error");
+                }
+            } catch(e) {
+                showToast("Gagal menghapus informasi.", "error");
+            }
+        }
+
+        window.onload = loadAnnouncements;
+    </script>
+</body>
+</html>
