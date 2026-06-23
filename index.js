@@ -1281,6 +1281,148 @@ Saldo otomatis masuk ke akun merchant.`.trim();
     }
 });
 
+// ==========================================
+// KUMPULAN ENDPOINT ADMIN UNTUK KELOLA MEMBER
+// ==========================================
+
+// 1. Ambil Semua Daftar Member
+app.get('/api/admin/users', protect, adminOnly, async (req, res) => {
+    try {
+        const users = await User.find({}).sort({ createdAt: -1 });
+        res.json({ success: true, data: users });
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Gagal mengambil data user.' });
+    }
+});
+
+// 2. Tambah/Kurangi Saldo (Update Balance)
+app.post('/api/admin/users/update-balance', protect, adminOnly, async (req, res) => {
+    try {
+        const { userId, amount, action } = req.body;
+        const user = await User.findById(userId);
+        if (!user) return res.status(404).json({ success: false, message: 'User tidak ditemukan' });
+
+        if (action === 'add') {
+            user.balance += amount;
+        } else if (action === 'sub') {
+            if (user.balance < amount) return res.status(400).json({ success: false, message: 'Saldo user tidak mencukupi untuk dipotong.' });
+            user.balance -= amount;
+        }
+        
+        await user.save();
+        res.json({ success: true, message: `Saldo berhasil ${action === 'add' ? 'ditambahkan' : 'dikurangi'}.` });
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Gagal memperbarui saldo.' });
+    }
+});
+
+// 3. Reset Password (Menggunakan Nodemailer dengan Template Neo-Brutalism)
+app.post('/api/admin/users/reset-password', protect, adminOnly, async (req, res) => {
+    try {
+        const { userId } = req.body;
+        const user = await User.findById(userId);
+        if (!user) return res.status(404).json({ success: false, message: 'User tidak ditemukan' });
+
+        // 1. Generate Password Sementara (8 Karakter Acak)
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        let newTempPassword = '';
+        for (let i = 0; i < 8; i++) {
+            newTempPassword += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+
+        // 2. Hash Password Baru dan Simpan ke Database
+        const hashedPassword = await bcrypt.hash(newTempPassword, 10);
+        user.password = hashedPassword;
+        await user.save();
+
+        // 3. Setup Nodemailer
+        const transporter = nodemailer.createTransport({
+            service: 'gmail',
+            auth: {
+                user: process.env.EMAIL_USER,
+                pass: process.env.EMAIL_PASS
+            }
+        });
+
+        // 4. Template Email Berdesain Neo-Brutalism
+        const mailOptions = {
+            from: `"Admin Paymu" <${process.env.EMAIL_USER}>`,
+            to: user.email,
+            subject: '🔒 Reset Password Akun Paymu Anda',
+            html: `
+            <div style="font-family: 'Arial', sans-serif; background-color: #f0f4f8; padding: 30px;">
+                <div style="max-width: 500px; margin: 0 auto; background: #ffffff; border: 3px solid #111827; border-radius: 12px; box-shadow: 6px 6px 0px #111827; overflow: hidden;">
+                    
+                    <div style="background: #3b82f6; padding: 20px; border-bottom: 3px solid #111827; text-align: center;">
+                        <h2 style="margin: 0; color: #ffffff; font-weight: 900; text-transform: uppercase; letter-spacing: 1px;">Admin.Core Paymu</h2>
+                    </div>
+
+                    <div style="padding: 30px; color: #111827;">
+                        <h3 style="margin-top: 0; font-size: 1.2rem; font-weight: 800;">Halo, ${user.username}!</h3>
+                        <p style="font-size: 0.95rem; line-height: 1.6; font-weight: 600;">Admin kami baru saja melakukan reset sandi untuk akun Anda. Silakan gunakan password sementara di bawah ini untuk mengakses dashboard Anda kembali.</p>
+                        
+                        <div style="background: #fef3c7; border: 2px dashed #d97706; padding: 15px; text-align: center; border-radius: 8px; margin: 25px 0;">
+                            <span style="font-size: 1.8rem; font-family: monospace; font-weight: 900; color: #92400e; letter-spacing: 3px;">${newTempPassword}</span>
+                        </div>
+
+                        <p style="font-size: 0.85rem; color: #ef4444; font-weight: 800; text-align: center; border-left: 4px solid #ef4444; padding-left: 10px; text-align: left;">
+                            PENTING: Segera ganti password ini di menu Pengaturan Profil setelah Anda berhasil masuk!
+                        </p>
+                    </div>
+
+                    <div style="background: #e2e8f0; padding: 15px; border-top: 2px solid #cbd5e1; text-align: center;">
+                        <p style="margin: 0; font-size: 0.75rem; color: #4b5563; font-weight: 600;">Email ini dibuat otomatis oleh sistem Paymu.<br>Harap jangan membalas email ini.</p>
+                    </div>
+
+                </div>
+            </div>
+            `
+        };
+
+        // 5. Eksekusi Kirim Email
+        await transporter.sendMail(mailOptions);
+
+        res.json({ success: true, message: 'Password berhasil di-reset dan sandi baru telah dikirim ke Email pengguna.' });
+        
+    } catch (err) {
+        console.error("Nodemailer Error:", err);
+        res.status(500).json({ success: false, message: 'Gagal mengirim email reset. Pastikan konfigurasi EMAIL_USER dan EMAIL_PASS di .env valid.' });
+    }
+});
+
+
+// 4. Bersihkan (Hapus) Riwayat Transaksi Member
+app.delete('/api/admin/users/:id/history', protect, adminOnly, async (req, res) => {
+    try {
+        await Transaction.deleteMany({ userId: req.params.id });
+        
+        // Reset statistik di akun user
+        const user = await User.findById(req.params.id);
+        if(user) {
+            user.totalTransactions = 0;
+            user.totalSuccess = 0;
+            user.totalCancelled = 0;
+            await user.save();
+        }
+
+        res.json({ success: true, message: 'Semua riwayat transaksi user berhasil dibersihkan.' });
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Gagal menghapus riwayat.' });
+    }
+});
+
+// 5. Hapus Akun Permanen
+app.delete('/api/admin/users/:id', protect, adminOnly, async (req, res) => {
+    try {
+        await Transaction.deleteMany({ userId: req.params.id }); // Hapus riwayatnya dulu
+        await User.findByIdAndDelete(req.params.id); // Baru hapus akunnya
+        
+        res.json({ success: true, message: 'Akun member dan seluruh datanya berhasil dihapus permanen.' });
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Gagal menghapus akun.' });
+    }
+});
+
 
 // ==========================================
 // 6. ROUTING HALAMAN HTML (SINGLE FILE)
@@ -1304,6 +1446,7 @@ app.get('/admin/dashboard', (req, res) => res.sendFile(path.join(__dirname, 'pub
 app.get('/admin/settingweb', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'settingweb.html')));
 app.get('/admin/riwayatwd', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'riwayatwd.html')));
 app.get('/admin/setinformasi', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'setinformasi.html')));
+app.get('/admin/kelolamember', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'kelolamember.html')));
 
 
 const PORT = process.env.PORT || 3000;
