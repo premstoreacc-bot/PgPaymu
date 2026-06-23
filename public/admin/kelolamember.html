@@ -68,65 +68,69 @@
         /* ==========================================
            MAIN CONTENT
         ========================================== */
-        .main-content { margin-left: var(--sidebar-width); padding: 30px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; gap: 25px; }
+        .main-content { margin-left: var(--sidebar-width); padding: 30px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; gap: 20px; }
 
-        .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+        .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
         .menu-toggle { display: none; background: #fff; border: var(--main-border); border-radius: 8px; padding: 8px; box-shadow: var(--brutal-shadow-sm); }
-        .welcome-text h1 { font-size: 1.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: -1px; }
+        .welcome-text h1 { font-size: 1.6rem; font-weight: 900; text-transform: uppercase; letter-spacing: -1px; }
 
         /* ==========================================
            FILTER & SEARCH BAR
         ========================================== */
-        .control-panel { display: flex; flex-wrap: wrap; gap: 15px; justify-content: space-between; align-items: center; background: #fff; border: var(--main-border); padding: 15px; border-radius: 12px; box-shadow: var(--brutal-shadow-sm); }
+        .control-panel { display: flex; flex-wrap: wrap; gap: 15px; justify-content: space-between; align-items: center; background: #fff; border: var(--main-border); padding: 12px; border-radius: 10px; box-shadow: var(--brutal-shadow-sm); }
         
-        .search-wrap { display: flex; flex-grow: 1; min-width: 250px; border: 2px solid #000; border-radius: 8px; overflow: hidden; }
-        .search-input { width: 100%; border: none; padding: 12px 15px; font-family: inherit; font-weight: 600; font-size: 0.95rem; outline: none; }
-        .search-btn { background: var(--text-dark); color: #fff; padding: 0 15px; display: flex; align-items: center; }
+        .search-wrap { display: flex; flex-grow: 1; min-width: 250px; border: 2px solid #000; border-radius: 6px; overflow: hidden; }
+        .search-input { width: 100%; border: none; padding: 10px 12px; font-family: inherit; font-weight: 600; font-size: 0.9rem; outline: none; }
+        .search-btn { background: var(--text-dark); color: #fff; padding: 0 12px; display: flex; align-items: center; }
 
-              /* ==========================================
-           TABEL MEMBER (UKURAN SEDANG / COMPACT)
+        /* ==========================================
+           TABEL MEMBER (DIKECILKAN / COMPACT)
         ========================================== */
-        .table-wrapper { width: 100%; overflow-x: auto; border: var(--main-border); border-radius: 12px; box-shadow: var(--brutal-shadow); background: #fff; }
-        table { width: 100%; border-collapse: collapse; min-width: 1050px; } 
+        .table-wrapper { width: 100%; overflow-x: auto; border: var(--main-border); border-radius: 10px; box-shadow: var(--brutal-shadow-sm); background: #fff; }
+        table { width: 100%; border-collapse: collapse; min-width: 950px; } 
         
-        th { background: #e2e8f0; padding: 12px 14px; text-align: left; font-size: 0.75rem; font-weight: 900; text-transform: uppercase; border-bottom: var(--main-border); border-right: 2px solid #cbd5e1; letter-spacing: 0.5px; }
+        th { background: #e2e8f0; padding: 10px 12px; text-align: left; font-size: 0.7rem; font-weight: 900; text-transform: uppercase; border-bottom: var(--main-border); border-right: 2px solid #cbd5e1; letter-spacing: 0.5px; }
         th:last-child { border-right: none; }
         
-        td { padding: 12px 14px; border-bottom: 2px solid #cbd5e1; border-right: 2px solid #cbd5e1; font-weight: 600; font-size: 0.8rem; vertical-align: middle; }
+        td { padding: 10px 12px; border-bottom: 2px solid #cbd5e1; border-right: 2px solid #cbd5e1; font-weight: 600; font-size: 0.75rem; vertical-align: middle; }
         td:last-child { border-right: none; }
         
         tbody tr:hover { background: #f8fafc; }
         tbody tr:last-child td { border-bottom: none; }
 
-        /* Styling Komponen Tabel */
-        .u-id { font-family: monospace; font-size: 0.8rem; font-weight: 800; background: #f1f5f9; padding: 3px 6px; border-radius: 4px; border: 1px solid #000; display: inline-block; margin-bottom: 4px; }
-        .u-name { font-weight: 800; color: var(--neo-primary); font-size: 0.9rem; text-transform: uppercase; }
-        .u-email { font-size: 0.7rem; color: var(--text-gray); }
+        /* Styling Komponen Tabel Kompak */
+        .u-id { font-family: monospace; font-size: 0.7rem; font-weight: 800; background: #f1f5f9; padding: 2px 4px; border-radius: 4px; border: 1px solid #000; display: inline-block; margin-bottom: 4px; }
+        .u-name { font-weight: 800; color: var(--neo-primary); font-size: 0.85rem; text-transform: uppercase; }
+        .u-email { font-size: 0.65rem; color: var(--text-gray); }
         
-        .u-role { font-size: 0.65rem; font-weight: 800; padding: 3px 6px; border-radius: 4px; border: 2px solid #000; text-transform: uppercase; display: inline-block; }
+        .u-role { font-size: 0.6rem; font-weight: 800; padding: 2px 4px; border-radius: 4px; border: 2px solid #000; text-transform: uppercase; display: inline-block; }
         .role-admin { background: var(--text-dark); color: #fff; }
         .role-member { background: #bfdbfe; color: #1e3a8a; }
 
-        .u-api { font-family: monospace; font-size: 0.7rem; background: #fef3c7; color: #92400e; padding: 3px 6px; border: 1px solid #d97706; border-radius: 4px; display: inline-block; margin-top: 5px; }
+        .u-api { font-family: monospace; font-size: 0.65rem; background: #fef3c7; color: #92400e; padding: 2px 4px; border: 1px solid #d97706; border-radius: 4px; display: inline-block; margin-top: 4px; }
         
-        .u-balance { font-size: 1rem; font-weight: 900; color: var(--neo-success); }
+        .u-balance { font-size: 0.95rem; font-weight: 900; color: var(--neo-success); }
 
-        /* Statistik Box Compact */
-        .stat-box-sm { display: flex; flex-direction: column; gap: 4px; font-size: 0.7rem; background: #f8fafc; padding: 6px; border-radius: 6px; border: 1px solid #cbd5e1; }
-        .stat-row { display: flex; justify-content: space-between; gap: 10px; padding-bottom: 3px; border-bottom: 1px dashed #cbd5e1; }
+        /* Statistik Box Lebih Rapat */
+        .stat-box-sm { display: flex; flex-direction: column; gap: 2px; font-size: 0.65rem; background: #f8fafc; padding: 6px; border-radius: 6px; border: 1px solid #cbd5e1; }
+        .stat-row { display: flex; justify-content: space-between; gap: 8px; padding-bottom: 2px; border-bottom: 1px dashed #cbd5e1; }
         .stat-row:last-child { border-bottom: none; padding-bottom: 0; }
-        .st-val { font-weight: 800; font-family: monospace; font-size: 0.75rem;}
+        .st-val { font-weight: 800; font-family: monospace; font-size: 0.7rem;}
 
-        /* Action Buttons Grid (Ukuran Sedang) */
-        .action-grid { display: flex; gap: 5px; flex-wrap: wrap; }
-        .btn-act { width: 30px; height: 30px; display: flex; justify-content: center; align-items: center; border: 2px solid #000; border-radius: 4px; box-shadow: 2px 2px 0 #000; cursor: pointer; transition: transform 0.1s; }
-        .btn-act:active { transform: translate(2px,2px); box-shadow: none; }
-        .btn-act svg { width: 14px; height: 14px; stroke-width: 2.5; }
+        /* Action Buttons Grid Dikecilkan */
+        .action-grid { display: flex; gap: 4px; flex-wrap: wrap; }
+        .btn-act { width: 26px; height: 26px; display: flex; justify-content: center; align-items: center; border: 2px solid #000; border-radius: 4px; box-shadow: 2px 2px 0 #000; cursor: pointer; transition: transform 0.1s; }
+        .btn-act:active { transform: translate(1px,1px); box-shadow: none; }
+        .btn-act svg { width: 13px; height: 13px; stroke-width: 2.5; }
+        
+        .act-wallet { background: var(--neo-success); color: #fff; }
+        .act-reset { background: var(--neo-warning); color: #000; }
+        .act-clear { background: var(--neo-purple); color: #fff; }
+        .act-delete { background: var(--neo-danger); color: #fff; }
 
-
-        /* Pagination Angka */
-        .pagination { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 25px; }
-        .btn-page { background: #fff; border: 2px solid #000; padding: 8px 14px; font-weight: 800; font-size: 0.85rem; box-shadow: 2px 2px 0px #000; transition: transform 0.1s; cursor: pointer; border-radius: 6px; }
+        /* Pagination Angka Kompak */
+        .pagination { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+        .btn-page { background: #fff; border: 2px solid #000; padding: 6px 12px; font-weight: 800; font-size: 0.8rem; box-shadow: 2px 2px 0px #000; transition: transform 0.1s; cursor: pointer; border-radius: 6px; }
         .btn-page:active:not(:disabled) { transform: translate(2px,2px); box-shadow: 0px 0px 0px #000; }
         .btn-page:disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; box-shadow: none; }
 
@@ -134,30 +138,30 @@
            MODALS & TOASTS
         ========================================== */
         .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 10px; }
-        .toast { background: #fff; border: var(--main-border); box-shadow: var(--brutal-shadow); padding: 15px 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; transform: translateX(150%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .toast { background: #fff; border: var(--main-border); box-shadow: var(--brutal-shadow); padding: 12px 18px; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; gap: 10px; transform: translateX(150%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .toast.show { transform: translateX(0); }
 
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 9999; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s; }
         .modal-overlay.show { display: flex; opacity: 1; }
-        .modal-box { background: #fff; width: 90%; max-width: 420px; border: var(--main-border); border-radius: 12px; padding: 30px; box-shadow: 8px 8px 0px #000; text-align: center; transform: scale(0.9); transition: transform 0.3s; }
+        .modal-box { background: #fff; width: 90%; max-width: 400px; border: var(--main-border); border-radius: 10px; padding: 25px; box-shadow: 6px 6px 0px #000; text-align: center; transform: scale(0.9); transition: transform 0.3s; }
         .modal-overlay.show .modal-box { transform: scale(1); }
         
-        .modal-title { font-size: 1.4rem; font-weight: 900; text-transform: uppercase; margin-bottom: 10px; }
-        .modal-desc { font-size: 0.9rem; font-weight: 600; color: var(--text-gray); margin-bottom: 20px; line-height: 1.5; }
+        .modal-title { font-size: 1.2rem; font-weight: 900; text-transform: uppercase; margin-bottom: 8px; }
+        .modal-desc { font-size: 0.85rem; font-weight: 600; color: var(--text-gray); margin-bottom: 15px; line-height: 1.4; }
         
-        .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
-        .btn-mdl { flex: 1; padding: 12px; font-weight: 800; border: 2px solid #000; border-radius: 8px; cursor: pointer; text-transform: uppercase; box-shadow: 2px 2px 0px #000; transition: transform 0.1s; }
+        .modal-actions { display: flex; gap: 10px; margin-top: 15px; }
+        .btn-mdl { flex: 1; padding: 10px; font-size: 0.85rem; font-weight: 800; border: 2px solid #000; border-radius: 6px; cursor: pointer; text-transform: uppercase; box-shadow: 2px 2px 0px #000; transition: transform 0.1s; }
         .btn-mdl:active { transform: translate(2px,2px); box-shadow: none; }
         .btn-cancel { background: #e2e8f0; }
         .btn-confirm { background: var(--neo-primary); color: #fff; }
 
         /* Form Input Modal Balance */
-        .balance-form { display: flex; flex-direction: column; gap: 10px; text-align: left; }
-        .form-control { width: 100%; padding: 12px; border: 2px solid #000; border-radius: 8px; font-weight: 700; outline: none; }
-        .form-control:focus { border-color: var(--neo-primary); box-shadow: 3px 3px 0 var(--neo-primary); }
+        .balance-form { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+        .form-control { width: 100%; padding: 10px; font-size: 0.85rem; border: 2px solid #000; border-radius: 6px; font-weight: 700; outline: none; }
+        .form-control:focus { border-color: var(--neo-primary); box-shadow: 2px 2px 0 var(--neo-primary); }
         
-        .radio-group { display: flex; gap: 10px; }
-        .radio-lbl { flex: 1; padding: 10px; text-align: center; border: 2px solid #000; border-radius: 8px; font-weight: 800; cursor: pointer; transition: 0.2s; }
+        .radio-group { display: flex; gap: 8px; }
+        .radio-lbl { flex: 1; padding: 8px; font-size: 0.8rem; text-align: center; border: 2px solid #000; border-radius: 6px; font-weight: 800; cursor: pointer; transition: 0.2s; }
         input[type="radio"] { display: none; }
         input[type="radio"]:checked + .radio-lbl.add { background: var(--neo-success); color: #fff; box-shadow: 2px 2px 0 #000; }
         input[type="radio"]:checked + .radio-lbl.sub { background: var(--neo-danger); color: #fff; box-shadow: 2px 2px 0 #000; }
@@ -166,7 +170,7 @@
             .sidebar { transform: translateX(-100%); }
             .sidebar.open { transform: translateX(0); }
             .sidebar-overlay.active { display: block; }
-            .main-content { margin-left: 0; width: 100%; padding: 20px; }
+            .main-content { margin-left: 0; width: 100%; padding: 15px; }
             .menu-toggle { display: block; }
             .close-sidebar { display: block; }
         }
@@ -269,7 +273,7 @@
 
         <div class="control-panel">
             <div class="search-wrap">
-                <div class="search-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
+                <div class="search-btn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
                 <input type="text" class="search-input" id="searchInput" placeholder="Cari Username, Email, atau ID..." onkeyup="applyFilter()">
             </div>
         </div>
@@ -306,8 +310,8 @@
         let allUsers = [];
         let filteredUsers = [];
         let currentPage = 1;
-        const rowsPerPage = 20; // FIX: Maksimal 20 list user
-        let selectedUserId = null;
+        const rowsPerPage = 20; // FIX: Maksimal 20 data
+        let selectedUserId = null; // Menyimpan ID MongoDB (_id)
 
         // UI ACTIONS
         function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebar-overlay').classList.toggle('active'); }
@@ -331,37 +335,35 @@
         function closeGlobalModal() { document.getElementById('global-modal').classList.remove('show'); selectedUserId = null; }
         function closeBalanceModal() { document.getElementById('balance-modal').classList.remove('show'); selectedUserId = null; }
 
-        function promptAction(actionType, id) {
-            selectedUserId = id;
+        function promptAction(actionType, mongoId) {
+            selectedUserId = mongoId; // Set ID MongoDB
             const title = document.getElementById('gm-title');
             const desc = document.getElementById('gm-desc');
             const btn = document.getElementById('gm-confirm-btn');
 
             if (actionType === 'reset') {
                 title.innerText = 'Reset Password?';
-                desc.innerText = 'Sistem akan mengirimkan link reset password baru ke email pengguna (Nodemailer).';
+                desc.innerText = 'Sistem akan mengirimkan link reset password baru ke email pengguna.';
                 btn.innerText = 'Ya, Kirim Email';
                 btn.onclick = () => execAction('/api/admin/users/reset-password', 'POST');
             } 
             else if (actionType === 'clear') {
                 title.innerText = 'Hapus Riwayat Trx?';
-                desc.innerText = 'Tindakan ini akan menghapus SEMUA riwayat transaksi (Deposit/WD) milik pengguna secara permanen.';
+                desc.innerText = 'Tindakan ini akan menghapus SEMUA riwayat transaksi milik pengguna secara permanen.';
                 btn.innerText = 'Ya, Bersihkan';
-                // MENGIRIM _id MONGODB ASLI SESUAI PERMINTAAN BACKEND
-                btn.onclick = () => execAction(`/api/admin/users/${id}/history`, 'DELETE');
+                btn.onclick = () => execAction(`/api/admin/users/${mongoId}/history`, 'DELETE');
             } 
             else if (actionType === 'delete') {
                 title.innerText = 'Hapus Akun?';
-                desc.innerText = 'Tindakan ini PERMANEN. Akun, saldo, dan riwayat akan musnah tidak dapat dikembalikan.';
+                desc.innerText = 'Tindakan ini PERMANEN. Akun, saldo, dan riwayat akan musnah.';
                 btn.innerText = 'Ya, Hapus Akun';
-                // MENGIRIM _id MONGODB ASLI SESUAI PERMINTAAN BACKEND
-                btn.onclick = () => execAction(`/api/admin/users/${id}`, 'DELETE');
+                btn.onclick = () => execAction(`/api/admin/users/${mongoId}`, 'DELETE');
             }
             document.getElementById('global-modal').classList.add('show');
         }
 
-        function promptBalance(id) {
-            selectedUserId = id;
+        function promptBalance(mongoId) {
+            selectedUserId = mongoId;
             document.getElementById('bal_amount').value = '';
             document.getElementById('balance-modal').classList.add('show');
         }
@@ -410,7 +412,7 @@
 
                 const tr = document.createElement('tr');
                 
-                // PENGAMANAN ID: Kita gunakan u._id (24 karakter MongoDB) agar backend tidak menampilkan "User tidak ditemukan"
+                // MENGGUNAKAN u._id (ID ASLI MONGODB) UNTUK SEMUA TOMBOL AKSI
                 tr.innerHTML = `
                     <td>
                         <span class="u-id">ID: ${u.userId}</span>
@@ -430,7 +432,7 @@
                             <div class="stat-row"><span>Trx Batal:</span><span class="st-val" style="color:var(--neo-danger)">${u.totalCancelled || 0}</span></div>
                         </div>
                     </td>
-                    <td style="font-size:0.8rem; font-weight:700;">${dateStr}</td>
+                    <td style="font-size:0.75rem; font-weight:700;">${dateStr}</td>
                     <td>
                         <div class="action-grid">
                             <button class="btn-act act-wallet" onclick="promptBalance('${u._id}')" title="Kelola Saldo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg></button>
@@ -446,7 +448,6 @@
             renderPagination();
         }
 
-        // FUNGSI PAGINASI ANGKA (1, 2, 3...)
         function renderPagination() {
             const container = document.getElementById('pagination');
             container.innerHTML = '';
@@ -460,7 +461,7 @@
             btnPrev.onclick = () => renderTablePage(currentPage - 1);
             container.appendChild(btnPrev);
 
-            // Generate Angka Halaman
+            // Generate Angka Halaman Berapapun Jumlahnya
             for (let i = 1; i <= totalPages; i++) {
                 const btnNum = document.createElement('button');
                 btnNum.className = 'btn-page';
@@ -481,14 +482,13 @@
             container.appendChild(btnNext);
         }
 
-        // EXECUTE API ACTIONS
         async function execAction(url, method) {
             closeGlobalModal();
             try {
                 const res = await fetch(url, {
                     method: method,
                     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                    // Kirim userId dengan MONGODB _id Asli
+                    // Kirim ID MONGODB Asli
                     body: method === 'POST' ? JSON.stringify({ userId: selectedUserId }) : null 
                 });
                 const data = await res.json();
@@ -508,7 +508,7 @@
                 const res = await fetch('/api/admin/users/update-balance', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                    // Kirim userId dengan MONGODB _id Asli
+                    // Kirim ID MONGODB Asli
                     body: JSON.stringify({ userId: selectedUserId, amount: parseInt(amount), action: action })
                 });
                 const data = await res.json();
