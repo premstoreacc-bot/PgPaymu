@@ -1326,6 +1326,23 @@ app.get('/api/admin/users', protect, adminOnly, async (req, res) => {
     }
 });
 
+
+const findUserSafe = async (identifier) => {
+    if (!identifier) return null;
+    let user = null;
+    
+    // 1. Coba cari pakai userId custom (10 Karakter) terlebih dahulu
+    user = await User.findOne({ userId: identifier });
+    
+    // 2. Jika tidak ketemu, baru coba cek apakah itu format _id asli MongoDB (24 Karakter)
+    if (!user && mongoose.Types.ObjectId.isValid(identifier)) {
+        user = await User.findById(identifier);
+    }
+    
+    return user;
+};
+
+
 // ==========================================
 // 2. Tambah/Kurangi Saldo (Update Balance)
 // ==========================================
