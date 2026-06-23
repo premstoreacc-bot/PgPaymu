@@ -1327,17 +1327,18 @@ app.get('/api/admin/users', protect, adminOnly, async (req, res) => {
 });
 
 // ========================================================
-// FUNGSI PENGAMAN: CARI USER MENGGUNAKAN 2 JENIS ID
-// (Membaca MongoDB _id ATAU Custom 10-Digit userId)
+// FUNGSI PENGAMAN SUPER: CARI USER MENGGUNAKAN 2 JENIS ID
 // ========================================================
 const findUserSafe = async (identifier) => {
     if (!identifier) return null;
     let user = null;
-    // Jika formatnya mirip MongoDB ObjectID (24 Karakter Hex)
-    if (/^[0-9a-fA-F]{24}$/.test(identifier)) {
+    
+    // Validasi langsung menggunakan Mongoose (100% Akurat)
+    if (mongoose.Types.ObjectId.isValid(identifier)) {
         user = await User.findById(identifier);
     }
-    // Jika tidak ketemu atau formatnya 10 karakter custom
+    
+    // Jika masih null (artinya itu adalah userId custom 10 digit)
     if (!user) {
         user = await User.findOne({ userId: identifier });
     }
@@ -1354,7 +1355,6 @@ app.post('/api/admin/users/update-balance', protect, adminOnly, async (req, res)
             return res.status(400).json({ success: false, message: 'Nominal saldo tidak valid.' });
         }
 
-        // Gunakan fungsi pencari aman
         const user = await findUserSafe(userId);
         if (!user) return res.status(404).json({ success: false, message: 'User tidak ditemukan.' });
 
@@ -1377,12 +1377,11 @@ app.post('/api/admin/users/update-balance', protect, adminOnly, async (req, res)
     }
 });
 
-// 3. Reset Password (Nodemailer dengan Template Neo-Brutalism)
+// 3. Reset Password (Nodemailer)
 app.post('/api/admin/users/reset-password', protect, adminOnly, async (req, res) => {
     try {
         const { userId } = req.body;
         
-        // Gunakan fungsi pencari aman
         const user = await findUserSafe(userId);
         if (!user) return res.status(404).json({ success: false, message: 'User tidak ditemukan.' });
 
@@ -1428,7 +1427,7 @@ app.post('/api/admin/users/reset-password', protect, adminOnly, async (req, res)
         };
 
         await transporter.sendMail(mailOptions);
-        res.json({ success: true, message: 'Password berhasil di-reset dan sandi baru telah dikirim ke Email pengguna.' });
+        res.json({ success: true, message: 'Password berhasil di-reset dan dikirim ke Email pengguna.' });
         
     } catch (err) {
         console.error("Error Reset Password:", err);
@@ -1439,11 +1438,9 @@ app.post('/api/admin/users/reset-password', protect, adminOnly, async (req, res)
 // 4. Bersihkan (Hapus) Riwayat Transaksi Member
 app.delete('/api/admin/users/:id/history', protect, adminOnly, async (req, res) => {
     try {
-        // Gunakan fungsi pencari aman (karena req.params.id bisa saja ID custom)
         const user = await findUserSafe(req.params.id);
         if (!user) return res.status(404).json({ success: false, message: 'User tidak ditemukan.' });
 
-        // Pastikan menghapus menggunakan MongoDB _id yang asli
         await Transaction.deleteMany({ userId: user._id });
         
         user.totalTransactions = 0;
@@ -1461,14 +1458,10 @@ app.delete('/api/admin/users/:id/history', protect, adminOnly, async (req, res) 
 // 5. Hapus Akun Permanen
 app.delete('/api/admin/users/:id', protect, adminOnly, async (req, res) => {
     try {
-        // Gunakan fungsi pencari aman
         const user = await findUserSafe(req.params.id);
         if (!user) return res.status(404).json({ success: false, message: 'User tidak ditemukan.' });
 
-        // Hapus history dulu dengan _id MongoDB murni
         await Transaction.deleteMany({ userId: user._id }); 
-        
-        // Hapus akunnya
         await User.findByIdAndDelete(user._id); 
         
         res.json({ success: true, message: 'Akun member dan seluruh riwayatnya berhasil dihapus secara permanen.' });
@@ -1477,6 +1470,7 @@ app.delete('/api/admin/users/:id', protect, adminOnly, async (req, res) => {
         res.status(500).json({ success: false, message: 'Gagal menghapus akun.' });
     }
 });
+
 
 
 
