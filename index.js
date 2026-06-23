@@ -113,6 +113,7 @@ const transactionSchema = new mongoose.Schema({
     total: Number,  // Total tagihan (amount + fee)
     status: { type: String, default: 'pending' }, // pending, success, cancel
     qrString: String, // String QRIS yang di-generate
+    details: { type: Object, default: {} }, 
     createdAt: { type: Date, default: Date.now },
     expiresAt: { type: Date } // Waktu kedaluwarsa (24 jam)
 });
