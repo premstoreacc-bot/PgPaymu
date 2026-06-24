@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pengaturan Website - Admin Paymu</title>
     
-    <!-- Google Fonts: Space Grotesk (Neo Brutalism) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -41,12 +40,11 @@
         a { text-decoration: none; color: inherit; transition: var(--transition); }
 
         /* ==========================================
-           SIDEBAR NEO BRUTALISM
+           SIDEBAR NEO BRUTALISM (SAMA DENGAN TOTAL SEMUA TRX)
         ========================================== */
         .sidebar { width: var(--sidebar-width); background: #e0e7ff; border-right: var(--main-border); display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 1000; transition: transform 0.3s ease; }
         
         .sidebar-header { padding: 25px 20px 20px; display: flex; align-items: center; justify-content: center; position: relative; border-bottom: var(--main-border); background: var(--neo-primary); color: white; }
-        .sidebar-logo { max-height: 40px; display: block; object-fit: contain; filter: brightness(0) invert(1); }
         .close-sidebar { display: none; position: absolute; right: 15px; font-size: 1.5rem; color: #fff; font-weight: bold; }
 
         .sidebar-user { padding: 15px 20px; border-bottom: var(--main-border); background: #fff; }
@@ -57,7 +55,7 @@
 
         .sidebar-nav { padding: 15px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1; overflow-y: auto; }
         
-        .nav-item { display: flex; align-items: center; padding: 12px 16px; font-weight: 700; font-size: 0.9rem; border-radius: 8px; color: var(--text-dark); border: 2px solid transparent; transition: var(--transition); }
+        .nav-item { display: flex; align-items: center; padding: 12px 16px; font-weight: 700; font-size: 0.85rem; border-radius: 8px; color: var(--text-dark); border: 2px solid transparent; transition: var(--transition); text-transform: uppercase; }
         .nav-item svg { width: 20px; height: 20px; stroke-width: 2.5; margin-right: 12px; }
         
         .nav-item:hover { background: #fff; border: 2px solid var(--text-dark); box-shadow: 3px 3px 0px var(--text-dark); transform: translate(-2px, -2px); }
@@ -153,10 +151,8 @@
 </head>
 <body>
 
-    <!-- TOAST -->
     <div class="toast-container" id="toast-container"></div>
 
-    <!-- MODAL KONFIRMASI -->
     <div class="modal-overlay" id="confirm-modal">
         <div class="modal-box">
             <div class="modal-icon">
@@ -173,7 +169,6 @@
 
     <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
 
-    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <h2 style="font-weight: 900; letter-spacing: 2px;">ADMIN.CORE</h2>
@@ -190,10 +185,19 @@
         </div>
         <nav class="sidebar-nav">
             <a href="/admin/dashboard" class="nav-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg> Dashboard Utama
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg> Riwayat Deposit
             </a>
+            <a href="/admin/riwayatwd" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg> Riwayat Withdraw
+            </a>
+            <a href="/admin/totalsemuatrx" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg> Total Semua Trx
+            </a>
+            
+            <hr style="border:1px solid #cbd5e1; margin: 10px 0;">
+
             <a href="/admin/kelolamember" class="nav-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg> Kelola Member
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> Kelola Member
             </a>
             <a href="/admin/settingweb" class="nav-item active">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg> Pengaturan Web
@@ -221,7 +225,6 @@
         </div>
 
         <form id="settingForm">
-            <!-- KARTU 1: IDENTITAS & SEO -->
             <div class="card">
                 <div class="card-header">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
@@ -259,7 +262,6 @@
                 </div>
             </div>
 
-            <!-- KARTU 2: KONFIGURASI PEMBAYARAN -->
             <div class="card">
                 <div class="card-header">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
