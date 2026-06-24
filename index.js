@@ -1315,12 +1315,9 @@ app.post('/api/admin/users/update-balance', protect, adminOnly, async (req, res)
 
         if (!val || val <= 0) return res.status(400).json({ success: false, message: 'Nominal tidak valid' });
 
-        // Validasi format murni MongoDB
-        if (!mongoose.Types.ObjectId.isValid(userId)) {
-            return res.status(400).json({ success: false, message: 'Format ID tidak valid' });
-        }
-
-        const targetUser = await User.findById(userId);
+        // Coba cari langsung ke MongoDB
+        const targetUser = await User.findById(userId).catch(() => null);
+        
         if (!targetUser) return res.status(404).json({ success: false, message: 'User tidak ditemukan' });
 
         if (action === 'add') {
@@ -1344,12 +1341,7 @@ app.post('/api/admin/users/reset-password', protect, adminOnly, async (req, res)
     try {
         const { userId } = req.body;
 
-        // Validasi format murni MongoDB
-        if (!mongoose.Types.ObjectId.isValid(userId)) {
-            return res.status(400).json({ success: false, message: 'Format ID tidak valid' });
-        }
-
-        const targetUser = await User.findById(userId);
+        const targetUser = await User.findById(userId).catch(() => null);
         if (!targetUser) return res.status(404).json({ success: false, message: 'User tidak ditemukan' });
 
         const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -1392,14 +1384,7 @@ app.post('/api/admin/users/reset-password', protect, adminOnly, async (req, res)
 // ==========================================
 app.delete('/api/admin/users/:id/history', protect, adminOnly, async (req, res) => {
     try {
-        const idMongo = req.params.id;
-
-        // Validasi format murni MongoDB
-        if (!mongoose.Types.ObjectId.isValid(idMongo)) {
-            return res.status(400).json({ success: false, message: 'Format ID tidak valid' });
-        }
-
-        const targetUser = await User.findById(idMongo);
+        const targetUser = await User.findById(req.params.id).catch(() => null);
         if (!targetUser) return res.status(404).json({ success: false, message: 'User tidak ditemukan' });
 
         await Transaction.deleteMany({ userId: targetUser._id });
@@ -1420,14 +1405,7 @@ app.delete('/api/admin/users/:id/history', protect, adminOnly, async (req, res) 
 // ==========================================
 app.delete('/api/admin/users/:id', protect, adminOnly, async (req, res) => {
     try {
-        const idMongo = req.params.id;
-
-        // Validasi format murni MongoDB
-        if (!mongoose.Types.ObjectId.isValid(idMongo)) {
-            return res.status(400).json({ success: false, message: 'Format ID tidak valid' });
-        }
-
-        const targetUser = await User.findById(idMongo);
+        const targetUser = await User.findById(req.params.id).catch(() => null);
         if (!targetUser) return res.status(404).json({ success: false, message: 'User tidak ditemukan' });
 
         await Transaction.deleteMany({ userId: targetUser._id }); 
@@ -1438,6 +1416,7 @@ app.delete('/api/admin/users/:id', protect, adminOnly, async (req, res) => {
         res.status(500).json({ success: false, message: err.message });
     }
 });
+
 
 
 
