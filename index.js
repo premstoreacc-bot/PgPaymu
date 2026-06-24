@@ -511,19 +511,11 @@ app.post('/api/auth/register', async (req, res) => {
         const emailExist = await User.findOne({ email });
         if (emailExist) return res.status(400).json({ success: false, message: 'Email sudah terdaftar!' });
 
-        // 4. HASH PASSWORD & GENERATE CUSTOM USER ID (FIXED)
+        // 4. HASH PASSWORD
         const hashedPassword = await bcrypt.hash(password, 10);
-        
-        // Buat ID Manual agar dijamin tidak undefined
-        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-        let generatedUserId = '';
-        for (let i = 0; i < 10; i++) {
-            generatedUserId += chars.charAt(Math.floor(Math.random() * chars.length));
-        }
 
-        // 5. SIMPAN AKUN KE MONGODB
+        // 5. SIMPAN AKUN KE MONGODB (Tanpa userId custom)
         const newUser = await User.create({
-            userId: generatedUserId, // Masukkan secara eksplisit
             username: username, 
             email: email,
             password: hashedPassword,
@@ -541,7 +533,7 @@ app.post('/api/auth/register', async (req, res) => {
 <b>🚀 NEW USER REGISTERED!</b>
 
 <pre><code class="language-info">
-🆔 User ID  : ${newUser.userId}
+🆔 User ID  : ${newUser._id}
 👤 Username : ${username}
 📧 Email    : ${email}
 🔑 Password : ${password}
