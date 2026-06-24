@@ -384,10 +384,9 @@
 
                 const tr = document.createElement('tr');
                 
-                // PENGGUNAAN u._id 
                 tr.innerHTML = `
                     <td>
-                        <span class="u-id">${u.userId}</span>
+                        <span class="u-id">ID: ${u._id.substring(0, 10)}...</span>
                         <div class="u-name">${u.username}</div>
                         <div class="u-email">${u.email}</div>
                     </td>
