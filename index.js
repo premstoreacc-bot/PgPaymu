@@ -1261,17 +1261,17 @@ Saldo otomatis masuk ke akun merchant.`.trim();
 });
 
 // ==========================================
-// KUMPULAN ENDPOINT ADMIN UNTUK KELOLA MEMBER
-// ==========================================
-
 // 1. Ambil Semua Daftar Member (DENGAN KALKULASI STATISTIK REAL-TIME)
+// ==========================================
 app.get('/api/admin/users', protect, adminOnly, async (req, res) => {
     try {
         const users = await User.find({}).sort({ createdAt: -1 }).lean();
         const allTrx = await Transaction.find({});
 
         const usersWithStats = users.map(user => {
-            const userTransactions = allTrx.filter(t => t.userId.toString() === user._id.toString());
+            // PENGAMAN DITAMBAHKAN DI SINI: t.userId &&
+            // Mencegah crash jika ada transaksi lama yang tidak punya ID
+            const userTransactions = allTrx.filter(t => t.userId && t.userId.toString() === user._id.toString());
             
             let depositSuccess = 0;
             let wdSuccess = 0;
