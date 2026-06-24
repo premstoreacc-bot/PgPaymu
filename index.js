@@ -1348,30 +1348,26 @@ const findUserSafe = async (identifier) => {
 // ==========================================
 app.post('/api/admin/users/update-balance', protect, adminOnly, async (req, res) => {
     try {
-        const { userId, amount, action } = req.body; // userId di sini adalah _id asli MongoDB (24 Karakter)
-        
-        const numAmount = Number(amount);
-        if (!numAmount || numAmount <= 0) return res.status(400).json({ success: false, message: 'Nominal saldo tidak valid.' });
+        const { userId, amount, action } = req.body;
+        const val = parseInt(amount);
 
-        if (!mongoose.Types.ObjectId.isValid(userId)) {
-            return res.status(400).json({ success: false, message: 'Format ID MongoDB tidak valid.' });
-        }
+        if (!val || val <= 0) return res.status(400).json({ success: false, message: 'Nominal tidak valid' });
 
-        const user = await User.findById(userId);
-        if (!user) return res.status(404).json({ success: false, message: 'Akun merchant tidak ditemukan.' });
+        // MURNI MENGGUNAKAN ID MONGODB SEPERTI REFERENSI ANDA
+        const targetUser = await User.findById(userId);
+        if (!targetUser) return res.status(404).json({ success: false, message: 'User tidak ditemukan' });
 
         if (action === 'add') {
-            user.balance += numAmount;
+            targetUser.balance += val;
         } else if (action === 'sub') {
-            if (user.balance < numAmount) return res.status(400).json({ success: false, message: 'Saldo tidak mencukupi.' });
-            user.balance -= numAmount;
+            if (targetUser.balance < val) return res.status(400).json({ success: false, message: 'Saldo kurang untuk dipotong' });
+            targetUser.balance -= val;
         }
         
-        await user.save();
-        res.json({ success: true, message: `Saldo Rp ${numAmount.toLocaleString('id-ID')} berhasil ${action === 'add' ? 'ditambah' : 'dikurangi'}.` });
-    } catch (err) {
-        console.error("Error Update Balance:", err);
-        res.status(500).json({ success: false, message: 'Gagal memperbarui saldo.' });
+        await targetUser.save();
+        res.json({ success: true, message: `Saldo berhasil di${action === 'add' ? 'tambahkan' : 'kurangi'}.` });
+    } catch (err) { 
+        res.status(500).json({ success: false, message: err.message }); 
     }
 });
 
@@ -1382,18 +1378,16 @@ app.post('/api/admin/users/reset-password', protect, adminOnly, async (req, res)
     try {
         const { userId } = req.body;
         
-        if (!mongoose.Types.ObjectId.isValid(userId)) return res.status(400).json({ success: false, message: 'Format ID tidak valid.' });
-
-        const user = await User.findById(userId);
-        if (!user) return res.status(404).json({ success: false, message: 'User tidak ditemukan.' });
+        const targetUser = await User.findById(userId);
+        if (!targetUser) return res.status(404).json({ success: false, message: 'User tidak ditemukan' });
 
         const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
         let newTempPassword = '';
         for (let i = 0; i < 8; i++) newTempPassword += chars.charAt(Math.floor(Math.random() * chars.length));
 
         const hashedPassword = await bcrypt.hash(newTempPassword, 10);
-        user.password = hashedPassword;
-        await user.save();
+        targetUser.password = hashedPassword;
+        await targetUser.save();
 
         const transporter = nodemailer.createTransport({
             service: 'gmail',
@@ -1402,12 +1396,12 @@ app.post('/api/admin/users/reset-password', protect, adminOnly, async (req, res)
 
         const mailOptions = {
             from: `"Admin Paymu" <${process.env.EMAIL_USER}>`,
-            to: user.email,
+            to: targetUser.email,
             subject: '🔒 Reset Password Akun Paymu',
             html: `<div style="font-family: Arial, sans-serif; background: #f0f4f8; padding: 30px;">
                 <div style="max-width: 500px; margin: 0 auto; background: #fff; border: 3px solid #111827; border-radius: 12px; padding: 20px; box-shadow: 4px 4px 0 #111827;">
                     <h2 style="color: #3b82f6; border-bottom: 2px solid #111827; padding-bottom: 10px;">Admin Paymu</h2>
-                    <p>Halo <b>${user.username}</b>, password Anda berhasil direset.</p>
+                    <p>Halo <b>${targetUser.username}</b>, password Anda berhasil direset.</p>
                     <p>Password baru Anda:</p>
                     <h1 style="background: #fef3c7; color: #92400e; padding: 10px; text-align: center; border: 2px dashed #d97706; border-radius: 8px;">${newTempPassword}</h1>
                     <p style="color: #ef4444; font-size: 0.9rem;">Segera ganti password ini setelah Anda login!</p>
@@ -1418,33 +1412,28 @@ app.post('/api/admin/users/reset-password', protect, adminOnly, async (req, res)
         await transporter.sendMail(mailOptions);
         res.json({ success: true, message: 'Sandi baru telah dikirim ke email.' });
     } catch (err) {
-        console.error("Error Reset Pass:", err);
-        res.status(500).json({ success: false, message: 'Gagal mereset password. Cek konfigurasi email di .env.' });
+        res.status(500).json({ success: false, message: err.message });
     }
 });
 
 // ==========================================
-// 4. Bersihkan (Hapus) Riwayat Transaksi
+// 4. Bersihkan (Hapus) Riwayat Transaksi Member
 // ==========================================
 app.delete('/api/admin/users/:id/history', protect, adminOnly, async (req, res) => {
     try {
-        const idMongo = req.params.id; // Harus ID asli MongoDB
-        if (!mongoose.Types.ObjectId.isValid(idMongo)) return res.status(400).json({ success: false, message: 'Format ID tidak valid.' });
+        const targetUser = await User.findById(req.params.id);
+        if (!targetUser) return res.status(404).json({ success: false, message: 'User tidak ditemukan' });
 
-        const user = await User.findById(idMongo);
-        if (!user) return res.status(404).json({ success: false, message: 'User tidak ditemukan.' });
-
-        await Transaction.deleteMany({ userId: user._id });
+        await Transaction.deleteMany({ userId: targetUser._id });
         
-        user.totalTransactions = 0;
-        user.totalSuccess = 0;
-        user.totalCancelled = 0;
-        await user.save();
+        targetUser.totalTransactions = 0;
+        targetUser.totalSuccess = 0;
+        targetUser.totalCancelled = 0;
+        await targetUser.save();
 
         res.json({ success: true, message: 'Riwayat transaksi dibersihkan.' });
     } catch (err) {
-        console.error("Error Clear History:", err);
-        res.status(500).json({ success: false, message: 'Gagal menghapus riwayat.' });
+        res.status(500).json({ success: false, message: err.message });
     }
 });
 
@@ -1453,21 +1442,18 @@ app.delete('/api/admin/users/:id/history', protect, adminOnly, async (req, res) 
 // ==========================================
 app.delete('/api/admin/users/:id', protect, adminOnly, async (req, res) => {
     try {
-        const idMongo = req.params.id;
-        if (!mongoose.Types.ObjectId.isValid(idMongo)) return res.status(400).json({ success: false, message: 'Format ID tidak valid.' });
+        const targetUser = await User.findById(req.params.id);
+        if (!targetUser) return res.status(404).json({ success: false, message: 'User tidak ditemukan' });
 
-        const user = await User.findById(idMongo);
-        if (!user) return res.status(404).json({ success: false, message: 'User tidak ditemukan.' });
-
-        await Transaction.deleteMany({ userId: user._id }); 
-        await User.findByIdAndDelete(user._id); 
+        await Transaction.deleteMany({ userId: targetUser._id }); 
+        await User.findByIdAndDelete(targetUser._id); 
         
         res.json({ success: true, message: 'Akun dan data dihapus permanen.' });
     } catch (err) {
-        console.error("Error Delete Account:", err);
-        res.status(500).json({ success: false, message: 'Gagal menghapus akun.' });
+        res.status(500).json({ success: false, message: err.message });
     }
 });
+
 
                      
 
