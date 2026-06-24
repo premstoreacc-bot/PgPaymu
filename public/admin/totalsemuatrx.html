@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Total Semua Transaksi - Admin Paymu</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Neo Brutalism Palette */
+            --bg-base: #f0f4f8; 
+            --bg-card: #ffffff;
+            --main-border: 3px solid #111827; 
+            
+            --brutal-shadow: 4px 4px 0px #111827;
+            --brutal-shadow-sm: 2px 2px 0px #111827;
+            
+            --neo-primary: #3b82f6;
+            --neo-success: #10b981;
+            --neo-warning: #f59e0b;
+            --neo-danger: #ef4444;
+            --neo-purple: #8b5cf6;
+            
+            --text-dark: #111827;
+            --text-gray: #4b5563;
+            
+            --sidebar-width: 260px;
+            --transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --font-main: 'Space Grotesk', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg-base); color: var(--text-dark); font-family: var(--font-main); display: flex; min-height: 100vh; overflow-x: hidden; }
+
+        button { font-family: inherit; cursor: pointer; outline: none; border: none; background: none; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+
+        /* ==========================================
+           SIDEBAR NEO BRUTALISM
+        ========================================== */
+        .sidebar { width: var(--sidebar-width); background: #e0e7ff; border-right: var(--main-border); display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 1000; transition: transform 0.3s ease; }
+        
+        .sidebar-header { padding: 25px 20px 20px; display: flex; align-items: center; justify-content: center; position: relative; border-bottom: var(--main-border); background: var(--neo-primary); color: white; }
+        .close-sidebar { display: none; position: absolute; right: 15px; font-size: 1.5rem; color: #fff; font-weight: bold; }
+
+        .sidebar-user { padding: 15px 20px; border-bottom: var(--main-border); background: #fff; }
+        .user-card { display: flex; align-items: center; gap: 12px; }
+        .u-icon { width: 40px; height: 40px; background: var(--text-dark); color: #fff; border-radius: 5px; display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 1.2rem; border: 2px solid #000; }
+        .u-info h4 { font-size: 0.95rem; font-weight: 800; text-transform: uppercase; }
+        .u-info p { font-size: 0.75rem; font-weight: 600; color: var(--text-gray); }
+
+        .sidebar-nav { padding: 15px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1; overflow-y: auto; }
+        
+        .nav-item { display: flex; align-items: center; padding: 12px 16px; font-weight: 700; font-size: 0.85rem; border-radius: 8px; color: var(--text-dark); border: 2px solid transparent; transition: var(--transition); text-transform: uppercase; }
+        .nav-item svg { width: 20px; height: 20px; stroke-width: 2.5; margin-right: 12px; }
+        
+        .nav-item:hover { background: #fff; border: 2px solid var(--text-dark); box-shadow: 3px 3px 0px var(--text-dark); transform: translate(-2px, -2px); }
+        .nav-item.active { background: var(--text-dark); color: #fff; }
+
+        .btn-logout { margin: 15px; background: var(--neo-danger); color: #fff; border: var(--main-border); padding: 12px; border-radius: 8px; font-weight: 800; text-transform: uppercase; display: flex; justify-content: center; align-items: center; gap: 8px; box-shadow: var(--brutal-shadow); }
+        .btn-logout:active { box-shadow: 0px 0px 0px #000; transform: translate(4px, 4px); }
+
+        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 990; }
+
+        /* ==========================================
+           MAIN CONTENT
+        ========================================== */
+        .main-content { margin-left: var(--sidebar-width); padding: 30px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; gap: 25px; }
+
+        .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+        .menu-toggle { display: none; background: #fff; border: var(--main-border); border-radius: 8px; padding: 8px; box-shadow: var(--brutal-shadow-sm); }
+        .welcome-text h1 { font-size: 1.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: -1px; }
+
+        /* ==========================================
+           GRID STATISTIK COMPREHENSIVE
+        ========================================== */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+        
+        .stat-box { border: var(--main-border); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 3px 3px 0px #000; transition: transform 0.2s; }
+        .stat-box:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0px #000; }
+        
+        .sb-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .sb-title { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+        .sb-icon { width: 36px; height: 34px; border: 2px solid #000; border-radius: 6px; display: flex; justify-content: center; align-items: center; background: #fff; }
+        .sb-icon svg { width: 18px; height: 18px; stroke-width: 2.5; }
+        
+        .sb-val { font-size: 1.6rem; font-weight: 800; letter-spacing: -1px; }
+
+        .box-blue { background: #bfdbfe; }
+        .box-purple { background: #ddd6fe; }
+        .box-green { background: #a7f3d0; }
+        .box-yellow { background: #fde68a; }
+        .box-red { background: #fecaca; }
+        .box-pink { background: #fbcfe8; }
+
+        /* ==========================================
+           CONTROL FILTER & SEARCH
+        ========================================== */
+        .control-panel { display: flex; flex-wrap: wrap; gap: 15px; justify-content: space-between; align-items: center; background: #fff; border: var(--main-border); padding: 15px; border-radius: 12px; box-shadow: var(--brutal-shadow-sm); }
+        
+        .search-wrap { display: flex; flex-grow: 1; min-width: 250px; border: 2px solid #000; border-radius: 8px; overflow: hidden; }
+        .search-input { width: 100%; border: none; padding: 12px 15px; font-family: inherit; font-weight: 600; font-size: 0.95rem; outline: none; }
+        .search-btn { background: var(--text-dark); color: #fff; padding: 0 15px; display: flex; align-items: center; }
+
+        .filter-group { display: flex; gap: 10px; flex-wrap: wrap; }
+        
+        .neo-select { position: relative; min-width: 160px; }
+        .ns-trigger { background: #fff; border: 2px solid #000; padding: 11px 14px; border-radius: 8px; font-weight: 800; font-size: 0.8rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; box-shadow: 2px 2px 0px #000; text-transform: uppercase; }
+        .ns-trigger:active { transform: translate(2px,2px); box-shadow: 0px 0px 0px #000; }
+        .ns-options { position: absolute; top: 110%; left: 0; right: 0; background: #fff; border: 2px solid #000; border-radius: 8px; box-shadow: 4px 4px 0px #000; z-index: 10; display: none; flex-direction: column; overflow: hidden; }
+        .ns-options.show { display: flex; }
+        .ns-opt { padding: 10px; font-weight: 700; font-size: 0.75rem; border-bottom: 2px solid #000; cursor: pointer; text-transform: uppercase; }
+        .ns-opt:last-child { border-bottom: none; }
+        .ns-opt:hover { background: var(--neo-primary); color: #fff; }
+
+        /* ==========================================
+           TABEL TRANSAKSI (UKURAN SEDANG / COMPACT)
+        ========================================== */
+        .table-wrapper { width: 100%; overflow-x: auto; border: var(--main-border); border-radius: 12px; box-shadow: var(--brutal-shadow); background: #fff; }
+        table { width: 100%; border-collapse: collapse; min-width: 1150px; } 
+        
+        th { background: #e2e8f0; padding: 12px 14px; text-align: left; font-size: 0.75rem; font-weight: 900; text-transform: uppercase; border-bottom: var(--main-border); border-right: 2px solid #cbd5e1; letter-spacing: 0.5px; }
+        th:last-child { border-right: none; }
+        
+        td { padding: 12px 14px; border-bottom: 2px solid #cbd5e1; border-right: 2px solid #cbd5e1; font-weight: 600; font-size: 0.8rem; vertical-align: middle; }
+        td:last-child { border-right: none; }
+        
+        tbody tr:hover { background: #f8fafc; }
+        tbody tr:last-child td { border-bottom: none; }
+
+        /* Styling Komponen Dalam Tabel */
+        .t-id { font-family: monospace; font-size: 0.9rem; font-weight: 800; background: #f1f5f9; padding: 3px 6px; border-radius: 4px; border: 1px solid #000; }
+        .t-user { font-weight: 800; color: var(--neo-primary); }
+        
+        .t-type { font-size: 0.65rem; font-weight: 800; padding: 3px 6px; border: 2px solid #000; border-radius: 4px; text-transform: uppercase; display: inline-block; }
+        .bg-depo { background: #dcfce7; color: #065f46; }
+        .bg-wd { background: #fef3c7; color: #92400e; }
+
+        .badge-status { display: inline-flex; align-items: center; gap: 5px; font-weight: 800; font-size: 0.7rem; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; border: 2px solid #000; }
+        .st-suc { background: var(--neo-success); color: #fff; }
+        .st-pen { background: var(--neo-warning); color: #000; }
+        .st-can { background: var(--neo-danger); color: #fff; }
+
+        /* Pagination Halaman Berangka */
+        .pagination { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 25px; }
+        .btn-page { background: #fff; border: 2px solid #000; padding: 8px 14px; font-weight: 800; font-size: 0.85rem; box-shadow: 2px 2px 0px #000; transition: transform 0.1s; cursor: pointer; border-radius: 6px; }
+        .btn-page:active:not(:disabled) { transform: translate(2px,2px); box-shadow: 0px 0px 0px #000; }
+        .btn-page:disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; box-shadow: none; }
+
+        /* CUSTOM TOAST & POPUP MODAL */
+        .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 10px; }
+        .toast { background: #fff; border: var(--main-border); box-shadow: var(--brutal-shadow); padding: 15px 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; transform: translateX(150%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .toast.show { transform: translateX(0); }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 9999; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s; }
+        .modal-overlay.show { display: flex; opacity: 1; }
+        .modal-box { background: #fff; width: 90%; max-width: 440px; border: var(--main-border); border-radius: 12px; padding: 25px; box-shadow: 6px 6px 0px #000; text-align: left; transform: scale(0.9); transition: transform 0.3s; }
+        .modal-overlay.show .modal-box { transform: scale(1); }
+        .modal-title { font-size: 1.3rem; font-weight: 900; text-transform: uppercase; margin-bottom: 15px; border-bottom: 2px solid #000; padding-bottom: 8px; }
+        
+        .detail-row { display: flex; justify-content: space-between; gap: 15px; padding: 6px 0; border-bottom: 1px dashed #cbd5e1; font-size: 0.85rem; font-weight: 600; }
+        .detail-row:last-child { border-bottom: none; }
+        .dt-label { color: var(--text-gray); }
+        .dt-val { font-weight: 800; text-align: right; }
+
+        @media (max-width: 1024px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .sidebar-overlay.active { display: block; }
+            .main-content { margin-left: 0; width: 100%; padding: 20px; }
+            .menu-toggle { display: block; }
+            .close-sidebar { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <div class="modal-overlay" id="detail-modal">
+        <div class="modal-box">
+            <div class="modal-title">Detail Lengkap Transaksi</div>
+            <div id="modal-content-details">
+                </div>
+            <button class="btn-page" style="width:100%; margin-top:20px; background:var(--text-dark); color:#fff;" onclick="closeModal()">TUTUP DETAIL</button>
+        </div>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2 style="font-weight: 900; letter-spacing: 2px;">ADMIN.CORE</h2>
+            <button class="close-sidebar" onclick="toggleSidebar()">✖</button>
+        </div>
+        <div class="sidebar-user">
+            <div class="user-card">
+                <div class="u-icon">A</div>
+                <div class="u-info">
+                    <h4>Super Admin</h4>
+                    <p>Root Access</p>
+                </div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/admin/dashboard" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg> Riwayat Deposit
+            </a>
+            <a href="/admin/riwayatwd" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg> Riwayat Withdraw
+            </a>
+            <a href="/admin/totalsemuatrx" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg> Total Semua Trx
+            </a>
+            
+            <hr style="border:1px solid #cbd5e1; margin: 10px 0;">
+
+            <a href="/admin/kelolamember" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> Kelola Member
+            </a>
+            <a href="/admin/settingweb" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg> Pengaturan Web
+            </a>
+            <a href="/admin/setinformasi" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg> Set Informasi Berita
+            </a>
+        </nav>
+        <button class="btn-logout" onclick="logout()">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> LOGOUT
+        </button>
+    </aside>
+
+    <main class="main-content">
+        <div class="top-header">
+            <div style="display:flex; align-items:center; gap:15px;">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+                <div class="welcome-text"><h1>Total Semua Transaksi</h1></div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box box-blue">
+                <div class="sb-head"><span class="sb-title">Total Semua Trx</span><div class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg></div></div>
+                <div class="sb-val" id="st-all-count">0</div>
+            </div>
+
+            <div class="stat-box box-purple">
+                <div class="sb-head"><span class="sb-title">Total Semua User</span><div class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg></div></div>
+                <div class="sb-val" id="st-user-count">0</div>
+            </div>
+
+            <div class="stat-box box-green">
+                <div class="sb-head"><span class="sb-title">Trx Status Sukses</span><div class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg></div></div>
+                <div class="sb-val" id="st-suc-count">0</div>
+            </div>
+
+            <div class="stat-box box-yellow">
+                <div class="sb-head"><span class="sb-title">Trx Status Pending</span><div class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div></div>
+                <div class="sb-val" id="st-pen-count">0</div>
+            </div>
+
+            <div class="stat-box box-red">
+                <div class="sb-head"><span class="sb-title">Trx Status Batal</span><div class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></div></div>
+                <div class="sb-val" id="st-can-count">0</div>
+            </div>
+
+            <div class="stat-box box-pink">
+                <div class="sb-head"><span class="sb-title">Total Keuntungan Fee</span><div class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 12 2"></polygon></svg></div></div>
+                <div class="sb-val" id="st-fee-sum">Rp 0</div>
+            </div>
+        </div>
+
+        <div class="control-panel">
+            <div class="search-wrap">
+                <div class="search-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
+                <input type="text" class="search-input" id="searchInput" placeholder="Cari ID Trx atau Username..." onkeyup="applyFilter()">
+            </div>
+            
+            <div class="filter-group">
+                <div class="neo-select" id="sel-type" onclick="toggleSelect('type')">
+                    <div class="ns-trigger"><span id="lbl-type">Semua Tipe</span> <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+                    <div class="ns-options" id="opt-type">
+                        <div class="ns-opt" onclick="setFilter('type', 'all', 'Semua Tipe', event)">Semua Tipe</div>
+                        <div class="ns-opt" onclick="setFilter('type', 'deposit', 'Deposit', event)">Deposit</div>
+                        <div class="ns-opt" onclick="setFilter('type', 'withdraw', 'Withdraw', event)">Withdraw</div>
+                    </div>
+                </div>
+
+                <div class="neo-select" id="sel-status" onclick="toggleSelect('status')">
+                    <div class="ns-trigger"><span id="lbl-status">Semua Status</span> <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+                    <div class="ns-options" id="opt-status">
+                        <div class="ns-opt" onclick="setFilter('status', 'all', 'Semua Status', event)">Semua Status</div>
+                        <div class="ns-opt" onclick="setFilter('status', 'success', 'Sukses', event)">Sukses</div>
+                        <div class="ns-opt" onclick="setFilter('status', 'pending', 'Pending', event)">Pending</div>
+                        <div class="ns-opt" onclick="setFilter('status', 'cancel', 'Batal', event)">Batal</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID Transaksi</th>
+                        <th>Merchant / Pengguna</th>
+                        <th>Tipe</th>
+                        <th>Status</th>
+                        <th>Nominal Bersih</th>
+                        <th>Biaya Admin/Fee</th>
+                        <th>Total Tagihan</th>
+                        <th>Waktu (WIB)</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    </tbody>
+            </table>
+        </div>
+        
+        <div class="pagination" id="pagination"></div>
+    </main>
+
+    <script>
+        const token = localStorage.getItem('paymu_token');
+        const role = localStorage.getItem('paymu_role');
+        if (!token || role !== 'admin') {
+            localStorage.clear();
+            window.location.href = '/member/login';
+        }
+
+        let allData = [];
+        let filteredData = [];
+        let currentPage = 1;
+        const rowsPerPage = 20;
+
+        let filterType = 'all';
+        let filterStatus = 'all';
+
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebar-overlay').classList.toggle('active'); }
+        function logout() { localStorage.clear(); window.location.href = '/member/login'; }
+
+        function toggleSelect(id) { document.getElementById(`opt-${id}`).classList.toggle('show'); }
+        
+        function setFilter(category, val, label, e) {
+            e.stopPropagation();
+            document.getElementById(`lbl-${category}`).innerText = label;
+            document.getElementById(`opt-${category}`).classList.remove('show');
+            
+            if(category === 'type') filterType = val;
+            if(category === 'status') filterStatus = val;
+            applyFilter();
+        }
+
+        document.addEventListener('click', (e) => {
+            ['type', 'status'].forEach(id => {
+                const el = document.getElementById(`sel-${id}`);
+                if(el && !el.contains(e.target)) document.getElementById(`opt-${id}`).classList.remove('show');
+            });
+        });
+
+        function showToast(msg, type='success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.style.borderLeft = `5px solid ${type==='error'?'var(--neo-danger)':'var(--neo-success)'}`;
+            toast.innerHTML = `<span style="color:${type==='error'?'var(--neo-danger)':'var(--neo-success)'}; font-weight:900;">${type==='error'?'[ERROR]':'[OK]'}</span> ${msg}`;
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => { toast.classList.remove('show'); setTimeout(()=>toast.remove(),400); }, 3000);
+        }
+
+        const fmtRp = (n) => new Intl.NumberFormat('id-ID', { style:'currency', currency:'IDR', minimumFractionDigits:0 }).format(n||0);
+
+        function openDetails(trxId) {
+            const t = allData.find(item => item.trxId === trxId);
+            if(!t) return;
+
+            const dateStr = new Date(t.createdAt).toLocaleString('id-ID', {day:'2-digit', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit'});
+            const target = document.getElementById('modal-content-details');
+            
+            let extraDetails = '';
+            if (t.type === 'withdraw' && t.details) {
+                extraDetails = `
+                    <div class="detail-row"><span class="dt-label">Bank Penerima</span><span class="dt-val">${t.details.bank || '-'}</span></div>
+                    <div class="detail-row"><span class="dt-label">Nomor Rekening</span><span class="dt-val">${t.details.number || '-'}</span></div>
+                    <div class="detail-row"><span class="dt-label">Atas Nama</span><span class="dt-val">${t.details.name || '-'}</span></div>
+                `;
+            }
+
+            target.innerHTML = `
+                <div class="detail-row"><span class="dt-label">ID Transaksi</span><span class="dt-val" style="font-family:monospace; font-weight:900;">${t.trxId}</span></div>
+                <div class="detail-row"><span class="dt-label">Merchant</span><span class="dt-val">${t.userId?.username || 'Unknown'}</span></div>
+                <div class="detail-row"><span class="dt-label">Tipe Transaksi</span><span class="dt-val">${t.type.toUpperCase()}</span></div>
+                <div class="detail-row"><span class="dt-label">Status</span><span class="dt-val">${t.status.toUpperCase()}</span></div>
+                <div class="detail-row"><span class="dt-label">Nominal Net</span><span class="dt-val" style="color:var(--neo-primary);">${fmtRp(t.amount)}</span></div>
+                <div class="detail-row"><span class="dt-label">Fee / Kode Unik</span><span class="dt-val" style="color:var(--neo-warning);">${fmtRp(t.fee)}</span></div>
+                <div class="detail-row"><span class="dt-label">Total Tagihan</span><span class="dt-val" style="color:#000; font-size:1rem; font-weight:900;">${fmtRp(t.total)}</span></div>
+                <div class="detail-row"><span class="dt-label">Waktu Transaksi</span><span class="dt-val">${dateStr} WIB</span></div>
+                ${extraDetails}
+            `;
+            document.getElementById('detail-modal').classList.add('show');
+        }
+
+        function closeModal() { document.getElementById('detail-modal').classList.remove('show'); }
+
+        async function loadData() {
+            try {
+                // Load Riwayat Transaksi Global
+                const res = await fetch('/api/admin/transactions', { headers: { 'Authorization': `Bearer ${token}` } });
+                const result = await res.json();
+                if(result.success) {
+                    allData = result.data;
+                    calculateStats(allData);
+                    applyFilter();
+                }
+
+                // Load Total User Terdaftar
+                const userRes = await fetch('/api/admin/users/stats', { headers: { 'Authorization': `Bearer ${token}` } });
+                const userResult = await userRes.json();
+                if(userResult.success) {
+                    document.getElementById('st-user-count').innerText = userResult.data.totalUsers;
+                }
+            } catch(e) {
+                showToast("Gagal mengambil data global sistem.", "error");
+            }
+        }
+
+        function calculateStats(data) {
+            let totalTrx = data.length;
+            let totalSuc = 0, totalPen = 0, totalCan = 0;
+            let totalFeeSum = 0;
+
+            data.forEach(t => {
+                const st = t.status.toLowerCase();
+                if(st === 'success' || st === 'completed') {
+                    totalSuc++;
+                    totalFeeSum += (t.fee || 0); // Akumulasi total keuntungan fee deposit + wd
+                } else if(st === 'pending' || st === 'waiting') {
+                    totalPen++;
+                } else {
+                    totalCan++;
+                }
+            });
+
+            document.getElementById('st-all-count').innerText = totalTrx;
+            document.getElementById('st-suc-count').innerText = totalSuc;
+            document.getElementById('st-pen-count').innerText = totalPen;
+            document.getElementById('st-can-count').innerText = totalCan;
+            document.getElementById('st-fee-sum').innerText = fmtRp(totalFeeSum);
+        }
+
+        function applyFilter() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            
+            filteredData = allData.filter(t => {
+                const uname = t.userId?.username ? t.userId.username.toLowerCase() : '';
+                const idMatch = t.trxId.toLowerCase().includes(query) || uname.includes(query);
+                
+                const typeMatch = filterType === 'all' || t.type === filterType;
+                
+                let nStatus = t.status.toLowerCase();
+                if(nStatus === 'completed') nStatus = 'success';
+                if(nStatus === 'waiting') nStatus = 'pending';
+                
+                let sMatch = true;
+                if(filterStatus === 'success' && nStatus !== 'success') sMatch = false;
+                if(filterStatus === 'pending' && nStatus !== 'pending') sMatch = false;
+                if(filterStatus === 'cancel' && nStatus !== 'cancel') sMatch = false;
+
+                return idMatch && typeMatch && sMatch;
+            });
+
+            renderTablePage(1);
+        }
+
+        function renderTablePage(page) {
+            currentPage = page;
+            const tbody = document.getElementById('table-body');
+            tbody.innerHTML = '';
+
+            if(filteredData.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:40px;"><b>TIDAK ADA DATA TRANSAKSI SISTEM</b></td></tr>`;
+                document.getElementById('pagination').innerHTML = '';
+                return;
+            }
+
+            const startIdx = (page - 1) * rowsPerPage;
+            const endIdx = startIdx + rowsPerPage;
+            const items = filteredData.slice(startIdx, endIdx);
+
+            items.forEach(t => {
+                const badgeType = t.type === 'deposit' ? `<span class="t-type bg-depo">DEPOSIT</span>` : `<span class="t-type bg-wd">WITHDRAW</span>`;
+
+                let sBadge = '';
+                const st = t.status.toLowerCase();
+                if(st === 'success' || st === 'completed') sBadge = `<span class="badge-status st-suc">SUKSES</span>`;
+                else if(st === 'pending' || st === 'waiting') sBadge = `<span class="badge-status st-pen">PENDING</span>`;
+                else sBadge = `<span class="badge-status st-can">BATAL</span>`;
+
+                const dateStr = new Date(t.createdAt).toLocaleString('id-ID', {day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'});
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><span class="t-id">${t.trxId}</span></td>
+                    <td><div class="t-user">${t.userId?.username || 'Unknown'}</div></td>
+                    <td>${badgeType}</td>
+                    <td>${sBadge}</td>
+                    <td style="color:var(--neo-primary); font-weight:800;">${fmtRp(t.amount)}</td>
+                    <td style="color:var(--neo-warning); font-weight:800;">+ ${fmtRp(t.fee)}</td>
+                    <td style="color:#000; font-weight:900; font-size:0.9rem;">${fmtRp(t.total)}</td>
+                    <td style="font-size:0.75rem;">${dateStr}</td>
+                    <td>
+                        <button class="btn-act act-wallet" style="width:auto; padding:4px 8px; font-weight:800; font-size:0.7rem;" onclick="openDetails('${t.trxId}')">LIHAT</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            renderPagination();
+        }
+
+        function renderPagination() {
+            const container = document.getElementById('pagination');
+            container.innerHTML = '';
+            const totalPages = Math.ceil(filteredData.length / rowsPerPage);
+            if(totalPages <= 1) return;
+
+            const btnPrev = document.createElement('button');
+            btnPrev.className = 'btn-page';
+            btnPrev.innerText = 'PREV';
+            btnPrev.disabled = currentPage === 1;
+            btnPrev.onclick = () => renderTablePage(currentPage - 1);
+            container.appendChild(btnPrev);
+
+            for (let i = 1; i <= totalPages; i++) {
+                const btnNum = document.createElement('button');
+                btnNum.className = 'btn-page';
+                if (i === currentPage) {
+                    btnNum.style.background = 'var(--text-dark)';
+                    btnNum.style.color = '#fff';
+                }
+                btnNum.innerText = i;
+                btnNum.onclick = () => renderTablePage(i);
+                container.appendChild(btnNum);
+            }
+
+            const btnNext = document.createElement('button');
+            btnNext.className = 'btn-page';
+            btnNext.innerText = 'NEXT';
+            btnNext.disabled = currentPage === totalPages;
+            btnNext.onclick = () => renderTablePage(currentPage + 1);
+            container.appendChild(btnNext);
+        }
+
+        window.onload = loadData;
+    </script>
+</body>
+</html>
