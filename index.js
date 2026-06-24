@@ -1503,6 +1503,7 @@ app.get('/admin/settingweb', (req, res) => res.sendFile(path.join(__dirname, 'pu
 app.get('/admin/riwayatwd', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'riwayatwd.html')));
 app.get('/admin/setinformasi', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'setinformasi.html')));
 app.get('/admin/kelolamember', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'kelolamember.html')));
+app.get('/admin/totalsemuatrx', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'totalsemuatrx.html')));
 
 
 const PORT = process.env.PORT || 3000;
