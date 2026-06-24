@@ -93,6 +93,7 @@ const Setting = mongoose.models.Setting || mongoose.model('Setting', settingSche
 // Update skema transaksi agar mendukung masa kedaluwarsa 24 jam
 const transactionSchema = new mongoose.Schema({
     trxId: { type: String, unique: true },
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
     type: { type: String, enum: ['deposit', 'payment', 'withdraw'] },
     amount: Number, // Nominal bersih
     fee: Number,    // Kode unik / biaya
