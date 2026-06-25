@@ -121,7 +121,7 @@ const announcementSchema = new mongoose.Schema({
         type: String,
         required: [true, 'Judul informasi wajib diisi'],
         trim: true,
-        maxlength: [200, 'Judul tidak boleh lebih dari 200 karakter']
+        maxlength: [500, 'Judul tidak boleh lebih dari 500 karakter']
     },
     content: {
         type: String,
