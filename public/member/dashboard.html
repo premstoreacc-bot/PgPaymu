@@ -4,24 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <title id="meta-title">Dashboard - Paymu Payment Gateway</title>
-    <meta name="description" id="meta-desc" content="Dashboard merchant Paymu.">
+    <title id="meta-title">Dashboard - Payment Gateway</title>
+    <meta name="description" id="meta-desc" content="Dashboard merchant payment gateway.">
+    <meta property="og:image" id="og-image" content="">
     <link rel="icon" id="favicon" href="" type="image/x-icon">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <style>
         :root {
-            /* Palet Warna Clean & Soft SaaS */
-            --bg-body: #f8fafc;
+            /* Palet Neo-Brutalism Elegan */
+            --bg-body: #f0f4f8;
             --bg-card: #ffffff;
             
+            --main-border: 2px solid #111827;
+            --brutal-shadow: 3px 3px 0px #111827;
+            --brutal-shadow-sm: 2px 2px 0px #111827;
+            
             --primary: #2563eb;
-            --primary-hover: #1d4ed8;
             --primary-light: #eff6ff;
             
             --success: #10b981;
@@ -32,248 +36,219 @@
             
             --danger: #ef4444;
             --danger-light: #fee2e2;
-            --danger-hover: #dc2626;
             
             --purple: #8b5cf6;
             --sky: #0ea5e9;
             --rose: #f43f5e;
             
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border-light: #e2e8f0;
+            --text-main: #111827;
+            --text-muted: #4b5563;
+            --border-light: #cbd5e1;
             
             --sidebar-width: 260px;
-            --radius-box: 14px;
-            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --radius-box: 10px;
+            --transition: all 0.2s ease;
+            --font-main: 'Space Grotesk', sans-serif;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background-color: var(--bg-body); color: var(--text-main); font-family: 'Inter', sans-serif; display: flex; flex-direction: column; min-height: 100vh; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+        body { background-color: var(--bg-body); color: var(--text-main); font-family: var(--font-main); display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; }
 
         button { font-family: inherit; cursor: pointer; outline: none; border: none; background: none; }
         a { text-decoration: none; color: inherit; transition: var(--transition); }
 
         /* ==========================================
-           SIDEBAR COMPACT & ACCORDION
+           SIDEBAR NEO-BRUTALISM
         ========================================== */
-        .sidebar { width: var(--sidebar-width); background: var(--bg-card); border-right: 1px solid var(--border-light); display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 1000; transition: transform 0.3s ease; }
-        .sidebar-header { padding: 24px 20px 15px; display: flex; align-items: center; justify-content: space-between; }
-        .brand-wrapper { display: flex; align-items: center; justify-content: center; width: 100%; }
+        .sidebar { width: var(--sidebar-width); background: #e0e7ff; border-right: var(--main-border); display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 1000; transition: transform 0.3s ease; }
+        .sidebar-header { padding: 25px 20px 20px; border-bottom: var(--main-border); display: flex; align-items: center; justify-content: center; background: var(--bg-card); position: relative; }
         
-        .sidebar-logo { max-height: 45px; display: block; object-fit: contain; }
-        .sidebar-title { display: none; } 
+        /* Logo Disesuaikan Proporsinya (900/1200 style) */
+        .sidebar-logo { width: 85%; max-height: 80px; object-fit: contain; display: block; }
+        .close-sidebar { display: none; font-size: 1.5rem; color: var(--text-main); font-weight: 700; cursor: pointer; position: absolute; right: 15px; top: 15px; }
+
+        .sidebar-user { padding: 15px 20px; border-bottom: var(--main-border); background: #fff; }
+        .user-card { display: flex; align-items: center; gap: 12px; }
+        .u-icon { width: 40px; height: 40px; background: var(--text-main); color: #fff; border-radius: 6px; display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1.1rem; border: 2px solid #000; }
+        .u-info h4 { font-size: 0.95rem; color: var(--text-main); font-weight: 700; text-transform: uppercase; margin-bottom: 2px; }
+        .u-info p { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+
+        .sidebar-nav { padding: 15px 12px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1; overflow-y: auto; }
+        .nav-label { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; padding: 10px 14px 2px; }
         
-        .close-sidebar { display: none; font-size: 1.5rem; color: var(--text-muted); cursor: pointer; position: absolute; right: 15px; }
-
-        .sidebar-user { padding: 0 20px 15px; border-bottom: 1px solid var(--border-light); margin-bottom: 10px; }
-        .user-card { display: flex; align-items: center; gap: 12px; background: var(--bg-body); padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border-light); }
-        .u-icon { width: 38px; height: 38px; background: var(--primary-light); color: var(--primary); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 1.05rem; }
-        .u-info h4 { font-size: 0.9rem; color: var(--text-main); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 120px; margin-bottom: 2px; }
-        .u-info p { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
-
-        .sidebar-nav { padding: 0 14px; display: flex; flex-direction: column; gap: 4px; flex-grow: 1; overflow-y: auto; }
-        .nav-label { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; padding: 16px 14px 6px; }
+        .nav-item { display: flex; align-items: center; padding: 10px 14px; font-weight: 600; font-size: 0.85rem; border-radius: 8px; color: var(--text-main); border: 2px solid transparent; transition: var(--transition); text-transform: uppercase; }
+        .nav-left { display: flex; align-items: center; gap: 12px; width: 100%; }
         
-        .nav-item { display: flex; align-items: center; padding: 12px 14px; font-weight: 600; font-size: 0.9rem; border-radius: 10px; color: var(--text-muted); transition: var(--transition); }
-        .nav-item:active { transform: scale(0.96); }
-        .nav-left { display: flex; align-items: center; gap: 14px; }
-        
-        /* Ikon Berwarna Spesifik Sidebar */
-        .ic-dash { color: var(--primary); } 
-        .ic-depo { color: var(--success); } 
-        .ic-mut { color: var(--purple); } 
-        .ic-doc { color: var(--text-muted); } 
-        .ic-chan { color: var(--sky); } 
-        .ic-cs { color: var(--rose); }
-        .ic-set { color: var(--warning); } 
+        .nav-item svg { width: 18px; height: 18px; stroke-width: 2.2; }
+        .nav-item:hover { background: #fff; border: 2px solid var(--text-main); box-shadow: var(--brutal-shadow-sm); transform: translate(-1px, -1px); }
+        .nav-item.active { background: var(--text-main); color: #fff; }
 
-        .nav-item svg { width: 20px; height: 20px; stroke-width: 2.2; }
-        .nav-item:hover { background: var(--bg-body); color: var(--text-main); }
-        .nav-item.active { background: var(--primary-light); color: var(--primary); font-weight: 700; }
-
-        /* ACCORDION PENGATURAN */
+        /* ACCORDION (Keuangan & Pengaturan) */
         .nav-item-group { display: flex; flex-direction: column; margin-bottom: 2px; }
-        .nav-item.has-dropdown { justify-content: space-between; cursor: pointer; width: 100%; }
-        .chevron-icon { width: 16px !important; height: 16px !important; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); color: var(--text-muted); }
-        .nav-item-group.active .chevron-icon { transform: rotate(180deg); color: var(--primary); }
-        .nav-item-group.active .nav-item.has-dropdown { color: var(--primary); background: var(--primary-light); font-weight: 700; }
+        .nav-item.has-dropdown { justify-content: space-between; cursor: pointer; }
+        .chevron-icon { width: 16px !important; height: 16px !important; transition: transform 0.3s ease; }
+        .nav-item-group.active .chevron-icon { transform: rotate(180deg); }
+        .nav-item-group.active .nav-item.has-dropdown { border: 2px solid var(--text-main); background: #fff; box-shadow: var(--brutal-shadow-sm); }
         
-        .nav-submenu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .nav-submenu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease; }
         .nav-item-group.active .nav-submenu { grid-template-rows: 1fr; }
         
-        .submenu-inner { overflow: hidden; display: flex; flex-direction: column; padding-left: 24px; margin-top: 4px; }
-        .submenu-list { border-left: 1px solid var(--border-light); padding-left: 14px; padding-bottom: 4px; display: flex; flex-direction: column; gap: 6px; }
+        .submenu-inner { overflow: hidden; display: flex; flex-direction: column; padding-left: 20px; margin-top: 6px; }
+        .submenu-list { border-left: 2px solid var(--text-main); padding-left: 12px; padding-bottom: 4px; display: flex; flex-direction: column; gap: 6px; }
         
-        .sub-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; font-size: 0.85rem; font-weight: 500; color: var(--text-muted); border-radius: 8px; transition: var(--transition); }
-        .sub-left { display: flex; align-items: center; gap: 12px; }
-        .sub-left svg { width: 18px; height: 18px; stroke-width: 2.2; }
-        .sub-item:hover { color: var(--text-main); background: var(--bg-body); }
-        .sub-item.active { color: var(--primary); background: var(--primary-light); font-weight: 600; }
+        .sub-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); border-radius: 6px; transition: var(--transition); text-transform: uppercase; }
+        .sub-item svg { width: 16px; height: 16px; stroke-width: 2.2; }
+        .sub-item:hover { color: var(--text-main); background: #fff; border: 1px solid var(--text-main); box-shadow: 2px 2px 0px var(--text-main); transform: translate(-1px, -1px); }
         
-        .status-dot { width: 6px; height: 6px; background-color: var(--warning); border-radius: 50%; box-shadow: 0 0 4px rgba(245, 158, 11, 0.4); }
-
-        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.5); backdrop-filter: blur(2px); z-index: 990; opacity: 0; transition: opacity 0.3s; }
+        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 990; opacity: 0; transition: opacity 0.3s; }
 
         /* ==========================================
-           MAIN CONTAINER & TOP BAR
+           MAIN CONTENT
         ========================================== */
-        .main-content { margin-left: var(--sidebar-width); padding: 24px 32px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; gap: 20px; flex-grow: 1; }
+        .main-content { margin-left: var(--sidebar-width); padding: 25px 30px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; gap: 20px; flex-grow: 1; }
         
         .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
-        .top-left { display: flex; align-items: center; gap: 16px; }
-        .menu-toggle { display: none; background: #fff; border: 1px solid var(--border-light); border-radius: 8px; padding: 8px; color: var(--text-main); cursor: pointer; }
+        .menu-toggle { display: none; background: #fff; border: var(--main-border); border-radius: 6px; padding: 6px; box-shadow: var(--brutal-shadow-sm); cursor: pointer; }
         
-        .welcome-text h1 { font-size: 1.4rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.3px; }
-        .welcome-text p { color: var(--text-muted); font-size: 0.9rem; margin-top: 2px; font-weight: 500; }
+        .welcome-text h1 { font-size: 1.6rem; font-weight: 700; color: var(--text-main); text-transform: uppercase; }
+        .welcome-text p { color: var(--text-muted); font-size: 0.85rem; margin-top: 2px; font-weight: 500; }
 
-        /* CENTER LOGO MOBILE */
-        .center-logo-container { position: absolute; left: 50%; transform: translateX(-50%); display: none; }
-        .center-logo { max-height: 38px; width: auto; object-fit: contain; }
-
+        .user-trigger { width: 40px; height: 40px; border-radius: 6px; background: #fff; border: var(--main-border); display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1.1rem; color: var(--text-main); cursor: pointer; box-shadow: var(--brutal-shadow-sm); transition: var(--transition); }
+        .user-trigger:active { transform: translate(2px, 2px); box-shadow: 0px 0px 0px #000; }
+        
+        /* Dropdown Profil */
         .top-right { position: relative; }
-        .user-trigger { width: 42px; height: 42px; border-radius: 50%; background: #fff; border: 2px solid var(--border-light); display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 1.1rem; color: var(--primary); cursor: pointer; transition: var(--transition); }
-        .user-trigger:hover { border-color: var(--primary); box-shadow: 0 4px 10px rgba(37, 99, 235, 0.1); }
-        
-        .dropdown-menu { position: absolute; right: 0; top: 52px; width: 190px; background: #fff; border: 1px solid var(--border-light); border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); padding: 8px; display: none; flex-direction: column; gap: 4px; opacity: 0; transform: translateY(-10px); transition: var(--transition); z-index: 50; }
-        .dropdown-menu.show { display: flex; opacity: 1; transform: translateY(0); }
-        .dp-item { padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 10px; cursor: pointer; }
-        .dp-item svg { width: 18px; height: 18px; stroke-width: 2.2; }
-        .dp-item:hover { background: var(--bg-body); color: var(--text-main); }
-        .dp-danger:hover { background: var(--danger-light); color: var(--danger); }
+        .dropdown-menu { position: absolute; right: 0; top: 50px; width: 180px; background: #fff; border: var(--main-border); border-radius: 8px; box-shadow: var(--brutal-shadow); padding: 8px; display: none; flex-direction: column; gap: 4px; z-index: 50; }
+        .dropdown-menu.show { display: flex; }
+        .dp-item { padding: 10px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 10px; cursor: pointer; text-transform: uppercase; }
+        .dp-item svg { width: 16px; height: 16px; stroke-width: 2.5; }
+        .dp-item:hover { background: var(--text-main); color: #fff; }
+        .dp-danger:hover { background: var(--danger); color: #fff; }
 
-        /* Cards Base */
-        .card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-box); padding: 22px 24px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); transition: var(--transition); }
-        .card:hover { border-color: #cbd5e1; box-shadow: 0 6px 12px rgba(0,0,0,0.04); }
+        /* CARDS NEO-BRUTALISM */
+        .card { background: var(--bg-card); border: var(--main-border); border-radius: var(--radius-box); padding: 20px 25px; box-shadow: var(--brutal-shadow); transition: transform 0.2s; }
 
         /* ==========================================
-           PAPAN PENGUMUMAN / BERITA (ANNOUNCEMENT)
+           AREA INFORMASI / PENGUMUMAN KHUSUS (SCROLLABLE)
         ========================================== */
-        .news-wrapper { background: var(--primary-light); border: 1px solid #bfdbfe; border-radius: var(--radius-box); padding: 20px; display: flex; flex-direction: column; gap: 15px; }
-        .news-header { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; font-weight: 800; color: #1e3a8a; }
-        .news-header svg { width: 22px; height: 22px; color: var(--primary); stroke-width: 2.5; }
+        .info-section { display: none; flex-direction: column; gap: 12px; }
+        .info-section-title { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; font-weight: 700; text-transform: uppercase; color: var(--text-main); }
+        .info-section-title svg { width: 20px; height: 20px; color: var(--primary); stroke-width: 2.5; }
         
-        .news-list { display: flex; flex-direction: column; gap: 16px; }
-        .news-item { background: #fff; border-radius: 10px; padding: 18px; border: 1px solid #bfdbfe; position: relative; }
+        .info-scroll-container { background: #fff; border: var(--main-border); border-radius: 8px; padding: 15px; max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0px 4px 6px rgba(0,0,0,0.05); }
         
-        .news-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-        .news-badge { background: var(--primary); color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
-        .news-date { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
-        
-        /* Konten Berita Default Tipe Truncated */
-        .news-content { position: relative; max-height: 80px; overflow: hidden; transition: max-height 0.4s ease; }
-        .news-content.expanded { max-height: 500px; overflow-y: auto; padding-right: 5px; }
-        /* Efek Fade Out Putih di Bawah */
-        .news-content::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 40px; background: linear-gradient(transparent, #ffffff); transition: opacity 0.3s; }
-        .news-content.expanded::after { opacity: 0; pointer-events: none; }
-        
-        .news-title { font-size: 1.05rem; font-weight: 800; color: var(--text-main); margin-bottom: 8px; line-height: 1.4; display: none; }
-        .news-content.expanded .news-title { display: block; }
-        
-        .news-body { font-size: 0.9rem; color: var(--text-main); font-weight: 500; line-height: 1.6; white-space: pre-wrap; }
-        
-        /* Auto Link Styling */
-        .news-body a.auto-link { color: var(--primary); font-weight: 700; text-decoration: underline; }
-        .news-body a.auto-link:hover { color: var(--primary-hover); }
-        .news-body .hl-paymu { color: var(--danger); font-weight: 800; }
-        .news-body .hl-bold { font-weight: 800; color: var(--text-main); }
-        
-        /* Tombol Baca Selengkapnya */
-        .btn-readmore { background: var(--bg-body); border: 1px solid var(--border-light); color: var(--text-main); font-size: 0.8rem; font-weight: 700; padding: 8px 16px; border-radius: 8px; margin-top: 12px; display: inline-block; cursor: pointer; transition: var(--transition); }
-        .btn-readmore:hover { background: #e2e8f0; }
+        /* Custom Scrollbar untuk Info Container */
+        .info-scroll-container::-webkit-scrollbar { width: 6px; }
+        .info-scroll-container::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
+        .info-scroll-container::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 10px; }
 
-        /* Scrollbar Berita */
-        .news-content.expanded::-webkit-scrollbar { width: 5px; }
-        .news-content.expanded::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 5px; }
+        .info-item { background: #f8fafc; border: 1px solid var(--border-light); border-radius: 6px; padding: 15px; display: flex; flex-direction: column; gap: 8px; transition: var(--transition); }
+        .info-item:hover { border-color: var(--text-main); }
+        .info-meta { display: flex; align-items: center; gap: 8px; }
+        .info-badge { background: var(--text-main); color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; }
+        .info-date { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); }
+        .info-title { font-size: 0.95rem; font-weight: 700; color: var(--text-main); }
+        
+        .btn-readmore { align-self: flex-start; background: #fff; border: 2px solid var(--text-main); color: var(--text-main); font-size: 0.75rem; font-weight: 700; padding: 6px 12px; border-radius: 6px; cursor: pointer; transition: 0.1s; box-shadow: 2px 2px 0px #000; text-transform: uppercase; margin-top: 5px; }
+        .btn-readmore:active { transform: translate(2px, 2px); box-shadow: none; }
 
         /* ==========================================
-           DASHBOARD WIDGETS
+           MODAL POPUP INFORMASI (REFERENSI GAMBAR)
         ========================================== */
-        /* Saldo Banner */
-        .saldo-wrapper { display: flex; justify-content: space-between; align-items: center; }
-        .s-left { display: flex; gap: 14px; align-items: center; }
-        .s-icon { width: 48px; height: 48px; background: var(--primary-light); color: var(--primary); border-radius: 12px; display: flex; justify-content: center; align-items: center; }
-        .s-icon svg { width: 22px; height: 22px; stroke-width: 2.5; }
-        .s-text span { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 2px; }
-        .s-text h2 { font-size: 1.7rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.5px; }
+        .info-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(3px); z-index: 9999; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s; }
+        .info-modal-overlay.show { display: flex; opacity: 1; }
         
-        .btn-tarik { background: var(--primary); color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; transition: var(--transition); letter-spacing: 0.5px; }
-        .btn-tarik svg { width: 18px; height: 18px; stroke-width: 2.5; }
-        .btn-tarik:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 6px 15px rgba(37, 99, 235, 0.25); }
+        .info-modal-box { background: #fff; width: 90%; max-width: 500px; max-height: 85vh; border: var(--main-border); border-radius: 12px; display: flex; flex-direction: column; box-shadow: 6px 6px 0px #000; transform: scale(0.95); transition: transform 0.3s; overflow: hidden; }
+        .info-modal-overlay.show .info-modal-box { transform: scale(1); }
+        
+        .info-modal-header { padding: 20px 25px 15px; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: flex-start; position: relative; }
+        .info-modal-header h3 { font-size: 1.1rem; font-weight: 700; color: var(--text-main); padding-right: 30px; line-height: 1.4; }
+        .info-modal-date { display: block; font-size: 0.75rem; color: var(--text-muted); font-weight: 600; margin-top: 6px; }
+        .info-close-icon { position: absolute; right: 20px; top: 20px; background: #f1f5f9; border: none; width: 30px; height: 30px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: 0.2s; }
+        .info-close-icon:hover { background: #e2e8f0; color: #000; }
 
-        /* Grid Statistik (Enam Kotak Sedang) */
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 4px; }
-        .stat-card { display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; transition: var(--transition); }
-        .stat-card:hover { transform: translateY(-2px); }
+        .info-modal-body { padding: 20px 25px; overflow-y: auto; font-size: 0.9rem; font-weight: 500; color: var(--text-main); line-height: 1.6; white-space: pre-wrap; flex-grow: 1; }
         
-        .st-header { display: flex; align-items: center; gap: 12px; }
-        .st-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; justify-content: center; align-items: center; }
-        .st-icon svg { width: 18px; height: 18px; stroke-width: 2.5; }
-        .st-title { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); }
-        
-        .st-val { font-size: 1.45rem; font-weight: 800; color: var(--text-main); line-height: 1; letter-spacing: -0.5px; }
-        .st-sub { font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; gap: 6px; margin-top: 4px; }
-        .st-sub svg { width: 16px; height: 16px; stroke-width: 2.5; }
+        /* Regex Styling Teks */
+        .info-modal-body a.auto-link { color: var(--primary); font-weight: 600; text-decoration: none; border-bottom: 1px dashed var(--primary); }
+        .info-modal-body a.auto-link:hover { color: var(--text-main); border-bottom-color: var(--text-main); }
+        .info-modal-body .hl-red { color: var(--danger); font-weight: 700; }
 
-        .c-success .st-icon { background: var(--success-light); color: var(--success); }
+        .info-modal-footer { padding: 15px 25px; border-top: 1px solid var(--border-light); text-align: right; background: #f8fafc; }
+        .btn-tutup { background: #fff; border: 2px solid var(--text-main); color: var(--text-main); font-weight: 700; font-size: 0.85rem; padding: 8px 20px; border-radius: 6px; cursor: pointer; transition: 0.1s; box-shadow: 2px 2px 0px #000; }
+        .btn-tutup:active { transform: translate(2px, 2px); box-shadow: none; }
+
+        /* ==========================================
+           WIDGETS DASHBOARD
+        ========================================== */
+        .saldo-wrapper { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .s-left { display: flex; gap: 15px; align-items: center; }
+        .s-icon { width: 50px; height: 50px; background: #fff; border: 2px solid #000; color: var(--text-main); border-radius: 8px; display: flex; justify-content: center; align-items: center; box-shadow: 2px 2px 0px #000; }
+        .s-icon svg { width: 24px; height: 24px; stroke-width: 2.5; }
+        .s-text span { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 2px; }
+        .s-text h2 { font-size: 1.8rem; font-weight: 700; color: var(--success); letter-spacing: -0.5px; }
+        
+        .btn-tarik { background: var(--text-main); color: #fff; border: 2px solid #000; padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; transition: 0.1s; box-shadow: 3px 3px 0px #000; text-transform: uppercase; }
+        .btn-tarik svg { width: 16px; height: 16px; stroke-width: 2.5; }
+        .btn-tarik:active { transform: translate(3px, 3px); box-shadow: none; }
+
+        /* Grid Statistik */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .stat-card { display: flex; flex-direction: column; gap: 10px; padding: 15px 20px; }
+        
+        .st-header { display: flex; align-items: center; gap: 10px; }
+        .st-icon { width: 32px; height: 32px; border: 2px solid #000; border-radius: 6px; display: flex; justify-content: center; align-items: center; background: #fff; }
+        .st-icon svg { width: 16px; height: 16px; stroke-width: 2.5; }
+        .st-title { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+        
+        .st-val { font-size: 1.3rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.5px; }
+        .st-sub { font-size: 0.75rem; font-weight: 700; display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+        .st-sub svg { width: 14px; height: 14px; stroke-width: 2.5; }
+
+        .c-success .st-icon { color: var(--success); }
         .c-success .st-sub { color: var(--success); }
-        .c-warning .st-icon { background: var(--warning-light); color: var(--warning); }
+        .c-warning .st-icon { color: var(--warning); }
         .c-warning .st-sub { color: var(--warning); }
-        .c-danger .st-icon { background: var(--danger-light); color: var(--danger); }
+        .c-danger .st-icon { color: var(--danger); }
         .c-danger .st-sub { color: var(--danger); }
 
-        /* Chart Area */
+        /* Chart */
         .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-        .chart-header h3 { font-size: 1.1rem; font-weight: 800; color: var(--text-main); }
+        .chart-header h3 { font-size: 1.1rem; font-weight: 700; text-transform: uppercase; }
         .chart-container { height: 260px; width: 100%; }
 
-        /* Tabel Transaksi & Rapi */
+        /* Tabel Transaksi */
         .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-        .card-header h3 { font-size: 1.1rem; font-weight: 800; }
-        .link-primary { color: var(--primary); font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 4px; transition: var(--transition); }
-        .link-primary:hover { text-decoration: underline; color: var(--primary-hover); }
+        .card-header h3 { font-size: 1.1rem; font-weight: 700; text-transform: uppercase; }
+        .link-primary { color: var(--text-main); font-weight: 700; font-size: 0.8rem; display: flex; align-items: center; gap: 4px; text-transform: uppercase; border: 2px solid #000; padding: 6px 12px; border-radius: 6px; box-shadow: 2px 2px 0px #000; transition: 0.1s; }
+        .link-primary:active { transform: translate(2px,2px); box-shadow: none; }
 
-        .table-responsive { overflow-x: auto; }
-        table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 650px; }
-        th { text-align: left; padding: 14px 16px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); border-bottom: 2px solid var(--bg-body); background: var(--bg-card); letter-spacing: 0.5px; }
-        td { padding: 16px; border-bottom: 1px solid var(--border-light); font-size: 0.9rem; font-weight: 600; color: var(--text-main); vertical-align: middle; }
-        /* Efek Striping Lembut pada Table Row */
-        tbody tr:nth-child(even) td { background-color: #f8fafc; }
-        tbody tr:hover td { background-color: #f1f5f9; }
+        .table-responsive { overflow-x: auto; border: var(--main-border); border-radius: 8px; }
+        table { width: 100%; border-collapse: collapse; min-width: 650px; }
+        th { text-align: left; padding: 12px 14px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: #fff; background: var(--text-main); border-bottom: var(--main-border); border-right: 1px solid #4b5563; letter-spacing: 0.5px; }
+        th:last-child { border-right: none; }
+        td { padding: 12px 14px; border-bottom: 1px solid var(--border-light); border-right: 1px solid var(--border-light); font-size: 0.85rem; font-weight: 600; color: var(--text-main); vertical-align: middle; }
+        td:last-child { border-right: none; }
+        tbody tr:hover { background-color: #f8fafc; }
         
-        .ref-id { color: var(--primary); font-family: monospace; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.5px; }
+        .ref-id { background: #f1f5f9; padding: 4px 6px; border: 1px solid #000; border-radius: 4px; font-family: monospace; font-size: 0.8rem; font-weight: 700; }
         
-        .badge { padding: 6px 12px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; display: inline-block; letter-spacing: 0.5px; }
-        .bg-success { background: var(--success-light); color: #065f46; border: 1px solid #6ee7b7; }
-        .bg-pending { background: var(--warning-light); color: #92400e; border: 1px solid #fde68a; }
-        .bg-cancel { background: var(--danger-light); color: #991b1b; border: 1px solid #fecaca; }
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; display: inline-block; border: 2px solid #000; }
+        .bg-success { background: var(--success); color: #fff; }
+        .bg-pending { background: var(--warning); color: #000; }
+        .bg-cancel { background: var(--danger); color: #fff; }
 
-        .empty-state { text-align: center; padding: 40px; color: var(--text-muted); font-weight: 600; }
-        .empty-state svg { width: 40px; height: 40px; stroke: #cbd5e1; margin-bottom: 10px; }
+        .empty-state { text-align: center; padding: 30px; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; }
 
-        /* Status Transaksi (Tengah Bawah) */
-        .status-summary { padding: 24px; text-align: center; }
-        .status-summary h3 { text-align: left; font-size: 1.05rem; font-weight: 800; margin-bottom: 25px; }
-        
-        .status-grid-3 { display: flex; justify-content: space-between; }
-        .sg-col { flex: 1; border-right: 1px solid var(--border-light); }
-        .sg-col:last-child { border-right: none; }
-        .sg-title { font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; color: var(--text-muted); }
-        .sg-val { font-size: 1.8rem; font-weight: 800; line-height: 1; letter-spacing: -0.5px; }
-        
-        .t-suc { color: var(--success); }
-        .t-pen { color: var(--warning); }
-        .t-exp { color: var(--danger); }
-
-        /* Peringatan Merah Elegan (Bawah) */
-        .alert-box { background: var(--danger-light); border-radius: 12px; padding: 18px 22px; display: flex; align-items: flex-start; gap: 14px; border: 1px solid #fca5a5; }
-        .alert-box svg { width: 26px; height: 26px; color: var(--danger); flex-shrink: 0; stroke-width: 2.5; margin-top: 2px; }
-        .alert-text h4 { font-size: 0.95rem; font-weight: 800; color: #991b1b; margin-bottom: 6px; }
-        .alert-text p { font-size: 0.85rem; color: #991b1b; line-height: 1.5; font-weight: 600; margin: 0; }
-        .alert-text p strong { font-weight: 800; text-decoration: underline; }
+        /* Peringatan (Alert) */
+        .alert-box { background: var(--warning-light); border-radius: 8px; padding: 15px 20px; display: flex; align-items: flex-start; gap: 12px; border: 2px solid #000; box-shadow: var(--brutal-shadow-sm); }
+        .alert-box svg { width: 24px; height: 24px; color: #92400e; flex-shrink: 0; stroke-width: 2.5; }
+        .alert-text h4 { font-size: 0.9rem; font-weight: 700; color: #92400e; margin-bottom: 4px; text-transform: uppercase; }
+        .alert-text p { font-size: 0.8rem; color: #92400e; line-height: 1.5; font-weight: 600; }
 
         /* Footer */
-        .footer { text-align: center; padding: 25px 0 10px; font-size: 0.8rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.5px; display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: auto; }
-        .footer-logo { max-height: 45px; display: block; filter: grayscale(100%); opacity: 0.6; transition: var(--transition); }
+        .footer { text-align: center; padding: 20px 0 10px; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); letter-spacing: 1px; display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: auto; text-transform: uppercase; }
+        .footer-logo { max-height: 35px; filter: grayscale(100%); opacity: 0.6; transition: var(--transition); }
         .footer-logo:hover { filter: grayscale(0%); opacity: 1; }
 
         @media (max-width: 1024px) {
@@ -284,12 +259,11 @@
             .sidebar { transform: translateX(-100%); }
             .sidebar.open { transform: translateX(0); }
             .sidebar-overlay.active { display: block; opacity: 1; }
-            .main-content { margin-left: 0; width: 100%; padding: 20px 16px; gap: 20px; }
+            .main-content { margin-left: 0; width: 100%; padding: 15px; }
             .menu-toggle { display: block; }
-            .close-sidebar { display: block; }
             .stats-grid { grid-template-columns: 1fr; }
             .welcome-text h1 { font-size: 1.25rem; }
-            .center-logo-container { display: block; }
+            .sidebar-logo { max-height: 60px; }
         }
     </style>
 </head>
@@ -299,10 +273,8 @@
 
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
-            <div class="brand-wrapper">
-                <img src="https://files.catbox.moe/hksbz6.jpg" alt="Logo" class="sidebar-logo" id="sidebar-logo" style="display: block;">
-            </div>
-            <button class="close-sidebar" onclick="toggleSidebar()"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            <img src="" alt="Logo" class="sidebar-logo" id="sidebar-logo" style="display: none;">
+            <div class="close-sidebar" onclick="toggleSidebar()">X</div>
         </div>
 
         <div class="sidebar-user">
@@ -319,19 +291,36 @@
             <div class="nav-label">Menu Utama</div>
             <a href="/member/dashboard" class="nav-item active">
                 <div class="nav-left">
-                    <svg class="ic-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
                     Dashboard
                 </div>
             </a>
-            <a href="/member/deposit" class="nav-item">
-                <div class="nav-left">
-                    <svg class="ic-depo" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
-                    Keuangan (Deposit)
+            
+            <div class="nav-item-group" id="group-keuangan">
+                <div class="nav-item has-dropdown" onclick="toggleDropdownGroup('group-keuangan')">
+                    <div class="nav-left">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                        Keuangan
+                    </div>
+                    <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </div>
-            </a>
+                <div class="nav-submenu">
+                    <div class="submenu-inner">
+                        <div class="submenu-list">
+                            <a href="/member/deposit" class="sub-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="19 12 12 19 5 12"></polyline><line x1="12" y1="19" x2="12" y2="5"></line></svg> Deposit
+                            </a>
+                            <a href="/member/withdraw" class="sub-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="5 12 12 5 19 12"></polyline><line x1="12" y1="5" x2="12" y2="19"></line></svg> Withdraw
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <a href="/member/mutasi" class="nav-item">
                 <div class="nav-left">
-                    <svg class="ic-mut" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
                     Riwayat Transaksi
                 </div>
             </a>
@@ -339,69 +328,52 @@
             <div class="nav-label" style="margin-top: 10px;">Lainnya</div>
             <a href="/member/documentaci" class="nav-item">
                 <div class="nav-left">
-                    <svg class="ic-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
                     API Dokumentasi
                 </div>
             </a>
             
             <a href="https://t.me/channelpaymu" target="_blank" class="nav-item">
                 <div class="nav-left">
-                    <svg class="ic-chan" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                     Channel Info
-                </div>
-            </a>
-            <a href="https://wa.me/6283136711869" target="_blank" class="nav-item">
-                <div class="nav-left">
-                    <svg class="ic-cs" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-                    Customer Service
                 </div>
             </a>
 
             <div class="nav-item-group" id="group-pengaturan">
-                <button class="nav-item has-dropdown" onclick="toggleDropdownGroup('group-pengaturan')">
+                <div class="nav-item has-dropdown" onclick="toggleDropdownGroup('group-pengaturan')">
                     <div class="nav-left">
-                        <svg class="ic-set" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <circle cx="12" cy="12" r="3"></circle>
-                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                        </svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
                         Pengaturan
                     </div>
                     <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </button>
-                
+                </div>
                 <div class="nav-submenu">
                     <div class="submenu-inner">
                         <div class="submenu-list">
                             <a href="/member/pengaturan/rekening" class="sub-item">
-                                <div class="sub-left">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="8" y1="14" x2="8" y2="14.01"></line><line x1="12" y1="14" x2="12" y2="14.01"></line><line x1="16" y1="14" x2="16" y2="14.01"></line></svg>
-                                    Rekening e-Wallet
-                                </div>
-                                <span class="status-dot"></span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line></svg> Rekening e-Wallet
                             </a>
                             <a href="/member/profile" class="sub-item">
-                                <div class="sub-left">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                                    Profil & Akun
-                                </div>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Profil & Akun
                             </a>
                         </div>
                     </div>
                 </div>
             </div>
-            </nav>
+        </nav>
     </aside>
 
     <main class="main-content">
         
         <div class="top-header">
-            <div class="top-left">
+            <div style="display:flex; align-items:center; gap:15px;">
                 <button class="menu-toggle" onclick="toggleSidebar()">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
                 </button>
                 <div class="welcome-text">
-                    <h1 id="welcome-text-greet">Halo, [Nama]!</h1>
-                    <p>Ringkasan aktivitas pembayaran Anda hari ini.</p>
+                    <h1 id="welcome-text-greet">Halo, Member!</h1>
+                    <p>Ringkasan aktivitas pembayaran Anda.</p>
                 </div>
             </div>
             
@@ -412,29 +384,44 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Profil Saya
                     </a>
                     <a href="#" class="dp-item dp-danger" onclick="logout(event)">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Logout Sesi
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Logout
                     </a>
                 </div>
             </div>
         </div>
 
-        <div class="news-wrapper" id="news-section" style="display: none;">
-            <div class="news-header">
+        <div class="info-section" id="news-section">
+            <div class="info-section-title">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg>
-                Berita & Pembaruan Terbaru
+                Papan Informasi
             </div>
-            <div class="news-list" id="news-container">
+            <div class="info-scroll-container" id="news-container">
                 </div>
         </div>
 
-        <div class="card" style="margin-top: 5px;">
+        <div class="info-modal-overlay" id="news-modal" onclick="closeNewsModalOverlay(event)">
+            <div class="info-modal-box">
+                <div class="info-modal-header">
+                    <h3 id="nm-title">Judul Pengumuman</h3>
+                    <span class="info-modal-date" id="nm-date">Tanggal</span>
+                    <button class="info-close-icon" onclick="closeNewsModal()">X</button>
+                </div>
+                <div class="info-modal-body" id="nm-content">
+                    </div>
+                <div class="info-modal-footer">
+                    <button class="btn-tutup" onclick="closeNewsModal()">Tutup</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
             <div class="saldo-wrapper">
                 <div class="s-left">
                     <div class="s-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
                     </div>
                     <div class="s-text">
-                        <span>Saldo Aktif Tersedia</span>
+                        <span>Saldo Tersedia</span>
                         <h2 id="user-balance">Rp 0</h2>
                     </div>
                 </div>
@@ -446,61 +433,41 @@
         </div>
 
         <div class="stats-grid">
-            
             <div class="card stat-card c-success">
                 <div class="st-header">
                     <div class="st-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
-                    <div class="st-title">Trx Bulan Ini (Berhasil)</div>
+                    <div class="st-title">Bulan Ini (Sukses)</div>
                 </div>
                 <div class="st-val" id="sb-sukses">0</div>
-                <div class="st-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg> <span id="rp-sb-sukses">Rp 0</span></div>
+                <div class="st-sub"><span id="rp-sb-sukses">Rp 0</span></div>
             </div>
 
             <div class="card stat-card c-success">
                 <div class="st-header">
                     <div class="st-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
-                    <div class="st-title">Trx Hari Ini (Berhasil)</div>
+                    <div class="st-title">Hari Ini (Sukses)</div>
                 </div>
                 <div class="st-val" id="sh-sukses">0</div>
-                <div class="st-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg> <span id="rp-sh-sukses">Rp 0</span></div>
+                <div class="st-sub"><span id="rp-sh-sukses">Rp 0</span></div>
             </div>
 
             <div class="card stat-card c-warning">
                 <div class="st-header">
                     <div class="st-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
-                    <div class="st-title">Trx Bulan Ini (Pending)</div>
+                    <div class="st-title">Bulan Ini (Pending)</div>
                 </div>
                 <div class="st-val" id="sb-pending">0</div>
-                <div class="st-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg> <span id="rp-sb-pending">Rp 0</span></div>
-            </div>
-
-            <div class="card stat-card c-warning">
-                <div class="st-header">
-                    <div class="st-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
-                    <div class="st-title">Trx Hari Ini (Pending)</div>
-                </div>
-                <div class="st-val" id="sh-pending">0</div>
-                <div class="st-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg> <span id="rp-sh-pending">Rp 0</span></div>
+                <div class="st-sub"><span id="rp-sb-pending">Rp 0</span></div>
             </div>
 
             <div class="card stat-card c-danger">
                 <div class="st-header">
                     <div class="st-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></div>
-                    <div class="st-title">Trx Bulan Ini (Batal)</div>
+                    <div class="st-title">Bulan Ini (Batal)</div>
                 </div>
                 <div class="st-val" id="sb-batal">0</div>
-                <div class="st-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg> <span id="rp-sb-batal">Rp 0</span></div>
+                <div class="st-sub"><span id="rp-sb-batal">Rp 0</span></div>
             </div>
-
-            <div class="card stat-card c-danger">
-                <div class="st-header">
-                    <div class="st-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></div>
-                    <div class="st-title">Trx Hari Ini (Batal)</div>
-                </div>
-                <div class="st-val" id="sh-batal">0</div>
-                <div class="st-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg> <span id="rp-sh-batal">Rp 0</span></div>
-            </div>
-
         </div>
 
         <div class="card">
@@ -515,64 +482,43 @@
         <div class="card">
             <div class="card-header">
                 <h3>Transaksi Terbaru</h3>
-                <a href="/member/mutasi" class="link-primary">Lihat Semua <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg></a>
+                <a href="/member/mutasi" class="link-primary">Lihat Semua</a>
             </div>
             <div class="table-responsive">
                 <table>
                     <thead>
                         <tr>
                             <th>Reference ID</th>
-                            <th>Total Amount</th>
+                            <th>Total Tagihan</th>
                             <th>Diterima (Net)</th>
                             <th>Status</th>
                             <th>Waktu (WIB)</th>
                         </tr>
                     </thead>
                     <tbody id="table-body">
-                        <tr><td colspan="5" class="empty-state">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-                            <br>Memuat data...
-                        </td></tr>
+                        <tr><td colspan="5" class="empty-state">Memuat data...</td></tr>
                     </tbody>
                 </table>
             </div>
         </div>
 
-        <div class="card status-summary">
-            <h3>Rekapitulasi Global Semua Transaksi</h3>
-            <div class="status-grid-3">
-                <div class="sg-col">
-                    <div class="sg-title">Sukses</div>
-                    <div class="sg-val t-suc" id="bot-berhasil">0</div>
-                </div>
-                <div class="sg-col">
-                    <div class="sg-title">Pending</div>
-                    <div class="sg-val t-pen" id="bot-pending">0</div>
-                </div>
-                <div class="sg-col">
-                    <div class="sg-title">Expired/Batal</div>
-                    <div class="sg-val t-exp" id="bot-batal">0</div>
-                </div>
-            </div>
-        </div>
-
         <div class="alert-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
             <div class="alert-text">
                 <h4>Peringatan Rekapitulasi Data</h4>
-                <p>Data rekapitulasi pada Dashboard mungkin membutuhkan waktu hingga <strong>1-3 menit</strong> untuk tersinkronisasi penuh dengan server mutasi utama. Harap periksa secara berkala.</p>
+                <p>Sinkronisasi data Dashboard membutuhkan waktu hingga 1-3 menit. Harap muat ulang secara berkala.</p>
             </div>
         </div>
 
         <div class="footer">
             <img src="" alt="Logo" id="footer-logo" class="footer-logo">
-            <p>PART OF JADELISTWO CORE</p>
+            <p>SISTEM PAYMENT GATEWAY</p>
         </div>
 
     </main>
 
     <script>
-        // === CEK LOGIN & SAPAAN WAKTU DINAMIS ===
+        // === INISIALISASI LOGIN & SESSIONS ===
         const token = localStorage.getItem('paymu_token');
         const role = localStorage.getItem('paymu_role');
         const username = localStorage.getItem('paymu_username') || 'Member';
@@ -585,14 +531,13 @@
             document.getElementById('sidebar-initial').innerText = formattedName.charAt(0);
             document.getElementById('top-user-initial').innerText = formattedName.charAt(0);
 
-            // Logika Waktu
             const hour = new Date().getHours();
             let timeGreet = 'Malam';
             if (hour >= 4 && hour < 11) timeGreet = 'Pagi';
             else if (hour >= 11 && hour < 15) timeGreet = 'Siang';
             else if (hour >= 15 && hour < 18) timeGreet = 'Sore';
             
-            document.getElementById('welcome-text-greet').innerText = `Halo, Selamat ${timeGreet} ${formattedName}!`;
+            document.getElementById('welcome-text-greet').innerText = `Halo, Selamat ${timeGreet}!`;
         }
 
         // === UI INTERACTIONS ===
@@ -605,7 +550,6 @@
             document.getElementById('user-dropdown').classList.toggle('show');
         }
 
-        // Tutup dropdown jika klik di luar
         document.addEventListener('click', function(e) {
             const trigger = document.getElementById('top-user-initial');
             const dropdown = document.getElementById('user-dropdown');
@@ -614,10 +558,8 @@
             }
         });
         
-        // === FUNGSI TOGGLE ACCORDION SIDEBAR ===
         function toggleDropdownGroup(groupId) {
-            const groupElement = document.getElementById(groupId);
-            groupElement.classList.toggle('active');
+            document.getElementById(groupId).classList.toggle('active');
         }
 
         function logout(e) {
@@ -626,101 +568,97 @@
             window.location.href = '/member/login';
         }
 
-        // FUNGSI AUTO-LINK UNTUK BERITA
+        // === FUNGSI REGEX TEXT INFO ===
         function formatNewsBody(text) {
-            // Ubah link jadi HTML <a>
+            // 1. Link https menjadi biru & bisa diklik
             let formatted = text.replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" class="auto-link">$1</a>');
             
-            // Highlight PAYMU (Merah)
-            formatted = formatted.replace(/\b(PAYMU)\b/gi, '<span class="hl-paymu">PAYMU</span>');
-            
-            // Highlight Nomor HP (Biru & Klik)
+            // 2. Nomor HP 08 menjadi biru & link tel:
             formatted = formatted.replace(/\b(08\d{8,11})\b/g, '<a href="tel:$1" class="auto-link">$1</a>');
             
-            // Highlight Text di antara # (Bold)
-            formatted = formatted.replace(/#([^#]+)#/g, '<span class="hl-bold">$1</span>');
+            // 3. Hashtag #kata menjadi merah tebal
+            formatted = formatted.replace(/#(\w+)/g, '<span class="hl-red">#$1</span>');
 
             return formatted;
         }
 
-        function toggleReadMore(btnElement) {
-            const contentBox = btnElement.previousElementSibling;
-            contentBox.classList.toggle('expanded');
-            
-            if(contentBox.classList.contains('expanded')) {
-                btnElement.innerText = "Sembunyikan";
-            } else {
-                btnElement.innerText = "Baca Selengkapnya";
+        // Variabel global untuk menyimpan berita yang dimuat
+        let newsDataCache = [];
+
+        function openNewsModal(newsId) {
+            const newsItem = newsDataCache.find(n => n._id === newsId);
+            if(newsItem) {
+                const dateObj = new Date(newsItem.createdAt);
+                const dateStr = dateObj.toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+                
+                document.getElementById('nm-title').innerText = newsItem.title;
+                document.getElementById('nm-date').innerText = dateStr + ' WIB';
+                document.getElementById('nm-content').innerHTML = formatNewsBody(newsItem.content);
+                
+                document.getElementById('news-modal').classList.add('show');
             }
         }
 
-        // === API CALLS & DATA PROCESSING ===
+        function closeNewsModal() {
+            document.getElementById('news-modal').classList.remove('show');
+        }
+
+        function closeNewsModalOverlay(e) {
+            if (e.target.id === 'news-modal') closeNewsModal();
+        }
+
+        // === API CALLS ===
         async function initDashboard() {
+            // Ambil Meta Settings
             try {
                 const sRes = await fetch('/api/settings');
                 const sData = await sRes.json();
                 if(sData.success && sData.data) {
                     const s = sData.data;
-                    if(s.site_name) {
-                        document.getElementById('meta-title').innerText = `Dashboard ${s.site_name}`;
-                    }
+                    if(s.site_name) document.getElementById('meta-title').innerText = `Dashboard - ${s.site_name}`;
+                    if(s.description) document.getElementById('meta-desc').content = s.description;
                     if(s.favicon_url) document.getElementById('favicon').href = s.favicon_url;
+                    if(s.og_image) document.getElementById('og-image').content = s.og_image;
+                    
                     if(s.logo_url) {
                         document.getElementById('sidebar-logo').src = s.logo_url;
                         document.getElementById('sidebar-logo').style.display = 'block';
-                        document.getElementById('top-center-logo').src = s.logo_url;
                         document.getElementById('footer-logo').src = s.logo_url;
-                    } else {
-                        document.getElementById('sidebar-logo').src = "https://files.catbox.moe/hksbz6.jpg";
-                        document.getElementById('sidebar-logo').style.display = 'block';
-                        document.getElementById('top-center-logo').src = "https://files.catbox.moe/hksbz6.jpg";
-                        document.getElementById('footer-logo').src = "https://files.catbox.moe/hksbz6.jpg";
                     }
                 }
             } catch(e){}
 
-            // Fetch News/Announcements
+            // Ambil Pengumuman / Info
             try {
-                const newsRes = await fetch('/api/announcements'); // Ganti URL sesuai endpoint backend admin Anda
-                const newsData = await newsRes.json();
+                const newsRes = await fetch('/api/announcements'); 
+                const dataNews = await newsRes.json();
                 
-                if(newsData.success && newsData.data.length > 0) {
+                if(dataNews.success && dataNews.data.length > 0) {
+                    newsDataCache = dataNews.data;
                     const section = document.getElementById('news-section');
                     const container = document.getElementById('news-container');
                     section.style.display = 'flex';
                     container.innerHTML = '';
                     
-                    // Render max 10
-                    const maxNews = newsData.data.slice(0, 10);
-                    
-                    maxNews.forEach(news => {
-                        const dateObj = new Date(news.createdAt);
-                        const timeStr = dateObj.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
-                        const dateStr = dateObj.toLocaleDateString('id-ID', { weekday:'long', day:'2-digit', month:'short', year:'numeric' });
+                    dataNews.data.slice(0, 10).forEach(news => {
+                        const dateStr = new Date(news.createdAt).toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric' });
                         
-                        const bodyHtml = formatNewsBody(news.content);
-
                         const div = document.createElement('div');
-                        div.className = 'news-item';
+                        div.className = 'info-item';
                         div.innerHTML = `
-                            <div class="news-meta">
-                                <span class="news-badge">Info</span>
-                                <span class="news-date">${timeStr} | ${dateStr}</span>
+                            <div class="info-meta">
+                                <span class="info-badge">Info</span>
+                                <span class="info-date">${dateStr}</span>
                             </div>
-                            <div class="news-content">
-                                <div class="news-title">${news.title}</div>
-                                <div class="news-body">${bodyHtml}</div>
-                            </div>
-                            <button class="btn-readmore" onclick="toggleReadMore(this)">Baca Selengkapnya</button>
+                            <div class="info-title">${news.title}</div>
+                            <button class="btn-readmore" onclick="openNewsModal('${news._id}')">Baca Selengkapnya</button>
                         `;
                         container.appendChild(div);
                     });
                 }
-            } catch(e) {
-                console.log("No news fetched or endpoint not ready.");
-            }
+            } catch(e) {}
 
-            // Fetch Trx Data
+            // Ambil Data Transaksi & Saldo
             try {
                 const opt = { headers: { 'Authorization': `Bearer ${token}` } };
                 const [profRes, trxRes] = await Promise.all([
@@ -746,20 +684,18 @@
             }
         }
 
+        // Proses Data dan Render Grafik
         function processTrxData(data, formatRp) {
             const now = new Date();
             const sToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
             const sMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
 
             let stat = {
-                tAll: 0, tSukses:0, tPending:0, tBatal:0,
-                hSukses:0, hPending:0, hBatal:0,
-                hRpSukses:0, hRpPending:0, hRpBatal:0,
-                bSukses:0, bPending:0, bBatal:0,
-                bRpSukses:0, bRpPending:0, bRpBatal:0
+                hSukses:0, hRpSukses:0,
+                bSukses:0, bRpSukses:0, bPending:0, bRpPending:0, bBatal:0, bRpBatal:0
             };
 
-            // Chart Data Prep
+            // Setup Data Grafik Awal (Tetap Render Meskipun Kosong)
             let chartDataObj = {};
             for(let i=6; i>=0; i--) {
                 let d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
@@ -777,32 +713,22 @@
                 if(t.status==='success' || t.status==='completed') st = 'sukses';
                 else if(t.status==='pending' || t.status==='waiting') st = 'pending';
 
-                if(st==='sukses') stat.tSukses++;
-                else if(st==='pending') stat.tPending++;
-                else stat.tBatal++;
-
                 if(isMonth) {
                     if(st==='sukses') { stat.bSukses++; stat.bRpSukses += amt; }
                     else if(st==='pending') { stat.bPending++; stat.bRpPending += amt; }
                     else { stat.bBatal++; stat.bRpBatal += amt; }
                 }
 
-                if(isToday) {
-                    if(st==='sukses') { stat.hSukses++; stat.hRpSukses += amt; }
-                    else if(st==='pending') { stat.hPending++; stat.hRpPending += amt; }
-                    else { stat.hBatal++; stat.hRpBatal += amt; }
-                }
+                if(isToday && st==='sukses') { stat.hSukses++; stat.hRpSukses += amt; }
 
                 if(st === 'sukses') {
                     let cDate = new Date(t.createdAt);
                     let cLabel = `${cDate.getDate()} ${cDate.toLocaleString('id-ID',{month:'short'})}`;
-                    if(chartDataObj[cLabel] !== undefined) {
-                        chartDataObj[cLabel].count++;
-                    }
+                    if(chartDataObj[cLabel] !== undefined) chartDataObj[cLabel].count++;
                 }
             });
 
-            // Update UI Cards
+            // Set UI Value
             document.getElementById('sb-sukses').innerText = stat.bSukses;
             document.getElementById('rp-sb-sukses').innerText = formatRp(stat.bRpSukses);
             document.getElementById('sh-sukses').innerText = stat.hSukses;
@@ -810,18 +736,8 @@
 
             document.getElementById('sb-pending').innerText = stat.bPending;
             document.getElementById('rp-sb-pending').innerText = formatRp(stat.bRpPending);
-            document.getElementById('sh-pending').innerText = stat.hPending;
-            document.getElementById('rp-sh-pending').innerText = formatRp(stat.hRpPending);
-
             document.getElementById('sb-batal').innerText = stat.bBatal;
             document.getElementById('rp-sb-batal').innerText = formatRp(stat.bRpBatal);
-            document.getElementById('sh-batal').innerText = stat.hBatal;
-            document.getElementById('rp-sh-batal').innerText = formatRp(stat.hRpBatal);
-
-            // Bottom Status Card
-            document.getElementById('bot-berhasil').innerText = stat.tSukses;
-            document.getElementById('bot-pending').innerText = stat.tPending;
-            document.getElementById('bot-batal').innerText = stat.tBatal;
 
             // Render Table (Max 5)
             const tbody = document.getElementById('table-body');
@@ -829,27 +745,24 @@
             let showData = data.slice(0, 5);
             
             if(showData.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="empty-state">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-                    <br>Belum ada transaksi terbaru saat ini.
-                </td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" class="empty-state">Belum ada transaksi terbaru saat ini.</td></tr>`;
             } else {
                 showData.forEach(t => {
                     let badge = '';
                     let s = t.status.toLowerCase();
                     if(s==='success' || s==='completed') badge = '<span class="badge bg-success">Berhasil</span>';
                     else if(s==='pending' || s==='waiting') badge = '<span class="badge bg-pending">Pending</span>';
-                    else badge = '<span class="badge bg-cancel">Expired</span>';
+                    else badge = '<span class="badge bg-cancel">Batal</span>';
 
-                    let timeStr = new Date(t.createdAt).toLocaleString('id-ID', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+                    let timeStr = new Date(t.createdAt).toLocaleString('id-ID', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' });
 
                     let tr = document.createElement('tr');
                     tr.innerHTML = `
                         <td><span class="ref-id">${t.trxId}</span></td>
-                        <td style="font-weight: 800; color: var(--text-main);">${formatRp(t.total)}</td>
+                        <td style="font-weight: 800;">${formatRp(t.total)}</td>
                         <td style="color:var(--success); font-weight:800;">+ ${formatRp(t.amount)}</td>
                         <td>${badge}</td>
-                        <td style="color:var(--text-muted); font-size:0.8rem;">${timeStr} WIB</td>
+                        <td style="font-size:0.75rem;">${timeStr}</td>
                     `;
                     tbody.appendChild(tr);
                 });
@@ -858,11 +771,22 @@
             renderChart(chartDataObj);
         }
 
+        // GRAFIK HIDUP (Tidak Kaku)
         function renderChart(chartDataObj) {
             const labels = Object.keys(chartDataObj);
             const counts = labels.map(l => chartDataObj[l].count);
+            
+            // Tambahkan "dummy" skala agar grafik tidak datar mati di dasar jika kosong
+            const maxVal = Math.max(...counts);
+            const suggestedMax = maxVal === 0 ? 5 : maxVal + 2; 
 
             const ctx = document.getElementById('trxChart').getContext('2d');
+            
+            // Buat Gradient Biru di bawah line
+            let gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(37, 99, 235, 0.4)');   
+            gradient.addColorStop(1, 'rgba(37, 99, 235, 0.05)');
+
             new Chart(ctx, {
                 type: 'line',
                 data: {
@@ -871,26 +795,32 @@
                         label: 'Transaksi Sukses',
                         data: counts,
                         borderColor: '#2563eb',
-                        backgroundColor: 'rgba(37, 99, 235, 0.08)',
-                        borderWidth: 2,
-                        tension: 0.4,
+                        backgroundColor: gradient,
+                        borderWidth: 3,
+                        tension: 0.3, // Curve yang halus
                         fill: true,
                         pointBackgroundColor: '#ffffff',
-                        pointBorderColor: '#2563eb',
+                        pointBorderColor: '#111827',
                         pointBorderWidth: 2,
-                        pointRadius: 4
+                        pointRadius: 4,
+                        pointHoverRadius: 6
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
                     animation: {
-                        duration: 1500,
-                        easing: 'easeOutQuart'
+                        duration: 2000, // Animasi merender awal lebih lambat dan elegan
+                        easing: 'easeOutQuint'
                     },
                     plugins: { legend: { display: false } },
                     scales: {
-                        y: { beginAtZero: true, ticks: { precision: 0, stepSize: 1 }, grid: { borderDash: [4, 4], color: '#e2e8f0' } },
+                        y: { 
+                            beginAtZero: true, 
+                            suggestedMax: suggestedMax, // Grafik memiliki skala biarpun kosong
+                            ticks: { precision: 0, stepSize: 1 }, 
+                            grid: { borderDash: [4, 4], color: '#cbd5e1' } 
+                        },
                         x: { grid: { display: false } }
                     }
                 }
