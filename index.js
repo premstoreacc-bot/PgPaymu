@@ -1459,7 +1459,7 @@ app.get('/:trxId', (req, res) => {
         return req.next();
     }
     // Render file payment.html
-    res.sendFile(path.join(__dirname, 'public', 'member', 'payment.html'));
+    res.sendFile(path.join(__dirname, 'public', 'payment.html'));
 });
 
 
