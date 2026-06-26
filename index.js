@@ -1418,15 +1418,7 @@ app.delete('/api/admin/users/:id', protect, adminOnly, async (req, res) => {
     }
 });
 
-// Route Dinamis untuk Payment Link (https://paymu.com/:trxId)
-app.get('/:trxId', (req, res) => {
-    // Abaikan route API atau folder /member /admin agar tidak bentrok
-    if (req.params.trxId.startsWith('api') || req.params.trxId.startsWith('member') || req.params.trxId.startsWith('admin')) {
-        return req.next();
-    }
-    // Render file payment.html
-    res.sendFile(path.join(__dirname, 'public', 'payment.html'));
-});
+
 
 
 
@@ -1459,6 +1451,16 @@ app.get('/admin/riwayatwd', (req, res) => res.sendFile(path.join(__dirname, 'pub
 app.get('/admin/setinformasi', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'setinformasi.html')));
 app.get('/admin/kelolamember', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'kelolamember.html')));
 app.get('/admin/totalsemuatrx', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'totalsemuatrx.html')));
+
+// Route Dinamis untuk Payment Link (https://paymu.com/:trxId)
+app.get('/:trxId', (req, res) => {
+    // Abaikan route API atau folder /member /admin agar tidak bentrok
+    if (req.params.trxId.startsWith('api') || req.params.trxId.startsWith('member') || req.params.trxId.startsWith('admin')) {
+        return req.next();
+    }
+    // Render file payment.html
+    res.sendFile(path.join(__dirname, 'public', 'payment.html'));
+});
 
 
 const PORT = process.env.PORT || 3000;
