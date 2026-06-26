@@ -1438,7 +1438,7 @@ app.get('/member/mutasi', (req, res) => res.sendFile(path.join(__dirname, 'publi
 app.get('/member/profile', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'profile.html')));
 app.get('/member/pengaturan/rekening', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'rekening.html')));
 app.get('/member/withdraw', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'withdraw.html')));
-app.get('/member/payment', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'payment.html')));
+
 
 // daftar dan login
 app.get('/member/register', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'register.html')));
@@ -1459,7 +1459,7 @@ app.get('/:trxId', (req, res) => {
         return req.next();
     }
     // Render file payment.html
-    res.sendFile(path.join(__dirname, 'public', 'payment.html'));
+    res.sendFile(path.join(__dirname, 'public', 'member', 'payment.html'));
 });
 
 
