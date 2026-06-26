@@ -25,20 +25,10 @@
             --brutal-shadow-sm: 2px 2px 0px #111827;
             
             --primary: #2563eb;
-            --primary-light: #eff6ff;
             
             --success: #10b981;
-            --success-light: #dcfce7;
-            
             --warning: #f59e0b;
-            --warning-light: #fef3c7;
-            
             --danger: #ef4444;
-            --danger-light: #fee2e2;
-            
-            --purple: #8b5cf6;
-            --sky: #0ea5e9;
-            --rose: #f43f5e;
             
             --text-main: #111827;
             --text-muted: #4b5563;
@@ -56,7 +46,7 @@
         a { text-decoration: none; color: inherit; transition: var(--transition); }
 
         /* ==========================================
-           SIDEBAR NEO-BRUTALISM (Disamakan dengan Deposit)
+           SIDEBAR NEO-BRUTALISM 
         ========================================== */
         .sidebar { width: var(--sidebar-width); background: #e0e7ff; border-right: var(--main-border); display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 1000; transition: transform 0.3s ease; }
         .sidebar-header { padding: 25px 20px 20px; border-bottom: var(--main-border); display: flex; align-items: center; justify-content: center; background: var(--bg-card); position: relative; }
@@ -98,7 +88,7 @@
         .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 990; opacity: 0; transition: opacity 0.3s; }
 
         /* ==========================================
-           MAIN CONTENT & HEADER (Ditambahkan Profil Kanan)
+           MAIN CONTENT & HEADER 
         ========================================== */
         .main-content { margin-left: var(--sidebar-width); padding: 25px 30px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 20px; flex-grow: 1; }
         
@@ -109,7 +99,6 @@
         .welcome-text h1 { font-size: 1.6rem; font-weight: 700; color: var(--text-main); text-transform: uppercase; }
         .welcome-text p { color: var(--text-muted); font-size: 0.85rem; margin-top: 2px; font-weight: 500; }
 
-        /* Bagian Profil Inisial Kanan Atas */
         .top-right { position: relative; }
         .user-trigger { width: 40px; height: 40px; border-radius: 6px; background: #fff; border: var(--main-border); display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1.1rem; color: var(--text-main); cursor: pointer; box-shadow: var(--brutal-shadow-sm); transition: var(--transition); }
         .user-trigger:active { transform: translate(2px, 2px); box-shadow: 0px 0px 0px #000; }
@@ -125,13 +114,20 @@
         ========================================== */
         .payment-card { background: var(--bg-card); border: var(--main-border); border-radius: var(--radius-box); padding: 25px; box-shadow: var(--brutal-shadow); width: 100%; max-width: 500px; display: flex; flex-direction: column; align-items: center; gap: 15px; }
 
-        /* Timer Peringatan */
-        .timer-countdown { font-size: 1.2rem; font-weight: 800; color: var(--danger); background: #fff; padding: 8px 18px; border-radius: 8px; border: 2px solid var(--danger); box-shadow: 2px 2px 0px var(--danger); display: inline-flex; align-items: center; gap: 10px; margin-bottom: 5px; }
+        #loading-view { display: none; text-align: center; flex-direction: column; align-items: center; padding: 30px 10px; width: 100%; }
+        #checkout-view { display: flex; width: 100%; text-align: center; flex-direction: column; align-items: center; }
+
+        /* Timer / Status Badge */
+        .status-badge { font-size: 1.2rem; font-weight: 800; color: var(--danger); background: #fff; padding: 8px 18px; border-radius: 8px; border: 2px solid var(--danger); box-shadow: 2px 2px 0px var(--danger); display: inline-flex; align-items: center; gap: 10px; margin-bottom: 5px; transition: all 0.3s ease; text-transform: uppercase; }
+        .status-badge svg { width: 18px; height: 18px; stroke-width: 2.5; }
         
-        /* Box QRIS dengan Animasi Scan */
+        .click-hint { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin-top: -5px; text-transform: uppercase; }
+
+        /* Interactive Area: QRIS & Status Icons */
+        .interactive-area { position: relative; display: flex; justify-content: center; align-items: center; width: 100%; min-height: 250px; margin: 5px 0; }
+        
         .qris-wrapper { position: relative; display: inline-block; cursor: pointer; border: 2px solid #000; padding: 12px; border-radius: 12px; background: #fff; box-shadow: 4px 4px 0px #000; transition: transform 0.2s; }
         .qris-wrapper:hover { transform: translateY(-3px); box-shadow: 6px 6px 0px #000; }
-        
         .qris-wrapper img.qris-main { width: 230px; height: 230px; display: block; border-radius: 8px; }
         .qris-center-logo { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 45px; height: 45px; background: #fff; border-radius: 8px; padding: 3px; border: 2px solid #000; object-fit: contain; }
         
@@ -143,35 +139,29 @@
             100% { top: calc(100% - 10px); opacity: 0; }
         }
 
-        .click-hint { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin-top: -5px; text-transform: uppercase; }
+        /* Ikon Status Bulat di tengah QR Area */
+        .state-circle { width: 100px; height: 100px; border-radius: 50%; display: none; justify-content: center; align-items: center; border: 4px solid #000; box-shadow: 6px 6px 0px #000; animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .state-circle.success { background: var(--success); color: #fff; }
+        .state-circle.expired { background: var(--danger); color: #fff; }
+        .state-circle svg { width: 50px; height: 50px; stroke-width: 3; }
+        
+        @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
-        .detail-bill { width: 100%; background: #f8fafc; border: 2px dashed #cbd5e1; padding: 15px; border-radius: 8px; text-align: left; margin: 10px 0; }
+        /* Detail Tagihan */
+        .detail-bill { width: 100%; background: #f8fafc; border: 2px dashed #cbd5e1; padding: 15px; border-radius: 8px; text-align: left; margin-bottom: 15px; }
         .bill-row { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
         .bill-row.total { border-top: 1px dashed #cbd5e1; padding-top: 10px; margin-top: 10px; font-weight: 800; color: var(--text-main); font-size: 1.1rem; }
         .ref-id { color: var(--text-main); font-family: monospace; font-size: 0.85rem; font-weight: 700; background: #fff; padding: 2px 6px; border: 1px solid #000; border-radius: 4px; }
 
-        /* Button Status (Animasi Putar saat proses) */
+        /* Action Buttons */
         .btn-status { background: #fff; color: var(--primary); border: 2px solid var(--primary); padding: 12px; font-size: 0.85rem; font-weight: 700; border-radius: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; width: 100%; box-shadow: 3px 3px 0px var(--primary); transition: 0.1s; text-transform: uppercase; }
         .btn-status:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
         .btn-status svg { width: 18px; height: 18px; stroke-width: 2.5; }
         .btn-status .spin { animation: spinIcon 1s linear infinite; }
         @keyframes spinIcon { 100% { transform: rotate(360deg); } }
 
-        /* Action Buttons Disamakan */
-        .btn-action { background: var(--text-main); color: #fff; border: 2px solid #000; padding: 12px 20px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: 0.1s; box-shadow: 3px 3px 0px #000; text-transform: uppercase; cursor: pointer; width: 100%; }
+        .btn-action { background: var(--text-main); color: #fff; border: 2px solid #000; padding: 12px 20px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; display: none; align-items: center; justify-content: center; gap: 8px; transition: 0.1s; box-shadow: 3px 3px 0px #000; text-transform: uppercase; cursor: pointer; width: 100%; }
         .btn-action:active { transform: translate(3px, 3px); box-shadow: none; }
-
-        /* State Views */
-        #checkout-view { display: none; width: 100%; text-align: center; flex-direction: column; align-items: center; }
-        #success-view, #expired-view, #loading-view { display: none; text-align: center; flex-direction: column; align-items: center; padding: 30px 10px; width: 100%; }
-        
-        .state-circle { width: 70px; height: 70px; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-bottom: 15px; border: 3px solid #000; box-shadow: 4px 4px 0px #000; }
-        .state-circle.success { background: var(--success); color: #fff; }
-        .state-circle.expired { background: var(--danger); color: #fff; }
-        .state-circle svg { width: 35px; height: 35px; stroke-width: 3; }
-        
-        .state-title { font-size: 1.4rem; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; }
-        .state-desc { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; margin-bottom: 20px; line-height: 1.5; }
 
         /* ==========================================
            MODAL QRIS DETAIL & DOWNLOAD
@@ -193,7 +183,6 @@
         .rendered-qris-view img.main-img { width: 250px; height: 250px; display: block; }
         .rendered-logo { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 50px; height: 50px; background: #fff; padding: 4px; border: 2px solid #000; border-radius: 8px; object-fit: contain; }
 
-        /* Tombol Download Diperbarui */
         .btn-download { width: 100%; background: var(--text-main); color: #fff; padding: 12px; border: 2px solid #000; border-radius: 8px; font-weight: 700; font-size: 0.85rem; display: flex; justify-content: center; align-items: center; gap: 8px; text-transform: uppercase; box-shadow: 3px 3px 0px #000; cursor: pointer; transition: 0.1s; margin-top: 5px; }
         .btn-download:active { transform: translate(3px, 3px); box-shadow: none; }
         .btn-download svg { width: 18px; height: 18px; stroke-width: 2.5; }
@@ -356,22 +345,35 @@
         </div>
 
         <div class="payment-card">
+            
             <div id="loading-view">
-                <svg class="spin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" width="40" height="40" style="animation: spinIcon 1s linear infinite;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="40" height="40" style="animation: spinIcon 1s linear infinite;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                 <h3 style="margin-top:15px; font-weight:800; font-size:1.1rem; text-transform:uppercase;">Memuat Data...</h3>
             </div>
 
-            <div id="checkout-view">
-                <div class="timer-countdown">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="18" height="18"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <div id="checkout-view" style="display: none;">
+                <div class="status-badge" id="status-badge">
+                    <svg id="timer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                     <span id="countdown-timer">--:--:--</span>
                 </div>
-                <p class="click-hint">Pindai kode atau klik gambar untuk memperbesar / mengunduh QRIS</p>
                 
-                <div class="qris-wrapper" onclick="openQrisModal()">
-                    <img src="" alt="QRIS" id="qris-image" class="qris-main">
-                    <img src="https://files.catbox.moe/mohzl6.jpg" alt="Logo" class="qris-center-logo">
-                    <div class="scanner-line"></div>
+                <p class="click-hint" id="qris-hint">Pindai kode atau klik gambar untuk memperbesar / mengunduh QRIS</p>
+                
+                <div class="interactive-area">
+                    
+                    <div class="qris-wrapper" id="qris-container" onclick="openQrisModal()">
+                        <img src="" alt="QRIS" id="qris-image" class="qris-main">
+                        <img src="https://files.catbox.moe/mohzl6.jpg" alt="Logo" class="qris-center-logo">
+                        <div class="scanner-line"></div>
+                    </div>
+
+                    <div class="state-circle success" id="success-icon-container">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    </div>
+
+                    <div class="state-circle expired" id="expired-icon-container">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </div>
                 </div>
 
                 <div class="detail-bill">
@@ -385,37 +387,17 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
                     <span>CEK STATUS BAYAR</span>
                 </button>
-            </div>
 
-            <div id="success-view">
-                <div class="state-circle success">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                </div>
-                <h2 class="state-title">Sukses!</h2>
-                <p class="state-desc">Pembayaran invoice Anda telah dikonfirmasi oleh sistem.</p>
-                <button class="btn-action" onclick="window.location.href='/member/deposit'">
+                <button class="btn-action" id="btnDepositLagi" onclick="window.location.href='/member/deposit'">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="18" height="18" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg> 
-                    Deposit Lagi
+                    <span id="txtBtnAction">DEPOSIT LAGI</span>
                 </button>
             </div>
-
-            <div id="expired-view">
-                <div class="state-circle expired">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                </div>
-                <h2 class="state-title">Kedaluwarsa</h2>
-                <p class="state-desc">Waktu pembayaran invoice ini habis atau telah dibatalkan.</p>
-                <button class="btn-action" onclick="window.location.href='/member/deposit'">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="18" height="18" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
-                    Deposit Baru
-                </button>
-            </div>
-
         </div>
     </main>
 
     <script>
-        // === DETEKSI TRX ID DARI URL & STATE ===
+        // === DETEKSI TRX ID DARI URL ===
         const pathname = window.location.pathname;
         let trxId = pathname.substring(1); 
         
@@ -423,7 +405,7 @@
         let currentQrisBase64 = "";
         let currentQrisTotal = 0;
 
-        // Ambil data user agar inisial cocok (jika diakses login)
+        // Inisialisasi User di Sidebar/Header
         const username = localStorage.getItem('paymu_username');
         if (username) {
             const formattedName = username.charAt(0).toUpperCase() + username.slice(1);
@@ -446,7 +428,6 @@
             window.location.href = '/member/login'; 
         }
 
-        // Menutup dropdown saat klik di luar
         document.addEventListener('click', (e) => {
             const btnTop = document.getElementById('top-user-initial');
             const boxTop = document.getElementById('user-dropdown');
@@ -470,7 +451,6 @@
 
         const formatRupiah = (n) => new Intl.NumberFormat('id-ID', { style:'currency', currency:'IDR', minimumFractionDigits:0 }).format(n || 0);
 
-        // AMBIL DATA SETTING GLOBAL (SEO)
         async function loadBrandSettings() {
             try {
                 const res = await fetch('/api/settings');
@@ -489,7 +469,66 @@
             } catch(e){}
         }
 
-        // LOAD DATA TRANSAKSI DARI BACKEND
+        // FUNGSI GANTI STATE (MENYATUKAN UI DALAM SATU CHECKOUT VIEW)
+        function switchState(state) {
+            document.getElementById('loading-view').style.display = 'none';
+            document.getElementById('checkout-view').style.display = 'flex';
+            
+            const qrisContainer = document.getElementById('qris-container');
+            const successIcon = document.getElementById('success-icon-container');
+            const expiredIcon = document.getElementById('expired-icon-container');
+            const btnCheck = document.getElementById('btnCheckStatus');
+            const btnDepositLagi = document.getElementById('btnDepositLagi');
+            const statusBadge = document.getElementById('status-badge');
+            const timerText = document.getElementById('countdown-timer');
+            const timerIcon = document.getElementById('timer-icon');
+            const qrisHint = document.getElementById('qris-hint');
+
+            if (state === 'checkout') {
+                qrisContainer.style.display = 'inline-block';
+                successIcon.style.display = 'none';
+                expiredIcon.style.display = 'none';
+                btnCheck.style.display = 'flex';
+                btnDepositLagi.style.display = 'none';
+                qrisHint.style.display = 'block';
+                
+                statusBadge.style.borderColor = 'var(--danger)';
+                statusBadge.style.color = 'var(--danger)';
+                statusBadge.style.boxShadow = '2px 2px 0px var(--danger)';
+                timerIcon.innerHTML = `<circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>`;
+            } 
+            else if (state === 'success') {
+                qrisContainer.style.display = 'none';
+                successIcon.style.display = 'flex';
+                expiredIcon.style.display = 'none';
+                btnCheck.style.display = 'none';
+                btnDepositLagi.style.display = 'flex';
+                document.getElementById('txtBtnAction').innerText = 'DEPOSIT LAGI';
+                qrisHint.style.display = 'none';
+                
+                statusBadge.style.borderColor = 'var(--success)';
+                statusBadge.style.color = 'var(--success)';
+                statusBadge.style.boxShadow = '2px 2px 0px var(--success)';
+                timerIcon.innerHTML = `<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>`;
+                timerText.innerText = 'PEMBAYARAN BERHASIL';
+            } 
+            else if (state === 'expired') {
+                qrisContainer.style.display = 'none';
+                successIcon.style.display = 'none';
+                expiredIcon.style.display = 'flex';
+                btnCheck.style.display = 'none';
+                btnDepositLagi.style.display = 'flex';
+                document.getElementById('txtBtnAction').innerText = 'BUAT DEPOSIT BARU';
+                qrisHint.style.display = 'none';
+                
+                statusBadge.style.borderColor = 'var(--text-muted)';
+                statusBadge.style.color = 'var(--text-muted)';
+                statusBadge.style.boxShadow = '2px 2px 0px var(--text-muted)';
+                timerIcon.innerHTML = `<line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>`;
+                timerText.innerText = 'KEDALUWARSA / BATAL';
+            }
+        }
+
         async function loadTransactionData() {
             if (!trxId || trxId === 'payment.html') {
                 switchState('expired');
@@ -502,13 +541,13 @@
 
                 if (responseData.success) {
                     const trx = responseData.data;
-                    
+                    renderCheckout(trx, responseData.qr_image);
+
                     if (trx.status === 'success' || trx.status === 'completed') {
                         switchState('success');
                     } else if (trx.status === 'cancel') {
                         switchState('expired');
                     } else {
-                        renderCheckout(trx, responseData.qr_image);
                         switchState('checkout');
                     }
                 } else {
@@ -521,26 +560,23 @@
             }
         }
 
-        function switchState(state) {
-            document.getElementById('loading-view').style.display = 'none';
-            document.getElementById('checkout-view').style.display = 'none';
-            document.getElementById('success-view').style.display = 'none';
-            document.getElementById('expired-view').style.display = 'none';
-            
-            document.getElementById(`${state}-view`).style.display = 'flex';
-        }
-
         function renderCheckout(trx, qrBase64) {
             currentQrisBase64 = qrBase64;
             currentQrisTotal = trx.total;
 
-            document.getElementById('qris-image').src = currentQrisBase64;
-            document.getElementById('bill-trxid').innerText = trx.trxId;
+            if (qrBase64) {
+                document.getElementById('qris-image').src = currentQrisBase64;
+            }
+            
+            document.getElementById('bill-trxid').innerText = trx.trxId || "-";
             document.getElementById('bill-amount').innerText = formatRupiah(trx.amount);
             document.getElementById('bill-fee').innerText = "+ " + formatRupiah(trx.fee);
             document.getElementById('bill-total').innerText = formatRupiah(trx.total);
 
-            startCountdownTimer(new Date(trx.expiresAt).getTime());
+            // Hanya mulai timer jika status belum selesai
+            if (trx.status === 'pending' || trx.status === 'waiting') {
+                startCountdownTimer(new Date(trx.expiresAt).getTime());
+            }
         }
 
         function startCountdownTimer(targetTime) {
@@ -592,6 +628,9 @@
 
         // === MODAL QRIS & DOWNLOAD CANVAS ===
         function openQrisModal() {
+            // Cek jika Qris image tidak ada (state sukses/expired), tidak perlu dibuka
+            if (!currentQrisBase64) return;
+            
             document.getElementById('modal-qris-img').src = currentQrisBase64;
             document.getElementById('modal-qris-amount').innerText = currentQrisTotal.toLocaleString('id-ID');
             document.getElementById('qris-modal').classList.add('show');
