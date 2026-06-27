@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title id="meta-title">Selesaikan Pembayaran - Payment Gateway</title>
+    <meta name="description" id="meta-desc" content="Halaman pembayaran invoice merchant.">
+    <meta property="og:title" id="og-title" content="Invoice Pembayaran">
+    <meta property="og:image" id="og-image" content="">
+    <link rel="icon" id="favicon" href="" type="image/x-icon">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Palet Neo-Brutalism Elegan */
+            --bg-body: #f0f4f8;
+            --bg-card: #ffffff;
+            
+            --main-border: 2px solid #111827;
+            --brutal-shadow: 3px 3px 0px #111827;
+            --brutal-shadow-sm: 2px 2px 0px #111827;
+            
+            --primary: #2563eb;
+            
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            
+            --text-main: #111827;
+            --text-muted: #4b5563;
+            --border-light: #cbd5e1;
+            
+            --sidebar-width: 260px;
+            --radius-box: 10px;
+            --transition: all 0.2s ease;
+            --font-main: 'Space Grotesk', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg-body); color: var(--text-main); font-family: var(--font-main); display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; }
+        button { font-family: inherit; cursor: pointer; outline: none; border: none; background: none; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+
+        /* ==========================================
+           SIDEBAR NEO-BRUTALISM 
+        ========================================== */
+        .sidebar { width: var(--sidebar-width); background: #e0e7ff; border-right: var(--main-border); display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 1000; transition: transform 0.3s ease; }
+        .sidebar-header { padding: 25px 20px 20px; border-bottom: var(--main-border); display: flex; align-items: center; justify-content: center; background: var(--bg-card); position: relative; }
+        .sidebar-logo { width: 85%; max-height: 80px; object-fit: contain; display: block; }
+        .close-sidebar { display: none; font-size: 1.5rem; color: var(--text-main); font-weight: 700; cursor: pointer; position: absolute; right: 15px; top: 15px; }
+
+        .sidebar-user { padding: 15px 20px; border-bottom: var(--main-border); background: #fff; }
+        .user-card { display: flex; align-items: center; gap: 12px; }
+        .u-icon { width: 40px; height: 40px; background: var(--text-main); color: #fff; border-radius: 6px; display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1.1rem; border: 2px solid #000; }
+        .u-info h4 { font-size: 0.95rem; color: var(--text-main); font-weight: 700; text-transform: uppercase; margin-bottom: 2px; }
+        .u-info p { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+
+        .sidebar-nav { padding: 15px 12px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1; overflow-y: auto; }
+        .nav-label { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; padding: 10px 14px 2px; }
+        
+        .nav-item { display: flex; align-items: center; padding: 10px 14px; font-weight: 600; font-size: 0.85rem; border-radius: 8px; color: var(--text-main); border: 2px solid transparent; transition: var(--transition); text-transform: uppercase; }
+        .nav-left { display: flex; align-items: center; gap: 12px; width: 100%; }
+        .nav-item svg { width: 18px; height: 18px; stroke-width: 2.2; }
+        .nav-item:hover { background: #fff; border: 2px solid var(--text-main); box-shadow: var(--brutal-shadow-sm); transform: translate(-1px, -1px); }
+        .nav-item.active { background: var(--text-main); color: #fff; }
+
+        .nav-item-group { display: flex; flex-direction: column; margin-bottom: 2px; }
+        .nav-item.has-dropdown { justify-content: space-between; cursor: pointer; }
+        .chevron-icon { width: 16px !important; height: 16px !important; transition: transform 0.3s ease; }
+        .nav-item-group.active .chevron-icon { transform: rotate(180deg); }
+        .nav-item-group.active .nav-item.has-dropdown { border: 2px solid var(--text-main); background: #fff; box-shadow: var(--brutal-shadow-sm); color: var(--text-main); }
+        
+        .nav-submenu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease; }
+        .nav-item-group.active .nav-submenu { grid-template-rows: 1fr; }
+        
+        .submenu-inner { overflow: hidden; display: flex; flex-direction: column; padding-left: 20px; margin-top: 6px; }
+        .submenu-list { border-left: 2px solid var(--text-main); padding-left: 12px; padding-bottom: 4px; display: flex; flex-direction: column; gap: 6px; }
+        
+        .sub-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); border-radius: 6px; transition: var(--transition); text-transform: uppercase; }
+        .sub-item svg { width: 16px; height: 16px; stroke-width: 2.2; }
+        .sub-item:hover { color: var(--text-main); background: #fff; border: 1px solid var(--text-main); box-shadow: 2px 2px 0px var(--text-main); transform: translate(-1px, -1px); }
+        .sub-item.active { color: var(--text-main); background: #fff; border: 2px solid var(--text-main); box-shadow: 2px 2px 0px #000; font-weight: 700; }
+        
+        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 990; opacity: 0; transition: opacity 0.3s; }
+
+        /* ==========================================
+           MAIN CONTENT & HEADER 
+        ========================================== */
+        .main-content { margin-left: var(--sidebar-width); padding: 25px 30px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 20px; flex-grow: 1; }
+        
+        .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; width: 100%; max-width: 500px; }
+        .top-left { display: flex; align-items: center; gap: 16px; }
+        .menu-toggle { display: none; background: #fff; border: var(--main-border); border-radius: 6px; padding: 6px; box-shadow: var(--brutal-shadow-sm); cursor: pointer; }
+        
+        .welcome-text h1 { font-size: 1.6rem; font-weight: 700; color: var(--text-main); text-transform: uppercase; }
+        .welcome-text p { color: var(--text-muted); font-size: 0.85rem; margin-top: 2px; font-weight: 500; }
+
+        .top-right { position: relative; }
+        .user-trigger { width: 40px; height: 40px; border-radius: 6px; background: #fff; border: var(--main-border); display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1.1rem; color: var(--text-main); cursor: pointer; box-shadow: var(--brutal-shadow-sm); transition: var(--transition); }
+        .user-trigger:active { transform: translate(2px, 2px); box-shadow: 0px 0px 0px #000; }
+        
+        .dropdown-menu { position: absolute; right: 0; top: 50px; width: 180px; background: #fff; border: var(--main-border); border-radius: 8px; box-shadow: var(--brutal-shadow); padding: 8px; display: none; flex-direction: column; gap: 4px; z-index: 50; }
+        .dropdown-menu.show { display: flex; }
+        .dp-item { padding: 10px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 10px; cursor: pointer; text-transform: uppercase; }
+        .dp-item svg { width: 16px; height: 16px; stroke-width: 2.5; }
+        .dp-item:hover { background: var(--text-main); color: #fff; }
+
+        /* ==========================================
+           PAYMENT INTERFACE & QRIS
+        ========================================== */
+        .payment-card { background: var(--bg-card); border: var(--main-border); border-radius: var(--radius-box); padding: 25px; box-shadow: var(--brutal-shadow); width: 100%; max-width: 500px; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+
+        #loading-view { display: none; text-align: center; flex-direction: column; align-items: center; padding: 30px 10px; width: 100%; }
+        #checkout-view { display: flex; width: 100%; text-align: center; flex-direction: column; align-items: center; }
+
+        /* Timer / Status Badge */
+        .status-badge { font-size: 1.2rem; font-weight: 800; color: var(--danger); background: #fff; padding: 8px 18px; border-radius: 8px; border: 2px solid var(--danger); box-shadow: 2px 2px 0px var(--danger); display: inline-flex; align-items: center; gap: 10px; margin-bottom: 5px; transition: all 0.3s ease; text-transform: uppercase; }
+        .status-badge svg { width: 18px; height: 18px; stroke-width: 2.5; }
+        
+        .click-hint { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin-top: -5px; text-transform: uppercase; }
+
+        /* Interactive Area: QRIS & Status Icons */
+        .interactive-area { position: relative; display: flex; justify-content: center; align-items: center; width: 100%; min-height: 250px; margin: 5px 0; }
+        
+        .qris-wrapper { position: relative; display: inline-block; cursor: pointer; border: 2px solid #000; padding: 12px; border-radius: 12px; background: #fff; box-shadow: 4px 4px 0px #000; transition: transform 0.2s; }
+        .qris-wrapper:hover { transform: translateY(-3px); box-shadow: 6px 6px 0px #000; }
+        .qris-wrapper img.qris-main { width: 230px; height: 230px; display: block; border-radius: 8px; }
+        .qris-center-logo { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 45px; height: 45px; background: #fff; border-radius: 8px; padding: 3px; border: 2px solid #000; object-fit: contain; }
+        
+        .scanner-line { position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--success); box-shadow: 0 0 10px var(--success), 0 0 20px var(--success); opacity: 0.8; border-radius: 5px; animation: scanAnim 2s infinite linear; pointer-events: none; }
+        @keyframes scanAnim {
+            0% { top: 10px; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: calc(100% - 10px); opacity: 0; }
+        }
+
+        /* Ikon Status Bulat di tengah QR Area */
+        .state-circle { width: 100px; height: 100px; border-radius: 50%; display: none; justify-content: center; align-items: center; border: 4px solid #000; box-shadow: 6px 6px 0px #000; animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .state-circle.success { background: var(--success); color: #fff; }
+        .state-circle.expired { background: var(--danger); color: #fff; }
+        .state-circle svg { width: 50px; height: 50px; stroke-width: 3; }
+        
+        @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        /* Detail Tagihan */
+        .detail-bill { width: 100%; background: #f8fafc; border: 2px dashed #cbd5e1; padding: 15px; border-radius: 8px; text-align: left; margin-bottom: 15px; }
+        .bill-row { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+        .bill-row.total { border-top: 1px dashed #cbd5e1; padding-top: 10px; margin-top: 10px; font-weight: 800; color: var(--text-main); font-size: 1.1rem; }
+        .ref-id { color: var(--text-main); font-family: monospace; font-size: 0.85rem; font-weight: 700; background: #fff; padding: 2px 6px; border: 1px solid #000; border-radius: 4px; }
+
+        /* Action Buttons */
+        .btn-status { background: #fff; color: var(--primary); border: 2px solid var(--primary); padding: 12px; font-size: 0.85rem; font-weight: 700; border-radius: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; width: 100%; box-shadow: 3px 3px 0px var(--primary); transition: 0.1s; text-transform: uppercase; }
+        .btn-status:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
+        .btn-status svg { width: 18px; height: 18px; stroke-width: 2.5; }
+        .btn-status .spin { animation: spinIcon 1s linear infinite; }
+        @keyframes spinIcon { 100% { transform: rotate(360deg); } }
+
+        .btn-action { background: var(--text-main); color: #fff; border: 2px solid #000; padding: 12px 20px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; display: none; align-items: center; justify-content: center; gap: 8px; transition: 0.1s; box-shadow: 3px 3px 0px #000; text-transform: uppercase; cursor: pointer; width: 100%; }
+        .btn-action:active { transform: translate(3px, 3px); box-shadow: none; }
+
+        /* ==========================================
+           MODAL QRIS DETAIL & DOWNLOAD
+        ========================================== */
+        .qris-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(3px); z-index: 9999; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s; }
+        .qris-modal-overlay.show { display: flex; opacity: 1; }
+        
+        .qris-modal-box { background: #fff; width: 90%; max-width: 380px; border: var(--main-border); border-radius: 12px; box-shadow: 6px 6px 0px #000; display: flex; flex-direction: column; transform: scale(0.9); transition: transform 0.3s; overflow: hidden; }
+        .qris-modal-overlay.show .qris-modal-box { transform: scale(1); }
+        
+        .qris-modal-header { padding: 15px 20px; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; }
+        .qris-modal-header h3 { font-size: 1rem; font-weight: 700; text-transform: uppercase; }
+        .btn-close-qris { background: none; border: none; font-size: 1.2rem; font-weight: 700; cursor: pointer; }
+        
+        .qris-modal-body { padding: 25px; display: flex; flex-direction: column; align-items: center; gap: 15px; background: #f8fafc; }
+        canvas#qris-canvas { display: none; }
+        
+        .rendered-qris-view { position: relative; border: 2px solid #000; padding: 10px; background: #fff; border-radius: 10px; box-shadow: 4px 4px 0px #000; }
+        .rendered-qris-view img.main-img { width: 250px; height: 250px; display: block; }
+        .rendered-logo { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 50px; height: 50px; background: #fff; padding: 4px; border: 2px solid #000; border-radius: 8px; object-fit: contain; }
+
+        .btn-download { width: 100%; background: var(--text-main); color: #fff; padding: 12px; border: 2px solid #000; border-radius: 8px; font-weight: 700; font-size: 0.85rem; display: flex; justify-content: center; align-items: center; gap: 8px; text-transform: uppercase; box-shadow: 3px 3px 0px #000; cursor: pointer; transition: 0.1s; margin-top: 5px; }
+        .btn-download:active { transform: translate(3px, 3px); box-shadow: none; }
+        .btn-download svg { width: 18px; height: 18px; stroke-width: 2.5; }
+
+        /* Toast Costum */
+        .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 8px; }
+        .toast { background: #fff; border: 2px solid #000; box-shadow: var(--brutal-shadow-sm); padding: 10px 15px; font-weight: 700; font-size: 0.75rem; display: flex; align-items: center; gap: 8px; color: var(--text-dark); transform: translateX(150%); transition: transform 0.3s; border-radius: 6px; text-transform: uppercase; }
+        .toast.show { transform: translateX(0); }
+        .toast svg { width: 16px; height: 16px; stroke-width: 2.5; }
+
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .sidebar-overlay.active { display: block; opacity: 1; }
+            .main-content { margin-left: 0; width: 100%; padding: 15px; }
+            .menu-toggle { display: block; }
+            .welcome-text h1 { font-size: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toast-container" id="toast-container"></div>
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <div class="qris-modal-overlay" id="qris-modal" onclick="closeQrisModal(event)">
+        <div class="qris-modal-box">
+            <div class="qris-modal-header">
+                <h3>Detail QRIS</h3>
+                <button class="btn-close-qris" onclick="closeQrisModal()">X</button>
+            </div>
+            <div class="qris-modal-body">
+                <div class="rendered-qris-view">
+                    <img id="modal-qris-img" class="main-img" src="" alt="QRIS">
+                    <img id="modal-center-logo" class="rendered-logo" src="https://files.catbox.moe/mohzl6.jpg" alt="Logo">
+                </div>
+                <div style="text-align: center; font-size: 0.9rem; font-weight: 800; color: var(--text-main);">
+                    Rp <span id="modal-qris-amount">0</span>
+                </div>
+                <canvas id="qris-canvas" width="400" height="400"></canvas>
+                <button class="btn-download" onclick="downloadQRIS()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Simpan QRIS ke Galeri
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="" alt="Logo" class="sidebar-logo" id="sidebar-logo" style="display: none;">
+            <div class="close-sidebar" onclick="toggleSidebar()">X</div>
+        </div>
+        
+        <div class="sidebar-user">
+            <div class="user-card">
+                <div class="u-icon" id="sidebar-initial">M</div>
+                <div class="u-info">
+                    <h4 id="sidebar-username">Merchant</h4>
+                    <p>Pembayaran Aktif</p>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-label">Menu Utama</div>
+            <a href="/member/dashboard" class="nav-item">
+                <div class="nav-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg> Dashboard
+                </div>
+            </a>
+            
+            <div class="nav-item-group active" id="group-keuangan">
+                <div class="nav-item has-dropdown" onclick="toggleDropdownGroup('group-keuangan')">
+                    <div class="nav-left">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                        Keuangan
+                    </div>
+                    <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+                <div class="nav-submenu">
+                    <div class="submenu-inner">
+                        <div class="submenu-list">
+                            <a href="/member/deposit" class="sub-item active">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="19 12 12 19 5 12"></polyline><line x1="12" y1="19" x2="12" y2="5"></line></svg> Deposit
+                            </a>
+                            <a href="/member/withdraw" class="sub-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="5 12 12 5 19 12"></polyline><line x1="12" y1="5" x2="12" y2="19"></line></svg> Withdraw
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="/member/mutasi" class="nav-item">
+                <div class="nav-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> Riwayat Transaksi
+                </div>
+            </a>
+            
+            <div class="nav-label" style="margin-top: 10px;">Lainnya</div>
+            <a href="/member/documentaci" class="nav-item">
+                <div class="nav-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> API Dokumentasi
+                </div>
+            </a>
+            <a href="https://t.me/channelpaymu" target="_blank" class="nav-item">
+                <div class="nav-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> Channel Info
+                </div>
+            </a>
+            <a href="https://wa.me/6283136711869" target="_blank" class="nav-item">
+                <div class="nav-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Customer Service
+                </div>
+            </a>
+
+            <div class="nav-item-group" id="group-pengaturan">
+                <div class="nav-item has-dropdown" onclick="toggleDropdownGroup('group-pengaturan')">
+                    <div class="nav-left">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg> Pengaturan
+                    </div>
+                    <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+                <div class="nav-submenu">
+                    <div class="submenu-inner">
+                        <div class="submenu-list">
+                            <a href="/member/pengaturan/rekening" class="sub-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line></svg> Rekening e-Wallet
+                            </a>
+                            <a href="/member/profile" class="sub-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Profil & Akun
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <div class="top-header">
+            <div class="top-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+                <div class="welcome-text">
+                    <h1>Selesaikan Pembayaran</h1>
+                    <p>Selesaikan invoice ini sebelum waktu habis.</p>
+                </div>
+            </div>
+            
+            <div class="top-right">
+                <button class="user-trigger" id="top-user-initial" onclick="toggleDropdownUser()">M</button>
+                <div class="dropdown-menu" id="user-dropdown">
+                    <a href="/member/profile" class="dp-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Profil Saya</a>
+                    <a href="#" class="dp-item dp-danger" onclick="logout(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Logout</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="payment-card">
+            
+            <div id="loading-view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="40" height="40" style="animation: spinIcon 1s linear infinite;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <h3 style="margin-top:15px; font-weight:800; font-size:1.1rem; text-transform:uppercase;">Memuat Data...</h3>
+            </div>
+
+            <div id="checkout-view" style="display: none;">
+                <div class="status-badge" id="status-badge">
+                    <svg id="timer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    <span id="countdown-timer">--:--:--</span>
+                </div>
+                
+                <p class="click-hint" id="qris-hint">Pindai kode atau klik gambar untuk memperbesar / mengunduh QRIS</p>
+                
+                <div class="interactive-area">
+                    
+                    <div class="qris-wrapper" id="qris-container" onclick="openQrisModal()">
+                        <img src="" alt="QRIS" id="qris-image" class="qris-main">
+                        <img src="https://files.catbox.moe/mohzl6.jpg" alt="Logo" class="qris-center-logo">
+                        <div class="scanner-line"></div>
+                    </div>
+
+                    <div class="state-circle success" id="success-icon-container">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    </div>
+
+                    <div class="state-circle expired" id="expired-icon-container">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </div>
+                </div>
+
+                <div class="detail-bill">
+                    <div class="bill-row"><span>Ref ID:</span><span id="bill-trxid" class="ref-id"></span></div>
+                    <div class="bill-row"><span>Net:</span><span id="bill-amount" style="font-weight: 800; color: var(--text-dark);"></span></div>
+                    <div class="bill-row"><span>Kode Unik:</span><span id="bill-fee" style="color:var(--warning); font-weight:900;"></span></div>
+                    <div class="bill-row total"><span>Total:</span><span id="bill-total" style="color:var(--text-dark);"></span></div>
+                </div>
+
+                <button class="btn-status" id="btnCheckStatus" onclick="checkActiveTrxStatus()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    <span>CEK STATUS BAYAR</span>
+                </button>
+
+                <button class="btn-action" id="btnDepositLagi" onclick="window.location.href='/member/deposit'">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="18" height="18" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg> 
+                    <span id="txtBtnAction">DEPOSIT LAGI</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // === CEK OTENTIKASI USER (WAJIB LOGIN) ===
+        const token = localStorage.getItem('paymu_token');
+        const role = localStorage.getItem('paymu_role');
+        const username = localStorage.getItem('paymu_username');
+
+        if (!token || role !== 'member') {
+            window.location.href = '/member/login';
+        } else {
+            // Update inisial user pada sidebar dan header jika login
+            const formattedName = username ? (username.charAt(0).toUpperCase() + username.slice(1)) : 'Merchant';
+            const initial = username ? username.charAt(0).toUpperCase() : 'M';
+            
+            document.getElementById('sidebar-username').innerText = formattedName;
+            document.getElementById('sidebar-initial').innerText = initial;
+            document.getElementById('top-user-initial').innerText = initial;
+        }
+
+        // === DETEKSI TRX ID DARI URL ===
+        const pathname = window.location.pathname;
+        let trxId = pathname.substring(1); 
+        
+        let countdownInterval = null;
+        let currentQrisBase64 = "";
+        let currentQrisTotal = 0;
+
+        const svgError = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+        const svgCheck = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
+
+        // UI Helpers
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebar-overlay').classList.toggle('active'); }
+        function toggleDropdownGroup(groupId) { document.getElementById(groupId).classList.toggle('active'); }
+        function toggleDropdownUser() { document.getElementById('user-dropdown').classList.toggle('show'); }
+        
+        function logout(e) { 
+            e.preventDefault(); 
+            localStorage.clear(); 
+            window.location.href = '/member/login'; 
+        }
+
+        document.addEventListener('click', (e) => {
+            const btnTop = document.getElementById('top-user-initial');
+            const boxTop = document.getElementById('user-dropdown');
+            if(btnTop && boxTop && !btnTop.contains(e.target) && !boxTop.contains(e.target)) {
+                boxTop.classList.remove('show');
+            }
+        });
+        
+        function showToast(msg, type='error') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast`;
+            toast.style.borderLeft = `4px solid ${type==='error'?'var(--danger)':'var(--success)'}`;
+            toast.innerHTML = `${type === 'error' ? svgError : svgCheck} <span>${msg}</span>`;
+            toast.querySelector('svg').style.color = type === 'error' ? 'var(--danger)' : 'var(--success)';
+            
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => { toast.classList.remove('show'); setTimeout(()=>toast.remove(),400); }, 3000);
+        }
+
+        const formatRupiah = (n) => new Intl.NumberFormat('id-ID', { style:'currency', currency:'IDR', minimumFractionDigits:0 }).format(n || 0);
+
+        async function loadBrandSettings() {
+            try {
+                const res = await fetch('/api/settings');
+                const result = await res.json();
+                if (result.success && result.data) {
+                    const s = result.data;
+                    if(s.site_name) document.getElementById('meta-title').innerText = `Pembayaran - ${s.site_name}`;
+                    if(s.description) document.getElementById('meta-desc').content = s.description;
+                    if(s.favicon_url) document.getElementById('favicon').href = s.favicon_url;
+                    if(s.og_image) document.getElementById('og-image').content = s.og_image;
+                    if(s.logo_url) {
+                        document.getElementById('sidebar-logo').src = s.logo_url;
+                        document.getElementById('sidebar-logo').style.display = 'block';
+                    }
+                }
+            } catch(e){}
+        }
+
+        function switchState(state) {
+            document.getElementById('loading-view').style.display = 'none';
+            document.getElementById('checkout-view').style.display = 'flex';
+            
+            const qrisContainer = document.getElementById('qris-container');
+            const successIcon = document.getElementById('success-icon-container');
+            const expiredIcon = document.getElementById('expired-icon-container');
+            const btnCheck = document.getElementById('btnCheckStatus');
+            const btnDepositLagi = document.getElementById('btnDepositLagi');
+            const statusBadge = document.getElementById('status-badge');
+            const timerText = document.getElementById('countdown-timer');
+            const timerIcon = document.getElementById('timer-icon');
+            const qrisHint = document.getElementById('qris-hint');
+
+            if (state === 'checkout') {
+                qrisContainer.style.display = 'inline-block';
+                successIcon.style.display = 'none';
+                expiredIcon.style.display = 'none';
+                btnCheck.style.display = 'flex';
+                btnDepositLagi.style.display = 'none';
+                qrisHint.style.display = 'block';
+                
+                statusBadge.style.borderColor = 'var(--danger)';
+                statusBadge.style.color = 'var(--danger)';
+                statusBadge.style.boxShadow = '2px 2px 0px var(--danger)';
+                timerIcon.innerHTML = `<circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>`;
+            } 
+            else if (state === 'success') {
+                qrisContainer.style.display = 'none';
+                successIcon.style.display = 'flex';
+                expiredIcon.style.display = 'none';
+                btnCheck.style.display = 'none';
+                btnDepositLagi.style.display = 'flex';
+                document.getElementById('txtBtnAction').innerText = 'DEPOSIT LAGI';
+                qrisHint.style.display = 'none';
+                
+                statusBadge.style.borderColor = 'var(--success)';
+                statusBadge.style.color = 'var(--success)';
+                statusBadge.style.boxShadow = '2px 2px 0px var(--success)';
+                timerIcon.innerHTML = `<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>`;
+                timerText.innerText = 'PEMBAYARAN BERHASIL';
+            } 
+            else if (state === 'expired') {
+                qrisContainer.style.display = 'none';
+                successIcon.style.display = 'none';
+                expiredIcon.style.display = 'flex';
+                btnCheck.style.display = 'none';
+                btnDepositLagi.style.display = 'flex';
+                document.getElementById('txtBtnAction').innerText = 'BUAT DEPOSIT BARU';
+                qrisHint.style.display = 'none';
+                
+                statusBadge.style.borderColor = 'var(--text-muted)';
+                statusBadge.style.color = 'var(--text-muted)';
+                statusBadge.style.boxShadow = '2px 2px 0px var(--text-muted)';
+                timerIcon.innerHTML = `<line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>`;
+                timerText.innerText = 'KEDALUWARSA / BATAL';
+            }
+        }
+
+        async function loadTransactionData() {
+            if (!trxId || trxId === 'payment.html') {
+                switchState('expired');
+                return;
+            }
+
+            try {
+                // Menambahkan header Authorization agar terproteksi dengan token user login
+                const res = await fetch(`/api/deposit/public-view/${trxId}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const responseData = await res.json();
+
+                if (responseData.success) {
+                    const trx = responseData.data;
+                    renderCheckout(trx, responseData.qr_image);
+
+                    if (trx.status === 'success' || trx.status === 'completed') {
+                        switchState('success');
+                    } else if (trx.status === 'cancel') {
+                        switchState('expired');
+                    } else {
+                        switchState('checkout');
+                    }
+                } else {
+                    switchState('expired');
+                    showToast("Transaksi tidak ditemukan.", "error");
+                }
+            } catch (err) {
+                switchState('expired');
+                showToast("Terjadi kesalahan koneksi server.", "error");
+            }
+        }
+
+        function renderCheckout(trx, qrBase64) {
+            currentQrisBase64 = qrBase64;
+            currentQrisTotal = trx.total;
+
+            if (qrBase64) {
+                document.getElementById('qris-image').src = currentQrisBase64;
+            }
+            
+            document.getElementById('bill-trxid').innerText = trx.trxId || "-";
+            document.getElementById('bill-amount').innerText = formatRupiah(trx.amount);
+            document.getElementById('bill-fee').innerText = "+ " + formatRupiah(trx.fee);
+            document.getElementById('bill-total').innerText = formatRupiah(trx.total);
+
+            // Hanya mulai timer jika status belum selesai
+            if (trx.status === 'pending' || trx.status === 'waiting') {
+                startCountdownTimer(new Date(trx.expiresAt).getTime());
+            }
+        }
+
+        function startCountdownTimer(targetTime) {
+            clearInterval(countdownInterval);
+            const timerEl = document.getElementById('countdown-timer');
+
+            countdownInterval = setInterval(() => {
+                const distance = targetTime - Date.now();
+                if (distance <= 0) {
+                    clearInterval(countdownInterval);
+                    switchState('expired');
+                } else {
+                    const hours = Math.floor(distance / (1000 * 60 * 60));
+                    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                    timerEl.innerText = `${hours.toString().padStart(2,'0')}:${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+                }
+            }, 1000);
+        }
+
+        async function checkActiveTrxStatus() {
+            const btn = document.getElementById('btnCheckStatus');
+            btn.innerHTML = `<svg class="spin" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> <span>MEMERIKSA...</span>`; 
+            btn.disabled = true;
+
+            try {
+                // Menambahkan header Authorization
+                const res = await fetch(`/api/deposit/public-view/${trxId}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await res.json();
+
+                if (result.success) {
+                    if (result.data.status === 'success' || result.data.status === 'completed') {
+                        clearInterval(countdownInterval);
+                        switchState('success');
+                        showToast("Deposit berhasil dikonfirmasi!", "success");
+                    } else if (result.data.status === 'cancel') {
+                        clearInterval(countdownInterval);
+                        switchState('expired');
+                    } else {
+                        showToast("Pembayaran belum masuk.", "error");
+                    }
+                }
+            } catch(e) {
+                showToast("Gagal terhubung ke server.", "error");
+            } finally {
+                btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg> <span>CEK STATUS BAYAR</span>`; 
+                btn.disabled = false;
+            }
+        }
+
+        function openQrisModal() {
+            if (!currentQrisBase64) return;
+            document.getElementById('modal-qris-img').src = currentQrisBase64;
+            document.getElementById('modal-qris-amount').innerText = currentQrisTotal.toLocaleString('id-ID');
+            document.getElementById('qris-modal').classList.add('show');
+        }
+
+        function closeQrisModal(e) {
+            if(e && e.target.id !== 'qris-modal') return; 
+            document.getElementById('qris-modal').classList.remove('show');
+        }
+
+        function downloadQRIS() {
+            const canvas = document.getElementById('qris-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, 400, 400);
+            
+            const qrisImg = new Image();
+            qrisImg.onload = function() {
+                ctx.drawImage(qrisImg, 20, 20, 360, 360);
+                const logoImg = new Image();
+                logoImg.crossOrigin = "Anonymous"; 
+                logoImg.onload = function() {
+                    const logoSize = 65;
+                    const x = (400 - logoSize) / 2;
+                    const y = (400 - logoSize) / 2;
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(x - 5, y - 5, logoSize + 10, logoSize + 10);
+                    ctx.drawImage(logoImg, x, y, logoSize, logoSize);
+                    
+                    const finalImage = canvas.toDataURL("image/png");
+                    const link = document.createElement('a');
+                    link.download = `QRIS-${trxId}.png`;
+                    link.href = finalImage;
+                    link.click();
+                    showToast("QRIS berhasil disimpan ke galeri.", "success");
+                };
+                logoImg.src = "https://files.catbox.moe/mohzl6.jpg"; 
+            };
+            qrisImg.src = currentQrisBase64;
+        }
+
+        window.onload = () => {
+            // Karena wajib login, validasi awal sudah di-handle di bagian paling atas script.
+            loadBrandSettings();
+            loadTransactionData();
+        };
+    </script>
+</body>
+</html>
