@@ -77,7 +77,7 @@
             border: var(--main-border);
             box-shadow: var(--brutal-shadow); 
             padding: 30px; 
-            display: flex; flex-direction: column; gap: 18px;
+            display: flex; flex-direction: column; gap: 20px; /* Jarak antar elemen diseimbangkan */
             margin-bottom: 20px;
             position: relative;
             z-index: 10;
@@ -85,7 +85,7 @@
         }
         
         /* Header Logo & Title Dinamis Miring */
-        .auth-header { text-align: center; margin-bottom: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px;}
+        .auth-header { text-align: center; margin-bottom: 5px; display: flex; flex-direction: column; align-items: center; gap: 8px;}
         
         /* Logo Lebih Besar */
         .dynamic-logo { max-height: 80px; width: auto; margin: 0 auto 10px; display: none; object-fit: contain; }
@@ -128,13 +128,13 @@
             letter-spacing: 0.5px;
         }
 
-        /* Quick Login Section */
+        /* Quick Login Section (Disempurnakan perataan dan ukurannya) */
         #quick-login-section { display: none; margin-bottom: 5px; }
         .quick-user-card { 
             background: transparent; 
             border: 2px solid #000; 
             border-radius: 8px; 
-            padding: 12px; 
+            padding: 12px 16px; /* Disesuaikan agar isi lega */
             display: flex; align-items: center; gap: 15px; 
             cursor: pointer; transition: 0.1s;
             box-shadow: 3px 3px 0px #000;
@@ -145,15 +145,16 @@
         .user-avatar { 
             width: 40px; height: 40px; background: var(--text-main); color: #fff; 
             border-radius: 6px; display: flex; justify-content: center; align-items: center; 
-            font-size: 1rem; font-weight: 900; border: 2px solid #000;
+            font-size: 1.1rem; font-weight: 900; border: 2px solid #000; flex-shrink: 0; /* Mencegah ikon menyusut */
         }
-        .q-info { flex-grow: 1; }
-        .quick-welcome { font-size: 0.9rem; font-weight: 800; color: var(--text-main); text-transform: uppercase;}
-        .quick-desc { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); }
+        .q-info { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; text-align: left; }
+        .quick-welcome { font-size: 0.95rem; font-weight: 800; color: var(--text-main); text-transform: uppercase; margin-bottom: 2px;}
+        .quick-desc { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); line-height: 1.2; }
+        .q-arrow { flex-shrink: 0; display: flex; align-items: center; } /* Memastikan panah sejajar vertikal */
         .q-arrow svg { width: 18px; height: 18px; stroke-width: 3; color: var(--text-main); }
 
         /* Forms Neo-Brutalism (Transparan & Sedang) */
-        .form-group { position: relative; }
+        .form-group { position: relative; margin-bottom: 4px; }
         .label-wrapper { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
         .form-group label { font-weight: 900; font-size: 0.75rem; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.5px;}
         
@@ -172,7 +173,7 @@
 
         /* Password Wrapper */
         .pwd-wrapper { position: relative; }
-        .toggle-pwd { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; display: flex; align-items: center; padding: 4px; border-radius: 4px; transition: 0.1s;}
+        .toggle-pwd { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; display: flex; align-items: center; padding: 4px; border-radius: 4px; transition: 0.1s;}
         .toggle-pwd:hover { background: #f1f5f9; }
         .toggle-pwd svg { width: 16px; height: 16px; stroke: var(--text-main); stroke-width: 2.5; fill: none; transition: 0.2s; }
         .toggle-pwd:active svg { transform: scale(0.85); }
@@ -184,7 +185,7 @@
             background: var(--text-main); color: #fff; cursor: pointer; 
             transition: 0.1s; display: flex; align-items: center; justify-content: center; gap: 8px;
             box-shadow: var(--brutal-shadow-sm); text-transform: uppercase; letter-spacing: 0.5px;
-            position: relative; overflow: hidden; z-index: 1; margin-top: 5px;
+            position: relative; overflow: hidden; z-index: 1; margin-top: 8px;
         }
         .btn-submit:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
         .btn-submit:hover:not(:disabled) { box-shadow: var(--brutal-shadow); transform: translate(-1px, -1px); }
@@ -205,7 +206,7 @@
 
         /* Divider & Tombol Google */
         .divider-google {
-            display: flex; align-items: center; text-align: center; color: var(--text-muted); font-size: 0.7rem; font-weight: 800; text-transform: uppercase; margin: 0;
+            display: flex; align-items: center; text-align: center; color: var(--text-muted); font-size: 0.7rem; font-weight: 800; text-transform: uppercase; margin: 2px 0;
         }
         .divider-google::before, .divider-google::after { content: ''; flex: 1; border-bottom: 2px dashed var(--border-light); }
         .divider-google::before { margin-right: .8em; }
@@ -237,7 +238,7 @@
         .auth-footer-brand { text-align: center; font-weight: 800; font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.5px; z-index: 10; }
 
         /* Custom Toast Neo-Brutalism */
-        .toast-container { position: fixed; top: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; pointer-events: none;}
+        .toast-container { position: fixed; top: 24px; right: 24px; z-index: 10000; display: flex; flex-direction: column; gap: 10px; pointer-events: none;}
         .toast { 
             background: #fff; border: 2px solid #000; box-shadow: 3px 3px 0px #000; 
             padding: 10px 14px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; 
@@ -252,7 +253,7 @@
         .toast-icon svg { width: 14px; height: 14px; stroke-width: 3; }
 
         /* Hanya menyisakan Widget ReCaptcha Tanpa Box */
-        .recaptcha-wrapper { display: flex; justify-content: center; margin: 0; }
+        .recaptcha-wrapper { display: flex; justify-content: center; margin: 4px 0; }
 
         @media (max-width: 480px) {
             .auth-container { padding: 30px 20px; border-radius: 16px; border: 2px solid #000; box-shadow: 4px 4px 0 #000; margin-bottom: 20px; }
@@ -285,13 +286,13 @@
                 <div class="user-avatar" id="quick-initial">U</div>
                 <div class="q-info">
                     <div class="quick-welcome" id="quick-username">Username</div>
-                    <div class="quick-desc">Lanjutkan ke panel ini</div>
+                    <div class="quick-desc">Lanjutkan sebagai user ini</div>
                 </div>
                 <div class="q-arrow">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                 </div>
             </div>
-            <div class="divider" id="divider-text">Atau Login Manual</div>
+            <div class="divider-google" id="divider-text" style="display: none; margin-top: 10px;">Atau Login Manual</div>
         </div>
 
         <form id="normal-login-form" style="display: flex; flex-direction: column; gap: 14px;">
@@ -310,6 +311,7 @@
                 </div>
             </div>
 
+            <!-- Recaptcha Tanpa Box -->
             <div class="recaptcha-wrapper">
                 <div class="g-recaptcha" data-sitekey="6Lc7NCQtAAAAADlkdCzP0rsY-DQIH1dMwxKuXFYB"></div>
             </div>
@@ -332,6 +334,7 @@
 
     </div>
 
+    <!-- Socials & Footer -->
     <div class="auth-footer-socials">
         <a href="https://wa.me/6283136711869" target="_blank" class="social-icon si-wa" title="Hubungi via WhatsApp">
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -374,30 +377,33 @@
                         document.getElementById('brand-logo').src = s.logo_url;
                         document.getElementById('brand-logo').style.display = 'block';
                         document.getElementById('default-logo').style.display = 'none';
-                        
-                        document.getElementById('brand-name').style.display = 'none';
-                        document.getElementById('brand-desc').style.display = 'none';
                     }
                 }
             } catch (error) { console.error("Gagal load setting web:", error); }
         }
 
         // === TOAST NOTIFICATION NEO-BRUTALISM ===
+        const svgError = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+        const svgCheck = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
+
         function showToast(message, type = 'error') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             toast.className = `toast`;
-            toast.style.borderLeft = `4px solid ${type === 'error' ? 'var(--danger)' : 'var(--success)'}`;
             
-            const toastIcon = type === 'error' 
-                ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`
-                : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
+            const iconClass = type === 'error' ? 'error' : 'success';
+            const iconSvg = type === 'error' ? svgError : svgCheck;
             
-            toast.innerHTML = `${toastIcon} <span>${message}</span>`;
+            toast.innerHTML = `
+                <div class="toast-icon" style="background: ${type === 'error' ? 'var(--danger-light)' : 'var(--success-light)'}; color: ${type === 'error' ? 'var(--danger)' : 'var(--success)'}; width:24px; height:24px; border-radius:50%; display:flex; justify-content:center; align-items:center; flex-shrink:0;">
+                    ${iconSvg}
+                </div>
+                <div style="line-height:1.4;">${message}</div>
+            `;
             container.appendChild(toast);
             
             setTimeout(() => toast.classList.add('show'), 10);
-            setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 3000);
+            setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, 3000);
         }
 
         // === TOGGLE PASSWORD SVG ===
