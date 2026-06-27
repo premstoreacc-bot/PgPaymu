@@ -100,7 +100,7 @@
         ========================================== */
         .main-content { margin-left: var(--sidebar-width); padding: 25px 30px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; gap: 20px; flex-grow: 1; align-items: center; }
         
-        .content-wrapper { width: 100%; max-width: 900px; display: flex; flex-direction: column; gap: 20px; }
+        .content-wrapper { width: 100%; max-width: 950px; display: flex; flex-direction: column; gap: 20px; }
 
         .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; width: 100%; }
         .top-left { display: flex; align-items: center; gap: 16px; }
@@ -109,15 +109,20 @@
         .welcome-text h1 { font-size: 1.6rem; font-weight: 700; color: var(--text-main); text-transform: uppercase; }
         .welcome-text p { color: var(--text-muted); font-size: 0.85rem; margin-top: 2px; font-weight: 500; }
 
-        /* HEADER RIGHT (Loncong Notifikasi & Profil) */
+        /* HEADER RIGHT (Loncong Notifikasi & Profil Kotak) */
         .top-right { display: flex; align-items: center; gap: 15px; position: relative; }
         
-        .action-trigger { width: 40px; height: 40px; border-radius: 6px; background: #fff; border: var(--main-border); display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1.1rem; color: var(--text-main); cursor: pointer; box-shadow: var(--brutal-shadow-sm); transition: var(--transition); position: relative; }
-        .action-trigger:active { transform: translate(2px, 2px); box-shadow: 0px 0px 0px #000; }
-        .action-trigger svg { width: 20px; height: 20px; stroke-width: 2.5; }
+        /* Tombol Profil (Bentuk Kotak seperti Deposit & Withdraw) */
+        .user-trigger { width: 40px; height: 40px; border-radius: 6px; background: #fff; border: var(--main-border); display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1.1rem; color: var(--text-main); cursor: pointer; box-shadow: var(--brutal-shadow-sm); transition: var(--transition); }
+        .user-trigger:active { transform: translate(2px, 2px); box-shadow: 0px 0px 0px #000; }
+        
+        /* Tombol Lonceng (Tanpa Box & Shadow) */
+        .bell-trigger { position: relative; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; color: var(--text-main); cursor: pointer; transition: var(--transition); border-radius: 50%; }
+        .bell-trigger:hover { background: rgba(0,0,0,0.05); }
+        .bell-trigger svg { width: 22px; height: 22px; stroke-width: 2.2; }
         
         /* Animasi Indikator Lonceng */
-        .bell-indicator { position: absolute; top: -4px; right: -4px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; }
+        .bell-indicator { position: absolute; top: 6px; right: 8px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--bg-body); }
         .bell-indicator.active { background: var(--success); animation: pulseGreen 2s infinite; }
         .bell-indicator.inactive { background: var(--danger); animation: pulseRed 2s infinite; }
         
@@ -127,7 +132,7 @@
         /* Popup Notifikasi Setting */
         .notif-popup { position: absolute; right: 55px; top: 50px; width: 280px; background: #fff; border: var(--main-border); border-radius: 8px; box-shadow: var(--brutal-shadow); display: none; flex-direction: column; z-index: 60; overflow: hidden; }
         .notif-popup.show { display: flex; }
-        .notif-header { padding: 12px 15px; border-bottom: var(--main-border); font-weight: 800; font-size: 0.85rem; background: var(--primary-light); color: var(--text-main); text-transform: uppercase; }
+        .notif-header { padding: 12px 15px; border-bottom: var(--main-border); font-weight: 800; font-size: 0.85rem; background: var(--text-main); color: #fff; text-transform: uppercase; }
         .notif-body { padding: 18px 15px; font-size: 0.75rem; color: var(--text-muted); font-weight: 600; line-height: 1.5; }
         
         /* Toggle Switch Neo-Brutalism */
@@ -185,7 +190,7 @@
         ::-webkit-calendar-picker-indicator { cursor: pointer; transition: 0.2s; }
         .date-input:focus::-webkit-calendar-picker-indicator { filter: invert(1); }
 
-        /* Filter Button (Perbaikan Bug Icon) */
+        /* Filter Button */
         .btn-filter { background: var(--text-main); color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 800; font-size: 0.8rem; display: flex; justify-content: center; align-items: center; gap: 8px; transition: 0.1s; border: 2px solid #000; box-shadow: 3px 3px 0px #000; letter-spacing: 0.5px; cursor: pointer; text-transform: uppercase; height: 38px; }
         .btn-filter:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
         .btn-filter:disabled { opacity: 0.7; cursor: not-allowed; }
@@ -193,7 +198,7 @@
         @keyframes spin { 100% { transform: rotate(360deg); } }
         .spin-icon { animation: spin 1s linear infinite; }
 
-        /* Table Rapi & Sedang */
+        /* Table Rapi, Sedang & Solid */
         .table-responsive { overflow-x: auto; margin-top: 5px; border: var(--main-border); border-radius: 8px; }
         table { width: 100%; border-collapse: collapse; min-width: 800px; } 
         
@@ -209,12 +214,14 @@
         .t-type.in { color: var(--success); }
         .t-type.out { color: var(--danger); }
         
+        /* Status Badges Compact */
         .stat-wrap { display: inline-flex; align-items: center; gap: 4px; padding: 4px 6px; border-radius: 4px; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; border: 2px solid #000; }
         .s-suc { background: var(--success); color: #fff; }
         .s-pen { background: var(--warning); color: #000; }
         .s-can { background: var(--danger); color: #fff; }
         .stat-wrap svg { width: 12px; height: 12px; stroke-width: 3; }
 
+        /* Font nominal (sedang) */
         .amount-col { font-family: monospace; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.5px; }
 
         .empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 8px; }
@@ -378,14 +385,14 @@
                 
                 <div class="top-right">
                     <div style="position: relative;">
-                        <button class="action-trigger" id="bell-trigger" onclick="toggleNotifPopup()">
+                        <button class="bell-trigger" id="bell-trigger" onclick="toggleNotifPopup()">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
                             <span class="bell-indicator inactive" id="bell-indicator"></span>
                         </button>
                         <div class="notif-popup" id="notif-popup">
                             <div class="notif-header">Notifikasi Sistem</div>
                             <div class="notif-body">
-                                <p style="margin-bottom:0;">Aktifkan notifikasi *browser* untuk menerima pemberitahuan otomatis secara *real-time* saat ada transaksi masuk atau perubahan status di akun Anda.</p>
+                                <p style="margin-bottom:0;">Aktifkan notifikasi browser untuk menerima pemberitahuan otomatis secara real-time saat ada transaksi masuk atau perubahan status di akun Anda.</p>
                                 <div class="toggle-wrap">
                                     <span>Notifikasi Chrome</span>
                                     <label class="switch">
@@ -505,6 +512,13 @@
 
         if (!token || role !== 'member') window.location.href = '/member/login';
 
+        // Setel Inisial User Sesuai Username di Header dan Sidebar
+        const initial = username ? username.charAt(0).toUpperCase() : 'M';
+        const formattedName = username ? (username.charAt(0).toUpperCase() + username.slice(1)) : 'Merchant';
+        document.getElementById('sidebar-username').innerText = formattedName;
+        document.getElementById('sidebar-initial').innerText = initial;
+        document.getElementById('top-user-initial').innerText = initial;
+
         // === UI INTERACTIONS ===
         function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebar-overlay').classList.toggle('active'); }
         function toggleDropdownUser() { document.getElementById('user-dropdown').classList.toggle('show'); document.getElementById('notif-popup').classList.remove('show'); }
@@ -538,7 +552,13 @@
             const iconClass = type === 'error' ? 'error' : 'success';
             const iconSvg = type === 'error' ? svgError : svgCheck;
             
-            toast.innerHTML = `<div class="toast-icon ${iconClass}">${iconSvg}</div><div class="toast-text">${msg}</div>`;
+            toast.innerHTML = `
+                <div class="toast-icon ${iconClass}">
+                    ${iconSvg}
+                </div>
+                <div class="toast-text">${msg}</div>
+            `;
+            
             container.appendChild(toast);
             
             setTimeout(() => { toast.classList.add('show'); }, 10);
@@ -587,19 +607,17 @@
             updateBellUI();
         }
 
-        // Fungsi memanggil Notifikasi Push Sistem Chrome
+        // Fungsi memanggil Notifikasi Push Sistem Chrome tanpa icon (hanya teks sesuai permintaan)
         function triggerBrowserNotif(title, body) {
-            const iconUrl = document.getElementById('favicon').href || 'https://files.catbox.moe/hksbz6.jpg';
             new Notification(title, {
-                body: body,
-                icon: iconUrl
+                body: body
             });
         }
 
         // === POLLING UNTUK NOTIFIKASI TRANSAKSI BARU (BACKGROUND) ===
         async function checkNewTransactions() {
             const isEnabled = localStorage.getItem('paymu_notif_enabled') === 'true' && Notification.permission === 'granted';
-            if (!isEnabled) return; // Jangan request jika notif mati agar hemat server
+            if (!isEnabled) return; // Jangan request jika notif mati
 
             try {
                 const res = await fetch('/api/transactions/history', { headers: { 'Authorization': `Bearer ${token}` } });
@@ -611,21 +629,27 @@
 
                     currentTrx.forEach(t => {
                         const oldStatus = lastKnownTrxStatus[t.trxId];
-                        if (!oldStatus) {
-                            // Data Baru
-                            triggerBrowserNotif(`🔔 Transaksi Baru! (${t.type.toUpperCase()})`, `ID: ${t.trxId}\nNominal: Rp ${t.amount.toLocaleString('id-ID')}\nStatus: ${t.status.toUpperCase()}`);
+                        // Jika TRX ini belum pernah terdeteksi sebelumnya = Transaksi Baru
+                        if (!oldStatus && !isInitialFetch) {
+                            triggerBrowserNotif(`🔔 Transaksi Baru (${t.type.toUpperCase()})`, `ID: ${t.trxId}\nNominal: Rp ${t.amount.toLocaleString('id-ID')}\nStatus: ${t.status.toUpperCase()}`);
                             lastKnownTrxStatus[t.trxId] = t.status;
                             hasChanges = true;
-                        } else if (oldStatus !== t.status) {
-                            // Status Berubah
-                            triggerBrowserNotif(`🔄 Status Diperbarui!`, `ID: ${t.trxId}\nNominal: Rp ${t.amount.toLocaleString('id-ID')}\nStatus Baru: ${t.status.toUpperCase()}`);
+                        } 
+                        // Jika TRX lama berubah status = Status Berubah
+                        else if (oldStatus && oldStatus !== t.status && !isInitialFetch) {
+                            triggerBrowserNotif(`🔄 Status Diperbarui`, `ID: ${t.trxId}\nNominal: Rp ${t.amount.toLocaleString('id-ID')}\nStatus Baru: ${t.status.toUpperCase()}`);
                             lastKnownTrxStatus[t.trxId] = t.status;
                             hasChanges = true;
                         }
                     });
 
-                    // Jika ada perubahan, update tabel UI di belakang layar secara halus
+                    // Update UI Tabel jika ada perubahan dari background
                     if (hasChanges && !isInitialFetch) {
+                        // Request ulang profile balance untuk akurasi lalu filter ulang tabel
+                        const profRes = await fetch('/api/user/profile', { headers: { 'Authorization': `Bearer ${token}` } });
+                        const profile = await profRes.json();
+                        if (profile.success) currentUserBalance = profile.data.balance || 0;
+                        
                         allTransactions = currentTrx;
                         applyFilter();
                     }
@@ -653,12 +677,7 @@
 
         // === INIT DATA FETCH ===
         async function initMutasi() {
-            const formattedName = username.charAt(0).toUpperCase() + username.slice(1);
-            document.getElementById('sidebar-username').innerText = formattedName;
-            document.getElementById('sidebar-initial').innerText = formattedName.charAt(0);
-            document.getElementById('top-user-initial').innerText = formattedName.charAt(0);
-            
-            updateBellUI(); // Setel UI Awal Lonceng
+            updateBellUI(); 
 
             try {
                 const today = new Date();
@@ -680,10 +699,10 @@
                 if (trxs.success) {
                     allTransactions = trxs.data;
                     
-                    // Simpan status transaksi saat ini agar tidak muncul notifikasi ganda saat muat awal
+                    // Simpan mapping ID dan Status saat pertama kali dimuat
                     if (isInitialFetch) {
                         allTransactions.forEach(t => lastKnownTrxStatus[t.trxId] = t.status);
-                        isInitialFetch = false;
+                        isInitialFetch = false; // Matikan flag setelah load pertama
                     }
                     
                     applyFilter(); 
@@ -699,7 +718,7 @@
         // === ANIMASI TOMBOL FILTER ===
         function triggerFilterAnimation() {
             const btn = document.getElementById('btnFilter');
-            btn.innerHTML = `<svg class="spin-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg> MENCARI...`;
+            btn.innerHTML = `<svg class="spin-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg> MENCARI...`;
             btn.disabled = true;
 
             setTimeout(() => {
@@ -783,7 +802,6 @@
                 const dateStr = dateObj.toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric' });
                 const timeStr = dateObj.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
 
-                // Tipe disederhanakan agar ringkas
                 let typeHtml = '';
                 if (t.type === 'deposit') {
                     typeHtml = `<span class="t-type in"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg> Deposit</span>`;
@@ -791,7 +809,6 @@
                     typeHtml = `<span class="t-type out"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Withdraw</span>`;
                 }
 
-                // Badge Status
                 let statusBadge = '';
                 const st = t.status.toLowerCase();
                 if (st === 'success' || st === 'completed') {
