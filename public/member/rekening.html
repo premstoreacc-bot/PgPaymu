@@ -4,226 +4,223 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <title id="meta-title">Pengaturan Rekening - Paymu</title>
+    <title id="meta-title">Pengaturan Rekening - Payment Gateway</title>
     <meta name="description" id="meta-desc" content="Kelola akun bank dan e-wallet pencairan dana Anda.">
+    <meta property="og:title" id="og-title" content="Pengaturan Rekening">
+    <meta property="og:description" id="og-desc" content="Atur dompet e-wallet untuk keperluan penarikan saldo.">
+    <meta property="og:image" id="og-image" content="">
     <link rel="icon" id="favicon" href="" type="image/x-icon">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            /* Palet Warna Clean & Compact SaaS */
-            --bg-body: #f8fafc;
+            /* Palet Neo-Brutalism Minimalis */
+            --bg-body: #f0f4f8;
             --bg-card: #ffffff;
+            
+            --main-border: 2px solid #111827;
+            --brutal-shadow: 3px 3px 0px #111827;
+            --brutal-shadow-sm: 2px 2px 0px #111827;
+            
             --primary: #2563eb;
-            --primary-hover: #1d4ed8;
             --primary-light: #eff6ff;
+            
             --success: #10b981;
             --success-light: #dcfce7;
+            
             --warning: #f59e0b;
             --warning-light: #fef3c7;
-            --danger: #ef4444;
-            --danger-hover: #dc2626;
-            --danger-light: #fef2f2;
-            --purple: #8b5cf6;
-            --sky: #0ea5e9;
-            --rose: #f43f5e;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border-light: #e2e8f0;
             
-            --sidebar-width: 250px;
-            --radius-box: 12px;
-            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --danger: #ef4444;
+            --danger-light: #fee2e2;
+            
+            --purple: #8b5cf6;
+            
+            --text-main: #111827;
+            --text-muted: #4b5563;
+            --border-light: #cbd5e1;
+            
+            --sidebar-width: 260px;
+            --radius-box: 10px;
+            --transition: all 0.2s ease;
+            --font-main: 'Space Grotesk', sans-serif;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background-color: var(--bg-body); color: var(--text-main); font-family: 'Inter', sans-serif; display: flex; min-height: 100vh; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+        body { background-color: var(--bg-body); color: var(--text-main); font-family: var(--font-main); display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; }
 
         button { font-family: inherit; cursor: pointer; outline: none; border: none; background: none; }
         a { text-decoration: none; color: inherit; transition: var(--transition); }
 
         /* ==========================================
-           SIDEBAR COMPACT & ACCORDION
+           SIDEBAR NEO-BRUTALISM 
         ========================================== */
-        .sidebar { width: var(--sidebar-width); background: var(--bg-card); border-right: 1px solid var(--border-light); display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 1000; transition: transform 0.3s ease; }
-        .sidebar-header { padding: 24px 20px 15px; display: flex; align-items: center; justify-content: space-between; }
-        .brand-wrapper { display: flex; align-items: center; gap: 10px; width: 100%; }
-        .sidebar-logo { max-height: 28px; display: none; object-fit: contain; }
-        .sidebar-title { font-size: 1.25rem; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; display: block; }
-        .close-sidebar { display: none; font-size: 1.5rem; color: var(--text-muted); cursor: pointer; }
+        .sidebar { width: var(--sidebar-width); background: #e0e7ff; border-right: var(--main-border); display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 1000; transition: transform 0.3s ease; }
+        .sidebar-header { padding: 25px 20px 20px; border-bottom: var(--main-border); display: flex; align-items: center; justify-content: center; background: var(--bg-card); position: relative; }
+        .sidebar-logo { width: 85%; max-height: 80px; object-fit: contain; display: block; }
+        .close-sidebar { display: none; font-size: 1.5rem; color: var(--text-main); font-weight: 700; cursor: pointer; position: absolute; right: 15px; top: 15px; }
 
-        .sidebar-user { padding: 0 20px 15px; border-bottom: 1px solid var(--border-light); margin-bottom: 10px; }
-        .user-card { display: flex; align-items: center; gap: 12px; background: var(--bg-body); padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border-light); }
-        .u-icon { width: 34px; height: 34px; background: var(--primary-light); color: var(--primary); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 0.95rem; }
-        .u-info h4 { font-size: 0.85rem; color: var(--text-main); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 120px; margin-bottom: 2px; }
-        .u-info p { font-size: 0.7rem; color: var(--text-muted); font-weight: 500; }
+        .sidebar-user { padding: 15px 20px; border-bottom: var(--main-border); background: #fff; }
+        .user-card { display: flex; align-items: center; gap: 12px; }
+        .u-icon { width: 40px; height: 40px; background: var(--text-main); color: #fff; border-radius: 6px; display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1.1rem; border: 2px solid #000; }
+        .u-info h4 { font-size: 0.95rem; color: var(--text-main); font-weight: 700; text-transform: uppercase; margin-bottom: 2px; }
+        .u-info p { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
 
-        .sidebar-nav { padding: 0 12px; display: flex; flex-direction: column; gap: 4px; flex-grow: 1; overflow-y: auto; }
-        .nav-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; padding: 15px 12px 5px; }
+        .sidebar-nav { padding: 15px 12px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1; overflow-y: auto; }
+        .nav-label { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; padding: 10px 14px 2px; }
         
-        .nav-item { display: flex; align-items: center; padding: 10px 14px; font-weight: 600; font-size: 0.85rem; border-radius: 10px; color: var(--text-muted); transition: var(--transition); }
-        .nav-item:active { transform: scale(0.96); }
-        .nav-left { display: flex; align-items: center; gap: 12px; }
-        
-        /* Ikon Berwarna Spesifik Sidebar */
-        .ic-dash { color: var(--primary); } 
-        .ic-depo { color: var(--success); } 
-        .ic-mut { color: var(--purple); } 
-        .ic-doc { color: var(--text-muted); } 
-        .ic-chan { color: var(--sky); } 
-        .ic-cs { color: var(--rose); }
-        .ic-set { color: var(--warning); } 
-
+        .nav-item { display: flex; align-items: center; padding: 10px 14px; font-weight: 600; font-size: 0.85rem; border-radius: 8px; color: var(--text-main); border: 2px solid transparent; transition: var(--transition); text-transform: uppercase; }
+        .nav-left { display: flex; align-items: center; gap: 12px; width: 100%; }
         .nav-item svg { width: 18px; height: 18px; stroke-width: 2.2; }
-        .nav-item:hover { background: var(--bg-body); color: var(--text-main); }
-        .nav-item.active { background: var(--primary-light); color: var(--primary); }
+        .nav-item:hover { background: #fff; border: 2px solid var(--text-main); box-shadow: var(--brutal-shadow-sm); transform: translate(-1px, -1px); }
+        .nav-item.active { background: var(--text-main); color: #fff; }
 
-        /* ACCORDION PENGATURAN */
         .nav-item-group { display: flex; flex-direction: column; margin-bottom: 2px; }
-        .nav-item.has-dropdown { justify-content: space-between; cursor: pointer; width: 100%; }
-        .chevron-icon { width: 16px !important; height: 16px !important; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); color: var(--text-muted); }
-        .nav-item-group.active .chevron-icon { transform: rotate(180deg); color: var(--primary); }
-        .nav-item-group.active .nav-item.has-dropdown { color: var(--primary); background: var(--primary-light); }
+        .nav-item.has-dropdown { justify-content: space-between; cursor: pointer; }
+        .chevron-icon { width: 16px !important; height: 16px !important; transition: transform 0.3s ease; }
+        .nav-item-group.active .chevron-icon { transform: rotate(180deg); }
+        .nav-item-group.active .nav-item.has-dropdown { border: 2px solid var(--text-main); background: #fff; box-shadow: var(--brutal-shadow-sm); color: var(--text-main); }
         
-        .nav-submenu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .nav-submenu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease; }
         .nav-item-group.active .nav-submenu { grid-template-rows: 1fr; }
         
-        .submenu-inner { overflow: hidden; display: flex; flex-direction: column; padding-left: 22px; margin-top: 4px; }
-        .submenu-list { border-left: 1px solid var(--border-light); padding-left: 14px; padding-bottom: 4px; display: flex; flex-direction: column; gap: 4px; }
+        .submenu-inner { overflow: hidden; display: flex; flex-direction: column; padding-left: 20px; margin-top: 6px; }
+        .submenu-list { border-left: 2px solid var(--text-main); padding-left: 12px; padding-bottom: 4px; display: flex; flex-direction: column; gap: 6px; }
         
-        .sub-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); border-radius: 8px; transition: var(--transition); }
-        .sub-left { display: flex; align-items: center; gap: 12px; }
-        .sub-left svg { width: 16px; height: 16px; stroke-width: 2.2; }
-        .sub-item:hover { color: var(--text-main); background: var(--bg-body); }
-        .sub-item.active { color: var(--primary); background: var(--primary-light); }
+        .sub-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); border-radius: 6px; transition: var(--transition); text-transform: uppercase; }
+        .sub-item svg { width: 16px; height: 16px; stroke-width: 2.2; }
+        .sub-item:hover { color: var(--text-main); background: #fff; border: 1px solid var(--text-main); box-shadow: 2px 2px 0px var(--text-main); transform: translate(-1px, -1px); }
+        .sub-item.active { color: var(--text-main); background: #fff; border: 2px solid var(--text-main); box-shadow: 2px 2px 0px #000; font-weight: 700; }
         
-        .status-dot { width: 6px; height: 6px; background-color: var(--warning); border-radius: 50%; box-shadow: 0 0 4px rgba(245, 158, 11, 0.4); }
-
-        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.5); backdrop-filter: blur(2px); z-index: 990; opacity: 0; transition: opacity 0.3s; }
+        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 990; opacity: 0; transition: opacity 0.3s; }
 
         /* ==========================================
-           MAIN CONTAINER & TOP BAR
+           MAIN CONTENT & HEADER
         ========================================== */
-        .main-content { margin-left: var(--sidebar-width); padding: 24px 32px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; gap: 20px; transition: margin-left 0.3s ease, width 0.3s ease; }
+        .main-content { margin-left: var(--sidebar-width); padding: 25px 30px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; gap: 20px; flex-grow: 1; align-items: center; }
         
-        .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
+        .content-wrapper { width: 100%; max-width: 750px; display: flex; flex-direction: column; gap: 20px; }
+
+        .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; width: 100%; }
         .top-left { display: flex; align-items: center; gap: 16px; }
-        .menu-toggle { display: none; background: #fff; border: 1px solid var(--border-light); border-radius: 8px; padding: 6px; color: var(--text-main); cursor: pointer; }
-        .welcome-text h1 { font-size: 1.3rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.3px; }
+        .menu-toggle { display: none; background: #fff; border: var(--main-border); border-radius: 6px; padding: 6px; box-shadow: var(--brutal-shadow-sm); cursor: pointer; }
+        
+        .welcome-text h1 { font-size: 1.6rem; font-weight: 700; color: var(--text-main); text-transform: uppercase; }
+        .welcome-text p { color: var(--text-muted); font-size: 0.85rem; margin-top: 2px; font-weight: 500; }
 
         .top-right { position: relative; }
-        .user-trigger { width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 2px solid var(--border-light); display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1rem; color: var(--primary); cursor: pointer; transition: var(--transition); }
-        .user-trigger:hover { border-color: var(--primary); box-shadow: 0 4px 10px rgba(37, 99, 235, 0.1); }
+        .user-trigger { width: 40px; height: 40px; border-radius: 6px; background: #fff; border: var(--main-border); display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1.1rem; color: var(--text-main); cursor: pointer; box-shadow: var(--brutal-shadow-sm); transition: var(--transition); }
+        .user-trigger:active { transform: translate(2px, 2px); box-shadow: 0px 0px 0px #000; }
         
-        .dropdown-menu { position: absolute; right: 0; top: 50px; width: 190px; background: #fff; border: 1px solid var(--border-light); border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); padding: 6px; display: none; flex-direction: column; gap: 4px; opacity: 0; transform: translateY(-10px); transition: var(--transition); z-index: 50; }
-        .dropdown-menu.show { display: flex; opacity: 1; transform: translateY(0); }
-        .dp-item { padding: 10px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 10px; cursor: pointer; transition: var(--transition); }
-        .dp-item svg { width: 16px; height: 16px; stroke-width: 2.2; }
-        .dp-item:hover { background: var(--bg-body); color: var(--text-main); }
-        .dp-danger:hover { background: var(--danger-light); color: var(--danger); }
+        .dropdown-menu { position: absolute; right: 0; top: 50px; width: 180px; background: #fff; border: var(--main-border); border-radius: 8px; box-shadow: var(--brutal-shadow); padding: 8px; display: none; flex-direction: column; gap: 4px; z-index: 50; }
+        .dropdown-menu.show { display: flex; }
+        .dp-item { padding: 10px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 10px; cursor: pointer; text-transform: uppercase; }
+        .dp-item svg { width: 16px; height: 16px; stroke-width: 2.5; }
+        .dp-item:hover { background: var(--text-main); color: #fff; }
 
         /* ==========================================
-           CARD & FORM REKENING (PROPORSIONAL/SEDANG)
+           CARD & FORM REKENING (NEO-BRUTALISM)
         ========================================== */
-        .page-grid { display: grid; grid-template-columns: 1fr; gap: 20px; max-width: 720px; margin: 0 auto; width: 100%; }
+        .card { background: var(--bg-card); border: var(--main-border); border-radius: var(--radius-box); padding: 25px; box-shadow: var(--brutal-shadow); transition: var(--transition); }
         
-        .card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-box); padding: 22px 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.02); transition: var(--transition); }
-        .card:hover { border-color: #cbd5e1; box-shadow: 0 6px 12px rgba(0,0,0,0.04); }
-        
-        .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; border-bottom: 1px dashed var(--border-light); padding-bottom: 15px; }
+        .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; border-bottom: 2px solid var(--border-light); padding-bottom: 15px; }
         .ch-left { display: flex; align-items: center; gap: 10px; }
         .ch-left svg { width: 20px; height: 20px; color: var(--primary); stroke-width: 2.5; }
-        .ch-left h3 { font-size: 1.05rem; font-weight: 700; color: var(--text-main); }
-        .limit-badge { background: var(--bg-body); padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); border: 1px solid var(--border-light); letter-spacing: 0.5px; }
-
-        .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; position: relative; }
-        .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--text-main); }
+        .ch-left h3 { font-size: 1.05rem; font-weight: 800; color: var(--text-main); text-transform: uppercase; }
         
-        .input-control { width: 100%; padding: 12px 14px; background: var(--bg-body); border: 1px solid var(--border-light); border-radius: 8px; font-family: inherit; font-size: 0.95rem; font-weight: 500; color: var(--text-main); outline: none; transition: var(--transition); }
-        .input-control:focus { background: #fff; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
-        .input-control::placeholder { color: #94a3b8; font-weight: 400; }
+        .limit-badge { background: #fff; padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: 800; color: var(--text-main); border: 2px solid #000; letter-spacing: 0.5px; box-shadow: 2px 2px 0px #000; text-transform: uppercase; }
+
+        .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; position: relative; }
+        .form-group label { font-size: 0.8rem; font-weight: 800; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        .input-control { width: 100%; padding: 12px 14px; background: #fff; border: 2px solid #000; border-radius: 8px; font-family: inherit; font-size: 0.9rem; font-weight: 700; color: var(--text-main); outline: none; transition: 0.2s; box-shadow: inset 2px 2px 0px rgba(0,0,0,0.05); }
+        .input-control:focus { border-color: var(--primary); box-shadow: 2px 2px 0px var(--primary); }
+        .input-control::placeholder { color: #cbd5e1; font-weight: 500; }
 
         /* Custom Dropdown e-Wallet (Hanya Teks) */
-        .custom-select { width: 100%; padding: 12px 14px; background: var(--bg-body); border: 1px solid var(--border-light); border-radius: 8px; font-size: 0.95rem; font-weight: 600; color: var(--text-main); cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; position: relative; transition: var(--transition); }
-        .custom-select:hover { border-color: var(--primary); }
-        .custom-select svg { width: 16px; height: 16px; color: var(--text-muted); transition: transform 0.3s; }
+        .custom-select { width: 100%; padding: 12px 14px; background: #fff; border: 2px solid #000; border-radius: 8px; font-size: 0.9rem; font-weight: 700; color: var(--text-main); cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; position: relative; transition: 0.2s; box-shadow: inset 2px 2px 0px rgba(0,0,0,0.05); }
+        .custom-select:hover { box-shadow: 2px 2px 0px #000; }
+        .custom-select svg { width: 18px; height: 18px; color: var(--text-main); stroke-width: 2.5; transition: transform 0.3s; }
+        .custom-select.active { border-color: var(--primary); box-shadow: 2px 2px 0px var(--primary); }
         .custom-select.active svg { transform: rotate(180deg); color: var(--primary); }
         
         .selected-value { display: flex; align-items: center; }
         
-        .select-options { position: absolute; top: calc(100% + 5px); left: 0; right: 0; background: #fff; border: 1px solid var(--border-light); border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); z-index: 20; display: none; flex-direction: column; overflow: hidden; }
+        .select-options { position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: #fff; border: 2px solid #000; border-radius: 8px; box-shadow: 4px 4px 0px #000; z-index: 20; display: none; flex-direction: column; overflow: hidden; }
         .select-options.show { display: flex; }
-        .option-item { padding: 12px 14px; font-size: 0.9rem; font-weight: 600; cursor: pointer; border-bottom: 1px solid var(--bg-body); transition: var(--transition); display: flex; align-items: center; }
+        .option-item { padding: 12px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer; border-bottom: 1px solid var(--border-light); transition: var(--transition); text-transform: uppercase; }
         .option-item:last-child { border-bottom: none; }
-        .option-item:hover { background: var(--primary-light); color: var(--primary); }
+        .option-item:hover { background: var(--text-main); color: #fff; }
 
         /* Button Save */
-        .btn { width: 100%; padding: 12px; border-radius: 8px; font-family: inherit; font-size: 0.9rem; font-weight: 700; transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 8px; cursor: pointer; border: none; letter-spacing: 0.5px; }
-        .btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2); }
-        .btn:active:not(:disabled) { transform: translateY(0); box-shadow: none !important; }
-        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .btn svg { width: 18px; height: 18px; stroke-width: 2.5; }
-        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-save { width: 100%; padding: 14px; background: var(--text-main); color: #fff; border-radius: 8px; font-size: 0.9rem; font-weight: 800; transition: 0.1s; display: flex; justify-content: center; align-items: center; gap: 10px; cursor: pointer; border: 2px solid #000; box-shadow: 3px 3px 0px #000; text-transform: uppercase; margin-top: 10px; }
+        .btn-save svg { width: 20px; height: 20px; stroke-width: 2.5; }
+        .btn-save:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
+        .btn-save:disabled { opacity: 0.7; cursor: not-allowed; transform: translate(2px, 2px); box-shadow: none; }
 
         /* List Rekening Tersimpan (Tanpa Logo) */
         .rek-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
-        .rek-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: var(--bg-body); border: 1px solid var(--border-light); border-radius: 10px; transition: var(--transition); }
-        .rek-item:hover { border-color: #cbd5e1; background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.03); transform: scale(1.01); }
+        .rek-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: #fff; border: 2px solid #000; border-radius: 8px; transition: 0.2s; box-shadow: 2px 2px 0px #000; }
+        .rek-item:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0px #000; }
         
         .rek-info { display: flex; flex-direction: column; gap: 4px; }
-        .rek-info h4 { font-size: 0.95rem; font-weight: 700; color: var(--text-main); }
-        .rek-info p { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; text-transform: uppercase; }
+        .rek-info h4 { font-size: 1rem; font-weight: 800; color: var(--text-main); }
+        .rek-info p { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
         
-        .btn-del-rek { background: var(--danger-light); color: var(--danger); width: 36px; height: 36px; border-radius: 8px; display: flex; justify-content: center; align-items: center; transition: var(--transition); cursor: pointer; border: none; }
-        .btn-del-rek:hover { background: var(--danger); color: #fff; transform: scale(1.1); box-shadow: 0 4px 10px rgba(239,68,68,0.2); }
+        .btn-del-rek { background: #fff; color: var(--danger); width: 38px; height: 38px; border-radius: 6px; border: 2px solid #000; display: flex; justify-content: center; align-items: center; transition: 0.1s; cursor: pointer; box-shadow: 2px 2px 0px #000; }
+        .btn-del-rek:active { transform: translate(2px, 2px); box-shadow: none; }
         .btn-del-rek svg { width: 18px; height: 18px; stroke-width: 2.5; }
 
-        .empty-rek { text-align: center; padding: 30px 10px; color: var(--text-muted); font-weight: 500; font-size: 0.85rem; border: 1px dashed var(--border-light); border-radius: 10px; margin-bottom: 10px; }
+        .empty-rek { text-align: center; padding: 30px 10px; color: var(--text-muted); font-weight: 700; font-size: 0.85rem; border: 2px dashed var(--border-light); border-radius: 8px; margin-bottom: 10px; text-transform: uppercase; }
 
-        /* Kotak Peringatan Dinamis Elegan */
-        .alert-box { background: var(--danger-light); border-radius: 10px; padding: 16px; display: flex; align-items: flex-start; gap: 12px; border: 1px solid #fca5a5; }
-        .alert-box svg { width: 22px; height: 22px; color: var(--danger); flex-shrink: 0; stroke-width: 2.5; margin-top: 2px; }
-        .alert-text h4 { font-size: 0.9rem; font-weight: 700; color: #991b1b; margin-bottom: 4px; }
-        .alert-text p { font-size: 0.8rem; color: #991b1b; line-height: 1.5; font-weight: 500; }
-        .alert-text p strong { font-weight: 700; text-decoration: underline; }
+        /* Kotak Peringatan Neo-Brutalism */
+        .alert-box { background: var(--danger-light); border-radius: 8px; padding: 18px; display: flex; align-items: flex-start; gap: 12px; border: 2px solid #000; box-shadow: var(--brutal-shadow-sm); }
+        .alert-box svg { width: 24px; height: 24px; color: var(--danger); flex-shrink: 0; stroke-width: 2.5; margin-top: 2px; }
+        .alert-text h4 { font-size: 0.85rem; font-weight: 800; color: #991b1b; margin-bottom: 6px; text-transform: uppercase; }
+        .alert-text p { font-size: 0.8rem; color: #991b1b; line-height: 1.5; font-weight: 600; margin: 0; }
+        .alert-text p strong { font-weight: 800; text-decoration: underline; }
 
-        /* Modal Custom Konfirmasi */
-        .custom-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.5); backdrop-filter: blur(3px); z-index: 9999; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease; }
-        .custom-modal { background: #fff; width: 90%; max-width: 360px; border-radius: 20px; padding: 25px 20px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.15); transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        /* Modal Custom Konfirmasi Neo-Brutalism */
+        .custom-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(2px); z-index: 9999; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease; }
+        .custom-modal { background: #fff; width: 90%; max-width: 360px; border: 2px solid #000; border-radius: 12px; padding: 25px 20px; text-align: center; box-shadow: 6px 6px 0px #000; transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .custom-modal-overlay.show { display: flex; opacity: 1; }
         .custom-modal-overlay.show .custom-modal { transform: scale(1); }
         
-        .modal-icon { width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 16px; background: var(--danger-light); color: var(--danger); border: 3px solid #fecaca; }
+        .modal-icon { width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 16px; background: #fff; color: var(--danger); border: 2px solid #000; box-shadow: 3px 3px 0px #000; }
         .modal-icon svg { width: 28px; height: 28px; stroke-width: 2.5; }
-        .modal-title { font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px; letter-spacing: -0.5px; }
-        .modal-desc { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; margin-bottom: 20px; line-height: 1.5; }
+        .modal-title { font-size: 1.2rem; font-weight: 800; color: var(--text-main); margin-bottom: 8px; text-transform: uppercase; }
+        .modal-desc { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; margin-bottom: 25px; line-height: 1.5; }
         
-        .modal-actions { display: flex; gap: 10px; }
-        .btn-modal { flex: 1; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: var(--transition); border: none; letter-spacing: 0.5px; }
-        .btn-cancel { background: var(--bg-body); color: var(--text-main); border: 1px solid #cbd5e1; }
-        .btn-cancel:hover { background: #e2e8f0; }
-        .btn-confirm-danger { background: var(--danger); color: #fff; box-shadow: 0 4px 10px rgba(239, 68, 68, 0.15); }
-        .btn-confirm-danger:hover { background: var(--danger-hover); transform: translateY(-2px); }
+        .modal-actions { display: flex; gap: 12px; }
+        .btn-modal { flex: 1; padding: 12px; border-radius: 8px; font-weight: 800; font-size: 0.85rem; cursor: pointer; transition: 0.1s; border: 2px solid #000; box-shadow: 3px 3px 0px #000; text-transform: uppercase; }
+        .btn-modal:active { transform: translate(3px, 3px); box-shadow: none; }
+        .btn-cancel { background: #fff; color: var(--text-main); }
+        .btn-confirm-danger { background: var(--danger); color: #fff; }
 
         /* Footer */
-        .footer { text-align: center; padding: 20px 0; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.5px; margin-top: auto; border-top: 1px solid var(--border-light); }
+        .footer { text-align: center; padding: 20px 0; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.5px; margin-top: auto; border-top: 1px solid var(--border-light); width: 100%; }
 
-        /* Toast Rapi, Kecil & Dinamis */
-        .toast-container { position: fixed; top: 20px; right: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
-        .toast { background: #ffffff; border: 1px solid var(--border-light); box-shadow: 0 4px 15px rgba(0,0,0,0.06); padding: 10px 14px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; color: var(--text-main); transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); white-space: nowrap; }
-        .toast.show { transform: translateX(0); }
-        .toast svg { width: 16px; height: 16px; stroke-width: 2.5; }
+        /* Toast Rapi & Dinamis */
+        .toast-container { position: fixed; top: 24px; right: 24px; z-index: 10000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+        .toast { background: #ffffff; border: 2px solid #111827; box-shadow: 2px 2px 0px #111827; padding: 10px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; gap: 12px; color: #111827; transform: translateX(120%); opacity: 0; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); pointer-events: auto; max-width: 320px; }
+        .toast.show { transform: translateX(0); opacity: 1; }
+        .toast-icon { display: flex; justify-content: center; align-items: center; width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; }
+        .toast-icon.success { background: var(--success-light); color: var(--success); }
+        .toast-icon.error { background: var(--danger-light); color: var(--danger); }
+        .toast-icon svg { width: 14px; height: 14px; stroke-width: 3; }
+        .toast-text { line-height: 1.4; word-wrap: break-word; }
 
         @media (max-width: 768px) {
             .sidebar { transform: translateX(-100%); }
             .sidebar.open { transform: translateX(0); }
             .sidebar-overlay.active { display: block; opacity: 1; }
-            .main-content { margin-left: 0; width: 100%; padding: 16px; gap: 16px; }
+            .main-content { margin-left: 0; width: 100%; padding: 20px 15px; gap: 15px; }
             .menu-toggle { display: block; }
-            .close-sidebar { display: block; background: none; border: none; font-size: 1.5rem; color: var(--text-muted); }
+            .welcome-text h1 { font-size: 1.35rem; }
+            .toast-container { top: 15px; right: 15px; left: 15px; align-items: flex-end; }
         }
     </style>
 </head>
@@ -248,12 +245,10 @@
 
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
-            <div class="brand-wrapper">
-                <img src="https://files.catbox.moe/hksbz6.jpg" alt="Logo" class="sidebar-logo" id="sidebar-logo" style="display: block;">
-                <span class="sidebar-title" id="sidebar-brand">PAYMU</span>
-            </div>
-            <button class="close-sidebar" onclick="toggleSidebar()"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            <img src="" alt="Logo" class="sidebar-logo" id="sidebar-logo" style="display: none;">
+            <div class="close-sidebar" onclick="toggleSidebar()">X</div>
         </div>
+        
         <div class="sidebar-user">
             <div class="user-card">
                 <div class="u-icon" id="sidebar-initial">M</div>
@@ -263,168 +258,179 @@
                 </div>
             </div>
         </div>
+        
         <nav class="sidebar-nav">
             <div class="nav-label">Menu Utama</div>
             <a href="/member/dashboard" class="nav-item">
                 <div class="nav-left">
-                    <svg class="ic-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg> Dashboard
-                </div>
-            </a>
-            <a href="/member/deposit" class="nav-item">
-                <div class="nav-left">
-                    <svg class="ic-depo" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg> Keuangan (Deposit)
-                </div>
-            </a>
-            <a href="/member/mutasi" class="nav-item">
-                <div class="nav-left">
-                    <svg class="ic-mut" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> Riwayat Transaksi
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg> Dashboard
                 </div>
             </a>
             
-            <div class="nav-label" style="margin-top: 5px;">Lainnya</div>
+            <div class="nav-item-group" id="group-keuangan">
+                <div class="nav-item has-dropdown" onclick="toggleDropdownGroup('group-keuangan')">
+                    <div class="nav-left">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                        Keuangan
+                    </div>
+                    <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+                <div class="nav-submenu">
+                    <div class="submenu-inner">
+                        <div class="submenu-list">
+                            <a href="/member/deposit" class="sub-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="19 12 12 19 5 12"></polyline><line x1="12" y1="19" x2="12" y2="5"></line></svg> Deposit
+                            </a>
+                            <a href="/member/withdraw" class="sub-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="5 12 12 5 19 12"></polyline><line x1="12" y1="5" x2="12" y2="19"></line></svg> Withdraw
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="/member/mutasi" class="nav-item">
+                <div class="nav-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> Riwayat Transaksi
+                </div>
+            </a>
+            
+            <div class="nav-label" style="margin-top: 10px;">Lainnya</div>
             <a href="/member/documentaci" class="nav-item">
                 <div class="nav-left">
-                    <svg class="ic-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> API Dokumentasi
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> API Dokumentasi
                 </div>
             </a>
             <a href="https://t.me/channelpaymu" target="_blank" class="nav-item">
                 <div class="nav-left">
-                    <svg class="ic-chan" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> Channel Info
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> Channel Info
                 </div>
             </a>
             <a href="https://wa.me/6283136711869" target="_blank" class="nav-item">
                 <div class="nav-left">
-                    <svg class="ic-cs" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Customer Service
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Customer Service
                 </div>
             </a>
 
             <div class="nav-item-group active" id="group-pengaturan">
-                <button class="nav-item has-dropdown" onclick="toggleDropdown('group-pengaturan')">
+                <div class="nav-item has-dropdown" onclick="toggleDropdownGroup('group-pengaturan')">
                     <div class="nav-left">
-                        <svg class="ic-set" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <circle cx="12" cy="12" r="3"></circle>
-                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                        </svg>
-                        Pengaturan
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg> Pengaturan
                     </div>
                     <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </button>
-                
+                </div>
                 <div class="nav-submenu">
                     <div class="submenu-inner">
                         <div class="submenu-list">
                             <a href="/member/pengaturan/rekening" class="sub-item active">
-                                <div class="sub-left">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="8" y1="14" x2="8" y2="14.01"></line><line x1="12" y1="14" x2="12" y2="14.01"></line><line x1="16" y1="14" x2="16" y2="14.01"></line></svg>
-                                    Rekening e-Wallet
-                                </div>
-                                <span class="status-dot"></span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line></svg> Rekening e-Wallet
                             </a>
                             <a href="/member/profile" class="sub-item">
-                                <div class="sub-left">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                                    Profil & Akun
-                                </div>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Profil & Akun
                             </a>
                         </div>
                     </div>
                 </div>
             </div>
-            </nav>
+        </nav>
     </aside>
 
     <main class="main-content">
-        <div class="top-header">
-            <div class="top-left">
-                <button class="menu-toggle" onclick="toggleSidebar()">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-                </button>
-                <div class="welcome-text">
-                    <h1 id="welcome-text-greet">Pengaturan Rekening</h1>
-                </div>
-            </div>
+        <div class="content-wrapper">
             
-            <div class="top-right">
-                <button class="user-trigger" id="top-user-initial" onclick="toggleDropdownUser()">M</button>
-                <div class="dropdown-menu" id="user-dropdown">
-                    <a href="/member/profile" class="dp-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Profil Saya</a>
-                    <a href="#" class="dp-item dp-danger" onclick="logout(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Logout Sesi</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="page-grid">
-            
-            <div class="card">
-                <div class="card-header">
-                    <div class="ch-left">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="8" y1="14" x2="8" y2="14.01"></line></svg>
-                        <h3>Tambah e-Wallet Tujuan</h3>
+            <div class="top-header">
+                <div class="top-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    </button>
+                    <div class="welcome-text">
+                        <h1>Pengaturan Rekening</h1>
+                        <p>Kelola daftar e-wallet untuk pencairan dana.</p>
                     </div>
                 </div>
                 
-                <form id="rekForm">
-                    <div class="form-group">
-                        <label>Pilih Penyedia Layanan</label>
-                        <div class="custom-select" id="bank-select" onclick="toggleCustomSelect()">
-                            <div class="selected-value" id="selected-bank-container">
-                                <span style="color: var(--text-muted); font-weight:500;">Pilih Platform e-Wallet</span>
+                <div class="top-right">
+                    <button class="user-trigger" id="top-user-initial" onclick="toggleDropdownUser()">M</button>
+                    <div class="dropdown-menu" id="user-dropdown">
+                        <a href="/member/profile" class="dp-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Profil Saya</a>
+                        <a href="#" class="dp-item" onclick="logout(event)" style="color:var(--danger);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Logout</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-grid">
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="ch-left">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="8" y1="14" x2="8" y2="14.01"></line></svg>
+                            <h3>Tambah e-Wallet</h3>
+                        </div>
+                    </div>
+                    
+                    <form id="rekForm">
+                        <div class="form-group">
+                            <label>Pilih Layanan Dompet</label>
+                            <div class="custom-select" id="bank-select" onclick="toggleCustomSelect()">
+                                <div class="selected-value" id="selected-bank-container">
+                                    <span style="color: var(--text-muted); font-weight:700;">Platform e-Wallet...</span>
+                                </div>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                
+                                <div class="select-options" id="bank-options">
+                                    <div class="option-item" onclick="selectBank('OVO', event)">OVO</div>
+                                    <div class="option-item" onclick="selectBank('DANA', event)">DANA</div>
+                                    <div class="option-item" onclick="selectBank('GoPay', event)">GoPay</div>
+                                    <div class="option-item" onclick="selectBank('ShopeePay', event)">ShopeePay</div>
+                                </div>
                             </div>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                            
-                            <div class="select-options" id="bank-options">
-                                <div class="option-item" onclick="selectBank('OVO', event)">OVO</div>
-                                <div class="option-item" onclick="selectBank('DANA', event)">DANA</div>
-                                <div class="option-item" onclick="selectBank('GoPay', event)">GoPay</div>
-                                <div class="option-item" onclick="selectBank('ShopeePay', event)">ShopeePay</div>
-                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Nomor Akun / HP</label>
+                            <input type="number" id="rek-number" class="input-control" placeholder="Cth: 081234567890" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Atas Nama Pemilik</label>
+                            <input type="text" id="rek-name" class="input-control" placeholder="Cth: John Doe" required>
+                        </div>
+
+                        <button type="submit" class="btn-save" id="btn-save">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                            SIMPAN REKENING
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="ch-left">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                            <h3>Daftar Tersimpan</h3>
+                        </div>
+                        <div class="limit-badge"><span id="rek-count">0</span> / 4 Slot</div>
+                    </div>
+                    
+                    <div class="rek-list" id="rek-list-container">
+                        <div class="empty-rek">Sedang memuat data...</div>
+                    </div>
+
+                    <div class="alert-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        <div class="alert-text">
+                            <h4>Peringatan Pencairan</h4>
+                            <p>Harap pastikan <strong>Nomor e-Wallet</strong> dan <strong>Atas Nama</strong> Anda sudah valid. Kesalahan pada data dapat menyebabkan pencairan dana tertunda atau gagal.</p>
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <label>Nomor Akun / HP</label>
-                        <input type="number" id="rek-number" class="input-control" placeholder="Contoh: 081234567890" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Atas Nama (Pemilik Akun)</label>
-                        <input type="text" id="rek-name" class="input-control" placeholder="Contoh: John Doe" required>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary" id="btn-save">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
-                        SIMPAN REKENING
-                    </button>
-                </form>
-            </div>
-
-            <div class="card">
-                <div class="card-header">
-                    <div class="ch-left">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-                        <h3>Daftar Tersimpan</h3>
-                    </div>
-                    <div class="limit-badge"><span id="rek-count">0</span> / 4 Slot</div>
-                </div>
-                
-                <div class="rek-list" id="rek-list-container">
-                    <div class="empty-rek">Sedang memuat data...</div>
-                </div>
-
-                <div class="alert-box">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-                    <div class="alert-text">
-                        <h4>Peringatan Pencairan Dana</h4>
-                        <p>Harap pastikan <strong>Nomor e-Wallet</strong> dan <strong>Atas Nama</strong> yang Anda masukkan sudah benar dan valid. Kesalahan pada data rekening dapat menyebabkan pencairan dana (Withdraw) tertunda atau gagal diproses oleh sistem.</p>
-                    </div>
                 </div>
 
             </div>
 
-        </div>
-
-        <div class="footer">
-            <p>PART OF JADELISTWO CORE &copy; 2026 Paymu Gateway</p>
+            <div class="footer">
+                <p>SISTEM PAYMENT GATEWAY</p>
+            </div>
         </div>
     </main>
 
@@ -444,13 +450,17 @@
 
         if (!token || role !== 'member') window.location.href = '/member/login';
 
+        // Setel Inisial User
+        const initial = username ? username.charAt(0).toUpperCase() : 'M';
+        const formattedName = username ? (username.charAt(0).toUpperCase() + username.slice(1)) : 'Merchant';
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById('sidebar-username').innerText = formattedName;
+            document.getElementById('sidebar-initial').innerText = initial;
+            document.getElementById('top-user-initial').innerText = initial;
+        });
+
         // === INITIALIZATION ===
         async function initPage() {
-            const fName = username.charAt(0).toUpperCase() + username.slice(1);
-            document.getElementById('sidebar-username').innerText = fName;
-            document.getElementById('sidebar-initial').innerText = fName.charAt(0);
-            document.getElementById('top-user-initial').innerText = fName.charAt(0);
-            
             await loadWebSettings();
             await fetchAccountsFromBackend();
         }
@@ -465,12 +475,6 @@
                     if(sData.data.logo_url) {
                         document.getElementById('sidebar-logo').src = sData.data.logo_url;
                         document.getElementById('sidebar-logo').style.display = 'block';
-                        document.getElementById('sidebar-brand').style.display = 'none';
-                    } else {
-                        // Fallback ke logo default
-                        document.getElementById('sidebar-logo').src = "https://files.catbox.moe/hksbz6.jpg";
-                        document.getElementById('sidebar-logo').style.display = 'block';
-                        document.getElementById('sidebar-brand').style.display = 'none';
                     }
                 }
             } catch(e) {}
@@ -499,12 +503,7 @@
         // === UI INTERACTIONS ===
         function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebar-overlay').classList.toggle('active'); }
         function toggleDropdownUser() { document.getElementById('user-dropdown').classList.toggle('show'); }
-        
-        function toggleDropdown(groupId) {
-            const groupElement = document.getElementById(groupId);
-            groupElement.classList.toggle('active');
-        }
-
+        function toggleDropdownGroup(groupId) { document.getElementById(groupId).classList.toggle('active'); }
         function logout(e) { e.preventDefault(); localStorage.clear(); window.location.href = '/member/login'; }
 
         document.addEventListener('click', (e) => {
@@ -523,9 +522,16 @@
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             toast.className = `toast`;
-            toast.style.borderLeft = `3px solid ${type==='error'?'var(--danger)':'var(--success)'}`;
-            toast.innerHTML = `${type === 'error' ? svgError : svgCheck} <span>${msg}</span>`;
-            toast.querySelector('svg').style.color = type === 'error' ? 'var(--danger)' : 'var(--success)';
+            
+            const iconClass = type === 'error' ? 'error' : 'success';
+            const iconSvg = type === 'error' ? svgError : svgCheck;
+            
+            toast.innerHTML = `
+                <div class="toast-icon ${iconClass}">
+                    ${iconSvg}
+                </div>
+                <div class="toast-text">${msg}</div>
+            `;
             
             container.appendChild(toast);
             setTimeout(() => toast.classList.add('show'), 10);
@@ -543,7 +549,7 @@
             selectedBankVal = val;
             
             const container = document.getElementById('selected-bank-container');
-            container.innerHTML = `<span style="color: var(--text-main); font-weight:700;">${val}</span>`;
+            container.innerHTML = `<span style="color: var(--text-main); font-weight:800;">${val}</span>`;
             
             document.getElementById('bank-select').classList.remove('active');
             document.getElementById('bank-options').classList.remove('show');
@@ -554,10 +560,10 @@
             e.preventDefault();
             
             if (savedAccounts.length >= MAX_ACCOUNTS) {
-                return showToast("Limit maksimal 4 rekening telah tercapai.", "error");
+                return showToast("Limit maksimal 4 rekening tercapai.", "error");
             }
             if (!selectedBankVal) {
-                return showToast("Pilih penyedia e-Wallet terlebih dahulu.", "error");
+                return showToast("Pilih e-Wallet terlebih dahulu.", "error");
             }
 
             const number = document.getElementById('rek-number').value;
@@ -578,18 +584,18 @@
 
                 if (data.success) {
                     savedAccounts = data.data; 
-                    showToast("Rekening berhasil ditambahkan!", "success");
+                    showToast("Rekening ditambahkan!", "success");
                     
                     document.getElementById('rekForm').reset();
                     selectedBankVal = '';
-                    document.getElementById('selected-bank-container').innerHTML = `<span style="color: var(--text-muted); font-weight:500;">Pilih Platform e-Wallet</span>`;
+                    document.getElementById('selected-bank-container').innerHTML = `<span style="color: var(--text-muted); font-weight:700;">Platform e-Wallet...</span>`;
                     
                     renderRekeningList();
                 } else {
                     showToast(data.message, "error");
                 }
             } catch(e) {
-                showToast("Terjadi kesalahan sistem backend", "error");
+                showToast("Kesalahan sistem backend", "error");
             } finally {
                 btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg> SIMPAN REKENING`;
                 btn.disabled = false;
@@ -615,7 +621,7 @@
             }
 
             if (savedAccounts.length === 0) {
-                container.innerHTML = `<div class="empty-rek">Belum ada rekening/e-wallet yang ditambahkan.</div>`;
+                container.innerHTML = `<div class="empty-rek">Belum ada dompet e-wallet yang tersimpan.</div>`;
                 return;
             }
 
@@ -626,7 +632,7 @@
                 item.innerHTML = `
                     <div class="rek-info">
                         <h4>${acc.bank} - ${acc.number}</h4>
-                        <p>a/n ${acc.name}</p>
+                        <p>A/N ${acc.name}</p>
                     </div>
                     <button class="btn-del-rek" onclick="confirmDelete('${acc.id}')" title="Hapus Rekening">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
@@ -663,14 +669,14 @@
                     
                     if (data.success) {
                         savedAccounts = data.data; 
-                        showToast("Rekening berhasil dihapus.", "success");
+                        showToast("Rekening dihapus.", "success");
                         renderRekeningList();
                         closeModal();
                     } else {
                         showToast(data.message, "error");
                     }
                 } catch(e) {
-                    showToast("Gagal menghapus rekening karena error jaringan", "error");
+                    showToast("Gagal karena error jaringan", "error");
                 } finally {
                     btn.innerText = origText;
                     btn.disabled = false;
