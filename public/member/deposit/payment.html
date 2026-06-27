@@ -415,8 +415,10 @@
         }
 
         // === DETEKSI TRX ID DARI URL ===
-        const pathname = window.location.pathname;
-        let trxId = pathname.substring(1); 
+           const pathname = window.location.pathname;
+           const pathParts = pathname.split('/');
+           let trxId = pathParts[pathParts.length - 1]; // Mengambil bagian paling akhir dari URL
+
         
         let countdownInterval = null;
         let currentQrisBase64 = "";
