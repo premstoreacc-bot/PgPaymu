@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kelola Member - Admin Paymu</title>
     
+    <link rel="icon" id="favicon" href="https://files.catbox.moe/hksbz6.jpg" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -14,9 +15,9 @@
             /* Neo Brutalism Palette */
             --bg-base: #f0f4f8; 
             --bg-card: #ffffff;
-            --main-border: 3px solid #111827; 
+            --main-border: 2px solid #111827; 
             
-            --brutal-shadow: 4px 4px 0px #111827;
+            --brutal-shadow: 3px 3px 0px #111827;
             --brutal-shadow-sm: 2px 2px 0px #111827;
             
             --neo-primary: #3b82f6;
@@ -45,129 +46,169 @@
         ========================================== */
         .sidebar { width: var(--sidebar-width); background: #e0e7ff; border-right: var(--main-border); display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 1000; transition: transform 0.3s ease; }
         
-        .sidebar-header { padding: 25px 20px 20px; display: flex; align-items: center; justify-content: center; position: relative; border-bottom: var(--main-border); background: var(--neo-primary); color: white; }
-        .sidebar-logo { max-height: 40px; display: block; object-fit: contain; filter: brightness(0) invert(1); }
-        .close-sidebar { display: none; position: absolute; right: 15px; font-size: 1.5rem; color: #fff; font-weight: bold; }
+        .sidebar-header { padding: 25px 20px 20px; display: flex; align-items: center; justify-content: center; position: relative; border-bottom: var(--main-border); background: #fff; }
+        .sidebar-header h2 { font-weight: 900; letter-spacing: 2px; color: var(--text-dark); margin: 0; }
+        .close-sidebar { display: none; position: absolute; right: 15px; font-size: 1.5rem; color: var(--text-dark); font-weight: bold; }
 
         .sidebar-user { padding: 15px 20px; border-bottom: var(--main-border); background: #fff; }
         .user-card { display: flex; align-items: center; gap: 12px; }
-        .u-icon { width: 40px; height: 40px; background: var(--text-dark); color: #fff; border-radius: 5px; display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 1.2rem; border: 2px solid #000; }
-        .u-info h4 { font-size: 0.95rem; font-weight: 800; text-transform: uppercase; }
+        .u-icon { width: 40px; height: 40px; background: var(--text-dark); color: #fff; border-radius: 6px; display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 1.2rem; border: 2px solid #000; }
+        .u-info h4 { font-size: 0.95rem; font-weight: 800; text-transform: uppercase; margin-bottom: 2px;}
         .u-info p { font-size: 0.75rem; font-weight: 600; color: var(--text-gray); }
 
-        .sidebar-nav { padding: 15px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1; overflow-y: auto; }
+        .sidebar-nav { padding: 15px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1; overflow-y: auto; }
         
-        .nav-item { display: flex; align-items: center; padding: 12px 16px; font-weight: 700; font-size: 0.85rem; border-radius: 8px; color: var(--text-dark); border: 2px solid transparent; transition: var(--transition); text-transform: uppercase; }
-        .nav-item svg { width: 20px; height: 20px; stroke-width: 2.5; margin-right: 12px; }
+        .nav-item { display: flex; align-items: center; padding: 12px 14px; font-weight: 700; font-size: 0.85rem; border-radius: 8px; color: var(--text-dark); border: 2px solid transparent; transition: var(--transition); text-transform: uppercase; }
+        .nav-item svg { width: 18px; height: 18px; stroke-width: 2.5; margin-right: 12px; }
         
-        .nav-item:hover { background: #fff; border: 2px solid var(--text-dark); box-shadow: 3px 3px 0px var(--text-dark); transform: translate(-2px, -2px); }
+        .nav-item:hover { background: #fff; border: 2px solid var(--text-dark); box-shadow: var(--brutal-shadow-sm); transform: translate(-2px, -2px); }
         .nav-item.active { background: var(--text-dark); color: #fff; }
 
         .btn-logout { margin: 15px; background: var(--neo-danger); color: #fff; border: var(--main-border); padding: 12px; border-radius: 8px; font-weight: 800; text-transform: uppercase; display: flex; justify-content: center; align-items: center; gap: 8px; box-shadow: var(--brutal-shadow); }
         .btn-logout:active { box-shadow: 0px 0px 0px #000; transform: translate(4px, 4px); }
 
-        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 990; }
+        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 990; opacity: 0; transition: opacity 0.3s; }
 
         /* ==========================================
-           MAIN CONTENT
+           MAIN CONTENT & WRAPPER COMPACT
         ========================================== */
-        .main-content { margin-left: var(--sidebar-width); padding: 30px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; gap: 25px; }
+        .main-content { margin-left: var(--sidebar-width); padding: 25px 30px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; align-items: center; }
+        
+        .content-wrapper { width: 100%; max-width: 1050px; display: flex; flex-direction: column; gap: 20px; }
 
-        .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-        .menu-toggle { display: none; background: #fff; border: var(--main-border); border-radius: 8px; padding: 8px; box-shadow: var(--brutal-shadow-sm); }
-        .welcome-text h1 { font-size: 1.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: -1px; }
+        .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; width: 100%; }
+        .top-left { display: flex; align-items: center; gap: 15px; }
+        .menu-toggle { display: none; background: #fff; border: var(--main-border); border-radius: 8px; padding: 6px; box-shadow: var(--brutal-shadow-sm); }
+        .welcome-text h1 { font-size: 1.6rem; font-weight: 800; text-transform: uppercase; letter-spacing: -0.5px; }
+
+        /* HEADER RIGHT (Loncong Notifikasi) */
+        .top-right { display: flex; align-items: center; gap: 15px; position: relative; }
+        
+        .bell-trigger { position: relative; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; color: var(--text-dark); cursor: pointer; transition: var(--transition); border-radius: 50%; }
+        .bell-trigger:hover { background: rgba(0,0,0,0.05); }
+        .bell-trigger svg { width: 22px; height: 22px; stroke-width: 2.2; }
+        
+        .bell-indicator { position: absolute; top: 6px; right: 8px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--bg-base); }
+        .bell-indicator.active { background: var(--neo-success); animation: pulseGreen 2s infinite; }
+        .bell-indicator.inactive { background: var(--neo-danger); animation: pulseRed 2s infinite; }
+        
+        @keyframes pulseGreen { 0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); } 70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); } 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } }
+        @keyframes pulseRed { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); } 70% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
+
+        /* Popup Notifikasi Setting */
+        .notif-popup { position: absolute; right: 0; top: 50px; width: 280px; background: #fff; border: var(--main-border); border-radius: 8px; box-shadow: var(--brutal-shadow); display: none; flex-direction: column; z-index: 60; overflow: hidden; }
+        .notif-popup.show { display: flex; }
+        .notif-header { padding: 12px 15px; border-bottom: var(--main-border); font-weight: 800; font-size: 0.85rem; background: var(--text-dark); color: #fff; text-transform: uppercase; }
+        .notif-body { padding: 18px 15px; font-size: 0.75rem; color: var(--text-gray); font-weight: 600; line-height: 1.5; }
+        
+        .toggle-wrap { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; padding-top: 15px; border-top: 2px dashed #cbd5e1; font-weight: 800; color: var(--text-dark); font-size: 0.8rem; text-transform: uppercase; }
+        .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .4s; border-radius: 34px; border: 2px solid #000; }
+        .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 2px; bottom: 2px; background-color: white; transition: .4s; border-radius: 50%; border: 2px solid #000; }
+        input:checked + .slider { background-color: var(--neo-success); }
+        input:checked + .slider:before { transform: translateX(20px); }
 
         /* ==========================================
            FILTER & SEARCH BAR
         ========================================== */
-        .control-panel { display: flex; flex-wrap: wrap; gap: 15px; justify-content: space-between; align-items: center; background: #fff; border: var(--main-border); padding: 15px; border-radius: 12px; box-shadow: var(--brutal-shadow-sm); }
+        .control-panel { display: flex; flex-wrap: wrap; gap: 15px; justify-content: space-between; align-items: center; background: #fff; border: var(--main-border); padding: 15px 20px; border-radius: 10px; box-shadow: var(--brutal-shadow-sm); }
         
-        .search-wrap { display: flex; flex-grow: 1; min-width: 250px; border: 2px solid #000; border-radius: 8px; overflow: hidden; }
-        .search-input { width: 100%; border: none; padding: 12px 15px; font-family: inherit; font-weight: 600; font-size: 0.95rem; outline: none; }
+        .search-wrap { display: flex; flex-grow: 1; min-width: 250px; border: 2px solid #000; border-radius: 8px; overflow: hidden; background: #f8fafc; }
+        .search-input { width: 100%; border: none; padding: 10px 15px; font-family: inherit; font-weight: 700; font-size: 0.9rem; outline: none; background: transparent; }
         .search-btn { background: var(--text-dark); color: #fff; padding: 0 15px; display: flex; align-items: center; }
+        .search-btn svg { width: 18px; height: 18px; stroke-width: 3; }
 
         /* ==========================================
-           TABEL MEMBER
+           TABEL MEMBER (COMPACT/SEDANG)
         ========================================== */
-        .table-wrapper { width: 100%; overflow-x: auto; border: var(--main-border); border-radius: 12px; box-shadow: var(--brutal-shadow); background: #fff; }
-        table { width: 100%; border-collapse: collapse; min-width: 1100px; } 
+        .table-wrapper { width: 100%; overflow-x: auto; border: var(--main-border); border-radius: 10px; box-shadow: var(--brutal-shadow); background: #fff; }
+        table { width: 100%; border-collapse: collapse; min-width: 950px; } 
         
-        th { background: #e2e8f0; padding: 14px 16px; text-align: left; font-size: 0.75rem; font-weight: 900; text-transform: uppercase; border-bottom: var(--main-border); border-right: 2px solid #cbd5e1; letter-spacing: 0.5px; }
+        th { background: var(--text-dark); color: #fff; padding: 12px 14px; text-align: left; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; border-bottom: var(--main-border); border-right: 1px solid #4b5563; letter-spacing: 0.5px; }
         th:last-child { border-right: none; }
         
-        td { padding: 14px 16px; border-bottom: 2px solid #cbd5e1; border-right: 2px solid #cbd5e1; font-weight: 600; font-size: 0.85rem; vertical-align: middle; }
+        td { padding: 12px 14px; border-bottom: 1px solid #cbd5e1; border-right: 1px solid #cbd5e1; font-weight: 600; font-size: 0.8rem; vertical-align: middle; }
         td:last-child { border-right: none; }
         
-        tbody tr:hover { background: #f8fafc; }
-        tbody tr:last-child td { border-bottom: none; }
+        tbody tr:hover td { background: #f8fafc; }
 
-        .t-id { font-family: monospace; font-size: 0.85rem; font-weight: 800; background: #f1f5f9; padding: 4px 8px; border-radius: 4px; border: 1px solid #000; }
-        .t-user { font-weight: 900; color: var(--neo-primary); font-size: 1rem; }
-        .t-email { font-size: 0.75rem; color: var(--text-gray); }
-        .t-key { font-family: monospace; background: #fef3c7; color: #92400e; padding: 4px 8px; border: 1px dashed #d97706; border-radius: 4px; font-weight: 700; }
+        .t-id { font-family: monospace; font-size: 0.8rem; font-weight: 800; background: #fff; padding: 2px 6px; border-radius: 4px; border: 1px solid #000; display: inline-block; }
+        .t-user { font-weight: 800; color: var(--neo-primary); font-size: 0.95rem; margin-bottom: 2px; }
+        .t-email { font-size: 0.7rem; color: var(--text-gray); font-weight: 700; }
+        .t-key { font-family: monospace; background: #fef3c7; color: #92400e; padding: 2px 6px; border: 1px dashed #d97706; border-radius: 4px; font-weight: 700; font-size: 0.75rem; }
         
-        .stats-micro { display: flex; flex-direction: column; gap: 4px; font-size: 0.75rem; font-weight: 700; }
-        .stats-micro span { padding: 2px 6px; border-radius: 4px; border: 1px solid #000; display: inline-block; width: fit-content;}
+        .stats-micro { display: flex; flex-direction: column; gap: 4px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+        .stats-micro span { padding: 2px 6px; border-radius: 4px; border: 1px solid #000; display: inline-block; width: fit-content; }
         .bg-blue { background: #bfdbfe; color: #1e3a8a; }
         .bg-green { background: #a7f3d0; color: #064e3b; }
         .bg-red { background: #fecaca; color: #7f1d1d; }
 
         /* Action Buttons */
-        .act-group { display: flex; gap: 8px; flex-wrap: wrap; }
-        .act-btn { border: 2px solid #000; padding: 8px; border-radius: 6px; box-shadow: 2px 2px 0 #000; cursor: pointer; transition: transform 0.1s; display: flex; justify-content: center; align-items: center; }
+        .act-group { display: flex; gap: 6px; flex-wrap: wrap; }
+        .act-btn { border: 2px solid #000; padding: 6px; border-radius: 6px; box-shadow: 2px 2px 0 #000; cursor: pointer; transition: 0.1s; display: flex; justify-content: center; align-items: center; }
         .act-btn:active { transform: translate(2px,2px); box-shadow: none; }
         .act-btn svg { width: 16px; height: 16px; stroke-width: 2.5; }
         
         .btn-wallet { background: var(--neo-primary); color: #fff; }
         .btn-key { background: var(--neo-warning); color: #000; }
-        .btn-broom { background: var(--neo-gray); color: #fff; }
+        .btn-broom { background: var(--text-dark); color: #fff; }
         .btn-trash { background: var(--neo-danger); color: #fff; }
 
-        /* Pagination */
-        .pagination { display: flex; justify-content: center; gap: 10px; margin-top: 25px; }
-        .btn-page { background: #fff; border: 2px solid #000; padding: 10px 15px; font-weight: 800; box-shadow: 2px 2px 0px #000; transition: transform 0.1s; cursor: pointer; }
-        .btn-page:active:not(:disabled) { transform: translate(2px,2px); box-shadow: 0px 0px 0px #000; }
-        .btn-page:disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; box-shadow: none; }
+        /* Pagination Neo-Brutalism */
+        .pagination { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .btn-page { padding: 6px 12px; border: 2px solid #000; background: #fff; font-size: 0.8rem; font-weight: 800; color: var(--text-dark); border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 2px 2px 0px #000; transition: 0.1s; min-width: 32px; }
+        .btn-page:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: none; }
+        .btn-page.active { background: var(--text-dark); color: #fff; }
+        .btn-page:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; transform: translate(2px, 2px); }
 
         /* ==========================================
            CUSTOM TOAST & MODALS
         ========================================== */
-        .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 10px; }
-        .toast { background: #fff; border: var(--main-border); box-shadow: var(--brutal-shadow); padding: 15px 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; transform: translateX(150%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-        .toast.show { transform: translateX(0); }
+        .toast-container { position: fixed; top: 24px; right: 24px; z-index: 10000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+        .toast { background: #ffffff; border: 2px solid #111827; box-shadow: 2px 2px 0px #111827; padding: 10px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; gap: 12px; color: #111827; transform: translateX(120%); opacity: 0; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); pointer-events: auto; max-width: 320px; }
+        .toast.show { transform: translateX(0); opacity: 1; }
+        .toast-icon { display: flex; justify-content: center; align-items: center; width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; }
+        .toast-icon.success { background: var(--success-light); color: var(--neo-success); }
+        .toast-icon.error { background: var(--danger-light); color: var(--neo-danger); }
+        .toast-icon svg { width: 14px; height: 14px; stroke-width: 3; }
 
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 9999; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(2px); z-index: 9999; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s; }
         .modal-overlay.show { display: flex; opacity: 1; }
-        .modal-box { background: #fff; width: 90%; max-width: 420px; border: var(--main-border); border-radius: 12px; padding: 30px; box-shadow: 8px 8px 0px #000; text-align: center; transform: scale(0.9); transition: transform 0.3s; }
+        .modal-box { background: #fff; width: 90%; max-width: 380px; border: var(--main-border); border-radius: 12px; padding: 25px; box-shadow: 6px 6px 0px #000; text-align: center; transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .modal-overlay.show .modal-box { transform: scale(1); }
         
-        .modal-icon { width: 65px; height: 65px; border: 3px solid #000; border-radius: 12px; margin: 0 auto 20px; display: flex; justify-content: center; align-items: center; box-shadow: 3px 3px 0px #000; }
-        .modal-icon.primary { background: var(--neo-primary); color: #fff; }
-        .modal-icon.warn { background: var(--neo-warning); color: #000; }
-        .modal-icon.danger { background: var(--neo-danger); color: #fff; }
+        .modal-icon { width: 60px; height: 60px; border: 2px solid #000; border-radius: 50%; margin: 0 auto 16px; display: flex; justify-content: center; align-items: center; box-shadow: 3px 3px 0px #000; }
+        .modal-icon.primary { background: #fff; color: var(--neo-primary); }
+        .modal-icon.warn { background: #fff; color: var(--neo-warning); }
+        .modal-icon.danger { background: #fff; color: var(--neo-danger); }
+        .modal-icon svg { width: 28px; height: 28px; stroke-width: 2.5; }
         
-        .modal-title { font-size: 1.4rem; font-weight: 900; text-transform: uppercase; margin-bottom: 10px; }
-        .modal-desc { font-size: 0.9rem; font-weight: 600; color: var(--text-gray); margin-bottom: 25px; line-height: 1.5; }
+        .modal-title { font-size: 1.2rem; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; }
+        .modal-desc { font-size: 0.85rem; font-weight: 600; color: var(--text-gray); margin-bottom: 20px; line-height: 1.5; }
         
         .modal-actions { display: flex; gap: 10px; }
-        .btn-mdl { flex: 1; padding: 12px; font-weight: 800; border: 2px solid #000; border-radius: 8px; cursor: pointer; text-transform: uppercase; box-shadow: 2px 2px 0px #000; transition: transform 0.1s; }
-        .btn-mdl:active { transform: translate(2px,2px); box-shadow: none; }
-        .btn-cancel { background: #e2e8f0; }
+        .btn-mdl { flex: 1; padding: 12px; font-weight: 800; font-size: 0.85rem; border: 2px solid #000; border-radius: 8px; cursor: pointer; text-transform: uppercase; box-shadow: 3px 3px 0px #000; transition: 0.1s; }
+        .btn-mdl:active { transform: translate(3px,3px); box-shadow: none; }
+        .btn-cancel { background: #fff; color: var(--text-dark); }
         .btn-confirm { background: var(--neo-success); color: #fff; }
+        .btn-confirm.danger { background: var(--neo-danger); }
+        .btn-confirm.primary { background: var(--text-dark); color: #fff; }
 
         /* Form Spesifik Modal Saldo */
-        .form-group { text-align: left; margin-bottom: 20px; }
-        .form-group label { font-weight: 800; font-size: 0.85rem; display: block; margin-bottom: 8px; text-transform: uppercase; }
-        .neo-input, .neo-select { width: 100%; padding: 12px; border: 2px solid #000; border-radius: 8px; font-family: inherit; font-weight: 700; font-size: 1rem; outline: none; }
-        .neo-input:focus, .neo-select:focus { box-shadow: 3px 3px 0px var(--neo-primary); border-color: var(--neo-primary); }
+        .form-group { text-align: left; margin-bottom: 15px; }
+        .form-group label { font-weight: 800; font-size: 0.8rem; display: block; margin-bottom: 6px; text-transform: uppercase; }
+        .neo-input, .neo-select { width: 100%; padding: 10px 12px; border: 2px solid #000; border-radius: 6px; font-family: inherit; font-weight: 700; font-size: 0.95rem; outline: none; box-shadow: inset 2px 2px 0px rgba(0,0,0,0.05); transition: 0.2s; }
+        .neo-input:focus, .neo-select:focus { box-shadow: 2px 2px 0px var(--neo-primary); border-color: var(--neo-primary); }
 
         @media (max-width: 1024px) {
             .sidebar { transform: translateX(-100%); }
             .sidebar.open { transform: translateX(0); }
-            .sidebar-overlay.active { display: block; }
-            .main-content { margin-left: 0; width: 100%; padding: 20px; }
+            .sidebar-overlay.active { display: block; opacity: 1; }
+            .main-content { margin-left: 0; width: 100%; padding: 20px 15px; }
             .menu-toggle { display: block; }
             .close-sidebar { display: block; }
+            .notif-popup { right: 15px; }
         }
     </style>
 </head>
@@ -197,7 +238,7 @@
 
             <div class="modal-actions">
                 <button class="btn-mdl btn-cancel" onclick="closeModal('balance-modal')">Batal</button>
-                <button class="btn-mdl btn-confirm" style="background:var(--neo-primary);" onclick="submitBalance()">Simpan</button>
+                <button class="btn-mdl btn-confirm primary" onclick="submitBalance()">Simpan</button>
             </div>
         </div>
     </div>
@@ -243,7 +284,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg> Total Semua Trx
             </a>
             
-            <hr style="border:1px solid #cbd5e1; margin: 10px 0;">
+            <hr style="border-top: 2px dashed #cbd5e1; margin: 5px 0;">
 
             <a href="/admin/kelolamember" class="nav-item active">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> Kelola Member
@@ -252,7 +293,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg> Pengaturan Web
             </a>
             <a href="/admin/setinformasi" class="nav-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg> Set Informasi Berita
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg> Set Informasi
             </a>
         </nav>
         <button class="btn-logout" onclick="logout()">
@@ -261,41 +302,67 @@
     </aside>
 
     <main class="main-content">
-        <div class="top-header">
-            <div style="display:flex; align-items:center; gap:15px;">
-                <button class="menu-toggle" onclick="toggleSidebar()">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-                </button>
-                <div class="welcome-text"><h1>Kelola Member</h1></div>
+        <div class="content-wrapper">
+            <div class="top-header">
+                <div class="top-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    </button>
+                    <div class="welcome-text">
+                        <h1>Kelola Member</h1>
+                        <p style="margin-top:2px; font-weight:600; color:var(--text-gray); font-size:0.85rem;">Database Pengguna & Kontrol Akun</p>
+                    </div>
+                </div>
+                
+                <div class="top-right">
+                    <div style="position: relative;">
+                        <button class="bell-trigger" id="bell-trigger" onclick="toggleNotifPopup()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                            <span class="bell-indicator inactive" id="bell-indicator"></span>
+                        </button>
+                        <div class="notif-popup" id="notif-popup">
+                            <div class="notif-header">Notifikasi Sistem (Admin)</div>
+                            <div class="notif-body">
+                                <p style="margin-bottom:0;">Aktifkan notifikasi browser untuk memantau transaksi terbaru dari seluruh member secara *real-time*.</p>
+                                <div class="toggle-wrap">
+                                    <span>Notifikasi Push</span>
+                                    <label class="switch">
+                                        <input type="checkbox" id="notif-toggle" onchange="handleNotifToggle(this)">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
 
-        <div class="control-panel">
-            <div class="search-wrap">
-                <div class="search-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
-                <input type="text" class="search-input" id="searchInput" placeholder="Cari berdasarkan Username, Email, atau ID..." onkeyup="applyFilter()">
+            <div class="control-panel">
+                <div class="search-wrap">
+                    <div class="search-btn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Cari berdasarkan Username, Email, atau ID..." onkeyup="applyFilter()">
+                </div>
             </div>
-        </div>
 
-        <div class="table-wrapper">
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID Member</th>
-                        <th>Info User</th>
-                        <th>Saldo Aktif (Rp)</th>
-                        <th>API Key (Masked)</th>
-                        <th>Statistik (SUKSES)</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
-                <tbody id="table-body">
-                    </tbody>
-            </table>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID Member</th>
+                            <th>Info User</th>
+                            <th>Saldo Aktif (Rp)</th>
+                            <th>API Key (Masked)</th>
+                            <th>Statistik (SUKSES)</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        </tbody>
+                </table>
+            </div>
+            
+            <div class="pagination" id="pagination"></div>
         </div>
-        
-        <div class="pagination" id="pagination"></div>
-
     </main>
 
     <script>
@@ -313,40 +380,160 @@
         let currentPage = 1;
         const rowsPerPage = 20;
 
-        let actionTargetId = null;
+        let actionTargetId = null; // Menyimpan ID sementara agar tidak terhapus closeModal
+
+        // State Notifikasi
+        let isInitialFetch = true;
+        let lastKnownTrxStatus = {};
 
         // === UI ACTIONS ===
         function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebar-overlay').classList.toggle('active'); }
+        function toggleNotifPopup() { document.getElementById('notif-popup').classList.toggle('show'); }
         function logout() { localStorage.clear(); window.location.href = '/member/login'; }
 
-        // TOAST COSTUM
+        // Klik di luar popup lonceng untuk menutup
+        document.addEventListener('click', (e) => {
+            const btnBell = document.getElementById('bell-trigger');
+            const boxNotif = document.getElementById('notif-popup');
+            if(btnBell && boxNotif && !btnBell.contains(e.target) && !boxNotif.contains(e.target)) boxNotif.classList.remove('show');
+        });
+
+        // TOAST COMPACT NEO-BRUTALISM
+        const svgError = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+        const svgCheck = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
+
         function showToast(msg, type='error') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            toast.className = 'toast';
-            toast.style.borderLeft = `5px solid ${type==='error'?'var(--neo-danger)':'var(--neo-success)'}`;
-            toast.innerHTML = `<span style="color:${type==='error'?'var(--neo-danger)':'var(--neo-success)'}; font-weight:900;">${type==='error'?'[ERROR]':'[OK]'}</span> ${msg}`;
+            toast.className = `toast`;
             
+            const iconClass = type === 'error' ? 'error' : 'success';
+            const iconSvg = type === 'error' ? svgError : svgCheck;
+            
+            toast.innerHTML = `<div class="toast-icon ${iconClass}">${iconSvg}</div><div class="toast-text">${msg}</div>`;
             container.appendChild(toast);
-            setTimeout(() => toast.classList.add('show'), 10);
-            setTimeout(() => { toast.classList.remove('show'); setTimeout(()=>toast.remove(),400); }, 3000);
+            
+            setTimeout(() => { toast.classList.add('show'); }, 10);
+            setTimeout(() => { 
+                toast.classList.remove('show'); 
+                setTimeout(() => toast.remove(), 400); 
+            }, 3000);
         }
 
         const fmtRp = (n) => new Intl.NumberFormat('id-ID', { style:'currency', currency:'IDR', minimumFractionDigits:0 }).format(n||0);
         
-        // Pilihan MASKING API KEY (Hanya tampil 8 huruf awal + ...)
         const maskApiKey = (key) => {
             if (!key) return 'Belum Ada';
             return key.length > 8 ? key.substring(0, 8) + '...' : key;
         };
 
-        // === FETCH DATA ===
+        // === KONTROL NOTIFIKASI BROWSER (CHROME) ===
+        const notifToggleEl = document.getElementById('notif-toggle');
+        const bellIndicatorEl = document.getElementById('bell-indicator');
+
+        function updateBellUI() {
+            const isEnabled = localStorage.getItem('paymu_notif_enabled') === 'true' && Notification.permission === 'granted';
+            notifToggleEl.checked = isEnabled;
+            if (isEnabled) {
+                bellIndicatorEl.className = 'bell-indicator active';
+            } else {
+                bellIndicatorEl.className = 'bell-indicator inactive';
+            }
+        }
+
+        async function handleNotifToggle(el) {
+            if (el.checked) {
+                if (!("Notification" in window)) {
+                    showToast("Browser Anda tidak mendukung notifikasi push.", "error");
+                    el.checked = false;
+                    return;
+                }
+                const permission = await Notification.requestPermission();
+                if (permission === 'granted') {
+                    localStorage.setItem('paymu_notif_enabled', 'true');
+                    showToast("Notifikasi berhasil diaktifkan!", "success");
+                } else {
+                    el.checked = false;
+                    localStorage.setItem('paymu_notif_enabled', 'false');
+                    showToast("Izin notifikasi ditolak oleh browser.", "error");
+                }
+            } else {
+                localStorage.setItem('paymu_notif_enabled', 'false');
+                showToast("Notifikasi dinonaktifkan.", "success");
+            }
+            updateBellUI();
+        }
+
+        function triggerBrowserNotif(title, body) {
+            new Notification(title, { body: body }); // Sengaja tanpa icon agar selalu muncul di chrome
+        }
+
+        // === POLLING UNTUK NOTIFIKASI TRANSAKSI BARU (BACKGROUND) ===
+        async function checkNewTransactions() {
+            const isEnabled = localStorage.getItem('paymu_notif_enabled') === 'true' && Notification.permission === 'granted';
+            if (!isEnabled) return; // Jangan request jika notif mati agar hemat resource
+
+            try {
+                // Admin memantau SEMUA transaksi, ambil dari endpoint admin
+                const res = await fetch('/api/admin/transactions', { headers: { 'Authorization': `Bearer ${token}` } });
+                const result = await res.json();
+                
+                if (result.success) {
+                    const currentTrx = result.data;
+                    let hasChanges = false;
+
+                    currentTrx.forEach(t => {
+                        const oldStatus = lastKnownTrxStatus[t.trxId];
+                        const ownerName = t.userId ? t.userId.username : 'Unknown';
+                        
+                        // Deteksi transaksi baru (Belum ada di memory)
+                        if (!oldStatus && !isInitialFetch) {
+                            triggerBrowserNotif(`🔔 TRX Baru (${t.type.toUpperCase()})`, `User: ${ownerName}\nID: ${t.trxId}\nNominal: Rp ${t.amount.toLocaleString('id-ID')}\nStatus: ${t.status.toUpperCase()}`);
+                            lastKnownTrxStatus[t.trxId] = t.status;
+                            hasChanges = true;
+                        } 
+                        // Deteksi perubahan status transaksi lama
+                        else if (oldStatus && oldStatus !== t.status && !isInitialFetch) {
+                            triggerBrowserNotif(`🔄 Status Diperbarui`, `User: ${ownerName}\nID: ${t.trxId}\nNominal: Rp ${t.amount.toLocaleString('id-ID')}\nStatus Baru: ${t.status.toUpperCase()}`);
+                            lastKnownTrxStatus[t.trxId] = t.status;
+                            hasChanges = true;
+                        }
+                    });
+
+                    // Jika ada perubahan, update tabel UI di belakang layar
+                    if (hasChanges && !isInitialFetch) {
+                        loadUsers(); // Refresh daftar member yang statistiknya mungkin berubah
+                    }
+                }
+            } catch (e) {}
+        }
+
+        // Mulai Polling Otomatis Setiap 15 Detik
+        setInterval(checkNewTransactions, 15000);
+
+        // === FETCH DATA AWAL (INITIAL LOAD) ===
+        async function initAdmin() {
+            updateBellUI();
+            
+            try {
+                // Fetch awal khusus untuk mengisi memory Notifikasi
+                const trxRes = await fetch('/api/admin/transactions', { headers: { 'Authorization': `Bearer ${token}` } });
+                const trxResult = await trxRes.json();
+                if(trxResult.success) {
+                    trxResult.data.forEach(t => lastKnownTrxStatus[t.trxId] = t.status);
+                    isInitialFetch = false; // Matikan flag setelah initial load selesai
+                }
+            } catch(e) {}
+
+            // Muat Data Member
+            await loadUsers();
+        }
+
         async function loadUsers() {
             try {
                 const res = await fetch('/api/admin/users', { headers: { 'Authorization': `Bearer ${token}` } });
                 const result = await res.json();
                 if(result.success) {
-                    // Filter hanya yang role nya 'member'
                     allUsers = result.data.filter(u => u.role === 'member');
                     applyFilter();
                 }
@@ -366,7 +553,7 @@
                 return idMatch || unameMatch || emailMatch;
             });
 
-            renderTablePage(1);
+            renderTablePage(1); // Reset ke halaman 1 saat difilter
         }
 
         // ================= RENDER TABEL & PAGINASI =================
@@ -386,7 +573,6 @@
             const items = filteredUsers.slice(startIdx, endIdx);
 
             items.forEach(u => {
-                // Short ID for display
                 const shortId = u._id.substring(u._id.length - 8);
 
                 const tr = document.createElement('tr');
@@ -396,14 +582,14 @@
                         <div class="t-user">${u.username}</div>
                         <div class="t-email">${u.email}</div>
                     </td>
-                    <td style="color:#000; font-weight:900; font-size:1.05rem;">${fmtRp(u.balance)}</td>
+                    <td style="color:#000; font-weight:900; font-size:0.95rem;">${fmtRp(u.balance)}</td>
                     <td><span class="t-key">${maskApiKey(u.apiKey)}</span></td>
                     <td>
                         <div class="stats-micro">
                             <span class="bg-blue">Total Trx: ${u.totalTransactions || 0}</span>
-                            <span class="bg-green">Depo (Sukses): ${u.depositSuccess || 0}</span>
-                            <span class="bg-green">WD (Sukses): ${u.wdSuccess || 0}</span>
-                            <span class="bg-red">Trx Batal: ${u.totalCancelled || 0}</span>
+                            <span class="bg-green">Depo In: ${u.depositSuccess || 0}</span>
+                            <span class="bg-green">WD Out: ${u.wdSuccess || 0}</span>
+                            <span class="bg-red">Batal: ${u.totalCancelled || 0}</span>
                         </div>
                     </td>
                     <td>
@@ -421,24 +607,35 @@
             renderPagination();
         }
 
+        // Paginasi Angka Neo-Brutalism
         function renderPagination() {
             const container = document.getElementById('pagination');
             container.innerHTML = '';
+            
             const totalPages = Math.ceil(filteredUsers.length / rowsPerPage);
             if(totalPages <= 1) return;
 
+            // Tombol Prev
             const btnPrev = document.createElement('button');
-            btnPrev.className = 'btn-page';
-            btnPrev.innerText = 'PREV';
-            btnPrev.disabled = currentPage === 1;
-            btnPrev.onclick = () => renderTablePage(currentPage - 1);
+            btnPrev.className = `btn-page ${currentPage === 1 ? 'disabled' : ''}`;
+            btnPrev.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>';
+            if(currentPage > 1) btnPrev.onclick = () => renderTablePage(currentPage - 1);
             container.appendChild(btnPrev);
 
+            // Angka Halaman
+            for(let i=1; i<=totalPages; i++){
+                const btn = document.createElement('button');
+                btn.className = `btn-page ${currentPage === i ? 'active' : ''}`;
+                btn.innerText = i;
+                btn.onclick = () => renderTablePage(i);
+                container.appendChild(btn);
+            }
+
+            // Tombol Next
             const btnNext = document.createElement('button');
-            btnNext.className = 'btn-page';
-            btnNext.innerText = 'NEXT';
-            btnNext.disabled = currentPage === totalPages;
-            btnNext.onclick = () => renderTablePage(currentPage + 1);
+            btnNext.className = `btn-page ${currentPage === totalPages ? 'disabled' : ''}`;
+            btnNext.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+            if(currentPage < totalPages) btnNext.onclick = () => renderTablePage(currentPage + 1);
             container.appendChild(btnNext);
         }
 
@@ -446,12 +643,12 @@
 
         function closeModal(modalId) {
             document.getElementById(modalId).classList.remove('show');
-            actionTargetId = null;
+            // JANGAN HAPUS actionTargetId DI SINI AGAR BISA DIGUNAKAN DI FUNGSI SUBMIT!
         }
 
         // 1. KELOLA SALDO MODAL
         function openBalanceModal(id, username, balance) {
-            actionTargetId = id;
+            actionTargetId = id; // Mengunci ID di sini
             document.getElementById('balance-target-user').innerText = `User: ${username} | Saldo: ${fmtRp(balance)}`;
             document.getElementById('balance-amount').value = '';
             document.getElementById('balance-modal').classList.add('show');
@@ -460,6 +657,7 @@
         async function submitBalance() {
             const action = document.getElementById('balance-action').value;
             const amount = document.getElementById('balance-amount').value;
+            const targetIdToUpdate = actionTargetId; // Amankan ID ke variabel baru
 
             if(!amount || amount <= 0) return showToast("Nominal tidak valid!", "error");
 
@@ -468,12 +666,13 @@
                 const res = await fetch('/api/admin/users/update-balance', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                    body: JSON.stringify({ userId: actionTargetId, amount: amount, action: action })
+                    // Menggunakan targetIdToUpdate, pasti tidak null!
+                    body: JSON.stringify({ userId: targetIdToUpdate, amount: amount, action: action })
                 });
                 const data = await res.json();
                 if(data.success) {
                     showToast(data.message, "success");
-                    loadUsers(); // Refresh data real-time
+                    loadUsers(); 
                 } else showToast(data.message, "error");
             } catch(e) { showToast("Gagal update saldo", "error"); }
         }
@@ -491,30 +690,23 @@
 
             if(type === 'reset') {
                 icon.className = 'modal-icon warn';
-                icon.style.background = 'var(--neo-warning)';
                 title.innerText = 'Reset Password?';
                 desc.innerHTML = `Anda akan mengirim password baru secara otomatis ke email <b>${username}</b>.`;
                 btn.className = 'btn-mdl btn-confirm';
-                btn.style.background = 'var(--neo-warning)';
-                btn.style.color = '#000';
+                btn.style.background = 'var(--text-dark)';
                 btn.innerText = 'Ya, Reset Sandi';
             } else if(type === 'clear') {
                 icon.className = 'modal-icon warn';
-                icon.style.background = 'var(--neo-gray)';
                 title.innerText = 'Bersihkan Riwayat?';
                 desc.innerHTML = `Seluruh histori transaksi milik <b>${username}</b> akan dihapus permanen.`;
                 btn.className = 'btn-mdl btn-confirm';
                 btn.style.background = 'var(--text-dark)';
-                btn.style.color = '#fff';
                 btn.innerText = 'Ya, Bersihkan';
             } else if(type === 'delete') {
-                icon.className = 'modal-icon warn';
-                icon.style.background = 'var(--neo-danger)';
+                icon.className = 'modal-icon danger';
                 title.innerText = 'Hapus Akun Permanen?';
                 desc.innerHTML = `Akun <b>${username}</b> beserta saldo dan transaksinya akan musnah selamanya.`;
                 btn.className = 'btn-mdl btn-confirm danger';
-                btn.style.background = 'var(--neo-danger)';
-                btn.style.color = '#fff';
                 btn.innerText = 'Ya, Hancurkan';
             }
 
@@ -522,7 +714,7 @@
         }
 
         document.getElementById('confirm-btn').addEventListener('click', async () => {
-            const id = actionTargetId;
+            const id = actionTargetId; // Amankan ID ke variabel
             const type = confirmActionType;
             closeModal('confirm-modal');
 
@@ -559,7 +751,7 @@
         });
 
         // Initialize Data on Load
-        window.onload = loadUsers;
+        window.onload = initAdmin;
     </script>
 </body>
 </html>
