@@ -37,8 +37,6 @@
             --danger: #ef4444;
             --danger-light: #fee2e2;
             
-            --purple: #8b5cf6;
-            
             --text-main: #111827;
             --text-muted: #4b5563;
             --border-light: #cbd5e1;
@@ -102,7 +100,7 @@
         ========================================== */
         .main-content { margin-left: var(--sidebar-width); padding: 25px 30px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; gap: 20px; flex-grow: 1; align-items: center; }
         
-        .content-wrapper { width: 100%; max-width: 900px; display: flex; flex-direction: column; gap: 20px; }
+        .content-wrapper { width: 100%; max-width: 950px; display: flex; flex-direction: column; gap: 20px; }
 
         .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; width: 100%; }
         .top-left { display: flex; align-items: center; gap: 16px; }
@@ -130,19 +128,19 @@
         .mutasi-header h2 { font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 10px; color: var(--text-main); text-transform: uppercase; }
         .mutasi-header h2 svg { color: var(--primary); width: 22px; height: 22px; stroke-width: 2.5; }
         
-        /* Tombol Export CSV Baru */
-        .btn-export { background: #fff; color: var(--success); border: 2px solid var(--success); padding: 10px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 800; display: flex; align-items: center; gap: 8px; transition: 0.1s; letter-spacing: 0.5px; cursor: pointer; box-shadow: 2px 2px 0px var(--success); text-transform: uppercase; }
-        .btn-export:active { transform: translate(2px, 2px); box-shadow: none; }
-        .btn-export:hover { background: var(--success-light); }
+        /* Tombol Export CSV Animasi */
+        .btn-export { background: #fff; color: var(--text-main); border: 2px solid #000; padding: 10px 16px; border-radius: 8px; font-size: 0.8rem; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.1s; letter-spacing: 0.5px; cursor: pointer; box-shadow: 3px 3px 0px #000; text-transform: uppercase; min-width: 135px; }
+        .btn-export:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
+        .btn-export:disabled { opacity: 0.7; cursor: not-allowed; }
 
         /* Filter Controls */
         .filter-grid { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 16px; margin-bottom: 20px; align-items: end; }
         
         .input-wrap { position: relative; display: flex; flex-direction: column; gap: 8px; }
-        .input-wrap label { font-size: 0.8rem; font-weight: 800; color: var(--text-main); text-transform: uppercase; }
+        .input-wrap label { font-size: 0.75rem; font-weight: 800; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.5px; }
         
         /* Custom Select Neo-Brutalism */
-        .custom-select { width: 100%; padding: 12px 14px; background: #fff; border: 2px solid #000; border-radius: 8px; font-size: 0.9rem; font-weight: 700; color: var(--text-main); cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; position: relative; transition: 0.2s; box-shadow: inset 2px 2px 0px rgba(0,0,0,0.05); }
+        .custom-select { width: 100%; padding: 10px 14px; background: #fff; border: 2px solid #000; border-radius: 8px; font-size: 0.85rem; font-weight: 700; color: var(--text-main); cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; position: relative; transition: 0.2s; box-shadow: inset 2px 2px 0px rgba(0,0,0,0.05); }
         .custom-select:hover { box-shadow: 2px 2px 0px #000; }
         .custom-select svg { width: 18px; height: 18px; color: var(--text-main); stroke-width: 2.5; transition: transform 0.3s; }
         .custom-select.active { border-color: var(--primary); box-shadow: 2px 2px 0px var(--primary); }
@@ -150,118 +148,85 @@
         
         .select-options { position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: #fff; border: 2px solid #000; border-radius: 8px; box-shadow: 4px 4px 0px #000; z-index: 20; display: none; flex-direction: column; overflow: hidden; }
         .select-options.show { display: flex; }
-        .option-item { padding: 12px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer; border-bottom: 1px solid var(--border-light); transition: var(--transition); text-transform: uppercase; }
+        .option-item { padding: 12px 14px; font-size: 0.8rem; font-weight: 700; cursor: pointer; border-bottom: 1px solid var(--border-light); transition: var(--transition); text-transform: uppercase; }
         .option-item:last-child { border-bottom: none; }
-        .option-item:hover { background: var(--primary-light); color: var(--primary); }
+        .option-item:hover { background: var(--text-main); color: #fff; }
 
-        /* Date Input Neo-Brutalism */
-        .date-input { width: 100%; padding: 11px 14px; background: #fff; border: 2px solid #000; border-radius: 8px; font-family: inherit; font-size: 0.9rem; font-weight: 700; color: var(--text-main); outline: none; transition: 0.2s; box-shadow: inset 2px 2px 0px rgba(0,0,0,0.05); cursor: pointer; }
-        .date-input:focus { border-color: var(--primary); box-shadow: 2px 2px 0px var(--primary); }
+        /* Date Input Neo-Brutalism dengan Animasi Teks Putih saat diklik */
+        .date-input { width: 100%; padding: 9px 12px; background: #fff; border: 2px solid #000; border-radius: 8px; font-family: inherit; font-size: 0.85rem; font-weight: 700; color: var(--text-main); outline: none; transition: 0.2s; box-shadow: inset 2px 2px 0px rgba(0,0,0,0.05); cursor: pointer; }
+        .date-input:focus, .date-input:active { background: var(--text-main); color: #fff; border-color: #000; box-shadow: 3px 3px 0px var(--primary); }
+        /* Membuat ikon kalender default Chrome/Safari menjadi putih saat fokus */
+        ::-webkit-calendar-picker-indicator { cursor: pointer; transition: 0.2s; }
+        .date-input:focus::-webkit-calendar-picker-indicator { filter: invert(1); }
 
         /* Filter Button */
-        .btn-filter { background: var(--text-main); color: #fff; padding: 12px 20px; border-radius: 8px; font-weight: 800; font-size: 0.85rem; display: flex; justify-content: center; align-items: center; gap: 8px; transition: 0.1s; border: 2px solid #000; box-shadow: 3px 3px 0px #000; letter-spacing: 0.5px; cursor: pointer; text-transform: uppercase; height: 43px; }
+        .btn-filter { background: var(--text-main); color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 800; font-size: 0.8rem; display: flex; justify-content: center; align-items: center; gap: 8px; transition: 0.1s; border: 2px solid #000; box-shadow: 3px 3px 0px #000; letter-spacing: 0.5px; cursor: pointer; text-transform: uppercase; height: 38px; }
         .btn-filter:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
         .btn-filter:disabled { opacity: 0.7; cursor: not-allowed; }
 
         @keyframes spin { 100% { transform: rotate(360deg); } }
         .spin-icon { animation: spin 1s linear infinite; }
 
-        /* Table Rapi & Solid */
-        .table-responsive { overflow-x: auto; margin-top: 10px; border: var(--main-border); border-radius: 8px; }
-        table { width: 100%; border-collapse: collapse; min-width: 900px; }
-        th { text-align: left; padding: 12px 16px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: #fff; background: var(--text-main); border-bottom: var(--main-border); border-right: 1px solid #4b5563; letter-spacing: 0.5px; }
+        /* Table Rapi, Sedang & Solid */
+        .table-responsive { overflow-x: auto; margin-top: 5px; border: var(--main-border); border-radius: 8px; }
+        table { width: 100%; border-collapse: collapse; min-width: 800px; } /* Min width disesuaikan */
+        
+        /* Font size & padding header lebih kecil agar "Sedang" */
+        th { text-align: left; padding: 12px 14px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: #fff; background: var(--text-main); border-bottom: var(--main-border); border-right: 1px solid #4b5563; letter-spacing: 0.5px; }
         th:last-child { border-right: none; }
-        td { padding: 14px 16px; border-bottom: 1px solid var(--border-light); border-right: 1px solid var(--border-light); font-size: 0.85rem; font-weight: 600; color: var(--text-main); vertical-align: middle; }
+        
+        /* Baris data lebih compact */
+        td { padding: 12px 14px; border-bottom: 1px solid var(--border-light); border-right: 1px solid var(--border-light); font-size: 0.8rem; font-weight: 600; color: var(--text-main); vertical-align: middle; }
         td:last-child { border-right: none; }
         tr:hover td { background: #f8fafc; }
         
-        .t-date { color: var(--text-muted); font-size: 0.8rem; font-weight: 700; margin-top: 4px; }
-        .t-type { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.8rem; letter-spacing: 0.3px; text-transform: uppercase; }
+        .t-date { color: var(--text-muted); font-size: 0.75rem; font-weight: 700; margin-top: 2px; }
+        .t-type { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 0.75rem; letter-spacing: 0.3px; text-transform: uppercase; }
         .t-type.in { color: var(--success); }
         .t-type.out { color: var(--danger); }
         
-        /* Status Badges */
-        .stat-wrap { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; border: 2px solid #000; }
+        /* Status Badges Compact */
+        .stat-wrap { display: inline-flex; align-items: center; gap: 4px; padding: 4px 6px; border-radius: 4px; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; border: 2px solid #000; }
         .s-suc { background: var(--success); color: #fff; }
         .s-pen { background: var(--warning); color: #000; }
         .s-can { background: var(--danger); color: #fff; }
-        .stat-wrap svg { width: 14px; height: 14px; stroke-width: 3; }
+        .stat-wrap svg { width: 12px; height: 12px; stroke-width: 3; }
 
-        .amount-col { font-family: monospace; font-size: 0.95rem; font-weight: 700; }
+        /* Font nominal (sedang) */
+        .amount-col { font-family: monospace; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.5px; }
 
-        .empty-state { text-align: center; padding: 50px 20px; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 10px; }
-        .empty-state svg { width: 40px; height: 40px; stroke: #cbd5e1; }
-        .empty-state p { font-weight: 800; font-size: 0.95rem; color: var(--text-main); text-transform: uppercase; }
-        .empty-state span { font-weight: 600; font-size: 0.8rem; }
+        .empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .empty-state svg { width: 35px; height: 35px; stroke: #cbd5e1; }
+        .empty-state p { font-weight: 800; font-size: 0.9rem; color: var(--text-main); text-transform: uppercase; margin: 0;}
+        .empty-state span { font-weight: 600; font-size: 0.75rem; }
 
         /* Pagination Neo-Brutalism */
-        .pagination-container { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
-        .page-btn { padding: 6px 12px; border: 2px solid #000; background: #fff; font-size: 0.8rem; font-weight: 800; color: var(--text-main); border-radius: 6px; cursor: pointer; display: flex; align-items: center; box-shadow: 2px 2px 0px #000; transition: 0.1s; }
+        .pagination-container { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+        .page-btn { padding: 6px 12px; border: 2px solid #000; background: #fff; font-size: 0.8rem; font-weight: 800; color: var(--text-main); border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 2px 2px 0px #000; transition: 0.1s; min-width: 32px; }
         .page-btn:active:not(.disabled) { transform: translate(2px, 2px); box-shadow: none; }
         .page-btn.active { background: var(--text-main); color: #fff; }
         .page-btn.disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; transform: translate(2px, 2px); }
 
         /* Kotak Peringatan Merah Neo-Brutalism */
-        .alert-box { background: var(--danger-light); border-radius: 8px; padding: 18px; margin-top: 24px; display: flex; align-items: flex-start; gap: 12px; border: 2px solid #000; box-shadow: var(--brutal-shadow-sm); }
-        .alert-box svg { width: 24px; height: 24px; color: var(--danger); flex-shrink: 0; stroke-width: 2.5; margin-top: 2px; }
-        .alert-text h4 { font-size: 0.9rem; font-weight: 800; color: #991b1b; margin-bottom: 6px; text-transform: uppercase; }
-        .alert-text p { font-size: 0.8rem; color: #991b1b; line-height: 1.5; font-weight: 600; margin: 0; }
+        .alert-box { background: var(--danger-light); border-radius: 8px; padding: 15px; margin-top: 20px; display: flex; align-items: flex-start; gap: 12px; border: 2px solid #000; box-shadow: var(--brutal-shadow-sm); }
+        .alert-box svg { width: 20px; height: 20px; color: var(--danger); flex-shrink: 0; stroke-width: 2.5; margin-top: 2px; }
+        .alert-text h4 { font-size: 0.8rem; font-weight: 800; color: #991b1b; margin-bottom: 4px; text-transform: uppercase; }
+        .alert-text p { font-size: 0.75rem; color: #991b1b; line-height: 1.5; font-weight: 600; margin: 0; }
         .alert-text p strong { font-weight: 800; text-decoration: underline; }
 
         /* Footer */
         .footer { text-align: center; padding: 20px 0; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.5px; margin-top: auto; border-top: 1px solid var(--border-light); width: 100%; }
 
         /* ==========================================
-           TOAST NOTIFICATION (Keren, Clean, Elegan)
+           TOAST NOTIFICATION 
         ========================================== */
-        .toast-container { 
-            position: fixed; 
-            top: 24px; 
-            right: 24px; 
-            z-index: 10000; 
-            display: flex; 
-            flex-direction: column; 
-            gap: 10px; 
-            pointer-events: none;
-        }
-        
-        .toast { 
-            background: #ffffff; 
-            border: 2px solid #111827; 
-            box-shadow: 2px 2px 0px #111827; 
-            padding: 10px 14px; 
-            border-radius: 8px; 
-            font-size: 0.8rem; 
-            font-weight: 700; 
-            display: flex; 
-            align-items: center; 
-            gap: 12px; 
-            color: #111827; 
-            transform: translateX(120%); 
-            opacity: 0;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            pointer-events: auto;
-            max-width: 320px;
-        }
-        
-        .toast.show { 
-            transform: translateX(0); 
-            opacity: 1;
-        }
-
-        .toast-icon {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
+        .toast-container { position: fixed; top: 24px; right: 24px; z-index: 10000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+        .toast { background: #ffffff; border: 2px solid #111827; box-shadow: 2px 2px 0px #111827; padding: 10px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; gap: 12px; color: #111827; transform: translateX(120%); opacity: 0; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); pointer-events: auto; max-width: 320px; }
+        .toast.show { transform: translateX(0); opacity: 1; }
+        .toast-icon { display: flex; justify-content: center; align-items: center; width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; }
         .toast-icon.success { background: var(--success-light); color: var(--success); }
         .toast-icon.error { background: var(--danger-light); color: var(--danger); }
         .toast-icon svg { width: 14px; height: 14px; stroke-width: 3; }
-        
         .toast-text { line-height: 1.4; word-wrap: break-word; }
 
         @media (max-width: 1024px) {
@@ -272,10 +237,10 @@
             .sidebar { transform: translateX(-100%); }
             .sidebar.open { transform: translateX(0); }
             .sidebar-overlay.active { display: block; opacity: 1; }
-            .main-content { margin-left: 0; width: 100%; padding: 20px 16px; gap: 20px; }
+            .main-content { margin-left: 0; width: 100%; padding: 20px 15px; gap: 15px; }
             .menu-toggle { display: block; }
             .welcome-text h1 { font-size: 1.25rem; }
-            .filter-grid { grid-template-columns: 1fr; gap: 16px; }
+            .filter-grid { grid-template-columns: 1fr; gap: 12px; }
             .toast-container { top: 15px; right: 15px; left: 15px; align-items: flex-end; }
         }
     </style>
@@ -285,7 +250,6 @@
     <div class="toast-container" id="toast-container"></div>
     <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
 
-    <!-- SIDEBAR PERSIS DEPOSIT & WITHDRAW -->
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <img src="" alt="Logo" class="sidebar-logo" id="sidebar-logo" style="display: none;">
@@ -387,14 +351,14 @@
                     </button>
                     <div class="welcome-text">
                         <h1>Riwayat Mutasi</h1>
-                        <p>Pantau semua arus kas masuk dan keluar akun Anda.</p>
+                        <p>Pantau arus kas masuk dan keluar akun Anda.</p>
                     </div>
                 </div>
                 <div class="top-right">
                     <button class="user-trigger" id="top-user-initial" onclick="toggleDropdownUser()">M</button>
                     <div class="dropdown-menu" id="user-dropdown">
                         <a href="/member/profile" class="dp-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Profil Saya</a>
-                        <a href="#" class="dp-item" onclick="logout(event)" style="color:var(--danger);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Logout Sesi</a>
+                        <a href="#" class="dp-item" onclick="logout(event)" style="color:var(--danger);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Logout</a>
                     </div>
                 </div>
             </div>
@@ -405,7 +369,7 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
                         Rekapitulasi
                     </h2>
-                    <button class="btn-export" onclick="exportToCSV()">
+                    <button class="btn-export" id="btnExport" onclick="exportToCSV()">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                         EXPORT CSV
                     </button>
@@ -413,14 +377,14 @@
 
                 <div class="filter-grid">
                     <div class="input-wrap">
-                        <label>Filter Tipe Transaksi</label>
+                        <label>Tipe Transaksi</label>
                         <div class="custom-select" id="type-select" onclick="toggleCustomSelect()">
                             <span id="selected-type">Semua Transaksi</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             <div class="select-options" id="type-options">
                                 <div class="option-item" onclick="selectType('all', 'Semua Transaksi', event)">Semua Transaksi</div>
-                                <div class="option-item" onclick="selectType('deposit', 'Masuk (Deposit)', event)">Masuk (Deposit)</div>
-                                <div class="option-item" onclick="selectType('withdraw', 'Keluar (Penarikan)', event)">Keluar (Penarikan)</div>
+                                <div class="option-item" onclick="selectType('deposit', 'Deposit Masuk', event)">Deposit Masuk</div>
+                                <div class="option-item" onclick="selectType('withdraw', 'Penarikan Dana', event)">Penarikan Dana</div>
                             </div>
                         </div>
                     </div>
@@ -445,10 +409,10 @@
                     <table>
                         <thead>
                             <tr>
-                                <th>Waktu & Tanggal</th>
-                                <th>Tipe Transaksi</th>
-                                <th>Status Tagihan</th>
-                                <th>Jumlah Nominal</th>
+                                <th>Tanggal</th>
+                                <th>Tipe</th>
+                                <th>Status</th>
+                                <th>Nominal</th>
                                 <th>Saldo Awal</th>
                                 <th>Saldo Akhir</th>
                             </tr>
@@ -458,14 +422,13 @@
                     </table>
                 </div>
 
-                <!-- Bagian Pagination -->
                 <div class="pagination-container" id="pagination"></div>
 
                 <div class="alert-box">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
                     <div class="alert-text">
-                        <h4>Catatan Riwayat Mutasi</h4>
-                        <p>Hanya transaksi berstatus <strong>"Sukses"</strong> yang mempengaruhi <strong>Saldo Awal</strong> dan <strong>Saldo Akhir</strong> di akun Anda. Transaksi pending atau batal tidak merubah jumlah nominal dompet e-Wallet Anda.</p>
+                        <h4>Info Kalkulasi</h4>
+                        <p>Hanya transaksi berstatus <strong>"Sukses"</strong> yang merubah <strong>Saldo Awal & Akhir</strong> dompet Anda.</p>
                     </div>
                 </div>
 
@@ -484,11 +447,10 @@
         const username = localStorage.getItem('paymu_username') || 'Member';
         
         let allTransactions = [];
-        let processedList = []; // Menyimpan data yang sudah difilter dan dikalkulasi
+        let processedList = []; 
         let currentUserBalance = 0;
         let selectedFilterType = 'all';
         
-        // Paginasi
         let currentPage = 1;
         const rowsPerPage = 10;
 
@@ -564,7 +526,6 @@
             document.getElementById('top-user-initial').innerText = formattedName.charAt(0);
 
             try {
-                // Set default date range (1 bulan terakhir)
                 const today = new Date();
                 const lastMonth = new Date(new Date().setDate(today.getDate() - 30));
                 document.getElementById('start-date').value = lastMonth.toISOString().split('T')[0];
@@ -596,19 +557,19 @@
         // === ANIMASI TOMBOL FILTER ===
         function triggerFilterAnimation() {
             const btn = document.getElementById('btnFilter');
-            btn.innerHTML = `<svg class="spin-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg> MENCARI...`;
+            btn.innerHTML = `<svg class="spin-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg> MENCARI...`;
             btn.disabled = true;
 
             setTimeout(() => {
                 applyFilter();
-                btn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg> FILTER DATA`;
+                btn.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg> FILTER DATA`;
                 btn.disabled = false;
             }, 800); 
         }
 
         // === FILTER & KALKULASI SALDO ===
         function applyFilter() {
-            currentPage = 1; // Reset halaman setiap kali filter ditekan
+            currentPage = 1; 
 
             const startVal = document.getElementById('start-date').value;
             const endVal = document.getElementById('end-date').value;
@@ -623,7 +584,6 @@
                 return dateMatch && typeMatch;
             });
 
-            // Simulasi kalkulasi riwayat saldo (berjalan mundur dari saldo saat ini)
             let currentRunBalance = currentUserBalance; 
             
             processedList = filteredTransactions.map(t => {
@@ -650,7 +610,7 @@
             renderTablePage(currentPage);
         }
 
-        // === FUNGSI RENDER TABEL DENGAN PAGINASI ===
+        // === FUNGSI RENDER TABEL ===
         function renderTablePage(page) {
             currentPage = page;
             const tbody = document.getElementById('table-body');
@@ -662,8 +622,8 @@
                         <td colspan="6">
                             <div class="empty-state">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                                <p>Data Tidak Ditemukan</p>
-                                <span>Coba atur ulang rentang tanggal atau tipe filter Anda.</span>
+                                <p>Data Kosong</p>
+                                <span>Coba sesuaikan filter pencarian.</span>
                             </div>
                         </td>
                     </tr>
@@ -672,7 +632,6 @@
                 return;
             }
 
-            // Memotong array sesuai dengan halaman aktif
             const startIndex = (page - 1) * rowsPerPage;
             const endIndex = Math.min(startIndex + rowsPerPage, processedList.length);
             const paginatedItems = processedList.slice(startIndex, endIndex);
@@ -682,30 +641,30 @@
                 const dateStr = dateObj.toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric' });
                 const timeStr = dateObj.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
 
-                // Tipe Transaksi
+                // Tipe disederhanakan agar ringkas
                 let typeHtml = '';
                 if (t.type === 'deposit') {
-                    typeHtml = `<span class="t-type in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg> Deposit (In)</span>`;
+                    typeHtml = `<span class="t-type in"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg> Deposit</span>`;
                 } else {
-                    typeHtml = `<span class="t-type out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Penarikan (Out)</span>`;
+                    typeHtml = `<span class="t-type out"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Withdraw</span>`;
                 }
 
-                // Status Badge Dinamis
+                // Badge Status
                 let statusBadge = '';
                 const st = t.status.toLowerCase();
                 if (st === 'success' || st === 'completed') {
-                    statusBadge = `<div class="stat-wrap s-suc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg> Berhasil</div>`;
+                    statusBadge = `<div class="stat-wrap s-suc">Sukses</div>`;
                 } else if (st === 'pending' || st === 'waiting') {
-                    statusBadge = `<div class="stat-wrap s-pen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Tertunda</div>`;
+                    statusBadge = `<div class="stat-wrap s-pen">Pending</div>`;
                 } else {
-                    statusBadge = `<div class="stat-wrap s-can"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Batal/Exp</div>`;
+                    statusBadge = `<div class="stat-wrap s-can">Batal</div>`;
                 }
 
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td>
-                        <div style="font-weight:800; color:var(--text-main); font-size:0.9rem;">${dateStr}</div>
-                        <div class="t-date">${timeStr} WIB</div>
+                        <div style="font-weight:800; color:var(--text-main); font-size:0.85rem;">${dateStr}</div>
+                        <div class="t-date">${timeStr}</div>
                     </td>
                     <td>${typeHtml}</td>
                     <td>${statusBadge}</td>
@@ -718,25 +677,23 @@
                 tbody.appendChild(tr);
             });
 
-            // Tampilkan navigasi tombol halaman
             renderPaginationControls(processedList.length);
         }
 
+        // === PAGINASI ===
         function renderPaginationControls(totalItems) {
             const container = document.getElementById('pagination');
             container.innerHTML = '';
             
             const totalPages = Math.ceil(totalItems / rowsPerPage);
-            if (totalPages <= 1) return; // Jika cuma 1 halaman, sembunyikan tombol paginasi
+            if (totalPages <= 1) return;
 
-            // Tombol Prev
             const prevBtn = document.createElement('button');
             prevBtn.className = `page-btn ${currentPage === 1 ? 'disabled' : ''}`;
             prevBtn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>';
             if (currentPage > 1) prevBtn.onclick = () => renderTablePage(currentPage - 1);
             container.appendChild(prevBtn);
 
-            // Angka Halaman
             for (let i = 1; i <= totalPages; i++) {
                 const pageBtn = document.createElement('button');
                 pageBtn.className = `page-btn ${currentPage === i ? 'active' : ''}`;
@@ -745,7 +702,6 @@
                 container.appendChild(pageBtn);
             }
 
-            // Tombol Next
             const nextBtn = document.createElement('button');
             nextBtn.className = `page-btn ${currentPage === totalPages ? 'disabled' : ''}`;
             nextBtn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>';
@@ -753,37 +709,47 @@
             container.appendChild(nextBtn);
         }
 
-        // === EXPORT CSV (MENGGUNAKAN DATA YANG TELAH DIKALKULASI SALDONYA) ===
+        // === EXPORT CSV ANIMASI ===
         function exportToCSV() {
             if (processedList.length === 0) return showToast("Tidak ada data untuk diekspor", "error");
 
-            let csvContent = "data:text/csv;charset=utf-8,";
-            // Header CSV diperbarui untuk menyertakan kalkulasi saldo
-            csvContent += "Tanggal,Waktu,Tipe Transaksi,Status,Nominal,Saldo Awal,Saldo Akhir,ID Transaksi\n";
+            const btn = document.getElementById('btnExport');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = `<svg class="spin-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg> MEMPROSES...`;
+            btn.disabled = true;
 
-            processedList.forEach(t => {
-                const dateObj = new Date(t.createdAt);
-                const date = dateObj.toLocaleDateString('id-ID');
-                const time = dateObj.toLocaleTimeString('id-ID');
-                const type = t.type === 'deposit' ? 'Masuk' : 'Keluar';
-                const status = t.status.toUpperCase();
-                const amount = t.amount;
-                const saldoAwal = t.saldoSebelum;
-                const saldoAkhir = t.saldoSesudah;
-                const id = t.trxId;
+            setTimeout(() => {
+                let csvContent = "data:text/csv;charset=utf-8,";
+                csvContent += "Tanggal,Waktu,Tipe Transaksi,Status,Nominal,Saldo Awal,Saldo Akhir,ID Transaksi\n";
+
+                processedList.forEach(t => {
+                    const dateObj = new Date(t.createdAt);
+                    const date = dateObj.toLocaleDateString('id-ID');
+                    const time = dateObj.toLocaleTimeString('id-ID');
+                    const type = t.type === 'deposit' ? 'Masuk' : 'Keluar';
+                    const status = t.status.toUpperCase();
+                    const amount = t.amount;
+                    const saldoAwal = t.saldoSebelum;
+                    const saldoAkhir = t.saldoSesudah;
+                    const id = t.trxId;
+                    
+                    csvContent += `${date},${time},${type},${status},${amount},${saldoAwal},${saldoAkhir},${id}\n`;
+                });
+
+                const encodedUri = encodeURI(csvContent);
+                const link = document.createElement("a");
+                link.setAttribute("href", encodedUri);
+                link.setAttribute("download", `Mutasi_Rekap_${new Date().getTime()}.csv`);
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
                 
-                csvContent += `${date},${time},${type},${status},${amount},${saldoAwal},${saldoAkhir},${id}\n`;
-            });
+                showToast("Laporan CSV berhasil diunduh!", "success");
 
-            const encodedUri = encodeURI(csvContent);
-            const link = document.createElement("a");
-            link.setAttribute("href", encodedUri);
-            link.setAttribute("download", `Mutasi_Rekap_${new Date().getTime()}.csv`);
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            
-            showToast("Laporan CSV berhasil diunduh!", "success");
+                // Kembalikan tombol ke semula
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+            }, 1000); // Simulasi delay proses 1 detik
         }
 
         // AMBIL PENGATURAN BRAND 
