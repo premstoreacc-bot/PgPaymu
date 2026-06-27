@@ -19,9 +19,9 @@
 
     <style>
         :root {
-            /* Palet Neo-Brutalism */
-            --bg-body: #111827; /* Diubah menjadi gelap untuk bintang */
-            --bg-card: #ffffff;
+            /* Palet Neo-Brutalism Bersih */
+            --bg-body: #f8fafc; /* Latar Belakang Abu Tipis */
+            --bg-card: rgba(255, 255, 255, 0.85); /* Transparan Minimalis */
             
             --main-border: 2px solid #111827;
             --brutal-shadow: 6px 6px 0px #111827;
@@ -55,89 +55,86 @@
             position: relative;
         }
 
-        /* Latar Belakang Animasi Bintang */
-        .stars-background {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1;
-            background: #0f172a;
-            overflow: hidden;
-        }
-        .star {
+        /* Elemen Latar Pola Halus (Opsional, sangat tipis) */
+        body::before {
+            content: '';
             position: absolute;
-            background: #ffffff;
-            border-radius: 50%;
-            animation: moveStar linear infinite;
-        }
-        @keyframes moveStar {
-            from { transform: translateY(0) translateX(0); opacity: 1; }
-            to { transform: translateY(-100vh) translateX(-50vw); opacity: 0; }
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.4;
+            z-index: -1;
         }
 
         a { text-decoration: none; color: inherit; transition: var(--transition); }
         button { font-family: inherit; outline: none; border: none; background: none; cursor: pointer; }
 
-        /* Container Autentikasi Neo-Brutalism */
+        /* Container Autentikasi Neo-Brutalism Transparan & Sedang */
         .auth-container { 
             background: var(--bg-card);
-            width: 100%; max-width: 440px; 
+            width: 100%; max-width: 400px; /* Ukuran Sedang */
             border-radius: var(--radius-box); 
             border: var(--main-border);
             box-shadow: var(--brutal-shadow); 
-            padding: 35px; 
-            display: flex; flex-direction: column; gap: 20px;
+            padding: 30px; 
+            display: flex; flex-direction: column; gap: 18px;
             margin-bottom: 20px;
             position: relative;
             z-index: 10;
+            backdrop-filter: blur(12px);
         }
         
         /* Header Logo & Title Dinamis Miring */
         .auth-header { text-align: center; margin-bottom: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px;}
-        .dynamic-logo { max-height: 55px; width: auto; margin: 0 auto 10px; display: none; object-fit: contain; }
-        .default-logo-fallback { max-height: 55px; width: auto; margin: 0 auto 10px; display: block; object-fit: contain; }
+        
+        /* Logo Lebih Besar */
+        .dynamic-logo { max-height: 80px; width: auto; margin: 0 auto 10px; display: none; object-fit: contain; }
+        .default-logo-fallback { max-height: 80px; width: auto; margin: 0 auto 10px; display: block; object-fit: contain; }
 
-        /* Lencana Miring Neo-Brutalism */
+        /* Lencana Miring Neo-Brutalism (Warna Biru Primary) */
         .badge-title {
-            background: var(--pink);
-            color: var(--text-main);
-            padding: 6px 16px;
+            background: var(--primary);
+            color: #fff;
+            padding: 6px 18px;
             border: 2px solid #000;
-            box-shadow: 2px 2px 0px #000;
-            transform: skewX(-10deg);
+            box-shadow: 3px 3px 0px #000;
+            transform: skewX(-12deg);
             display: inline-block;
         }
         .badge-title h1 {
             margin: 0;
             font-size: 1.4rem;
             font-weight: 900;
-            transform: skewX(10deg); /* Menormalkan teks */
+            transform: skewX(12deg); /* Menormalkan teks */
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            font-style: italic;
         }
 
         .badge-subtitle {
             background: var(--text-main);
             color: #fff;
-            padding: 4px 12px;
+            padding: 4px 14px;
             border: 2px solid #000;
-            transform: skewX(10deg);
+            transform: skewX(12deg);
             display: inline-block;
+            margin-top: -5px; /* Sedikit bertumpuk agar dinamis */
         }
         .badge-subtitle p {
             margin: 0;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             font-weight: 700;
-            transform: skewX(-10deg); /* Menormalkan teks */
+            transform: skewX(-12deg); /* Menormalkan teks */
             letter-spacing: 0.5px;
         }
 
         /* Quick Login Section */
         #quick-login-section { display: none; margin-bottom: 5px; }
         .quick-user-card { 
-            background: #fff; 
+            background: transparent; 
             border: 2px solid #000; 
             border-radius: 8px; 
-            padding: 14px; 
+            padding: 12px; 
             display: flex; align-items: center; gap: 15px; 
             cursor: pointer; transition: 0.1s;
             box-shadow: 3px 3px 0px #000;
@@ -146,59 +143,53 @@
         .quick-user-card:active { transform: translate(3px, 3px); box-shadow: none; }
         
         .user-avatar { 
-            width: 44px; height: 44px; background: var(--text-main); color: #fff; 
+            width: 40px; height: 40px; background: var(--text-main); color: #fff; 
             border-radius: 6px; display: flex; justify-content: center; align-items: center; 
-            font-size: 1.1rem; font-weight: 900; border: 2px solid #000;
+            font-size: 1rem; font-weight: 900; border: 2px solid #000;
         }
         .q-info { flex-grow: 1; }
-        .quick-welcome { font-size: 0.95rem; font-weight: 800; color: var(--text-main); text-transform: uppercase;}
-        .quick-desc { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); }
-        .q-arrow svg { width: 20px; height: 20px; stroke-width: 3; color: var(--text-main); }
+        .quick-welcome { font-size: 0.9rem; font-weight: 800; color: var(--text-main); text-transform: uppercase;}
+        .quick-desc { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); }
+        .q-arrow svg { width: 18px; height: 18px; stroke-width: 3; color: var(--text-main); }
 
-        .divider { display: flex; align-items: center; text-align: center; color: var(--text-muted); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin: 5px 0; display: none; }
-        .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 2px dashed var(--border-light); }
-        .divider:not(:empty)::before { margin-right: .8em; }
-        .divider:not(:empty)::after { margin-left: .8em; }
-
-        /* Forms Neo-Brutalism (Lebih Hidup & Dinamis) */
+        /* Forms Neo-Brutalism (Transparan & Sedang) */
         .form-group { position: relative; }
         .label-wrapper { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-        .form-group label { font-weight: 900; font-size: 0.8rem; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.5px;}
+        .form-group label { font-weight: 900; font-size: 0.75rem; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.5px;}
         
         .form-control { 
-            width: 100%; padding: 12px 14px; 
-            background: #fff; 
+            width: 100%; padding: 10px 12px; 
+            background: transparent; /* Input Transparan */
             border: 2px solid #000; 
             border-radius: 8px; 
-            font-family: inherit; font-size: 0.95rem; color: var(--text-main);
+            font-family: inherit; font-size: 0.85rem; color: var(--text-main);
             outline: none; transition: 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-            font-weight: 600;
-            box-shadow: inset 2px 2px 0px rgba(0,0,0,0.05);
+            font-weight: 700;
         }
-        .form-control::placeholder { color: #94a3b8; font-weight: 500; }
+        .form-control::placeholder { color: #94a3b8; font-weight: 600; }
         /* Animasi Hidup Saat Diklik */
-        .form-control:focus { border-color: var(--primary); box-shadow: 4px 4px 0px var(--primary); transform: translate(-2px, -2px); }
+        .form-control:focus { border-color: var(--primary); box-shadow: 3px 3px 0px var(--primary); transform: translate(-2px, -2px); background: #fff;}
 
         /* Password Wrapper */
         .pwd-wrapper { position: relative; }
-        .toggle-pwd { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; display: flex; align-items: center; padding: 4px; border-radius: 4px; transition: 0.1s;}
-        .toggle-pwd:hover { background: var(--bg-body); }
-        .toggle-pwd svg { width: 18px; height: 18px; stroke: var(--text-main); stroke-width: 2.5; fill: none; transition: 0.2s; }
+        .toggle-pwd { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; display: flex; align-items: center; padding: 4px; border-radius: 4px; transition: 0.1s;}
+        .toggle-pwd:hover { background: #f1f5f9; }
+        .toggle-pwd svg { width: 16px; height: 16px; stroke: var(--text-main); stroke-width: 2.5; fill: none; transition: 0.2s; }
         .toggle-pwd:active svg { transform: scale(0.85); }
 
         /* Button Action Utama */
         .btn-submit { 
-            width: 100%; padding: 14px; font-family: inherit; font-weight: 800; 
-            font-size: 0.9rem; border: 2px solid #000; border-radius: 8px; 
+            width: 100%; padding: 12px; font-family: inherit; font-weight: 800; 
+            font-size: 0.85rem; border: 2px solid #000; border-radius: 8px; 
             background: var(--text-main); color: #fff; cursor: pointer; 
             transition: 0.1s; display: flex; align-items: center; justify-content: center; gap: 8px;
             box-shadow: var(--brutal-shadow-sm); text-transform: uppercase; letter-spacing: 0.5px;
-            position: relative; overflow: hidden; z-index: 1;
+            position: relative; overflow: hidden; z-index: 1; margin-top: 5px;
         }
         .btn-submit:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
         .btn-submit:hover:not(:disabled) { box-shadow: var(--brutal-shadow); transform: translate(-1px, -1px); }
-        .btn-submit:disabled { background: #94a3b8; color: #fff; cursor: not-allowed; transform: translate(2px, 2px); box-shadow: none; border-color:#94a3b8; }
-        .btn-submit svg { width: 18px; height: 18px; stroke-width: 2.5; position: relative; z-index: 2; }
+        .btn-submit:disabled { background: #cbd5e1; color: #fff; cursor: not-allowed; transform: translate(2px, 2px); box-shadow: none; border-color:#94a3b8; }
+        .btn-submit svg { width: 16px; height: 16px; stroke-width: 2.5; position: relative; z-index: 2; }
         .btn-text { position: relative; z-index: 2; transition: 0.3s; }
 
         /* Animasi Progress Loading (Redirect) */
@@ -208,45 +199,45 @@
             transition: width 1.2s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
-        .login-link { display: block; text-align: center; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); margin-top: 5px; }
+        .login-link { display: block; text-align: center; font-weight: 600; font-size: 0.8rem; color: var(--text-muted); margin-top: 5px; }
         .login-link span { color: var(--primary); font-weight: 800; text-decoration: underline; text-transform: uppercase; transition: 0.2s;}
         .login-link:hover span { color: var(--text-main); }
 
         /* Divider & Tombol Google */
         .divider-google {
-            display: flex; align-items: center; text-align: center; color: var(--text-muted); font-size: 0.7rem; font-weight: 800; text-transform: uppercase; margin: 5px 0;
+            display: flex; align-items: center; text-align: center; color: var(--text-muted); font-size: 0.7rem; font-weight: 800; text-transform: uppercase; margin: 0;
         }
         .divider-google::before, .divider-google::after { content: ''; flex: 1; border-bottom: 2px dashed var(--border-light); }
         .divider-google::before { margin-right: .8em; }
         .divider-google::after { margin-left: .8em; }
 
         .btn-google {
-            width: 100%; padding: 12px; font-family: inherit; font-weight: 800; 
-            font-size: 0.85rem; border: 2px solid #000; border-radius: 8px; 
-            background: #fff; color: var(--text-main); cursor: pointer; 
+            width: 100%; padding: 10px; font-family: inherit; font-weight: 800; 
+            font-size: 0.8rem; border: 2px solid #000; border-radius: 8px; 
+            background: transparent; color: var(--text-main); cursor: pointer; 
             transition: 0.1s; display: flex; align-items: center; justify-content: center; gap: 10px;
             box-shadow: 2px 2px 0px #000; text-transform: uppercase;
         }
-        .btn-google:hover { background: #f8fafc; }
+        .btn-google:hover { background: var(--bg-body); transform: translate(-1px, -1px); box-shadow: 3px 3px 0px #000;}
         .btn-google:active { transform: translate(2px, 2px); box-shadow: none; }
-        .btn-google svg { width: 20px; height: 20px; }
+        .btn-google svg { width: 18px; height: 18px; }
 
         /* Footer Socials */
         .auth-footer-socials { display: flex; justify-content: center; gap: 15px; margin-bottom: 15px; z-index: 10;}
         .social-icon { 
-            width: 44px; height: 44px; border-radius: 50%; border: 2px solid #000; 
+            width: 40px; height: 40px; border-radius: 50%; border: 2px solid #000; 
             background: #fff; display: flex; justify-content: center; align-items: center; 
             box-shadow: 3px 3px 0px #000; cursor: pointer; transition: 0.1s;
         }
         .social-icon:active { transform: translate(3px, 3px); box-shadow: none; }
         
-        .si-wa svg { fill: #25D366; width: 22px; height: 22px; }
-        .si-tg svg { fill: #0088cc; width: 22px; height: 22px; transform: translateX(-1px); }
+        .si-wa svg { fill: #25D366; width: 20px; height: 20px; }
+        .si-tg svg { fill: #0088cc; width: 20px; height: 20px; transform: translateX(-1px); }
 
-        .auth-footer-brand { text-align: center; font-weight: 800; font-size: 0.75rem; color: #cbd5e1; letter-spacing: 0.5px; z-index: 10; }
+        .auth-footer-brand { text-align: center; font-weight: 800; font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.5px; z-index: 10; }
 
         /* Custom Toast Neo-Brutalism */
-        .toast-container { position: fixed; top: 24px; right: 24px; z-index: 10000; display: flex; flex-direction: column; gap: 10px; pointer-events: none;}
+        .toast-container { position: fixed; top: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; pointer-events: none;}
         .toast { 
             background: #fff; border: 2px solid #000; box-shadow: 3px 3px 0px #000; 
             padding: 10px 14px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; 
@@ -260,18 +251,19 @@
         .toast-icon.error { background: var(--danger-light); color: var(--danger); }
         .toast-icon svg { width: 14px; height: 14px; stroke-width: 3; }
 
+        /* Hanya menyisakan Widget ReCaptcha Tanpa Box */
+        .recaptcha-wrapper { display: flex; justify-content: center; margin: 0; }
+
         @media (max-width: 480px) {
             .auth-container { padding: 30px 20px; border-radius: 16px; border: 2px solid #000; box-shadow: 4px 4px 0 #000; margin-bottom: 20px; }
-            .auth-header h1 { font-size: 1.4rem; }
-            .g-recaptcha { transform: scale(0.85); transform-origin: left top; }
-            .recaptcha-wrapper { height: 65px; overflow: hidden; margin-bottom: 10px; }
+            .badge-title h1 { font-size: 1.3rem; }
+            /* Scaling ReCaptcha sedikit agar muat di layar kecil */
+            .g-recaptcha { transform: scale(0.9); transform-origin: center; }
             .toast-container { top: 15px; right: 15px; left: 15px; align-items: flex-end; }
         }
     </style>
 </head>
 <body>
-
-    <div class="stars-background" id="stars-bg"></div>
 
     <div class="toast-container" id="toast-container"></div>
 
@@ -302,7 +294,7 @@
             <div class="divider" id="divider-text">Atau Login Manual</div>
         </div>
 
-        <form id="normal-login-form" style="display: flex; flex-direction: column; gap: 16px;">
+        <form id="normal-login-form" style="display: flex; flex-direction: column; gap: 14px;">
             <div class="form-group">
                 <div class="label-wrapper"><label>Username / Email</label></div>
                 <input type="text" id="username" class="form-control" placeholder="Ketik id Anda..." required>
@@ -318,7 +310,7 @@
                 </div>
             </div>
 
-            <div class="recaptcha-wrapper" style="border: 2px solid #000; border-radius: 8px; box-shadow: inset 2px 2px 0px rgba(0,0,0,0.05); padding: 5px; background: #fff; overflow:hidden;">
+            <div class="recaptcha-wrapper">
                 <div class="g-recaptcha" data-sitekey="6Lc7NCQtAAAAADlkdCzP0rsY-DQIH1dMwxKuXFYB"></div>
             </div>
 
@@ -354,36 +346,6 @@
     </div>
 
     <script>
-        // === GENERATE ANIMASI BINTANG (STARFIELD) ===
-        function createStars() {
-            const bg = document.getElementById('stars-bg');
-            const starCount = 50; // Jumlah bintang, atur secukupnya agar tidak lag
-            
-            for (let i = 0; i < starCount; i++) {
-                const star = document.createElement('div');
-                star.className = 'star';
-                
-                // Random ukuran bintang (1px - 3px)
-                const size = Math.random() * 2 + 1;
-                star.style.width = `${size}px`;
-                star.style.height = `${size}px`;
-                
-                // Random posisi awal
-                star.style.left = `${Math.random() * 100}vw`;
-                star.style.top = `${Math.random() * 100}vh`;
-                
-                // Random kecepatan animasi (10s - 30s)
-                const duration = Math.random() * 20 + 10;
-                star.style.animationDuration = `${duration}s`;
-                
-                // Random delay agar tidak mulai bersamaan
-                star.style.animationDelay = `-${Math.random() * 20}s`;
-
-                bg.appendChild(star);
-            }
-        }
-        createStars();
-
         // === VARIABEL RATE LIMIT & ANIMASI COUNTDOWN ===
         let isLocked = false;
         let countdownTimer;
@@ -412,33 +374,30 @@
                         document.getElementById('brand-logo').src = s.logo_url;
                         document.getElementById('brand-logo').style.display = 'block';
                         document.getElementById('default-logo').style.display = 'none';
+                        
+                        document.getElementById('brand-name').style.display = 'none';
+                        document.getElementById('brand-desc').style.display = 'none';
                     }
                 }
             } catch (error) { console.error("Gagal load setting web:", error); }
         }
 
         // === TOAST NOTIFICATION NEO-BRUTALISM ===
-        const svgError = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
-        const svgCheck = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
-
         function showToast(message, type = 'error') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             toast.className = `toast`;
+            toast.style.borderLeft = `4px solid ${type === 'error' ? 'var(--danger)' : 'var(--success)'}`;
             
-            const iconClass = type === 'error' ? 'error' : 'success';
-            const iconSvg = type === 'error' ? svgError : svgCheck;
+            const toastIcon = type === 'error' 
+                ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`
+                : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
             
-            toast.innerHTML = `
-                <div class="toast-icon" style="background: ${type === 'error' ? 'var(--danger-light)' : 'var(--success-light)'}; color: ${type === 'error' ? 'var(--danger)' : 'var(--success)'}; width:24px; height:24px; border-radius:50%; display:flex; justify-content:center; align-items:center; flex-shrink:0;">
-                    ${iconSvg}
-                </div>
-                <div style="line-height:1.4;">${message}</div>
-            `;
+            toast.innerHTML = `${toastIcon} <span>${message}</span>`;
             container.appendChild(toast);
             
             setTimeout(() => toast.classList.add('show'), 10);
-            setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, 3000);
+            setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 3000);
         }
 
         // === TOGGLE PASSWORD SVG ===
@@ -481,7 +440,7 @@
             }
         }
 
-        // === API CALL GOOGLE LOGIN ===
+        // === API CALL GOOGLE LOGIN (PLACEHOLDER) ===
         function loginWithGoogle() {
             // Rute API Backend untuk Google SSO
             window.location.href = '/api/auth/google'; 
@@ -552,7 +511,7 @@
                     // Animasi Bar Hijau Mengisi & Teks Miring Elegan
                     progress.style.backgroundColor = 'var(--success)';
                     progress.style.width = '100%';
-                    btnText.innerHTML = `MENGALIHKAN SESE SAAT...`;
+                    btnText.innerHTML = `MENGALIHKAN...`;
                     btnText.style.fontStyle = 'italic';
                     
                     setTimeout(() => {
