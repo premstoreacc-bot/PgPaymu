@@ -1270,6 +1270,7 @@ Saldo otomatis masuk ke akun merchant.`.trim();
     }
 });
 
+
 // ==========================================
 // 1. Ambil Semua Daftar Member (DENGAN KALKULASI STATISTIK REAL-TIME)
 // ==========================================
@@ -1279,17 +1280,18 @@ app.get('/api/admin/users', protect, adminOnly, async (req, res) => {
         const allTrx = await Transaction.find({});
 
         const usersWithStats = users.map(user => {
-            // PENGAMAN DITAMBAHKAN DI SINI: t.userId &&
-            // Mencegah crash jika ada transaksi lama yang tidak punya ID
-            const userTransactions = allTrx.filter(t => t.userId && t.userId.toString() === user._id.toString());
-            
+            // PENGAMAN DITAMBAHKAN DI SINI: Validasi t.userId & user._id
+            const userTransactions = allTrx.filter(t => {
+                return t.userId && user._id && t.userId.toString() === user._id.toString();
+            });
+
             let depositSuccess = 0;
             let wdSuccess = 0;
             let totalSuccess = 0;
             let totalCancelled = 0;
 
             userTransactions.forEach(t => {
-                if (t.status === 'success') {
+                if (t.status === 'success' || t.status === 'completed') {
                     totalSuccess++;
                     if (t.type === 'deposit') depositSuccess++;
                     if (t.type === 'withdraw') wdSuccess++;
@@ -1324,26 +1326,38 @@ app.post('/api/admin/users/update-balance', protect, adminOnly, async (req, res)
         const { userId, amount, action } = req.body;
         const val = parseInt(amount);
 
-        if (!val || val <= 0) return res.status(400).json({ success: false, message: 'Nominal tidak valid' });
+        if (!val || val <= 0) {
+            return res.status(400).json({ success: false, message: 'Nominal tidak valid.' });
+        }
 
-        // Coba cari langsung ke MongoDB
-        const targetUser = await User.findById(userId).catch(() => null);
-        
-        if (!targetUser) return res.status(404).json({ success: false, message: 'User tidak ditemukan' });
+        // PENGAMAN: Cek apakah format ID valid sebelum query ke database
+        if (!userId || !mongoose.Types.ObjectId.isValid(userId)) {
+            return res.status(400).json({ success: false, message: 'Format ID User tidak valid.' });
+        }
+
+        const targetUser = await User.findById(userId);
+
+        if (!targetUser) {
+            return res.status(404).json({ success: false, message: 'User tidak ditemukan di database.' });
+        }
 
         if (action === 'add') {
             targetUser.balance += val;
         } else if (action === 'sub') {
-            if (targetUser.balance < val) return res.status(400).json({ success: false, message: 'Saldo kurang untuk dipotong' });
+            if (targetUser.balance < val) {
+                return res.status(400).json({ success: false, message: 'Saldo kurang untuk dipotong.' });
+            }
             targetUser.balance -= val;
         }
 
         await targetUser.save();
         res.json({ success: true, message: `Saldo berhasil di${action === 'add' ? 'tambahkan' : 'kurangi'}.` });
     } catch (err) { 
-        res.status(500).json({ success: false, message: err.message }); 
+        console.error("Error Update Balance:", err);
+        res.status(500).json({ success: false, message: 'Terjadi kesalahan sistem saat update saldo.' }); 
     }
 });
+
 
 // ==========================================
 // 3. Reset Password (Nodemailer)
@@ -1352,8 +1366,15 @@ app.post('/api/admin/users/reset-password', protect, adminOnly, async (req, res)
     try {
         const { userId } = req.body;
 
-        const targetUser = await User.findById(userId).catch(() => null);
-        if (!targetUser) return res.status(404).json({ success: false, message: 'User tidak ditemukan' });
+        // PENGAMAN: Cek format ID Valid
+        if (!userId || !mongoose.Types.ObjectId.isValid(userId)) {
+            return res.status(400).json({ success: false, message: 'Format ID User tidak valid.' });
+        }
+
+        const targetUser = await User.findById(userId);
+        if (!targetUser) {
+            return res.status(404).json({ success: false, message: 'User tidak ditemukan.' });
+        }
 
         const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
         let newTempPassword = '';
@@ -1384,47 +1405,71 @@ app.post('/api/admin/users/reset-password', protect, adminOnly, async (req, res)
         };
 
         await transporter.sendMail(mailOptions);
-        res.json({ success: true, message: 'Sandi baru telah dikirim ke email.' });
+        res.json({ success: true, message: 'Sandi baru telah dikirim ke email user.' });
     } catch (err) {
-        res.status(500).json({ success: false, message: err.message });
+        console.error("Error Reset Password:", err);
+        res.status(500).json({ success: false, message: 'Gagal mengirim email reset sandi. Pastikan konfigurasi SMTP benar.' });
     }
 });
+
 
 // ==========================================
 // 4. Bersihkan (Hapus) Riwayat Transaksi Member
 // ==========================================
 app.delete('/api/admin/users/:id/history', protect, adminOnly, async (req, res) => {
     try {
-        const targetUser = await User.findById(req.params.id).catch(() => null);
-        if (!targetUser) return res.status(404).json({ success: false, message: 'User tidak ditemukan' });
+        const userId = req.params.id;
+
+        // PENGAMAN: Cek format ID
+        if (!userId || !mongoose.Types.ObjectId.isValid(userId)) {
+            return res.status(400).json({ success: false, message: 'Format ID User tidak valid.' });
+        }
+
+        const targetUser = await User.findById(userId);
+        if (!targetUser) {
+            return res.status(404).json({ success: false, message: 'User tidak ditemukan.' });
+        }
 
         await Transaction.deleteMany({ userId: targetUser._id });
 
+        // Reset statistik user
         targetUser.totalTransactions = 0;
         targetUser.totalSuccess = 0;
         targetUser.totalCancelled = 0;
         await targetUser.save();
 
-        res.json({ success: true, message: 'Riwayat transaksi dibersihkan.' });
+        res.json({ success: true, message: 'Riwayat transaksi berhasil dibersihkan.' });
     } catch (err) {
-        res.status(500).json({ success: false, message: err.message });
+        console.error("Error Clear History:", err);
+        res.status(500).json({ success: false, message: 'Sistem gagal menghapus riwayat transaksi.' });
     }
 });
+
 
 // ==========================================
 // 5. Hapus Akun Permanen
 // ==========================================
 app.delete('/api/admin/users/:id', protect, adminOnly, async (req, res) => {
     try {
-        const targetUser = await User.findById(req.params.id).catch(() => null);
-        if (!targetUser) return res.status(404).json({ success: false, message: 'User tidak ditemukan' });
+        const userId = req.params.id;
+
+        // PENGAMAN: Cek format ID
+        if (!userId || !mongoose.Types.ObjectId.isValid(userId)) {
+            return res.status(400).json({ success: false, message: 'Format ID User tidak valid.' });
+        }
+
+        const targetUser = await User.findById(userId);
+        if (!targetUser) {
+            return res.status(404).json({ success: false, message: 'User tidak ditemukan.' });
+        }
 
         await Transaction.deleteMany({ userId: targetUser._id }); 
         await User.findByIdAndDelete(targetUser._id); 
 
-        res.json({ success: true, message: 'Akun dan data dihapus permanen.' });
+        res.json({ success: true, message: 'Akun dan semua data terkait dihapus permanen.' });
     } catch (err) {
-        res.status(500).json({ success: false, message: err.message });
+        console.error("Error Delete Account:", err);
+        res.status(500).json({ success: false, message: 'Sistem gagal menghapus akun.' });
     }
 });
 
