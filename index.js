@@ -1406,58 +1406,75 @@ app.post('/api/admin/users/reset-password', protect, adminOnly, async (req, res)
 });
 
 
-        const mailOptions = {
+                const mailOptions = {
             from: `"Admin Paymu" <${process.env.EMAIL_USER}>`,
             to: targetUser.email,
-            subject: '🔒 Reset Password Akun Paymu',
+            subject: 'Notifikasi Sistem: Reset Password Akun',
             
-            // TEMPLATE EMAIL NEO-BRUTALISM
-            html: `
-            <div style="font-family: 'Space Grotesk', Arial, sans-serif; background-color: #f0f4f8; padding: 40px 15px; line-height: 1.5; color: #000;">
-                
-                <!-- Main Card -->
-                <div style="max-width: 500px; margin: 0 auto; background: #ffffff; border: 4px solid #000000; border-radius: 8px; padding: 30px; box-shadow: 8px 8px 0px #000000; text-align: center;">
+            // 1. PLAIN TEXT FALLBACK (Sangat penting agar tidak masuk Spam)
+            text: `Halo ${targetUser.username}, password Anda berhasil diatur ulang. Password sementara Anda: ${newTempPassword}. Segera login di ${actionLink} dan ganti password Anda di menu profil.`,
+
+            // 2. TEMPLATE EMAIL NEO-BRUTALISM (Lebih Compact & Profesional)
+            html: `<!DOCTYPE html>
+            <html lang="id">
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            </head>
+            <body style="margin: 0; padding: 0; background-color: #f0f4f8; font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #111827;">
+                <div style="padding: 30px 15px;">
                     
-                    <!-- Header -->
-                    <div style="background: #000000; color: #ffffff; padding: 12px; font-size: 22px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; border-radius: 4px; margin-bottom: 25px;">
-                        PAYMU ADMIN
-                    </div>
-                    
-                    <p style="font-size: 16px; font-weight: 700; margin-bottom: 15px; text-align: left;">
-                        Halo <span style="background: #fde047; padding: 2px 6px; border: 2px solid #000;">${targetUser.username}</span>,
-                    </p>
-                    
-                    <p style="font-size: 15px; font-weight: 600; text-align: left; margin-bottom: 25px; color: #374151;">
-                        Sistem kami mencatat bahwa password akun Anda baru saja diatur ulang oleh Administrator.
-                    </p>
-                    
-                    <!-- Password Box (Neo-Brutalism Highlight) -->
-                    <div style="background: #fef08a; padding: 20px; border: 4px solid #000000; border-radius: 8px; box-shadow: 4px 4px 0px #000000; margin: 30px 0;">
-                        <div style="font-size: 12px; font-weight: 900; text-transform: uppercase; margin-bottom: 8px;">Password Sementara Anda:</div>
-                        <div style="font-size: 36px; font-weight: 900; letter-spacing: 5px; font-family: monospace;">
-                            ${newTempPassword}
+                    <!-- Main Card (Ukuran Sedang / Compact) -->
+                    <div style="max-width: 420px; margin: 0 auto; background: #ffffff; border: 3px solid #111827; border-radius: 12px; padding: 25px; box-shadow: 5px 5px 0px #111827;">
+                        
+                        <!-- Header / Lencana -->
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <span style="display: inline-block; background: #111827; color: #ffffff; padding: 6px 14px; font-size: 14px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; border-radius: 6px;">
+                                Paymu Admin
+                            </span>
                         </div>
+                        
+                        <p style="font-size: 14px; margin-bottom: 12px; line-height: 1.6;">
+                            Halo <strong style="background: #fde047; padding: 2px 6px; border: 2px solid #111827; border-radius: 4px;">${targetUser.username}</strong>,
+                        </p>
+                        
+                        <p style="font-size: 13px; margin-bottom: 20px; line-height: 1.6; color: #4b5563;">
+                            Sistem kami mencatat bahwa <em>password</em> akun Anda baru saja <strong>diatur ulang</strong> oleh Administrator. Berikut adalah detail kredensial sementara Anda:
+                        </p>
+                        
+                        <!-- Password Box (Aesthetic & Proporsional) -->
+                        <div style="background: #fef08a; padding: 15px; border: 3px solid #111827; border-radius: 8px; box-shadow: 3px 3px 0px #111827; text-align: center; margin: 25px 0;">
+                            <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 6px; color: #4b5563;">
+                                Kunci Akses Sementara
+                            </div>
+                            <div style="font-size: 24px; font-weight: 900; letter-spacing: 4px; font-family: monospace, monospace; color: #111827;">
+                                ${newTempPassword}
+                            </div>
+                        </div>
+                        
+                        <!-- Warning Banner (Lebih Halus) -->
+                        <div style="background: #fee2e2; border: 2px solid #ef4444; padding: 10px 12px; font-size: 12px; font-weight: 600; border-radius: 6px; margin-bottom: 25px; line-height: 1.5; color: #991b1b;">
+                            <strong><em>Perhatian:</em></strong> Segera lakukan <em>login</em> dan ubah password ini di menu pengaturan profil demi menjaga keamanan data Anda.
+                        </div>
+
+                        <!-- Action Button -->
+                        <a href="${actionLink}" style="display: block; background: #3b82f6; color: #ffffff; text-decoration: none; padding: 12px; border: 3px solid #111827; border-radius: 8px; box-shadow: 4px 4px 0px #111827; font-weight: 800; font-size: 13px; text-transform: uppercase; text-align: center;">
+                            Akses Dashboard
+                        </a>
+
                     </div>
                     
-                    <!-- Warning Banner -->
-                    <div style="background: #fca5a5; color: #000; border: 3px solid #000; padding: 12px; font-size: 13px; font-weight: 800; border-radius: 4px; margin-bottom: 30px; text-align: left;">
-                        ⚠️ PENTING: Segera login dan ubah password ini di menu pengaturan profil Anda untuk keamanan.
+                    <!-- Footer -->
+                    <div style="max-width: 420px; margin: 20px auto 0; text-align: center; font-size: 11px; font-weight: 600; color: #6b7280; line-height: 1.5;">
+                        Pesan otomatis ini dihasilkan secara internal.<br>
+                        Tautan valid untuk domain: <span style="color: #374151;">${dynamicDomain}</span>
                     </div>
 
-                    <!-- Dynamic Action Button -->
-                    <a href="${actionLink}" style="display: block; background: #3b82f6; color: #ffffff; text-decoration: none; padding: 16px 20px; border: 3px solid #000000; border-radius: 8px; box-shadow: 4px 4px 0px #000000; font-weight: 900; font-size: 15px; text-transform: uppercase; transition: transform 0.2s;">
-                        Akses Halaman Web
-                    </a>
-
                 </div>
-                
-                <!-- Footer -->
-                <div style="max-width: 500px; margin: 20px auto 0; text-align: center; font-size: 12px; font-weight: 700; color: #6b7280;">
-                    Pesan ini dihasilkan secara otomatis oleh sistem.<br>
-                    Tautan valid untuk domain: ${dynamicDomain}
-                </div>
-            </div>`
+            </body>
+            </html>`
         };
+
 
         await transporter.sendMail(mailOptions);
         res.json({ success: true, message: 'Sandi baru telah dikirim ke email user.' });
