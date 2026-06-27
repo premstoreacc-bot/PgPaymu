@@ -1396,12 +1396,15 @@ app.post('/api/admin/users/reset-password', protect, adminOnly, async (req, res)
         const actionLink = `${dynamicDomain}/member/register`;
 
         const transporter = nodemailer.createTransport({
-            service: 'gmail',
-            auth: { 
-                user: process.env.EMAIL_USER, 
-                pass: process.env.EMAIL_PASS 
-            }
-        });
+    host: 'smtp.gmail.com',
+    port: 465,
+    secure: true, // Gunakan SSL/TLS
+    auth: { 
+        user: process.env.EMAIL_USER, 
+        pass: process.env.EMAIL_PASS 
+    }
+});
+
 
         const mailOptions = {
             from: `"Admin Paymu" <${process.env.EMAIL_USER}>`,
