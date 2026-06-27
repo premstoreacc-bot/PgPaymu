@@ -385,13 +385,22 @@ app.get('/api/deposit/status/:trxId', protect, async (req, res) => {
     }
 });
 
-// Rute helper eksternal untuk halaman bayar spesifik (paymu.com/:trxId)
-app.get('/api/deposit/public-view/:trxId', async (req, res) => {
+// Rute helper eksternal untuk halaman bayar spesifik (paymu.com/member/deposit/:trxId)
+app.get('/api/deposit/public-view/:trxId', protect, async (req, res) => {
     try {
         await connectDB();
         const trx = await Transaction.findOne({ trxId: req.params.trxId });
-        if (!trx) return res.status(404).json({ success: false, message: 'Transaksi tidak ditemukan.' });
         
+        if (!trx) {
+            return res.status(404).json({ success: false, message: 'Transaksi tidak ditemukan.' });
+        }
+        
+        // PENGAMAN EKSTRA: Pastikan transaksi ini benar-benar milik user yang sedang login
+        if (trx.userId.toString() !== req.user._id.toString()) {
+            return res.status(403).json({ success: false, message: 'Akses ditolak. Ini bukan transaksi Anda.' });
+        }
+
+        // Cek kedaluwarsa
         if (trx.status === 'pending' && Date.now() > new Date(trx.expiresAt).getTime()) {
             trx.status = 'cancel';
             await trx.save();
@@ -400,9 +409,10 @@ app.get('/api/deposit/public-view/:trxId', async (req, res) => {
         const qrImageBase64 = trx.status === 'pending' ? await qrcode.toDataURL(trx.qrString) : '';
         res.json({ success: true, data: trx, qr_image: qrImageBase64 });
     } catch (error) {
-        res.status(500).json({ success: false, message: 'Sistem gagal memuat data publik.' });
+        res.status(500).json({ success: false, message: 'Sistem gagal memuat data transaksi.' });
     }
 });
+
 
 // ==========================================
 // 5. UPDATE ENDPOINT WEBHOOK (PENGIRIMAN NOTIFIKASI CHANNEL TELEGRAM)
@@ -1452,15 +1462,19 @@ app.get('/admin/setinformasi', (req, res) => res.sendFile(path.join(__dirname, '
 app.get('/admin/kelolamember', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'kelolamember.html')));
 app.get('/admin/totalsemuatrx', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'totalsemuatrx.html')));
 
-// Route Dinamis untuk Payment Link (https://paymu.com/:trxId)
-app.get('/:trxId', (req, res) => {
-    // Abaikan route API atau folder /member /admin agar tidak bentrok
-    if (req.params.trxId.startsWith('api') || req.params.trxId.startsWith('member') || req.params.trxId.startsWith('admin')) {
-        return req.next();
+// Route Dinamis untuk Payment Link (https://paymu.com/member/deposit/:trxId)
+app.get('/member/deposit/:trxId', (req, res, next) => {
+    const trxId = req.params.trxId;
+
+    // Opsional: Cek jika parameter kosong atau mengarah ke sesuatu yang tidak valid
+    if (!trxId || trxId === 'undefined') {
+        return next();
     }
-    // Render file payment.html
-    res.sendFile(path.join(__dirname, 'public', 'payment.html'));
+
+    // Render file payment.html dari dalam folder public/member/deposit/
+    res.sendFile(path.join(__dirname, 'public', 'member', 'deposit', 'payment.html'));
 });
+
 
 
 const PORT = process.env.PORT || 3000;
