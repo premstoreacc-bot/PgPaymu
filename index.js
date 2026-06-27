@@ -1360,7 +1360,7 @@ app.post('/api/admin/users/update-balance', protect, adminOnly, async (req, res)
 
 
 // ==========================================
-// 3. Reset Password (Nodemailer)
+// 3. Reset Password (Nodemailer) - Dynamic Domain & Neo-Brutalism UI
 // ==========================================
 app.post('/api/admin/users/reset-password', protect, adminOnly, async (req, res) => {
     try {
@@ -1376,30 +1376,82 @@ app.post('/api/admin/users/reset-password', protect, adminOnly, async (req, res)
             return res.status(404).json({ success: false, message: 'User tidak ditemukan.' });
         }
 
+        // Generate password acak 8 karakter
         const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
         let newTempPassword = '';
         for (let i = 0; i < 8; i++) newTempPassword += chars.charAt(Math.floor(Math.random() * chars.length));
 
+        // Enkripsi dan simpan password baru
         const hashedPassword = await bcrypt.hash(newTempPassword, 10);
         targetUser.password = hashedPassword;
         await targetUser.save();
 
+        // MENENTUKAN DOMAIN DINAMIS DARI REQUEST
+        // Menggunakan 'x-forwarded-proto' untuk kompatibilitas jika di-deploy di Vercel/Proxy
+        const protocol = req.headers['x-forwarded-proto'] || req.protocol; 
+        const host = req.get('host');
+        const dynamicDomain = `${protocol}://${host}`;
+        // Catatan: Tautan diarahkan ke /member/register sesuai permintaan. 
+        // Jika ingin ke halaman masuk, cukup ganti menjadi /member/login
+        const actionLink = `${dynamicDomain}/member/register`;
+
         const transporter = nodemailer.createTransport({
             service: 'gmail',
-            auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS }
+            auth: { 
+                user: process.env.EMAIL_USER, 
+                pass: process.env.EMAIL_PASS 
+            }
         });
 
         const mailOptions = {
             from: `"Admin Paymu" <${process.env.EMAIL_USER}>`,
             to: targetUser.email,
             subject: '🔒 Reset Password Akun Paymu',
-            html: `<div style="font-family: Arial, sans-serif; background: #f0f4f8; padding: 30px;">
-                <div style="max-width: 500px; margin: 0 auto; background: #fff; border: 3px solid #111827; border-radius: 12px; padding: 20px; box-shadow: 4px 4px 0 #111827;">
-                    <h2 style="color: #3b82f6; border-bottom: 2px solid #111827; padding-bottom: 10px;">Admin Paymu</h2>
-                    <p>Halo <b>${targetUser.username}</b>, password Anda berhasil direset.</p>
-                    <p>Password baru Anda:</p>
-                    <h1 style="background: #fef3c7; color: #92400e; padding: 10px; text-align: center; border: 2px dashed #d97706; border-radius: 8px;">${newTempPassword}</h1>
-                    <p style="color: #ef4444; font-size: 0.9rem;">Segera ganti password ini setelah Anda login!</p>
+            
+            // TEMPLATE EMAIL NEO-BRUTALISM
+            html: `
+            <div style="font-family: 'Space Grotesk', Arial, sans-serif; background-color: #f0f4f8; padding: 40px 15px; line-height: 1.5; color: #000;">
+                
+                <!-- Main Card -->
+                <div style="max-width: 500px; margin: 0 auto; background: #ffffff; border: 4px solid #000000; border-radius: 8px; padding: 30px; box-shadow: 8px 8px 0px #000000; text-align: center;">
+                    
+                    <!-- Header -->
+                    <div style="background: #000000; color: #ffffff; padding: 12px; font-size: 22px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; border-radius: 4px; margin-bottom: 25px;">
+                        PAYMU ADMIN
+                    </div>
+                    
+                    <p style="font-size: 16px; font-weight: 700; margin-bottom: 15px; text-align: left;">
+                        Halo <span style="background: #fde047; padding: 2px 6px; border: 2px solid #000;">${targetUser.username}</span>,
+                    </p>
+                    
+                    <p style="font-size: 15px; font-weight: 600; text-align: left; margin-bottom: 25px; color: #374151;">
+                        Sistem kami mencatat bahwa password akun Anda baru saja diatur ulang oleh Administrator.
+                    </p>
+                    
+                    <!-- Password Box (Neo-Brutalism Highlight) -->
+                    <div style="background: #fef08a; padding: 20px; border: 4px solid #000000; border-radius: 8px; box-shadow: 4px 4px 0px #000000; margin: 30px 0;">
+                        <div style="font-size: 12px; font-weight: 900; text-transform: uppercase; margin-bottom: 8px;">Password Sementara Anda:</div>
+                        <div style="font-size: 36px; font-weight: 900; letter-spacing: 5px; font-family: monospace;">
+                            ${newTempPassword}
+                        </div>
+                    </div>
+                    
+                    <!-- Warning Banner -->
+                    <div style="background: #fca5a5; color: #000; border: 3px solid #000; padding: 12px; font-size: 13px; font-weight: 800; border-radius: 4px; margin-bottom: 30px; text-align: left;">
+                        ⚠️ PENTING: Segera login dan ubah password ini di menu pengaturan profil Anda untuk keamanan.
+                    </div>
+
+                    <!-- Dynamic Action Button -->
+                    <a href="${actionLink}" style="display: block; background: #3b82f6; color: #ffffff; text-decoration: none; padding: 16px 20px; border: 3px solid #000000; border-radius: 8px; box-shadow: 4px 4px 0px #000000; font-weight: 900; font-size: 15px; text-transform: uppercase; transition: transform 0.2s;">
+                        Akses Halaman Web
+                    </a>
+
+                </div>
+                
+                <!-- Footer -->
+                <div style="max-width: 500px; margin: 20px auto 0; text-align: center; font-size: 12px; font-weight: 700; color: #6b7280;">
+                    Pesan ini dihasilkan secara otomatis oleh sistem.<br>
+                    Tautan valid untuk domain: ${dynamicDomain}
                 </div>
             </div>`
         };
