@@ -192,7 +192,6 @@
         .sv-bank { font-weight: 800; color: var(--text-main); }
         .sv-desc { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
         
-        /* Dropdown Options Disesuaikan agar lebih compact */
         .select-options { position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: #fff; border: 2px solid #000; border-radius: 8px; box-shadow: 2px 2px 0px #000; z-index: 20; display: none; flex-direction: column; overflow: hidden; max-height: 220px; overflow-y: auto; }
         .select-options.show { display: flex; }
         .option-item { padding: 10px 12px; cursor: pointer; border-bottom: 1px solid var(--border-light); transition: var(--transition); display: flex; flex-direction: column; gap: 2px; }
@@ -211,93 +210,50 @@
         .btn-submit:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
         .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; transform: translate(2px, 2px); box-shadow: none; }
 
-        /* Tabel & Info Bawah */
-        .table-responsive { overflow-x: auto; border: var(--main-border); border-radius: 8px; }
-        table { width: 100%; border-collapse: collapse; min-width: 650px; }
-        th { text-align: left; padding: 10px 12px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: #fff; background: var(--text-main); border-bottom: var(--main-border); border-right: 1px solid #4b5563; }
+        /* Tabel & Info Bawah (Ukuran Sedang & Ringkas) */
+        .table-responsive { overflow-x: auto; border: var(--main-border); border-radius: 8px; margin-top: 5px; }
+        table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        th { text-align: left; padding: 10px 12px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: #fff; background: var(--text-main); border-bottom: var(--main-border); border-right: 1px solid #4b5563; }
         th:last-child { border-right: none; }
-        td { padding: 12px; border-bottom: 1px solid var(--border-light); border-right: 1px solid var(--border-light); font-size: 0.85rem; font-weight: 600; color: var(--text-main); vertical-align: middle; }
+        td { padding: 10px 12px; border-bottom: 1px solid var(--border-light); border-right: 1px solid var(--border-light); font-size: 0.8rem; font-weight: 600; color: var(--text-main); vertical-align: middle; }
         td:last-child { border-right: none; }
         tr:hover td { background: #f8fafc; }
         
-        .t-bank { font-weight: 800; color: var(--text-main); display: block; margin-bottom: 4px; font-size: 0.95rem; }
-        .t-rek { font-size: 0.8rem; color: var(--text-muted); font-family: monospace; font-weight: 700; background: #fff; padding: 2px 6px; border: 1px solid #000; border-radius: 4px; }
-        .t-name { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; display: block; margin-top: 6px; }
+        .t-bank { font-weight: 800; color: var(--text-main); display: block; margin-bottom: 2px; font-size: 0.85rem; }
+        .t-rek { font-size: 0.75rem; color: var(--text-muted); font-family: monospace; font-weight: 700; background: #fff; padding: 2px 4px; border: 1px solid #000; border-radius: 4px; display: inline-block; margin-bottom: 2px; }
+        .t-name { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; display: block; }
         
-        .stat-wrap { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; border: 2px solid #000; }
+        .stat-wrap { display: inline-flex; align-items: center; gap: 4px; padding: 4px 6px; border-radius: 4px; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; border: 2px solid #000; }
         .s-suc { background: var(--success); color: #fff; }
         .s-pen { background: var(--warning); color: #000; }
         .s-can { background: var(--danger); color: #fff; }
-        .stat-wrap svg { width: 14px; height: 14px; stroke-width: 3; }
+        .stat-wrap svg { width: 12px; height: 12px; stroke-width: 3; }
 
         .empty-state { text-align: center; padding: 30px; color: var(--text-muted); font-size: 0.8rem; }
         .empty-state svg { width: 35px; height: 35px; stroke: #cbd5e1; margin-bottom: 8px; }
 
+        /* Pagination Neo-Brutalism */
         .pagination-container { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 15px; }
-        .page-btn { padding: 6px 12px; border: 2px solid #000; background: #fff; font-size: 0.8rem; font-weight: 800; color: var(--text-main); border-radius: 6px; cursor: pointer; display: flex; align-items: center; box-shadow: 2px 2px 0px #000; transition: 0.1s; }
+        .page-btn { padding: 6px 10px; border: 2px solid #000; background: #fff; font-size: 0.8rem; font-weight: 800; color: var(--text-main); border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 2px 2px 0px #000; transition: 0.1s; min-width: 32px; }
         .page-btn:active:not(.disabled) { transform: translate(2px, 2px); box-shadow: none; }
         .page-btn.active { background: var(--text-main); color: #fff; }
         .page-btn.disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; transform: translate(2px, 2px); }
 
         .alert-box { background: var(--danger-light); border-radius: 10px; padding: 15px; display: flex; align-items: flex-start; gap: 12px; border: 2px solid #000; box-shadow: var(--brutal-shadow-sm); margin-top: 5px; }
-        .alert-box svg { width: 24px; height: 24px; color: #991b1b; flex-shrink: 0; stroke-width: 2.5; }
-        .alert-text h4 { font-size: 0.85rem; font-weight: 800; color: #991b1b; margin-bottom: 4px; text-transform: uppercase; }
+        .alert-box svg { width: 20px; height: 20px; color: #991b1b; flex-shrink: 0; stroke-width: 2.5; }
+        .alert-text h4 { font-size: 0.8rem; font-weight: 800; color: #991b1b; margin-bottom: 4px; text-transform: uppercase; }
         .alert-text p { font-size: 0.75rem; color: #991b1b; line-height: 1.5; font-weight: 600; margin: 0; }
         
         .footer { text-align: center; padding: 20px 0; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.5px; border-top: 1px solid var(--border-light); width: 100%; margin-top: 20px; }
 
-        /* ==========================================
-           TOAST NOTIFICATION (Keren, Clean, Elegan)
-        ========================================== */
-        .toast-container { 
-            position: fixed; 
-            top: 24px; 
-            right: 24px; 
-            z-index: 10000; 
-            display: flex; 
-            flex-direction: column; 
-            gap: 10px; 
-            pointer-events: none; /* Supaya area yang kosong tidak memblokir klik */
-        }
-        
-        .toast { 
-            background: #ffffff; 
-            border: 2px solid #111827; 
-            box-shadow: 2px 2px 0px #111827; 
-            padding: 10px 14px; 
-            border-radius: 8px; 
-            font-size: 0.8rem; 
-            font-weight: 600; 
-            display: flex; 
-            align-items: center; 
-            gap: 12px; 
-            color: #111827; 
-            transform: translateX(120%); 
-            opacity: 0;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Animasi membal (bouncy) */
-            pointer-events: auto;
-            max-width: 320px;
-        }
-        
-        .toast.show { 
-            transform: translateX(0); 
-            opacity: 1;
-        }
-
-        .toast-icon {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
+        /* Toast Modal */
+        .toast-container { position: fixed; top: 24px; right: 24px; z-index: 10000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+        .toast { background: #fff; border: 2px solid #000; box-shadow: 2px 2px 0px #000; padding: 10px 14px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; display: flex; align-items: center; gap: 10px; color: var(--text-main); transform: translateX(120%); opacity: 0; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); pointer-events: auto; max-width: 320px; }
+        .toast.show { transform: translateX(0); opacity: 1; }
+        .toast-icon { display: flex; justify-content: center; align-items: center; width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; }
         .toast-icon.success { background: var(--success-light); color: var(--success); }
         .toast-icon.error { background: var(--danger-light); color: var(--danger); }
         .toast-icon svg { width: 14px; height: 14px; stroke-width: 3; }
-        
-        .toast-text { line-height: 1.4; word-wrap: break-word; }
 
         @media (max-width: 768px) {
             .sidebar { transform: translateX(-100%); }
@@ -308,7 +264,6 @@
             .grid-2 { grid-template-columns: 1fr; }
             .status-grid { grid-template-columns: 1fr; }
             .welcome-text h1 { font-size: 1.25rem; }
-            /* Penyesuaian Toast untuk HP */
             .toast-container { top: 15px; right: 15px; left: 15px; align-items: flex-end; }
         }
     </style>
@@ -586,7 +541,7 @@
         
         let trxHistoryList = [];
         let currentPage = 1;
-        const rowsPerPage = 10;
+        const rowsPerPage = 20;
         const WITHDRAW_FEE = 1000;
 
         const svgError = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
@@ -679,7 +634,6 @@
             const iconClass = type === 'error' ? 'error' : 'success';
             const iconSvg = type === 'error' ? svgError : svgCheck;
             
-            // Struktur Toast Minimalis
             toast.innerHTML = `
                 <div class="toast-icon ${iconClass}">
                     ${iconSvg}
@@ -689,15 +643,13 @@
             
             container.appendChild(toast);
             
-            // Trigger sedikit jeda agar transisi animasi CSS berjalan
             setTimeout(() => {
                 toast.classList.add('show');
             }, 10);
             
-            // Hapus otomatis setelah 3 detik
             setTimeout(() => { 
                 toast.classList.remove('show'); 
-                setTimeout(() => toast.remove(), 400); // Sinkron dengan durasi transisi CSS
+                setTimeout(() => toast.remove(), 400); 
             }, 3000);
         }
 
@@ -840,7 +792,7 @@
             tbody.innerHTML = '';
 
             if (trxHistoryList.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="3" class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg><p>Belum ada riwayat penarikan dana.</p></td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="3" class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><p>Data Kosong</p><span>Belum ada riwayat penarikan dana.</span></td></tr>`;
                 document.getElementById('pagination').innerHTML = '';
                 return;
             }
@@ -854,26 +806,28 @@
                 const st = t.status.toLowerCase();
                 
                 if (st === 'success' || st === 'completed') {
-                    statusBadge = `<div class="stat-wrap s-suc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg> SUKSES</div>`;
+                    statusBadge = `<div class="stat-wrap s-suc">Sukses</div>`;
                 } else if (st === 'pending' || st === 'waiting') {
-                    statusBadge = `<div class="stat-wrap s-pen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> PENDING</div>`;
+                    statusBadge = `<div class="stat-wrap s-pen">Pending</div>`;
                 } else {
-                    statusBadge = `<div class="stat-wrap s-can"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> GAGAL</div>`;
+                    statusBadge = `<div class="stat-wrap s-can">Gagal</div>`;
                 }
 
-                const dateStr = new Date(t.createdAt).toLocaleString('id-ID', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }) + ' WIB';
+                const dateObj = new Date(t.createdAt);
+                const dateStr = dateObj.toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric' });
+                const timeStr = dateObj.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' }) + ' WIB';
                 const d = t.details || {};
 
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td>
                         <span class="t-bank">${d.bank || '-'}</span>
-                        <span class="t-rek">${d.number || '-'}</span><br>
+                        <span class="t-rek">${d.number || '-'}</span>
                         <span class="t-name">a/n ${d.name || '-'}</span>
                     </td>
                     <td>
-                        <div style="font-weight:800; color:var(--text-main); font-size:1.05rem;">${formatRupiah(t.amount)}</div>
-                        <div style="color:var(--text-muted); font-size:0.8rem; margin-top:4px; font-weight: 700;">${dateStr}</div>
+                        <div style="font-weight:800; color:var(--text-main); font-size:0.95rem;">${formatRupiah(t.amount)}</div>
+                        <div style="color:var(--text-muted); font-size:0.75rem; margin-top:4px; font-weight: 700;">${dateStr} ${timeStr}</div>
                     </td>
                     <td>${statusBadge}</td>
                 `;
