@@ -4,22 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <title id="meta-title">Tarik Dana - Paymu</title>
-    <meta name="description" id="meta-desc" content="Halaman penarikan dana merchant Paymu.">
+    <title id="meta-title">Tarik Dana - Payment Gateway</title>
+    <meta name="description" id="meta-desc" content="Halaman penarikan dana merchant.">
+    <meta property="og:title" id="og-title" content="Tarik Dana (Withdraw)">
+    <meta property="og:description" id="og-desc" content="Tarik saldo pendapatan Anda ke E-Wallet.">
+    <meta property="og:image" id="og-image" content="">
     <link rel="icon" id="favicon" href="" type="image/x-icon">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            /* Palet Warna Clean & Compact SaaS */
-            --bg-body: #f8fafc;
+            /* Palet Neo-Brutalism */
+            --bg-body: #f0f4f8;
             --bg-card: #ffffff;
             
+            --main-border: 2px solid #111827;
+            --brutal-shadow: 3px 3px 0px #111827;
+            --brutal-shadow-sm: 2px 2px 0px #111827;
+            
             --primary: #2563eb;
-            --primary-hover: #1d4ed8;
             --primary-light: #eff6ff;
             
             --success: #10b981;
@@ -29,383 +35,504 @@
             --warning-light: #fef3c7;
             
             --danger: #ef4444;
-            --danger-light: #fef2f2;
-            --danger-hover: #dc2626;
+            --danger-light: #fee2e2;
             
             --purple: #8b5cf6;
-            --sky: #0ea5e9;
-            --rose: #f43f5e;
             
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border-light: #e2e8f0;
+            --text-main: #111827;
+            --text-muted: #4b5563;
+            --border-light: #cbd5e1;
             
-            --radius-box: 14px;
-            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --sidebar-width: 260px;
+            --radius-box: 10px;
+            --transition: all 0.2s ease;
+            --font-main: 'Space Grotesk', sans-serif;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background-color: var(--bg-body); color: var(--text-main); font-family: 'Inter', sans-serif; display: flex; flex-direction: column; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+        body { background-color: var(--bg-body); color: var(--text-main); font-family: var(--font-main); display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; }
 
         button { font-family: inherit; cursor: pointer; outline: none; border: none; background: none; }
         a { text-decoration: none; color: inherit; transition: var(--transition); }
 
         /* ==========================================
-           TOP BAR NAV (TANPA SIDEBAR)
+           SIDEBAR NEO-BRUTALISM 
         ========================================== */
-        .top-nav { background: var(--bg-card); border-bottom: 1px solid var(--border-light); padding: 16px 30px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
-        
-        .nav-left { display: flex; align-items: center; gap: 16px; }
-        .btn-back { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text-main); font-size: 0.95rem; padding: 10px 16px; border-radius: 10px; transition: var(--transition); border: 1px solid var(--border-light); background: var(--bg-body); }
-        .btn-back:hover { background: #e2e8f0; transform: translateX(-2px); }
-        .btn-back svg { width: 18px; height: 18px; stroke-width: 2.5; }
+        .sidebar { width: var(--sidebar-width); background: #e0e7ff; border-right: var(--main-border); display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 1000; transition: transform 0.3s ease; }
+        .sidebar-header { padding: 25px 20px 20px; border-bottom: var(--main-border); display: flex; align-items: center; justify-content: center; background: var(--bg-card); position: relative; }
+        .sidebar-logo { width: 85%; max-height: 80px; object-fit: contain; display: block; }
+        .close-sidebar { display: none; font-size: 1.5rem; color: var(--text-main); font-weight: 700; cursor: pointer; position: absolute; right: 15px; top: 15px; }
 
-        .top-right { position: relative; }
-        .user-trigger { width: 42px; height: 42px; border-radius: 50%; background: #fff; border: 2px solid var(--border-light); display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 1.1rem; color: var(--primary); cursor: pointer; transition: var(--transition); }
-        .user-trigger:hover { border-color: var(--primary); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15); }
+        .sidebar-user { padding: 15px 20px; border-bottom: var(--main-border); background: #fff; }
+        .user-card { display: flex; align-items: center; gap: 12px; }
+        .u-icon { width: 40px; height: 40px; background: var(--text-main); color: #fff; border-radius: 6px; display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1.1rem; border: 2px solid #000; }
+        .u-info h4 { font-size: 0.95rem; color: var(--text-main); font-weight: 700; text-transform: uppercase; margin-bottom: 2px; }
+        .u-info p { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+
+        .sidebar-nav { padding: 15px 12px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1; overflow-y: auto; }
+        .nav-label { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; padding: 10px 14px 2px; }
         
-        .dropdown-menu { position: absolute; right: 0; top: 52px; width: 190px; background: #fff; border: 1px solid var(--border-light); border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); padding: 8px; display: none; flex-direction: column; gap: 4px; opacity: 0; transform: translateY(-10px); transition: var(--transition); z-index: 50; }
-        .dropdown-menu.show { display: flex; opacity: 1; transform: translateY(0); }
-        .dp-item { padding: 12px 14px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 10px; cursor: pointer; transition: var(--transition); }
-        .dp-item svg { width: 18px; height: 18px; stroke-width: 2.2; }
-        .dp-item:hover { background: var(--bg-body); color: var(--text-main); }
-        .dp-danger:hover { background: var(--danger-light); color: var(--danger); }
+        .nav-item { display: flex; align-items: center; padding: 10px 14px; font-weight: 600; font-size: 0.85rem; border-radius: 8px; color: var(--text-main); border: 2px solid transparent; transition: var(--transition); text-transform: uppercase; }
+        .nav-left { display: flex; align-items: center; gap: 12px; width: 100%; }
+        .nav-item svg { width: 18px; height: 18px; stroke-width: 2.2; }
+        .nav-item:hover { background: #fff; border: 2px solid var(--text-main); box-shadow: var(--brutal-shadow-sm); transform: translate(-1px, -1px); }
+        .nav-item.active { background: var(--text-main); color: #fff; }
+
+        .nav-item-group { display: flex; flex-direction: column; margin-bottom: 2px; }
+        .nav-item.has-dropdown { justify-content: space-between; cursor: pointer; }
+        .chevron-icon { width: 16px !important; height: 16px !important; transition: transform 0.3s ease; }
+        .nav-item-group.active .chevron-icon { transform: rotate(180deg); }
+        .nav-item-group.active .nav-item.has-dropdown { border: 2px solid var(--text-main); background: #fff; box-shadow: var(--brutal-shadow-sm); color: var(--text-main); }
+        
+        .nav-submenu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease; }
+        .nav-item-group.active .nav-submenu { grid-template-rows: 1fr; }
+        
+        .submenu-inner { overflow: hidden; display: flex; flex-direction: column; padding-left: 20px; margin-top: 6px; }
+        .submenu-list { border-left: 2px solid var(--text-main); padding-left: 12px; padding-bottom: 4px; display: flex; flex-direction: column; gap: 6px; }
+        
+        .sub-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); border-radius: 6px; transition: var(--transition); text-transform: uppercase; }
+        .sub-item svg { width: 16px; height: 16px; stroke-width: 2.2; }
+        .sub-item:hover { color: var(--text-main); background: #fff; border: 1px solid var(--text-main); box-shadow: 2px 2px 0px var(--text-main); transform: translate(-1px, -1px); }
+        .sub-item.active { color: var(--text-main); background: #fff; border: 2px solid var(--text-main); box-shadow: 2px 2px 0px #000; font-weight: 700; }
+        
+        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 990; opacity: 0; transition: opacity 0.3s; }
 
         /* ==========================================
-           MAIN CONTENT - UKURAN COMPACT & PROPOSIONAL
+           MAIN CONTENT & HEADER
         ========================================== */
-        .main-container { padding: 30px; display: flex; flex-direction: column; gap: 20px; max-width: 720px; /* Ukuran Sedang */ margin: 0 auto; width: 100%; flex-grow: 1; }
+        .main-content { margin-left: var(--sidebar-width); padding: 25px 30px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; gap: 20px; flex-grow: 1; align-items: center; }
+        
+        .content-wrapper { width: 100%; max-width: 750px; /* Ukuran Sedang */ display: flex; flex-direction: column; gap: 20px; }
 
-        /* Card Base Tipis & Elegan */
-        .card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-box); padding: 22px 24px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); transition: var(--transition); }
-        .card:hover { border-color: #cbd5e1; box-shadow: 0 6px 12px rgba(0,0,0,0.04); }
+        .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; width: 100%; }
+        .top-left { display: flex; align-items: center; gap: 16px; }
+        .menu-toggle { display: none; background: #fff; border: var(--main-border); border-radius: 6px; padding: 6px; box-shadow: var(--brutal-shadow-sm); cursor: pointer; }
+        
+        .welcome-text h1 { font-size: 1.6rem; font-weight: 700; color: var(--text-main); text-transform: uppercase; }
+        .welcome-text p { color: var(--text-muted); font-size: 0.85rem; margin-top: 2px; font-weight: 500; }
 
-        /* Saldo Banner - Hijau Tipis & Lebar */
-        .banner-saldo { display: flex; align-items: center; gap: 16px; border: 1px solid #a7f3d0; background: var(--success-light); padding: 20px 24px; border-radius: var(--radius-box); margin-bottom: 5px; }
-        .bs-icon { width: 46px; height: 46px; background: #fff; color: var(--success); border-radius: 12px; display: flex; justify-content: center; align-items: center; box-shadow: 0 2px 5px rgba(16, 185, 129, 0.1); }
-        .bs-icon svg { width: 24px; height: 24px; stroke-width: 2.2; }
-        .bs-text span { font-size: 0.85rem; color: #065f46; font-weight: 600; display: block; margin-bottom: 2px; }
-        .bs-text h2 { font-size: 1.7rem; font-weight: 800; color: #064e3b; letter-spacing: -0.5px; }
+        .top-right { position: relative; }
+        .user-trigger { width: 40px; height: 40px; border-radius: 6px; background: #fff; border: var(--main-border); display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1.1rem; color: var(--text-main); cursor: pointer; box-shadow: var(--brutal-shadow-sm); transition: var(--transition); }
+        .user-trigger:active { transform: translate(2px, 2px); box-shadow: 0px 0px 0px #000; }
+        
+        .dropdown-menu { position: absolute; right: 0; top: 50px; width: 180px; background: #fff; border: var(--main-border); border-radius: 8px; box-shadow: var(--brutal-shadow); padding: 8px; display: none; flex-direction: column; gap: 4px; z-index: 50; }
+        .dropdown-menu.show { display: flex; }
+        .dp-item { padding: 10px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 10px; cursor: pointer; text-transform: uppercase; }
+        .dp-item svg { width: 16px; height: 16px; stroke-width: 2.5; }
+        .dp-item:hover { background: var(--text-main); color: #fff; }
 
-        /* Info Total Penarikan Biru & Hijau (Berjejer atau Stack di Mobile) */
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 5px; }
-        .mini-card { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 12px; }
-        .mc-icon { width: 42px; height: 42px; border-radius: 10px; display: flex; justify-content: center; align-items: center; background: #fff; flex-shrink: 0; }
-        .mc-icon svg { width: 20px; height: 20px; stroke-width: 2.5; }
-        .mc-text span { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px; line-height: 1.2; }
-        .mc-text h3 { font-size: 1.2rem; font-weight: 800; }
+        /* ==========================================
+           WIDGETS & CARDS (NEO-BRUTALISM)
+        ========================================== */
+        .card { background: var(--bg-card); border: var(--main-border); border-radius: var(--radius-box); padding: 20px 25px; box-shadow: var(--brutal-shadow); }
 
-        .mc-blue { background: var(--primary-light); border: 1px solid #bfdbfe; }
+        /* Saldo Banner */
+        .banner-saldo { display: flex; align-items: center; gap: 16px; background: var(--success-light); }
+        .bs-icon { width: 50px; height: 50px; background: #fff; color: var(--success); border: 2px solid #000; border-radius: 10px; display: flex; justify-content: center; align-items: center; box-shadow: 2px 2px 0px #000; }
+        .bs-icon svg { width: 26px; height: 26px; stroke-width: 2.5; }
+        .bs-text span { font-size: 0.85rem; color: var(--text-main); font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 2px; }
+        .bs-text h2 { font-size: 1.8rem; font-weight: 800; color: var(--text-main); }
+
+        /* Info Penarikan Biru & Hijau */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .mini-card { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 10px; border: var(--main-border); box-shadow: var(--brutal-shadow-sm); }
+        .mc-icon { width: 45px; height: 45px; border-radius: 8px; display: flex; justify-content: center; align-items: center; background: #fff; border: 2px solid #000; flex-shrink: 0; box-shadow: 2px 2px 0px #000; }
+        .mc-icon svg { width: 22px; height: 22px; stroke-width: 2.5; }
+        .mc-text span { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 4px; color: var(--text-main); }
+        .mc-text h3 { font-size: 1.2rem; font-weight: 800; color: var(--text-main); }
+
+        .mc-blue { background: var(--primary-light); }
         .mc-blue .mc-icon { color: var(--primary); }
-        .mc-blue .mc-text span { color: #1e40af; }
-        .mc-blue .mc-text h3 { color: #1e3a8a; }
-
-        .mc-green { background: #ecfdf5; border: 1px solid #a7f3d0; }
+        .mc-green { background: var(--success-light); }
         .mc-green .mc-icon { color: var(--success); }
-        .mc-green .mc-text span { color: #065f46; }
-        .mc-green .mc-text h3 { color: #064e3b; }
 
-        /* Grid Status Penarikan (Sukses, Pending, Batal) */
-        .status-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 5px; }
-        .stat-box { background: var(--bg-card); border: 1px solid var(--border-light); padding: 16px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; transition: var(--transition); }
-        .stat-box:hover { border-color: #cbd5e1; box-shadow: 0 4px 10px rgba(0,0,0,0.03); transform: translateY(-2px); }
-        .stat-box .sb-val { font-size: 1.35rem; font-weight: 800; }
-        .stat-box .sb-lbl { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
-        
-        .sb-suc svg { color: var(--success); width: 24px; height: 24px; stroke-width: 2.5; }
-        .sb-suc .sb-val { color: var(--success); }
-        
-        .sb-pen svg { color: var(--warning); width: 24px; height: 24px; stroke-width: 2.5; }
-        .sb-pen .sb-val { color: var(--warning); }
-        
-        .sb-fail svg { color: var(--danger); width: 24px; height: 24px; stroke-width: 2.5; }
-        .sb-fail .sb-val { color: var(--danger); }
+        /* Grid Status Penarikan */
+        .status-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .stat-box { background: var(--bg-card); border: var(--main-border); padding: 16px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; box-shadow: var(--brutal-shadow-sm); }
+        .stat-box .sb-val { font-size: 1.4rem; font-weight: 800; color: var(--text-main); }
+        .stat-box .sb-lbl { font-size: 0.75rem; font-weight: 700; color: var(--text-main); text-transform: uppercase; }
+        .stat-box svg { width: 26px; height: 26px; stroke-width: 2.5; }
+        .sb-suc svg { color: var(--success); }
+        .sb-pen svg { color: var(--warning); }
+        .sb-fail svg { color: var(--danger); }
 
-        /* Info Box Biru Tipis */
-        .info-box { background: var(--primary-light); border: 1px solid #bfdbfe; border-radius: 12px; padding: 18px 22px; margin-bottom: 5px; }
-        .info-header { display: flex; align-items: center; gap: 10px; color: #1e40af; margin-bottom: 12px; font-weight: 800; font-size: 0.95rem; }
-        .info-header svg { width: 20px; height: 20px; stroke-width: 2.5; }
+        /* Info Box Biru */
+        .info-box { background: var(--primary-light); border: var(--main-border); border-radius: 10px; padding: 18px 22px; box-shadow: var(--brutal-shadow-sm); }
+        .info-header { display: flex; align-items: center; gap: 10px; color: var(--text-main); margin-bottom: 12px; font-weight: 800; font-size: 0.95rem; text-transform: uppercase; }
+        .info-header svg { width: 20px; height: 20px; stroke-width: 2.5; color: var(--primary); }
         .info-list { list-style: none; padding-left: 6px; margin: 0; }
-        .info-list li { position: relative; padding-left: 16px; font-size: 0.85rem; font-weight: 600; color: #1e3a8a; margin-bottom: 6px; line-height: 1.5; }
-        .info-list li:last-child { margin-bottom: 0; }
+        .info-list li { position: relative; padding-left: 16px; font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 6px; line-height: 1.5; }
         .info-list li::before { content: "•"; position: absolute; left: 0; color: var(--primary); font-weight: 900; }
-        .info-list li span { color: var(--primary); font-weight: 800; }
+        .info-list li span { font-weight: 800; background: #fff; padding: 2px 6px; border: 1px solid #000; border-radius: 4px; }
 
         /* Form Area Header */
-        .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; border-bottom: 1px dashed var(--border-light); padding-bottom: 14px; }
-        .card-header svg { width: 22px; height: 22px; color: var(--primary); stroke-width: 2.5; }
-        .card-header h3 { font-size: 1.1rem; font-weight: 800; color: var(--text-main); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .card-header h3 { font-size: 1rem; font-weight: 800; color: var(--text-main); text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+        .card-header svg { width: 20px; height: 20px; stroke-width: 2.5; }
 
         /* Panel Warning KUNING (Rekening Belum Diatur) */
-        .no-rek-panel { background: var(--warning-light); border: 2px dashed #fcd34d; border-radius: 14px; padding: 35px 25px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-        .no-rek-icon { width: 65px; height: 65px; background: #fff; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #d97706; box-shadow: 0 4px 10px rgba(245, 158, 11, 0.15); }
-        .no-rek-icon svg { width: 32px; height: 32px; stroke-width: 2.2; }
-        .no-rek-panel h4 { font-size: 1.15rem; font-weight: 800; color: #92400e; margin: 0; }
-        .no-rek-panel p { font-size: 0.85rem; color: #92400e; font-weight: 500; max-width: 85%; line-height: 1.5; margin: 0 0 5px 0; }
+        .no-rek-panel { background: var(--warning-light); border: var(--main-border); border-radius: 10px; padding: 30px 25px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; box-shadow: var(--brutal-shadow); }
+        .no-rek-icon { width: 60px; height: 60px; background: #fff; border: 2px solid #000; border-radius: 10px; display: flex; justify-content: center; align-items: center; color: var(--warning); box-shadow: 2px 2px 0px #000; }
+        .no-rek-icon svg { width: 30px; height: 30px; stroke-width: 2.5; }
+        .no-rek-panel h4 { font-size: 1.1rem; font-weight: 800; color: var(--text-main); text-transform: uppercase; margin: 0; }
+        .no-rek-panel p { font-size: 0.85rem; color: var(--text-main); font-weight: 600; max-width: 85%; margin: 0 0 5px 0; }
         
-        .btn-purple { background: var(--purple); color: #fff; padding: 14px 28px; border-radius: 10px; font-weight: 800; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 10px; transition: var(--transition); text-decoration: none; border: none; letter-spacing: 0.5px; }
-        .btn-purple:hover { background: #7c3aed; transform: translateY(-2px); box-shadow: 0 6px 15px rgba(139, 92, 246, 0.3); }
-        .btn-purple svg { width: 20px; height: 20px; stroke-width: 2.5; }
+        .btn-purple { background: var(--purple); color: #fff; padding: 12px 24px; border-radius: 8px; font-weight: 800; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px; transition: 0.1s; border: 2px solid #000; box-shadow: 3px 3px 0px #000; text-transform: uppercase; }
+        .btn-purple:active { transform: translate(3px, 3px); box-shadow: none; }
+        .btn-purple svg { width: 18px; height: 18px; stroke-width: 2.5; }
 
-        /* Form Inputs (Custom Select & Input) */
+        /* Form Inputs */
         .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; position: relative; }
-        .form-group label { font-size: 0.85rem; font-weight: 700; color: var(--text-main); }
+        .form-group label { font-size: 0.85rem; font-weight: 700; color: var(--text-main); text-transform: uppercase; }
         
-        .input-control { width: 100%; padding: 14px 16px; background: var(--bg-body); border: 1px solid var(--border-light); border-radius: 10px; font-family: inherit; font-size: 0.95rem; font-weight: 600; color: var(--text-main); outline: none; transition: var(--transition); }
-        .input-control:focus { background: #fff; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(37,99,235,0.1); }
-        .input-control::placeholder { color: #cbd5e1; font-weight: 500; }
+        .input-control { width: 100%; padding: 12px 14px; background: #fff; border: 2px solid #000; border-radius: 8px; font-family: inherit; font-size: 0.95rem; font-weight: 600; color: var(--text-main); outline: none; transition: 0.2s; box-shadow: inset 2px 2px 0px rgba(0,0,0,0.05); }
+        .input-control:focus { border-color: var(--primary); box-shadow: 2px 2px 0px var(--primary); }
 
-        /* Custom Select Account - Dinamis & Rapi */
-        .custom-select { width: 100%; padding: 14px 16px; background: var(--bg-body); border: 1px solid var(--border-light); border-radius: 10px; font-size: 0.95rem; font-weight: 600; color: var(--text-main); cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; position: relative; transition: var(--transition); }
-        .custom-select:hover { border-color: var(--primary); }
-        .custom-select svg.chevron { width: 18px; height: 18px; color: var(--text-muted); transition: transform 0.3s; }
+        /* Custom Select Account */
+        .custom-select { width: 100%; padding: 12px 14px; background: #fff; border: 2px solid #000; border-radius: 8px; font-size: 0.95rem; font-weight: 600; color: var(--text-main); cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; position: relative; transition: 0.2s; }
+        .custom-select:hover { box-shadow: 2px 2px 0px #000; }
+        .custom-select svg.chevron { width: 18px; height: 18px; stroke-width: 2.5; transition: transform 0.3s; }
+        .custom-select.active { border-color: var(--primary); box-shadow: 2px 2px 0px var(--primary); }
         .custom-select.active svg.chevron { transform: rotate(180deg); color: var(--primary); }
         
         .selected-value { display: flex; flex-direction: column; gap: 2px; }
         .sv-bank { font-weight: 800; color: var(--text-main); }
         .sv-desc { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
         
-        .select-options { position: absolute; top: calc(100% + 5px); left: 0; right: 0; background: #fff; border: 1px solid var(--border-light); border-radius: 10px; box-shadow: 0 15px 30px rgba(0,0,0,0.1); z-index: 20; display: none; flex-direction: column; overflow: hidden; max-height: 250px; overflow-y: auto; }
+        .select-options { position: absolute; top: calc(100% + 8px); left: 0; right: 0; background: #fff; border: 2px solid #000; border-radius: 8px; box-shadow: 4px 4px 0px #000; z-index: 20; display: none; flex-direction: column; overflow: hidden; max-height: 250px; overflow-y: auto; }
         .select-options.show { display: flex; }
-        .option-item { padding: 14px 16px; cursor: pointer; border-bottom: 1px solid var(--bg-body); transition: var(--transition); display: flex; flex-direction: column; gap: 4px; }
+        .option-item { padding: 12px 14px; cursor: pointer; border-bottom: 1px solid var(--border-light); transition: var(--transition); display: flex; flex-direction: column; gap: 4px; }
         .option-item:last-child { border-bottom: none; }
         .option-item:hover { background: var(--primary-light); }
         .opt-bank { font-size: 0.9rem; font-weight: 800; color: var(--text-main); }
         .opt-desc { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
 
-        /* Validasi Indicator Real-time Nominal (Di Samping Label) */
-        .val-msg-nominal { position: absolute; right: 0; top: 0; font-size: 0.75rem; font-weight: 800; display: none; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.5px; }
-        .val-msg-nominal.error { color: #991b1b; background: var(--danger-light); display: flex; border: 1px solid #fecaca; }
-        .val-msg-nominal.success { color: #065f46; background: var(--success-light); display: flex; border: 1px solid #a7f3d0; }
+        /* Validasi Indicator Real-time Nominal */
+        .val-msg-nominal { position: absolute; right: 0; top: 0; font-size: 0.75rem; font-weight: 800; display: none; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 6px; border: 1px solid #000; }
+        .val-msg-nominal.error { color: #fff; background: var(--danger); box-shadow: 2px 2px 0px #000; }
+        .val-msg-nominal.success { color: #000; background: var(--success); box-shadow: 2px 2px 0px #000; }
         .val-msg-nominal svg { width: 14px; height: 14px; stroke-width: 3; }
 
         /* Button Tarik Dana */
-        .btn-submit { width: 100%; padding: 14px; background: var(--primary); color: #fff; border-radius: 10px; font-size: 0.95rem; font-weight: 800; transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 10px; cursor: pointer; border: none; letter-spacing: 0.5px; margin-top: 10px; }
+        .btn-submit { width: 100%; padding: 14px; background: var(--text-main); color: #fff; border-radius: 8px; font-size: 0.9rem; font-weight: 800; transition: 0.1s; display: flex; justify-content: center; align-items: center; gap: 10px; cursor: pointer; border: 2px solid #000; box-shadow: 3px 3px 0px #000; text-transform: uppercase; margin-top: 10px; }
         .btn-submit svg { width: 20px; height: 20px; stroke-width: 2.5; }
-        .btn-submit:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 6px 15px rgba(37, 99, 235, 0.25); }
-        .btn-submit:active:not(:disabled) { transform: translateY(0); box-shadow: none !important; }
-        .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-submit:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
+        .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; transform: translate(2px, 2px); box-shadow: none; }
 
         /* Table & Pagination */
-        .table-responsive { overflow-x: auto; }
+        .table-responsive { overflow-x: auto; border: var(--main-border); border-radius: 8px; }
         table { width: 100%; border-collapse: collapse; min-width: 650px; }
-        th { text-align: left; padding: 14px 16px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--border-light); background: #fdfdfd; letter-spacing: 0.5px; }
-        td { padding: 16px; border-bottom: 1px dashed var(--border-light); font-size: 0.85rem; font-weight: 600; color: var(--text-main); vertical-align: middle; }
-        tr:last-child td { border-bottom: none; }
-        tr:hover td { background: var(--bg-body); }
+        th { text-align: left; padding: 10px 12px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: #fff; background: var(--text-main); border-bottom: var(--main-border); border-right: 1px solid #4b5563; }
+        th:last-child { border-right: none; }
+        td { padding: 12px; border-bottom: 1px solid var(--border-light); border-right: 1px solid var(--border-light); font-size: 0.85rem; font-weight: 600; color: var(--text-main); vertical-align: middle; }
+        td:last-child { border-right: none; }
+        tr:hover td { background: #f8fafc; }
         
         .t-bank { font-weight: 800; color: var(--text-main); display: block; margin-bottom: 4px; font-size: 0.95rem; }
-        .t-rek { font-size: 0.8rem; color: var(--text-muted); font-family: monospace; font-weight: 700; }
-        .t-name { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; display: block; margin-top: 2px; }
+        .t-rek { font-size: 0.8rem; color: var(--text-muted); font-family: monospace; font-weight: 700; background: #fff; padding: 2px 6px; border: 1px solid #000; border-radius: 4px; }
+        .t-name { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; display: block; margin-top: 6px; }
         
-        /* Status Badges dengan Icon Dinamis (Non Emoji) */
-        .stat-wrap { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
-        .s-suc { background: var(--success-light); color: #065f46; border: 1px solid #6ee7b7; }
-        .s-pen { background: var(--warning-light); color: #92400e; border: 1px solid #fde68a; }
-        .s-can { background: var(--danger-light); color: #991b1b; border: 1px solid #fecaca; }
+        /* Status Badges */
+        .stat-wrap { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; border: 2px solid #000; }
+        .s-suc { background: var(--success); color: #fff; }
+        .s-pen { background: var(--warning); color: #000; }
+        .s-can { background: var(--danger); color: #fff; }
         .stat-wrap svg { width: 14px; height: 14px; stroke-width: 3; }
 
-        .empty-state { text-align: center; padding: 50px 20px; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 10px; }
-        .empty-state svg { width: 45px; height: 45px; stroke: #cbd5e1; }
-        .empty-state p { font-weight: 700; font-size: 0.9rem; color: var(--text-main); margin: 0; }
-        .empty-state span { font-weight: 500; font-size: 0.8rem; }
+        .empty-state { text-align: center; padding: 30px; color: var(--text-muted); font-size: 0.8rem; }
+        .empty-state svg { width: 35px; height: 35px; stroke: #cbd5e1; margin-bottom: 8px; }
 
-        .pagination-container { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 25px; }
-        .page-btn { padding: 10px 16px; border: 1px solid var(--border-light); background: #fff; font-size: 0.9rem; font-weight: 700; color: var(--text-muted); border-radius: 8px; transition: var(--transition); cursor: pointer; display: flex; align-items: center; justify-content: center; }
-        .page-btn:hover:not(.disabled) { background: var(--bg-body); color: var(--text-main); border-color: #cbd5e1; }
-        .page-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15); }
-        .page-btn.disabled { opacity: 0.4; cursor: not-allowed; }
+        /* Pagination */
+        .pagination-container { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 15px; }
+        .page-btn { padding: 6px 12px; border: 2px solid #000; background: #fff; font-size: 0.8rem; font-weight: 800; color: var(--text-main); border-radius: 6px; cursor: pointer; display: flex; align-items: center; box-shadow: 2px 2px 0px #000; transition: 0.1s; }
+        .page-btn:active:not(.disabled) { transform: translate(2px, 2px); box-shadow: none; }
+        .page-btn.active { background: var(--text-main); color: #fff; }
+        .page-btn.disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; transform: translate(2px, 2px); }
 
-        /* Peringatan Bawah & Footer (MERAH PASTEL) */
-        .alert-box { background: var(--danger-light); border-radius: 12px; padding: 18px 22px; margin-top: 5px; display: flex; align-items: flex-start; gap: 14px; border: 1px solid #fca5a5; }
-        .alert-box svg { width: 26px; height: 26px; color: var(--danger); flex-shrink: 0; stroke-width: 2.5; margin-top: 2px; }
-        .alert-text h4 { font-size: 0.95rem; font-weight: 800; color: #991b1b; margin-bottom: 6px; }
-        .alert-text p { font-size: 0.85rem; color: #991b1b; line-height: 1.5; font-weight: 600; margin: 0; }
+        /* Alert Merah */
+        .alert-box { background: var(--danger-light); border-radius: 10px; padding: 15px; display: flex; align-items: flex-start; gap: 12px; border: 2px solid #000; box-shadow: var(--brutal-shadow-sm); margin-top: 5px; }
+        .alert-box svg { width: 24px; height: 24px; color: #991b1b; flex-shrink: 0; stroke-width: 2.5; }
+        .alert-text h4 { font-size: 0.85rem; font-weight: 800; color: #991b1b; margin-bottom: 4px; text-transform: uppercase; }
+        .alert-text p { font-size: 0.75rem; color: #991b1b; line-height: 1.5; font-weight: 600; margin: 0; }
         
-        .footer { text-align: center; padding: 25px 0 10px; font-size: 0.8rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.5px; display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: auto; }
-        .footer-logo { max-height: 45px; display: block; filter: grayscale(100%); opacity: 0.6; transition: var(--transition); }
-        .footer-logo:hover { filter: grayscale(0%); opacity: 1; }
+        .footer { text-align: center; padding: 20px 0; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.5px; border-top: 1px solid var(--border-light); width: 100%; margin-top: 20px; }
 
-        /* Toast Rapi, Kecil & Dinamis */
-        .toast-container { position: fixed; top: 20px; right: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
-        .toast { background: #ffffff; border: 1px solid var(--border-light); box-shadow: 0 10px 30px rgba(0,0,0,0.08); padding: 12px 18px; border-radius: 10px; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 10px; color: var(--text-main); transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); white-space: nowrap; }
+        /* Toast Modal */
+        .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 8px; }
+        .toast { background: #fff; border: 2px solid #000; box-shadow: var(--brutal-shadow-sm); padding: 10px 15px; font-weight: 700; font-size: 0.75rem; display: flex; align-items: center; gap: 8px; color: var(--text-main); transform: translateX(150%); transition: transform 0.3s; border-radius: 6px; text-transform: uppercase; }
         .toast.show { transform: translateX(0); }
-        .toast svg { width: 20px; height: 20px; stroke-width: 2.5; }
 
         @media (max-width: 768px) {
-            .main-container { padding: 20px 15px; }
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .sidebar-overlay.active { display: block; opacity: 1; }
+            .main-content { margin-left: 0; width: 100%; padding: 15px; }
+            .menu-toggle { display: block; }
             .grid-2 { grid-template-columns: 1fr; }
             .status-grid { grid-template-columns: 1fr; }
-            .top-nav { padding: 12px 15px; }
-            .btn-back span { display: none; } /* Sembunyikan teks dashboard di hp agar ringkas */
+            .welcome-text h1 { font-size: 1.25rem; }
         }
     </style>
 </head>
 <body>
 
     <div class="toast-container" id="toast-container"></div>
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
 
-    <nav class="top-nav">
-        <div class="nav-left">
-            <a href="/member/dashboard" class="btn-back">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-                <span>Dashboard</span>
-            </a>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="" alt="Logo" class="sidebar-logo" id="sidebar-logo" style="display: none;">
+            <div class="close-sidebar" onclick="toggleSidebar()">X</div>
         </div>
-        <div class="top-right">
-            <button class="user-trigger" id="top-user-initial" onclick="toggleDropdown()">M</button>
-            <div class="dropdown-menu" id="user-dropdown">
-                <a href="/member/profile" class="dp-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Profil Saya</a>
-                <a href="#" class="dp-item dp-danger" onclick="logout(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Logout Sesi</a>
-            </div>
-        </div>
-    </nav>
-
-    <div class="main-container">
         
-        <div class="card banner-saldo">
-            <div class="bs-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>
-            </div>
-            <div class="bs-text">
-                <span>Saldo Tersedia</span>
-                <h2 id="user-balance">Rp 0</h2>
-            </div>
-        </div>
-
-        <div class="grid-2">
-            <div class="mini-card mc-blue">
-                <div class="mc-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-                </div>
-                <div class="mc-text">
-                    <span>Total Saldo Ditarik</span>
-                    <h3 id="stat-rp-withdraw">Rp 0</h3>
-                </div>
-            </div>
-            <div class="mini-card mc-green">
-                <div class="mc-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                </div>
-                <div class="mc-text">
-                    <span>Total Penarikan Berhasil</span>
-                    <h3 id="stat-count-withdraw">0x</h3>
+        <div class="sidebar-user">
+            <div class="user-card">
+                <div class="u-icon" id="sidebar-initial">M</div>
+                <div class="u-info">
+                    <h4 id="sidebar-username">Merchant</h4>
+                    <p>Merchant Aktif</p>
                 </div>
             </div>
         </div>
-
-        <div class="status-grid">
-            <div class="stat-box sb-suc">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <div class="sb-val" id="stat-suc">0</div>
-                <div class="sb-lbl">Sukses</div>
-            </div>
-            <div class="stat-box sb-pen">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                <div class="sb-val" id="stat-pen">0</div>
-                <div class="sb-lbl">Pending</div>
-            </div>
-            <div class="stat-box sb-fail">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                <div class="sb-val" id="stat-fail">0</div>
-                <div class="sb-lbl">Gagal</div>
-            </div>
-        </div>
-
-        <div class="info-box">
-            <div class="info-header">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-                Informasi Penarikan
-            </div>
-            <ul class="info-list">
-                <li>Biaya Admin: <span>Rp 1.000</span> (Flat untuk DANA, GoPay, OVO, ShopeePay)</li>
-                <li>Minimal Penarikan: <span>Rp 10.000</span></li>
-                <li>Proses: Maksimal <span>1 hari kerja</span></li>
-            </ul>
-        </div>
-
-        <div class="card">
-            <div class="card-header">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
-                <h3>Formulir Penarikan</h3>
-            </div>
-
-            <div id="no-rek-view" class="no-rek-panel" style="display: none;">
-                <div class="no-rek-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="8" y1="14" x2="8" y2="14.01"></line></svg>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-label">Menu Utama</div>
+            <a href="/member/dashboard" class="nav-item">
+                <div class="nav-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg> Dashboard
                 </div>
-                <h4>Akun Rekening Belum Diatur</h4>
-                <p>Anda perlu menyimpan minimal 1 akun dompet digital tujuan terlebih dahulu sebelum dapat melakukan penarikan saldo.</p>
-                <a href="/member/pengaturan/rekening" class="btn-purple">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                    Atur Sekarang
-                </a>
-            </div>
-
-            <form id="withdrawForm" style="display: none;">
-                <div class="form-group">
-                    <label>Pilih Rekening Tujuan</label>
-                    <div class="custom-select" id="account-select" onclick="toggleCustomSelect()">
-                        <div class="selected-value" id="selected-acc-container">
-                            <span style="color: var(--text-muted); font-weight:500;">Pilih E-Wallet Anda</span>
-                        </div>
-                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                        
-                        <div class="select-options" id="account-options">
-                            </div>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <label>Nominal Penarikan (IDR)</label>
-                        <div class="val-msg-nominal" id="nominal-alert"></div>
-                    </div>
-                    <input type="number" id="wd-amount" class="input-control" placeholder="Min. Rp 10.000" required min="10000">
-                </div>
-
-                <button type="submit" class="btn-submit" id="btn-wd-submit">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
-                    TARIK DANA SEKARANG
-                </button>
-            </form>
-        </div>
-
-        <div class="card">
-            <div class="card-header">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-                <h3>Riwayat Penarikan Dana</h3>
-            </div>
+            </a>
             
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Tujuan Rekening</th>
-                            <th>Nominal & Waktu</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody id="table-body">
-                        </tbody>
-                </table>
+            <div class="nav-item-group active" id="group-keuangan">
+                <div class="nav-item has-dropdown" onclick="toggleDropdownGroup('group-keuangan')">
+                    <div class="nav-left">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                        Keuangan
+                    </div>
+                    <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+                <div class="nav-submenu">
+                    <div class="submenu-inner">
+                        <div class="submenu-list">
+                            <a href="/member/deposit" class="sub-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="19 12 12 19 5 12"></polyline><line x1="12" y1="19" x2="12" y2="5"></line></svg> Deposit
+                            </a>
+                            <a href="/member/withdraw" class="sub-item active">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="5 12 12 5 19 12"></polyline><line x1="12" y1="5" x2="12" y2="19"></line></svg> Withdraw
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="pagination-container" id="pagination"></div>
-        </div>
 
-        <div class="alert-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-            <div class="alert-text">
-                <h4>Peringatan Pencairan Dana</h4>
-                <p>Status "Pending" berarti pengajuan Anda sedang dalam antrean pengecekan Admin. <strong>Jangan melakukan pengajuan ganda/spam</strong> jika riwayat Anda masih berstatus pending. Jika pengajuan ditolak/gagal, saldo dana akan otomatis dikembalikan ke akun Anda.</p>
+            <a href="/member/mutasi" class="nav-item">
+                <div class="nav-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> Riwayat Transaksi
+                </div>
+            </a>
+            
+            <div class="nav-label" style="margin-top: 10px;">Lainnya</div>
+            <a href="/member/documentaci" class="nav-item">
+                <div class="nav-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> API Dokumentasi
+                </div>
+            </a>
+            <a href="https://t.me/channelpaymu" target="_blank" class="nav-item">
+                <div class="nav-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> Channel Info
+                </div>
+            </a>
+            <a href="https://wa.me/6283136711869" target="_blank" class="nav-item">
+                <div class="nav-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Customer Service
+                </div>
+            </a>
+
+            <div class="nav-item-group" id="group-pengaturan">
+                <div class="nav-item has-dropdown" onclick="toggleDropdownGroup('group-pengaturan')">
+                    <div class="nav-left">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg> Pengaturan
+                    </div>
+                    <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+                <div class="nav-submenu">
+                    <div class="submenu-inner">
+                        <div class="submenu-list">
+                            <a href="/member/pengaturan/rekening" class="sub-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line></svg> Rekening e-Wallet
+                            </a>
+                            <a href="/member/profile" class="sub-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Profil & Akun
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
+        </nav>
+    </aside>
 
-        <div class="footer">
-            <img src="" alt="Logo" id="footer-logo" class="footer-logo">
-            <p>PART OF JADELISTWO CORE &copy; 2026 Paymu Gateway</p>
-        </div>
-    </div>
+    <main class="main-content">
+        <div class="content-wrapper">
+            
+            <div class="top-header">
+                <div class="top-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    </button>
+                    <div class="welcome-text">
+                        <h1>Tarik Dana</h1>
+                        <p>Ajukan pencairan saldo ke dompet e-wallet Anda.</p>
+                    </div>
+                </div>
+                
+                <div class="top-right">
+                    <button class="user-trigger" id="top-user-initial" onclick="toggleDropdownUser()">M</button>
+                    <div class="dropdown-menu" id="user-dropdown">
+                        <a href="/member/profile" class="dp-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Profil Saya</a>
+                        <a href="#" class="dp-item dp-danger" onclick="logout(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Logout Sesi</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card banner-saldo">
+                <div class="bs-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>
+                </div>
+                <div class="bs-text">
+                    <span>Saldo Tersedia</span>
+                    <h2 id="user-balance">Rp 0</h2>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="mini-card mc-blue">
+                    <div class="mc-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    </div>
+                    <div class="mc-text">
+                        <span>Total Saldo Ditarik</span>
+                        <h3 id="stat-rp-withdraw">Rp 0</h3>
+                    </div>
+                </div>
+                <div class="mini-card mc-green">
+                    <div class="mc-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <div class="mc-text">
+                        <span>Penarikan Sukses</span>
+                        <h3 id="stat-count-withdraw">0x</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="status-grid">
+                <div class="stat-box sb-suc">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <div class="sb-val" id="stat-suc">0</div>
+                    <div class="sb-lbl">Sukses</div>
+                </div>
+                <div class="stat-box sb-pen">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    <div class="sb-val" id="stat-pen">0</div>
+                    <div class="sb-lbl">Pending</div>
+                </div>
+                <div class="stat-box sb-fail">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    <div class="sb-val" id="stat-fail">0</div>
+                    <div class="sb-lbl">Gagal</div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-header">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    Informasi Penarikan
+                </div>
+                <ul class="info-list">
+                    <li>Biaya Admin: <span>Rp 1.000</span> (Flat DANA, GoPay, OVO, ShopeePay)</li>
+                    <li>Minimal Penarikan: <span>Rp 10.000</span></li>
+                    <li>Proses: Maksimal <span>1 Hari Kerja</span></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg> Formulir Penarikan</h3>
+                </div>
+
+                <div id="no-rek-view" class="no-rek-panel" style="display: none;">
+                    <div class="no-rek-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="8" y1="14" x2="8" y2="14.01"></line></svg>
+                    </div>
+                    <h4>Rekening Belum Diatur</h4>
+                    <p>Simpan dompet digital tujuan Anda di pengaturan sebelum melakukan penarikan.</p>
+                    <a href="/member/pengaturan/rekening" class="btn-purple">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        Atur Sekarang
+                    </a>
+                </div>
+
+                <form id="withdrawForm" style="display: none;">
+                    <div class="form-group">
+                        <label>Pilih Rekening Tujuan</label>
+                        <div class="custom-select" id="account-select" onclick="toggleCustomSelect()">
+                            <div class="selected-value" id="selected-acc-container">
+                                <span style="color: var(--text-muted); font-weight:700;">Pilih E-Wallet Anda</span>
+                            </div>
+                            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            <div class="select-options" id="account-options"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <label>Nominal Penarikan (IDR)</label>
+                            <div class="val-msg-nominal" id="nominal-alert"></div>
+                        </div>
+                        <input type="number" id="wd-amount" class="input-control" placeholder="Min. Rp 10.000" required min="10000">
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="btn-wd-submit">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+                        TARIK DANA SEKARANG
+                    </button>
+                </form>
+            </div>
+
+            <div class="card" style="padding-bottom: 30px;">
+                <div class="card-header">
+                    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg> Riwayat Tarik Dana</h3>
+                </div>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tujuan Rekening</th>
+                                <th>Nominal & Waktu</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            </tbody>
+                    </table>
+                </div>
+                <div class="pagination-container" id="pagination"></div>
+            </div>
+
+            <div class="alert-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                <div class="alert-text">
+                    <h4>Peringatan Pencairan</h4>
+                    <p>Jangan melakukan pengajuan ganda jika riwayat Anda masih berstatus pending. Jika pengajuan ditolak/gagal, saldo dana akan otomatis dikembalikan ke akun Anda.</p>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>SISTEM PAYMENT GATEWAY</p>
+            </div>
+
+        </div> </main>
 
     <script>
         // === STATE VARIABLES ===
@@ -427,9 +554,30 @@
 
         if (!token || role !== 'member') window.location.href = '/member/login';
 
+        // === UI INTERACTIONS & NAVIGATION ===
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebar-overlay').classList.toggle('active'); }
+        function toggleDropdownGroup(groupId) { document.getElementById(groupId).classList.toggle('active'); }
+        function toggleDropdownUser() { document.getElementById('user-dropdown').classList.toggle('show'); }
+        function logout(e) { e.preventDefault(); localStorage.clear(); window.location.href = '/member/login'; }
+
+        document.addEventListener('click', (e) => {
+            const btnTop = document.getElementById('top-user-initial');
+            const boxTop = document.getElementById('user-dropdown');
+            if(btnTop && boxTop && !btnTop.contains(e.target) && !boxTop.contains(e.target)) boxTop.classList.remove('show');
+            
+            const selectAcc = document.getElementById('account-select');
+            if(selectAcc && !selectAcc.contains(e.target)) {
+                selectAcc.classList.remove('active');
+                document.getElementById('account-options').classList.remove('show');
+            }
+        });
+
         // === INITIALIZATION ===
         async function initPage() {
-            document.getElementById('top-user-initial').innerText = username.charAt(0).toUpperCase();
+            const formattedName = username.charAt(0).toUpperCase() + username.slice(1);
+            document.getElementById('sidebar-username').innerText = formattedName;
+            document.getElementById('sidebar-initial').innerText = formattedName.charAt(0);
+            document.getElementById('top-user-initial').innerText = formattedName.charAt(0);
             
             await loadWebSettings();
             await fetchUserProfile();
@@ -444,11 +592,12 @@
                 if (result.success && result.data) {
                     const s = result.data;
                     if(s.site_name) document.getElementById('meta-title').innerText = `Tarik Dana - ${s.site_name}`;
+                    if(s.description) document.getElementById('meta-desc').content = s.description;
                     if(s.favicon_url) document.getElementById('favicon').href = s.favicon_url;
+                    if(s.og_image) document.getElementById('og-image').content = s.og_image;
                     if(s.logo_url) {
-                        document.getElementById('footer-logo').src = s.logo_url;
-                    } else {
-                        document.getElementById('footer-logo').src = "https://files.catbox.moe/hksbz6.jpg";
+                        document.getElementById('sidebar-logo').src = s.logo_url;
+                        document.getElementById('sidebar-logo').style.display = 'block';
                     }
                 }
             } catch(e){}
@@ -481,27 +630,11 @@
             } catch(e) {}
         }
 
-        // === UI INTERACTIONS ===
-        function toggleDropdown() { document.getElementById('user-dropdown').classList.toggle('show'); }
-        function logout(e) { e.preventDefault(); localStorage.clear(); window.location.href = '/member/login'; }
-
-        document.addEventListener('click', (e) => {
-            const btnTop = document.getElementById('top-user-initial');
-            const boxTop = document.getElementById('user-dropdown');
-            if(btnTop && boxTop && !btnTop.contains(e.target) && !boxTop.contains(e.target)) boxTop.classList.remove('show');
-            
-            const selectAcc = document.getElementById('account-select');
-            if(selectAcc && !selectAcc.contains(e.target)) {
-                selectAcc.classList.remove('active');
-                document.getElementById('account-options').classList.remove('show');
-            }
-        });
-
         function showToast(msg, type='error') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             toast.className = `toast`;
-            toast.style.borderLeft = `3px solid ${type==='error'?'var(--danger)':'var(--success)'}`;
+            toast.style.borderLeft = `4px solid ${type==='error'?'var(--danger)':'var(--success)'}`;
             toast.innerHTML = `${type === 'error' ? svgError : svgCheck} <span>${msg}</span>`;
             toast.querySelector('svg').style.color = type === 'error' ? 'var(--danger)' : 'var(--success)';
             
@@ -546,7 +679,7 @@
             document.getElementById('account-options').classList.remove('show');
         }
 
-        // === REAL-TIME NOMINAL VALIDATION (DI SAMPING INPUT) ===
+        // === REAL-TIME NOMINAL VALIDATION ===
         const amtInput = document.getElementById('wd-amount');
         const amtAlert = document.getElementById('nominal-alert');
 
@@ -561,7 +694,7 @@
                     amtAlert.innerHTML = `${svgError} Min Rp 10.000`;
                 } else if (totalDeduction > userBalance) {
                     amtAlert.className = 'val-msg-nominal error';
-                    amtAlert.innerHTML = `${svgError} Saldo Tidak Cukup`;
+                    amtAlert.innerHTML = `${svgError} Saldo Kurang`;
                 } else {
                     amtAlert.className = 'val-msg-nominal success';
                     amtAlert.innerHTML = `${svgCheck} Saldo Aman`;
@@ -584,7 +717,7 @@
             if (totalDeduction > userBalance) return showToast("Saldo Anda tidak mencukupi (termasuk biaya admin).", "error");
 
             const btn = document.getElementById('btn-wd-submit');
-            btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> MEMPROSES...`; 
+            btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="20" height="20" style="animation: spin 1s linear infinite;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> MEMPROSES...`; 
             btn.disabled = true;
 
             try {
@@ -599,11 +732,11 @@
                     showToast("Pengajuan berhasil. Berstatus PENDING.", "success");
                     document.getElementById('withdrawForm').reset();
                     selectedAccountId = null;
-                    document.getElementById('selected-acc-container').innerHTML = `<span style="color: var(--text-muted); font-weight:500;">Pilih E-Wallet Anda</span>`;
+                    document.getElementById('selected-acc-container').innerHTML = `<span style="color: var(--text-muted); font-weight:700;">Pilih E-Wallet Anda</span>`;
                     amtAlert.style.display = 'none';
                     
-                    await fetchUserProfile(); // Update saldo UI yg sudah terpotong
-                    await loadWithdrawHistory(); // Update Tabel
+                    await fetchUserProfile(); 
+                    await loadWithdrawHistory(); 
                 } else {
                     showToast(responseData.message, "error");
                 }
@@ -624,7 +757,6 @@
                 if (result.success) {
                     trxHistoryList = result.data.filter(t => t.type === 'withdraw');
                     
-                    // Kalkulasi Statistik Box
                     let cSuc = 0, cPen = 0, cFail = 0, totalRp = 0;
                     trxHistoryList.forEach(t => {
                         const st = t.status.toLowerCase();
@@ -650,7 +782,7 @@
             tbody.innerHTML = '';
 
             if (trxHistoryList.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="3" class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg><p style="margin-top:8px;">Belum ada riwayat penarikan dana.</p></td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="3" class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg><p>Belum ada riwayat penarikan dana.</p></td></tr>`;
                 document.getElementById('pagination').innerHTML = '';
                 return;
             }
@@ -683,7 +815,7 @@
                     </td>
                     <td>
                         <div style="font-weight:800; color:var(--text-main); font-size:1.05rem;">${formatRupiah(t.amount)}</div>
-                        <div style="color:var(--text-muted); font-size:0.8rem; margin-top:4px;">${dateStr}</div>
+                        <div style="color:var(--text-muted); font-size:0.8rem; margin-top:4px; font-weight: 700;">${dateStr}</div>
                     </td>
                     <td>${statusBadge}</td>
                 `;
