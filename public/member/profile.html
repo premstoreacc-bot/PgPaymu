@@ -4,237 +4,231 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <title id="meta-title">Pengaturan Profil - Paymu</title>
-    <meta name="description" id="meta-desc" content="Pengaturan profil dan akun merchant Paymu.">
+    <title id="meta-title">Pengaturan Profil - Payment Gateway</title>
+    <meta name="description" id="meta-desc" content="Pengaturan profil dan akun merchant.">
+    <meta property="og:title" id="og-title" content="Pengaturan Profil">
+    <meta property="og:description" id="og-desc" content="Kelola identitas, kata sandi, dan API Key akun Anda.">
+    <meta property="og:image" id="og-image" content="">
     <link rel="icon" id="favicon" href="" type="image/x-icon">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            /* Palet Warna Clean & Compact SaaS */
-            --bg-body: #f8fafc;
+            /* Palet Neo-Brutalism Minimalis */
+            --bg-body: #f0f4f8;
             --bg-card: #ffffff;
+            
+            --main-border: 2px solid #111827;
+            --brutal-shadow: 3px 3px 0px #111827;
+            --brutal-shadow-sm: 2px 2px 0px #111827;
+            
             --primary: #2563eb;
-            --primary-hover: #1d4ed8;
             --primary-light: #eff6ff;
+            
             --success: #10b981;
             --success-light: #dcfce7;
+            
             --warning: #f59e0b;
             --warning-light: #fef3c7;
-            --danger: #ef4444;
-            --danger-hover: #dc2626;
-            --danger-light: #fef2f2;
-            --purple: #8b5cf6;
-            --sky: #0ea5e9;
-            --rose: #f43f5e;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border-light: #e2e8f0;
             
-            --sidebar-width: 260px; /* Diubah menjadi 260px agar konsisten */
-            --radius-box: 14px;
-            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --danger: #ef4444;
+            --danger-light: #fee2e2;
+            
+            --purple: #8b5cf6;
+            
+            --text-main: #111827;
+            --text-muted: #4b5563;
+            --border-light: #cbd5e1;
+            
+            --sidebar-width: 260px;
+            --radius-box: 10px;
+            --transition: all 0.2s ease;
+            --font-main: 'Space Grotesk', sans-serif;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background-color: var(--bg-body); color: var(--text-main); font-family: 'Inter', sans-serif; display: flex; min-height: 100vh; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+        body { background-color: var(--bg-body); color: var(--text-main); font-family: var(--font-main); display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; }
 
         button { font-family: inherit; cursor: pointer; outline: none; border: none; background: none; }
         a { text-decoration: none; color: inherit; transition: var(--transition); }
 
         /* ==========================================
-           SIDEBAR COMPACT & ACCORDION
+           SIDEBAR NEO-BRUTALISM 
         ========================================== */
-        .sidebar { width: var(--sidebar-width); background: var(--bg-card); border-right: 1px solid var(--border-light); display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 1000; transition: transform 0.3s ease; }
-        
-        /* Logo di Tengah Sidebar */
-        .sidebar-header { padding: 24px 20px 15px; display: flex; align-items: center; justify-content: center; position: relative; }
-        .brand-wrapper { display: flex; align-items: center; justify-content: center; width: 100%; }
-        .sidebar-logo { max-height: 45px; display: block; object-fit: contain; } /* Ukuran Logo Proposional */
-        .sidebar-title { display: none; } 
-        
-        .close-sidebar { display: none; position: absolute; right: 20px; font-size: 1.5rem; color: var(--text-muted); cursor: pointer; }
+        .sidebar { width: var(--sidebar-width); background: #e0e7ff; border-right: var(--main-border); display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 1000; transition: transform 0.3s ease; }
+        .sidebar-header { padding: 25px 20px 20px; border-bottom: var(--main-border); display: flex; align-items: center; justify-content: center; background: var(--bg-card); position: relative; }
+        .sidebar-logo { width: 85%; max-height: 80px; object-fit: contain; display: block; }
+        .close-sidebar { display: none; font-size: 1.5rem; color: var(--text-main); font-weight: 700; cursor: pointer; position: absolute; right: 15px; top: 15px; }
 
-        .sidebar-user { padding: 0 20px 15px; border-bottom: 1px solid var(--border-light); margin-bottom: 10px; }
-        .user-card { display: flex; align-items: center; gap: 12px; background: var(--bg-body); padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border-light); }
-        .u-icon { width: 38px; height: 38px; background: var(--primary-light); color: var(--primary); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1.05rem; }
-        .u-info h4 { font-size: 0.9rem; color: var(--text-main); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 120px; margin-bottom: 2px; }
-        .u-info p { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+        .sidebar-user { padding: 15px 20px; border-bottom: var(--main-border); background: #fff; }
+        .user-card { display: flex; align-items: center; gap: 12px; }
+        .u-icon { width: 40px; height: 40px; background: var(--text-main); color: #fff; border-radius: 6px; display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1.1rem; border: 2px solid #000; }
+        .u-info h4 { font-size: 0.95rem; color: var(--text-main); font-weight: 700; text-transform: uppercase; margin-bottom: 2px; }
+        .u-info p { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
 
-        .sidebar-nav { padding: 0 14px; display: flex; flex-direction: column; gap: 4px; flex-grow: 1; overflow-y: auto; }
-        .nav-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; padding: 16px 14px 6px; }
+        .sidebar-nav { padding: 15px 12px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1; overflow-y: auto; }
+        .nav-label { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; padding: 10px 14px 2px; }
         
-        .nav-item { display: flex; align-items: center; padding: 12px 14px; font-weight: 600; font-size: 0.9rem; border-radius: 10px; color: var(--text-muted); transition: var(--transition); }
-        .nav-item:active { transform: scale(0.96); }
-        .nav-left { display: flex; align-items: center; gap: 14px; }
-        
-        /* Ikon Berwarna Spesifik Sidebar */
-        .ic-dash { color: var(--primary); } 
-        .ic-depo { color: var(--success); } 
-        .ic-mut { color: var(--purple); } 
-        .ic-doc { color: var(--text-muted); } 
-        .ic-chan { color: var(--sky); } 
-        .ic-cs { color: var(--rose); }
-        .ic-set { color: var(--warning); } 
+        .nav-item { display: flex; align-items: center; padding: 10px 14px; font-weight: 600; font-size: 0.85rem; border-radius: 8px; color: var(--text-main); border: 2px solid transparent; transition: var(--transition); text-transform: uppercase; }
+        .nav-left { display: flex; align-items: center; gap: 12px; width: 100%; }
+        .nav-item svg { width: 18px; height: 18px; stroke-width: 2.2; }
+        .nav-item:hover { background: #fff; border: 2px solid var(--text-main); box-shadow: var(--brutal-shadow-sm); transform: translate(-1px, -1px); }
+        .nav-item.active { background: var(--text-main); color: #fff; }
 
-        .nav-item svg { width: 20px; height: 20px; stroke-width: 2.2; }
-        .nav-item:hover { background: var(--bg-body); color: var(--text-main); }
-        .nav-item.active { background: var(--primary-light); color: var(--primary); font-weight: 700; }
-
-        /* ACCORDION PENGATURAN */
         .nav-item-group { display: flex; flex-direction: column; margin-bottom: 2px; }
-        .nav-item.has-dropdown { justify-content: space-between; cursor: pointer; width: 100%; }
-        .chevron-icon { width: 16px !important; height: 16px !important; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); color: var(--text-muted); }
-        .nav-item-group.active .chevron-icon { transform: rotate(180deg); color: var(--primary); }
-        .nav-item-group.active .nav-item.has-dropdown { color: var(--primary); background: var(--primary-light); font-weight: 700; }
+        .nav-item.has-dropdown { justify-content: space-between; cursor: pointer; }
+        .chevron-icon { width: 16px !important; height: 16px !important; transition: transform 0.3s ease; }
+        .nav-item-group.active .chevron-icon { transform: rotate(180deg); }
+        .nav-item-group.active .nav-item.has-dropdown { border: 2px solid var(--text-main); background: #fff; box-shadow: var(--brutal-shadow-sm); color: var(--text-main); }
         
-        .nav-submenu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .nav-submenu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease; }
         .nav-item-group.active .nav-submenu { grid-template-rows: 1fr; }
         
-        .submenu-inner { overflow: hidden; display: flex; flex-direction: column; padding-left: 24px; margin-top: 4px; }
-        .submenu-list { border-left: 1px solid var(--border-light); padding-left: 14px; padding-bottom: 4px; display: flex; flex-direction: column; gap: 6px; }
+        .submenu-inner { overflow: hidden; display: flex; flex-direction: column; padding-left: 20px; margin-top: 6px; }
+        .submenu-list { border-left: 2px solid var(--text-main); padding-left: 12px; padding-bottom: 4px; display: flex; flex-direction: column; gap: 6px; }
         
-        .sub-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; font-size: 0.85rem; font-weight: 500; color: var(--text-muted); border-radius: 8px; transition: var(--transition); }
-        .sub-left { display: flex; align-items: center; gap: 12px; }
-        .sub-left svg { width: 18px; height: 18px; stroke-width: 2.2; }
-        .sub-item:hover { color: var(--text-main); background: var(--bg-body); }
-        .sub-item.active { color: var(--primary); background: var(--primary-light); font-weight: 600; }
+        .sub-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); border-radius: 6px; transition: var(--transition); text-transform: uppercase; }
+        .sub-item svg { width: 16px; height: 16px; stroke-width: 2.2; }
+        .sub-item:hover { color: var(--text-main); background: #fff; border: 1px solid var(--text-main); box-shadow: 2px 2px 0px var(--text-main); transform: translate(-1px, -1px); }
+        .sub-item.active { color: var(--text-main); background: #fff; border: 2px solid var(--text-main); box-shadow: 2px 2px 0px #000; font-weight: 700; }
         
-        .status-dot { width: 6px; height: 6px; background-color: var(--warning); border-radius: 50%; box-shadow: 0 0 4px rgba(245, 158, 11, 0.4); }
-
-        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.5); backdrop-filter: blur(2px); z-index: 990; opacity: 0; transition: opacity 0.3s; }
+        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 990; opacity: 0; transition: opacity 0.3s; }
 
         /* ==========================================
-           MAIN CONTAINER & TOP BAR
+           MAIN CONTENT & HEADER
         ========================================== */
-        .main-content { margin-left: var(--sidebar-width); padding: 24px 32px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; gap: 20px; }
+        .main-content { margin-left: var(--sidebar-width); padding: 25px 30px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; gap: 20px; flex-grow: 1; align-items: center; }
         
-        .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
-        .top-left { display: flex; align-items: center; gap: 14px; }
-        .menu-toggle { display: none; background: #fff; border: 1px solid var(--border-light); border-radius: 8px; padding: 6px; color: var(--text-main); cursor: pointer; }
-        .welcome-text h1 { font-size: 1.35rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.3px; }
+        /* CONTENT WRAPPER SEDANG/COMPACT */
+        .content-wrapper { width: 100%; max-width: 800px; display: flex; flex-direction: column; gap: 24px; }
+
+        .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; width: 100%; }
+        .top-left { display: flex; align-items: center; gap: 16px; }
+        .menu-toggle { display: none; background: #fff; border: var(--main-border); border-radius: 6px; padding: 6px; box-shadow: var(--brutal-shadow-sm); cursor: pointer; }
+        
+        .welcome-text h1 { font-size: 1.6rem; font-weight: 700; color: var(--text-main); text-transform: uppercase; }
+        .welcome-text p { color: var(--text-muted); font-size: 0.85rem; margin-top: 2px; font-weight: 500; }
 
         .top-right { position: relative; }
-        .user-trigger { width: 42px; height: 42px; border-radius: 50%; background: #fff; border: 2px solid var(--border-light); display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1.05rem; color: var(--primary); cursor: pointer; transition: var(--transition); }
-        .user-trigger:hover { border-color: var(--primary); box-shadow: 0 4px 10px rgba(37, 99, 235, 0.1); }
+        .user-trigger { width: 40px; height: 40px; border-radius: 6px; background: #fff; border: var(--main-border); display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1.1rem; color: var(--text-main); cursor: pointer; box-shadow: var(--brutal-shadow-sm); transition: var(--transition); }
+        .user-trigger:active { transform: translate(2px, 2px); box-shadow: 0px 0px 0px #000; }
         
-        .dropdown-menu { position: absolute; right: 0; top: 50px; width: 190px; background: #fff; border: 1px solid var(--border-light); border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); padding: 8px; display: none; flex-direction: column; gap: 4px; opacity: 0; transform: translateY(-10px); transition: var(--transition); z-index: 50; }
-        .dropdown-menu.show { display: flex; opacity: 1; transform: translateY(0); }
-        .dp-item { padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; font-weight: 500; color: var(--text-muted); display: flex; align-items: center; gap: 10px; cursor: pointer; }
-        .dp-item svg { width: 18px; height: 18px; stroke-width: 2.2; }
-        .dp-item:hover { background: var(--bg-body); color: var(--text-main); }
-        .dp-danger:hover { background: var(--danger-light); color: var(--danger); }
+        .dropdown-menu { position: absolute; right: 0; top: 50px; width: 180px; background: #fff; border: var(--main-border); border-radius: 8px; box-shadow: var(--brutal-shadow); padding: 8px; display: none; flex-direction: column; gap: 4px; z-index: 50; }
+        .dropdown-menu.show { display: flex; }
+        .dp-item { padding: 10px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 10px; cursor: pointer; text-transform: uppercase; }
+        .dp-item svg { width: 16px; height: 16px; stroke-width: 2.5; }
+        .dp-item:hover { background: var(--text-main); color: #fff; }
 
         /* ==========================================
-           CARD & FORM COMPONENTS (SEDANG/COMPACT)
+           CARD & FORM COMPONENTS (NEO-BRUTALISM)
         ========================================== */
-        .profile-grid { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 720px; margin: 0 auto; width: 100%; }
+        .card { background: var(--bg-card); border: var(--main-border); border-radius: var(--radius-box); padding: 25px; box-shadow: var(--brutal-shadow); transition: var(--transition); }
         
-        .card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-box); padding: 24px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); transition: var(--transition); }
-        .card:hover { border-color: #cbd5e1; box-shadow: 0 6px 12px rgba(0,0,0,0.04); }
-        
-        .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; border-bottom: 1px dashed var(--border-light); padding-bottom: 15px; }
+        .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; border-bottom: 2px solid var(--border-light); padding-bottom: 15px; }
         .card-header svg { width: 22px; height: 22px; color: var(--primary); stroke-width: 2.5; }
-        .card-header h3 { font-size: 1.1rem; font-weight: 700; color: var(--text-main); }
+        .card-header h3 { font-size: 1.1rem; font-weight: 800; color: var(--text-main); text-transform: uppercase; }
 
         .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; position: relative; }
         .form-label-wrap { display: flex; justify-content: space-between; align-items: center; }
-        .form-group label { font-size: 0.9rem; font-weight: 600; color: var(--text-main); }
+        .form-group label { font-size: 0.85rem; font-weight: 800; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.5px; }
         
-        /* Validasi Indicator Real-time (Menyala Terus Saat Kurang) */
-        .val-msg { font-size: 0.75rem; font-weight: 600; display: none; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; }
-        .val-msg.error { color: #991b1b; background: var(--danger-light); display: flex; border: 1px solid #fecaca; }
-        .val-msg.success { color: #065f46; background: var(--success-light); display: flex; border: 1px solid #a7f3d0; }
-        .val-msg svg { width: 16px; height: 16px; stroke-width: 2.5; }
+        /* Validasi Indicator Real-time */
+        .val-msg { font-size: 0.75rem; font-weight: 800; display: none; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; border: 1px solid #000; letter-spacing: 0.5px; text-transform: uppercase; }
+        .val-msg.error { color: #fff; background: var(--danger); box-shadow: 2px 2px 0px #000; }
+        .val-msg.success { color: #000; background: var(--success); box-shadow: 2px 2px 0px #000; }
+        .val-msg svg { width: 14px; height: 14px; stroke-width: 3; }
 
-        .input-control { width: 100%; padding: 14px 16px; background: var(--bg-body); border: 1px solid var(--border-light); border-radius: 10px; font-family: inherit; font-size: 0.95rem; font-weight: 500; color: var(--text-main); outline: none; transition: var(--transition); }
-        .input-control:focus { background: #fff; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
-        .input-control:disabled, .input-control[readonly] { background: #f1f5f9; color: var(--text-muted); cursor: not-allowed; border-style: dashed; }
+        /* Input Controls */
+        .input-control { width: 100%; padding: 12px 14px; background: #fff; border: 2px solid #000; border-radius: 8px; font-family: inherit; font-size: 0.95rem; font-weight: 700; color: var(--text-main); outline: none; transition: 0.2s; box-shadow: inset 2px 2px 0px rgba(0,0,0,0.05); }
+        .input-control:focus { border-color: var(--primary); box-shadow: 2px 2px 0px var(--primary); }
+        .input-control:disabled, .input-control[readonly] { background: var(--bg-body); color: var(--text-muted); cursor: not-allowed; opacity: 0.8; }
 
-        .input-desc { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; margin-top: -2px; }
+        .input-desc { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; margin-top: -2px; line-height: 1.4; }
 
-        /* Input Group with Icon */
+        /* Input Group with Icon (Password) */
         .input-group { position: relative; display: flex; align-items: center; }
         .input-group .input-control { padding-right: 48px; }
-        .btn-input-icon { position: absolute; right: 8px; background: none; border: none; color: var(--text-muted); display: flex; align-items: center; justify-content: center; padding: 6px; cursor: pointer; transition: var(--transition); border-radius: 8px; }
-        .btn-input-icon:hover { color: var(--primary); background: var(--primary-light); }
-        .btn-input-icon svg { width: 20px; height: 20px; stroke-width: 2.2; }
+        .btn-input-icon { position: absolute; right: 10px; background: none; border: none; color: var(--text-main); display: flex; align-items: center; justify-content: center; padding: 6px; cursor: pointer; transition: 0.1s; border-radius: 6px; }
+        .btn-input-icon:hover { background: var(--bg-body); }
+        .btn-input-icon:active { transform: scale(0.9); }
+        .btn-input-icon svg { width: 20px; height: 20px; stroke-width: 2.5; }
 
-        /* Buttons */
-        .btn { width: 100%; padding: 14px; border-radius: 10px; font-family: inherit; font-size: 0.95rem; font-weight: 700; transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 10px; cursor: pointer; border: none; letter-spacing: 0.5px; }
-        .btn:hover:not(:disabled) { transform: translateY(-2px); }
-        .btn:active:not(:disabled) { transform: translateY(0); box-shadow: none !important; }
-        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .btn svg { width: 20px; height: 20px; stroke-width: 2.5; }
+        /* Buttons Neo-Brutalism */
+        .btn { width: 100%; padding: 12px 14px; border-radius: 8px; font-family: inherit; font-size: 0.9rem; font-weight: 800; transition: 0.1s; display: flex; justify-content: center; align-items: center; gap: 8px; cursor: pointer; border: 2px solid #000; box-shadow: 3px 3px 0px #000; letter-spacing: 0.5px; text-transform: uppercase; margin-top: 5px; }
+        .btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none !important; }
+        .btn:disabled { opacity: 0.7; cursor: not-allowed; transform: translate(2px, 2px); box-shadow: none; }
+        .btn svg { width: 18px; height: 18px; stroke-width: 2.5; }
 
-        .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15); }
-        .btn-primary:hover:not(:disabled) { background: var(--primary-hover); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25); }
-        
-        .btn-danger { background: var(--danger); color: #fff; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.15); }
-        .btn-danger:hover:not(:disabled) { background: var(--danger-hover); box-shadow: 0 6px 16px rgba(239, 68, 68, 0.25); }
+        .btn-primary { background: var(--text-main); color: #fff; }
+        .btn-outline { background: #fff; color: var(--text-main); }
+        .btn-danger { background: var(--danger); color: #fff; }
 
-        /* Info Akun Table */
-        .info-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px dashed var(--border-light); }
+        /* Info Akun Baris */
+        .info-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 2px dashed var(--border-light); }
         .info-row:last-child { border-bottom: none; padding-bottom: 0; }
-        .info-label { font-size: 0.9rem; font-weight: 600; color: var(--text-muted); }
-        .info-val { font-size: 0.95rem; font-weight: 700; color: var(--text-main); }
+        .info-label { font-size: 0.85rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; }
+        .info-val { font-size: 0.95rem; font-weight: 800; color: var(--text-main); }
         
-        .badge-active { display: inline-flex; align-items: center; gap: 6px; background: var(--success-light); color: #065f46; padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; border: 1px solid #6ee7b7; letter-spacing: 0.5px; }
+        /* Status Badge */
+        .badge-active { display: inline-flex; align-items: center; gap: 6px; background: var(--success); color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 800; border: 2px solid #000; letter-spacing: 0.5px; box-shadow: 2px 2px 0px #000; text-transform: uppercase; }
         .badge-active svg { width: 14px; height: 14px; stroke-width: 3; }
 
         /* Danger Zone (Hapus Akun) */
-        .danger-card { border: 2px solid #fecaca; background: #fffcfc; }
-        .danger-card .card-header h3 { color: var(--danger); }
-        .danger-card .card-header svg { color: var(--danger); }
+        .danger-card { border: 2px solid var(--danger); background: var(--danger-light); box-shadow: 4px 4px 0px var(--danger); }
+        .danger-card .card-header { border-bottom-color: #fca5a5; }
+        .danger-card .card-header h3, .danger-card .card-header svg { color: var(--danger); }
         
-        .alert-box { background: var(--danger-light); border-radius: 12px; padding: 18px; margin-bottom: 24px; display: flex; align-items: flex-start; gap: 14px; border: 1px solid #fca5a5; }
-        .alert-box svg { width: 26px; height: 26px; color: var(--danger); flex-shrink: 0; stroke-width: 2.5; margin-top: 2px; }
-        .alert-text h4 { font-size: 1rem; font-weight: 700; color: #991b1b; margin-bottom: 6px; }
-        .alert-text p { font-size: 0.9rem; color: #991b1b; line-height: 1.5; font-weight: 500; }
-        .alert-text p strong { font-weight: 700; text-decoration: underline; }
+        .alert-box { background: #fff; border-radius: 8px; padding: 15px; margin-bottom: 20px; display: flex; align-items: flex-start; gap: 12px; border: 2px solid var(--danger); box-shadow: 2px 2px 0px var(--danger); }
+        .alert-box svg { width: 24px; height: 24px; color: var(--danger); flex-shrink: 0; stroke-width: 2.5; margin-top: 2px; }
+        .alert-text h4 { font-size: 0.9rem; font-weight: 800; color: #991b1b; margin-bottom: 6px; text-transform: uppercase; }
+        .alert-text p { font-size: 0.85rem; color: #991b1b; line-height: 1.5; font-weight: 600; margin: 0; }
+        .alert-text p strong { font-weight: 800; text-decoration: underline; }
 
-        /* Modal Custom Konfirmasi */
-        .custom-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.6); backdrop-filter: blur(4px); z-index: 9999; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease; }
-        .custom-modal { background: #fff; width: 90%; max-width: 380px; border-radius: 24px; padding: 35px 30px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2); transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        /* Modal Custom Konfirmasi Neo-Brutalism */
+        .custom-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(3px); z-index: 9999; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease; }
+        .custom-modal { background: #fff; width: 90%; max-width: 380px; border: 2px solid #000; border-radius: 12px; padding: 30px 25px; text-align: center; box-shadow: 8px 8px 0px #000; transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .custom-modal-overlay.show { display: flex; opacity: 1; }
         .custom-modal-overlay.show .custom-modal { transform: scale(1); }
         
-        .modal-icon { width: 75px; height: 75px; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 20px; }
-        .modal-icon.warning { background: var(--warning-light); color: var(--warning); border: 4px solid #fde68a; }
-        .modal-icon.danger { background: var(--danger-light); color: var(--danger); border: 4px solid #fecaca; }
-        .modal-icon svg { width: 36px; height: 36px; stroke-width: 2.5; }
+        .modal-icon { width: 65px; height: 65px; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 16px; border: 2px solid #000; box-shadow: 3px 3px 0px #000; }
+        .modal-icon.warning { background: #fff; color: var(--warning); }
+        .modal-icon.danger { background: #fff; color: var(--danger); }
+        .modal-icon svg { width: 30px; height: 30px; stroke-width: 2.5; }
         
-        .modal-title { font-size: 1.35rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px; letter-spacing: -0.3px; }
-        .modal-desc { font-size: 0.95rem; color: var(--text-muted); font-weight: 500; margin-bottom: 25px; line-height: 1.5; }
+        .modal-title { font-size: 1.25rem; font-weight: 800; color: var(--text-main); margin-bottom: 10px; text-transform: uppercase; letter-spacing: -0.5px; }
+        .modal-desc { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; margin-bottom: 25px; line-height: 1.5; }
         
         .modal-actions { display: flex; gap: 12px; }
-        .btn-modal { flex: 1; padding: 14px; border-radius: 12px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: var(--transition); border: none; letter-spacing: 0.5px; }
-        .btn-cancel { background: var(--bg-body); color: var(--text-main); border: 1px solid #cbd5e1; }
-        .btn-cancel:hover { background: #e2e8f0; }
-        .btn-confirm-warn { background: var(--warning); color: #fff; box-shadow: 0 4px 10px rgba(245, 158, 11, 0.2); }
-        .btn-confirm-warn:hover { background: #d97706; transform: translateY(-2px); }
-        .btn-confirm-danger { background: var(--danger); color: #fff; box-shadow: 0 4px 10px rgba(239, 68, 68, 0.2); }
-        .btn-confirm-danger:hover { background: var(--danger-hover); transform: translateY(-2px); }
+        .btn-modal { flex: 1; padding: 12px; border-radius: 8px; font-weight: 800; font-size: 0.85rem; cursor: pointer; transition: 0.1s; border: 2px solid #000; box-shadow: 3px 3px 0px #000; text-transform: uppercase; }
+        .btn-modal:active { transform: translate(3px, 3px); box-shadow: none; }
+        .btn-cancel { background: #fff; color: var(--text-main); }
+        .btn-confirm-warn { background: var(--warning); color: #000; }
+        .btn-confirm-danger { background: var(--danger); color: #fff; }
 
         /* Footer */
-        .footer { text-align: center; padding: 20px 0; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.5px; margin-top: auto; border-top: 1px solid var(--border-light); }
+        .footer { text-align: center; padding: 20px 0; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.5px; margin-top: auto; border-top: 1px solid var(--border-light); width: 100%; }
 
-        /* Toast Rapi, Kecil & Dinamis */
-        .toast-container { position: fixed; top: 20px; right: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
-        .toast { background: #ffffff; border: 1px solid var(--border-light); box-shadow: 0 10px 30px rgba(0,0,0,0.08); padding: 12px 18px; border-radius: 12px; font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 12px; color: var(--text-main); transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); white-space: nowrap; }
-        .toast.show { transform: translateX(0); }
-        .toast svg { width: 20px; height: 20px; stroke-width: 2.5; }
+        /* Toast Notifikasi Neo-Brutalism */
+        .toast-container { position: fixed; top: 24px; right: 24px; z-index: 10000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+        .toast { background: #ffffff; border: 2px solid #111827; box-shadow: 2px 2px 0px #111827; padding: 10px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; gap: 12px; color: #111827; transform: translateX(120%); opacity: 0; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); pointer-events: auto; max-width: 320px; }
+        .toast.show { transform: translateX(0); opacity: 1; }
+        .toast-icon { display: flex; justify-content: center; align-items: center; width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; }
+        .toast-icon.success { background: var(--success-light); color: var(--success); }
+        .toast-icon.error { background: var(--danger-light); color: var(--danger); }
+        .toast-icon svg { width: 14px; height: 14px; stroke-width: 3; }
+        .toast-text { line-height: 1.4; word-wrap: break-word; }
 
         @media (max-width: 768px) {
             .sidebar { transform: translateX(-100%); }
             .sidebar.open { transform: translateX(0); }
             .sidebar-overlay.active { display: block; opacity: 1; }
-            .main-content { margin-left: 0; width: 100%; padding: 20px 16px; gap: 20px; }
+            .main-content { margin-left: 0; width: 100%; padding: 20px 15px; gap: 15px; }
             .menu-toggle { display: block; }
-            .close-sidebar { display: block; }
+            .welcome-text h1 { font-size: 1.35rem; }
+            .toast-container { top: 15px; right: 15px; left: 15px; align-items: flex-end; }
         }
     </style>
 </head>
@@ -259,10 +253,8 @@
 
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
-            <div class="brand-wrapper">
-                <img src="https://files.catbox.moe/hksbz6.jpg" alt="Logo" class="sidebar-logo" id="sidebar-logo" style="display: block;">
-            </div>
-            <button class="close-sidebar" onclick="toggleSidebar()"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            <img src="" alt="Logo" class="sidebar-logo" id="sidebar-logo" style="display: none;">
+            <div class="close-sidebar" onclick="toggleSidebar()">X</div>
         </div>
         
         <div class="sidebar-user">
@@ -279,246 +271,256 @@
             <div class="nav-label">Menu Utama</div>
             <a href="/member/dashboard" class="nav-item">
                 <div class="nav-left">
-                    <svg class="ic-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg> Dashboard
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg> Dashboard
                 </div>
             </a>
-            <a href="/member/deposit" class="nav-item">
-                <div class="nav-left">
-                    <svg class="ic-depo" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg> Keuangan (Deposit)
+            
+            <div class="nav-item-group" id="group-keuangan">
+                <div class="nav-item has-dropdown" onclick="toggleDropdownGroup('group-keuangan')">
+                    <div class="nav-left">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg> Keuangan
+                    </div>
+                    <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </div>
-            </a>
+                <div class="nav-submenu">
+                    <div class="submenu-inner">
+                        <div class="submenu-list">
+                            <a href="/member/deposit" class="sub-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="19 12 12 19 5 12"></polyline><line x1="12" y1="19" x2="12" y2="5"></line></svg> Deposit
+                            </a>
+                            <a href="/member/withdraw" class="sub-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="5 12 12 5 19 12"></polyline><line x1="12" y1="5" x2="12" y2="19"></line></svg> Withdraw
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <a href="/member/mutasi" class="nav-item">
                 <div class="nav-left">
-                    <svg class="ic-mut" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> Riwayat Transaksi
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> Riwayat Transaksi
                 </div>
             </a>
             
             <div class="nav-label" style="margin-top: 10px;">Lainnya</div>
             <a href="/member/documentaci" class="nav-item">
                 <div class="nav-left">
-                    <svg class="ic-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> API Dokumentasi
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> API Dokumentasi
                 </div>
             </a>
             <a href="https://t.me/channelpaymu" target="_blank" class="nav-item">
                 <div class="nav-left">
-                    <svg class="ic-chan" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> Channel Info
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> Channel Info
                 </div>
             </a>
             <a href="https://wa.me/6283136711869" target="_blank" class="nav-item">
                 <div class="nav-left">
-                    <svg class="ic-cs" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Customer Service
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Customer Service
                 </div>
             </a>
 
             <div class="nav-item-group active" id="group-pengaturan">
-                <button class="nav-item has-dropdown" onclick="toggleDropdown('group-pengaturan')">
+                <div class="nav-item has-dropdown" onclick="toggleDropdownGroup('group-pengaturan')">
                     <div class="nav-left">
-                        <svg class="ic-set" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <circle cx="12" cy="12" r="3"></circle>
-                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                        </svg>
-                        Pengaturan
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg> Pengaturan
                     </div>
                     <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </button>
-                
+                </div>
                 <div class="nav-submenu">
                     <div class="submenu-inner">
                         <div class="submenu-list">
                             <a href="/member/pengaturan/rekening" class="sub-item">
-                                <div class="sub-left">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="8" y1="14" x2="8" y2="14.01"></line><line x1="12" y1="14" x2="12" y2="14.01"></line><line x1="16" y1="14" x2="16" y2="14.01"></line></svg>
-                                    Rekening e-Wallet
-                                </div>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line></svg> Rekening e-Wallet
                             </a>
                             <a href="/member/profile" class="sub-item active">
-                                <div class="sub-left">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                                    Profil & Akun
-                                </div>
-                                <span class="status-dot"></span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Profil & Akun
                             </a>
                         </div>
                     </div>
                 </div>
             </div>
-            </nav>
+        </nav>
     </aside>
 
     <main class="main-content">
-        <div class="top-header">
-            <div class="top-left">
-                <button class="menu-toggle" onclick="toggleSidebar()">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-                </button>
-                <div class="welcome-text">
-                    <h1>Pengaturan Profil</h1>
-                </div>
-            </div>
-            <div class="top-right">
-                <button class="user-trigger" id="top-user-initial" onclick="toggleDropdownUser()">M</button>
-                <div class="dropdown-menu" id="user-dropdown">
-                    <a href="/member/profile" class="dp-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Profil Saya</a>
-                    <a href="#" class="dp-item dp-danger" onclick="logout(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Logout Sesi</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="profile-grid">
+        <div class="content-wrapper">
             
-            <div class="card">
-                <div class="card-header">
-                    <div class="ch-left">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-                        <h3>Status Kepemilikan</h3>
-                    </div>
-                </div>
-                <div class="info-row">
-                    <div class="info-label">Status Akun</div>
-                    <div class="badge-active">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg> AKTIF
-                    </div>
-                </div>
-                <div class="info-row">
-                    <div class="info-label">Terdaftar Sejak</div>
-                    <div class="info-val" id="join-date">-</div>
-                </div>
-                <div class="info-row">
-                    <div class="info-label">Sesi Login</div>
-                    <div class="info-val" style="color:var(--success);">Saat Ini (Aman)</div>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="card-header">
-                    <div class="ch-left">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                        <h3>Identitas Profil</h3>
-                    </div>
-                </div>
-                <form id="profileForm">
-                    <div class="form-group">
-                        <label>Merchant ID</label>
-                        <input type="text" id="p-userid" class="input-control" readonly style="font-family: monospace; font-size:1.05rem;">
-                        <p class="input-desc">ID identitas unik akun Anda (Tidak dapat diubah).</p>
-                    </div>
-                    <div class="form-group">
-                        <label>Nama / Username</label>
-                        <input type="text" id="p-username" class="input-control" required minlength="3">
-                    </div>
-                    <div class="form-group">
-                        <label>Email Address</label>
-                        <input type="email" id="p-email" class="input-control" readonly>
-                        <p class="input-desc">Email bersifat tetap dan terkait dengan login Anda.</p>
-                    </div>
-                    <button type="submit" class="btn btn-primary" id="btn-save-profile">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
-                        SIMPAN PROFIL
+            <div class="top-header">
+                <div class="top-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
                     </button>
-                </form>
-            </div>
-
-            <div class="card">
-                <div class="card-header">
-                    <div class="ch-left">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
-                        <h3>Konfigurasi Integrasi (API Key)</h3>
+                    <div class="welcome-text">
+                        <h1>Pengaturan Profil</h1>
+                        <p>Kelola identitas, sandi, dan integrasi API Anda.</p>
                     </div>
                 </div>
-                <div class="form-group">
-                    <label>Secret API Key Anda</label>
-                    <div class="input-group">
-                        <input type="password" id="api-key-input" class="input-control" value="Belum_Digenerate" readonly style="font-family: monospace; letter-spacing: 1px; font-size:0.95rem;">
-                        <button type="button" class="btn-input-icon" onclick="toggleVisibility('api-key-input')">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                
+                <div class="top-right">
+                    <button class="user-trigger" id="top-user-initial" onclick="toggleDropdownUser()">M</button>
+                    <div class="dropdown-menu" id="user-dropdown">
+                        <a href="/member/profile" class="dp-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Profil Saya</a>
+                        <a href="#" class="dp-item" onclick="logout(event)" style="color:var(--danger);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Logout</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-grid">
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="ch-left">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                            <h3>Status Kepemilikan</h3>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Status Akun</div>
+                        <div class="badge-active">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg> AKTIF
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Terdaftar Sejak</div>
+                        <div class="info-val" id="join-date">-</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Sesi Login</div>
+                        <div class="info-val" style="color:var(--success);">Saat Ini (Aman)</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="ch-left">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            <h3>Identitas Profil</h3>
+                        </div>
+                    </div>
+                    <form id="profileForm">
+                        <div class="form-group">
+                            <label>Merchant ID</label>
+                            <input type="text" id="p-userid" class="input-control" readonly style="font-family: monospace; font-size:1.05rem;">
+                            <p class="input-desc">ID identitas unik akun Anda (Tidak dapat diubah).</p>
+                        </div>
+                        <div class="form-group">
+                            <label>Nama / Username</label>
+                            <input type="text" id="p-username" class="input-control" required minlength="3">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="p-email" class="input-control" readonly>
+                            <p class="input-desc">Email bersifat tetap dan terkait dengan login Anda.</p>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="btn-save-profile">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                            SIMPAN PROFIL
                         </button>
-                    </div>
-                    <p class="input-desc">Gunakan key ini untuk melakukan integrasi pembayaran dengan website pihak ketiga.</p>
+                    </form>
                 </div>
-                <button type="button" class="btn btn-danger" onclick="triggerResetApiKey()" id="btn-reset-api" style="max-width: 280px;">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg>
-                    GENERATE / RESET KEY BARU
-                </button>
-            </div>
 
-            <div class="card">
-                <div class="card-header">
-                    <div class="ch-left">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                        <h3>Keamanan (Ganti Password)</h3>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="ch-left">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+                            <h3>Konfigurasi Integrasi</h3>
+                        </div>
                     </div>
-                </div>
-                <form id="passwordForm">
                     <div class="form-group">
-                        <div class="form-label-wrap">
-                            <label>Password Saat Ini</label>
-                            <div class="val-msg" id="old-pass-val"></div>
-                        </div>
+                        <label>Secret API Key Anda</label>
                         <div class="input-group">
-                            <input type="password" id="old-pass" class="input-control" placeholder="Masukkan password lama Anda" required>
-                            <button type="button" class="btn-input-icon" onclick="toggleVisibility('old-pass')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg></button>
+                            <input type="password" id="api-key-input" class="input-control" value="Belum_Digenerate" readonly style="font-family: monospace; letter-spacing: 1px; font-size:0.95rem;">
+                            <button type="button" class="btn-input-icon" onclick="toggleVisibility('api-key-input')">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
                         </div>
+                        <p class="input-desc">Gunakan key ini untuk melakukan integrasi pembayaran dengan layanan web eksternal.</p>
                     </div>
-
-                    <div class="form-group">
-                        <div class="form-label-wrap">
-                            <label>Password Baru</label>
-                            <div class="val-msg" id="new-pass-val"></div>
-                        </div>
-                        <div class="input-group">
-                            <input type="password" id="new-pass" class="input-control" placeholder="Minimal 6 karakter kombinasi" required minlength="6">
-                            <button type="button" class="btn-input-icon" onclick="toggleVisibility('new-pass')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg></button>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <div class="form-label-wrap">
-                            <label>Konfirmasi Password Baru</label>
-                            <div class="val-msg" id="conf-pass-val"></div>
-                        </div>
-                        <div class="input-group">
-                            <input type="password" id="conf-pass" class="input-control" placeholder="Ulangi kembali password baru" required>
-                            <button type="button" class="btn-input-icon" onclick="toggleVisibility('conf-pass')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg></button>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn btn-primary" id="btn-save-pass">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                        PERBARUI PASSWORD
+                    <button type="button" class="btn btn-outline" onclick="triggerResetApiKey()" id="btn-reset-api" style="max-width: 280px;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg>
+                        GENERATE / RESET KEY BARU
                     </button>
-                </form>
-            </div>
+                </div>
 
-            <div class="card danger-card">
-                <div class="card-header">
-                    <div class="ch-left">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="ch-left">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            <h3>Keamanan Akun</h3>
+                        </div>
+                    </div>
+                    <form id="passwordForm">
+                        <div class="form-group">
+                            <div class="form-label-wrap">
+                                <label>Password Saat Ini</label>
+                                <div class="val-msg" id="old-pass-val"></div>
+                            </div>
+                            <div class="input-group">
+                                <input type="password" id="old-pass" class="input-control" placeholder="Masukkan sandi lama" required>
+                                <button type="button" class="btn-input-icon" onclick="toggleVisibility('old-pass')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg></button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="form-label-wrap">
+                                <label>Password Baru</label>
+                                <div class="val-msg" id="new-pass-val"></div>
+                            </div>
+                            <div class="input-group">
+                                <input type="password" id="new-pass" class="input-control" placeholder="Minimal 6 karakter" required minlength="6">
+                                <button type="button" class="btn-input-icon" onclick="toggleVisibility('new-pass')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg></button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="form-label-wrap">
+                                <label>Konfirmasi Password Baru</label>
+                                <div class="val-msg" id="conf-pass-val"></div>
+                            </div>
+                            <div class="input-group">
+                                <input type="password" id="conf-pass" class="input-control" placeholder="Ulangi password baru" required>
+                                <button type="button" class="btn-input-icon" onclick="toggleVisibility('conf-pass')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg></button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="btn-save-pass">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            PERBARUI PASSWORD
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card danger-card">
+                    <div class="card-header">
+                        <div class="ch-left">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                            <h3>Hapus Akun Permanen</h3>
+                        </div>
+                    </div>
+                    
+                    <div class="alert-box">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-                        <h3>Hapus Akun Permanen</h3>
+                        <div class="alert-text">
+                            <h4>Tindakan Tidak Bisa Dibatalkan</h4>
+                            <p>Semua data, saldo aktif, riwayat transaksi, dan API Key Anda akan <strong>terhapus secara permanen</strong> dari sistem kami tanpa sisa. Pertimbangkan dengan matang.</p>
+                        </div>
                     </div>
-                </div>
-                
-                <div class="alert-box">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-                    <div class="alert-text">
-                        <h4>Tindakan Permanen Tidak Bisa Dibatalkan</h4>
-                        <p>Semua data Anda, termasuk riwayat transaksi, sisa saldo aktif, pengaturan profil, dan API Key akan <strong>terhapus secara permanen dari server kami</strong> tanpa sisa. Harap pertimbangkan dengan sangat matang.</p>
+
+                    <div class="form-group">
+                        <label style="color:var(--danger);">Ketik <strong style="font-size:1rem;">HAPUS</strong> untuk melanjutkan</label>
+                        <input type="text" id="delete-confirm" class="input-control" placeholder="Ketik HAPUS di sini">
                     </div>
+                    
+                    <button type="button" class="btn btn-danger" id="btn-delete" disabled onclick="triggerDeleteAccount()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                        SAYA YAKIN, HAPUS AKUN SAYA
+                    </button>
                 </div>
 
-                <div class="form-group">
-                    <label style="color:var(--danger);">Ketik kata <strong style="color:var(--danger); font-size:1.05rem;">HAPUS</strong> untuk melanjutkan</label>
-                    <input type="text" id="delete-confirm" class="input-control" placeholder="Ketik HAPUS huruf besar di sini">
-                </div>
-                
-                <button type="button" class="btn btn-danger" id="btn-delete" disabled onclick="triggerDeleteAccount()">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
-                    SAYA YAKIN, HAPUS AKUN SAYA
-                </button>
             </div>
 
-        </div>
-
-        <div class="footer">
-            <p>PART OF JADELISTWO CORE &copy; 2026 Paymu Gateway</p>
+            <div class="footer">
+                <p>SISTEM PAYMENT GATEWAY</p>
+            </div>
         </div>
     </main>
 
@@ -533,13 +535,21 @@
 
         if (!token || role !== 'member') window.location.href = '/member/login';
 
+        // Setel Inisial User
+        const initial = username ? username.charAt(0).toUpperCase() : 'M';
+        const formattedName = username ? (username.charAt(0).toUpperCase() + username.slice(1)) : 'Merchant';
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById('sidebar-username').innerText = formattedName;
+            document.getElementById('sidebar-initial').innerText = initial;
+            document.getElementById('top-user-initial').innerText = initial;
+        });
+
         // === UI INTERACTION ===
         function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebar-overlay').classList.toggle('active'); }
         function toggleDropdownUser() { document.getElementById('user-dropdown').classList.toggle('show'); }
         
-        function toggleDropdown(groupId) {
-            const groupElement = document.getElementById(groupId);
-            groupElement.classList.toggle('active');
+        function toggleDropdownGroup(groupId) {
+            document.getElementById(groupId).classList.toggle('active');
         }
 
         function logout(e) { e.preventDefault(); localStorage.clear(); window.location.href = '/member/login'; }
@@ -550,15 +560,21 @@
             if(btnTop && boxTop && !btnTop.contains(e.target) && !boxTop.contains(e.target)) boxTop.classList.remove('show');
         });
 
-        // TOAST COMPACT
+        // TOAST NEO-BRUTALISM
         function showToast(msg, type='error') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             toast.className = `toast`;
-            toast.style.borderLeft = `3px solid ${type==='error'?'var(--danger)':'var(--success)'}`;
-            toast.innerHTML = `${type === 'error' ? svgError : svgCheck} <span>${msg}</span>`;
             
-            toast.querySelector('svg').style.color = type === 'error' ? 'var(--danger)' : 'var(--success)';
+            const iconClass = type === 'error' ? 'error' : 'success';
+            const iconSvg = type === 'error' ? svgError : svgCheck;
+            
+            toast.innerHTML = `
+                <div class="toast-icon ${iconClass}">
+                    ${iconSvg}
+                </div>
+                <div class="toast-text">${msg}</div>
+            `;
             
             container.appendChild(toast);
             setTimeout(() => toast.classList.add('show'), 10);
@@ -597,7 +613,6 @@
             const p1 = newPass.value;
             const p2 = confPass.value;
 
-            // Password Lama
             if (isOldPassTouched) {
                 oldVal.style.display = 'flex';
                 if (pOld.length === 0) {
@@ -607,7 +622,6 @@
                 }
             }
 
-            // Password Baru
             if (isNewPassTouched) {
                 newVal.style.display = 'flex';
                 if (p1.length === 0) {
@@ -619,7 +633,6 @@
                 }
             }
 
-            // Konfirmasi Password Baru
             if (isConfPassTouched || p2.length > 0) {
                 isConfPassTouched = true;
                 confVal.style.display = 'flex';
@@ -667,7 +680,7 @@
                 iconBox.className = 'modal-icon warning';
                 iconBox.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 8 12 12 14 15"></polyline></svg>`;
                 confirmBtn.className = 'btn-modal btn-confirm-warn';
-                confirmBtn.innerText = 'YA, RESET KEY SEKARANG';
+                confirmBtn.innerText = 'RESET KEY SEKARANG';
             }
 
             currentModalAction = actionCallback;
@@ -690,12 +703,7 @@
         // === FETCH INITIAL DATA ===
         async function initProfile() {
             try {
-                const fName = username.charAt(0).toUpperCase() + username.slice(1);
-                document.getElementById('sidebar-username').innerText = fName;
-                document.getElementById('sidebar-initial').innerText = fName.charAt(0);
-                document.getElementById('top-user-initial').innerText = fName.charAt(0);
-
-                await loadWebSettings();
+                await loadBrandSettings();
 
                 // Ambil Data Profil
                 const pRes = await fetch('/api/user/profile', { headers: { 'Authorization': `Bearer ${token}` } });
@@ -703,7 +711,8 @@
                 
                 if (pData.success && pData.data) {
                     const u = pData.data;
-                    document.getElementById('p-userid').value = u.userId || 'Belum Digenerate';
+                    // Update field input (MEMPERBAIKI FUNGSI _id AGAR MUNCUL)
+                    document.getElementById('p-userid').value = u._id || 'Belum Digenerate';
                     document.getElementById('p-username').value = u.username;
                     document.getElementById('p-email').value = u.email;
                     if(u.apiKey) document.getElementById('api-key-input').value = u.apiKey;
@@ -720,20 +729,19 @@
             }
         }
 
-        async function loadWebSettings() {
+        async function loadBrandSettings() {
             try {
                 const res = await fetch('/api/settings');
                 const result = await res.json();
                 if (result.success && result.data) {
                     const s = result.data;
-                    if(s.site_name) {
-                        document.getElementById('meta-title').innerText = `Profil - ${s.site_name}`;
-                    }
+                    if(s.site_name) document.getElementById('meta-title').innerText = `Profil - ${s.site_name}`;
+                    if(s.description) document.getElementById('meta-desc').content = s.description;
+                    if(s.favicon_url) document.getElementById('favicon').href = s.favicon_url;
+                    if(s.og_image) document.getElementById('og-image').content = s.og_image;
+                    
                     if(s.logo_url) {
                         document.getElementById('sidebar-logo').src = s.logo_url;
-                        document.getElementById('sidebar-logo').style.display = 'block';
-                    } else {
-                        document.getElementById('sidebar-logo').src = "https://files.catbox.moe/hksbz6.jpg";
                         document.getElementById('sidebar-logo').style.display = 'block';
                     }
                 }
@@ -784,7 +792,7 @@
             const newP = newPass.value;
             const confP = confPass.value;
 
-            if (newP.length < 6 || newP !== confP) return showToast("Periksa kembali form password baru Anda.", "error");
+            if (newP.length < 6 || newP !== confP) return showToast("Periksa kembali form password Anda.", "error");
             
             const btn = document.getElementById('btn-save-pass');
             btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 16 14"></polyline></svg> MEMERIKSA...`;
@@ -817,7 +825,7 @@
 
         // 3. RESET API KEY
         function triggerResetApiKey() {
-            openModal('warning', 'Konfirmasi Reset API', 'Apakah Anda yakin ingin Generate atau Reset ulang API Key Anda? \nKey lama akan langsung ditarik dan tidak bisa digunakan lagi untuk integrasi.', processResetApiKey);
+            openModal('warning', 'Konfirmasi Reset API', 'Yakin ingin generate atau reset ulang API Key Anda? \nKey lama akan hangus dan tidak bisa digunakan lagi untuk integrasi.', processResetApiKey);
         }
 
         async function processResetApiKey() {
@@ -849,7 +857,7 @@
         // 4. DELETE ACCOUNT 
         function triggerDeleteAccount() {
             if(delInput.value !== 'HAPUS') return;
-            openModal('danger', 'Penghancuran Data Akun', 'PERINGATAN FINAL! \n\nAkun, saldo, dan seluruh riwayat transaksi Anda akan dihapus paksa dari server kami tanpa sisa. Proses ini 100% tidak dapat diputar kembali.', processDeleteAccount);
+            openModal('danger', 'Penghancuran Akun', 'PERINGATAN FINAL! \nAkun, saldo, dan seluruh riwayat transaksi Anda akan dihapus permanen dari sistem kami. Proses ini tidak dapat dibatalkan.', processDeleteAccount);
         }
 
         async function processDeleteAccount() {
