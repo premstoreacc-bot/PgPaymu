@@ -1743,6 +1743,193 @@ app.get('/api/auth/google/callback', async (req, res) => {
     }
 });
 
+// ==========================================
+// B. REQUEST OTP: UNTUK GANTI PASSWORD (NODEMAILER)
+// ==========================================
+app.post('/api/user/request-password-otp', protect, async (req, res) => {
+    try {
+        const { oldPassword, newPassword } = req.body;
+        if (!oldPassword || !newPassword || newPassword.length < 6) {
+            return res.status(400).json({ success: false, message: 'Data tidak valid atau password terlalu pendek.' });
+        }
+
+        const user = await User.findById(req.user._id);
+        const isMatch = await bcrypt.compare(oldPassword, user.password);
+        if (!isMatch) {
+            return res.status(401).json({ success: false, message: 'Password saat ini salah.' });
+        }
+
+        // Generate 6 digit angka OTP acak
+        const otp = Math.floor(100000 + Math.random() * 900000).toString();
+        
+        // Simpan ke otpStore dengan masa kedaluwarsa 5 menit
+        otpStore[user._id.toString() + '_pwd'] = {
+            code: otp,
+            expiresAt: Date.now() + 5 * 60 * 1000
+        };
+
+        // Menentukan Domain Dinamis
+        const protocol = req.headers['x-forwarded-proto'] || req.protocol; 
+        const host = req.get('host');
+        const dynamicDomain = `${protocol}://${host}`;
+
+        const transporter = nodemailer.createTransport({
+            host: 'smtp.gmail.com',
+            port: 465,
+            secure: true,
+            auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS }
+        });
+
+        const mailOptions = {
+            from: `"Paymu Security" <${process.env.EMAIL_USER}>`,
+            to: user.email,
+            subject: '🔐 KODE OTP: Perubahan Kata Sandi Merchant',
+            text: `Halo ${user.username}, kode OTP otentikasi kata sandi Anda adalah: ${otp}. Berlaku selama 5 menit.`,
+            html: `<!DOCTYPE html>
+            <html lang="id">
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            </head>
+            <body style="margin: 0; padding: 0; background-color: #f0f4f8; font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #111827;">
+                <div style="padding: 30px 15px;">
+                    
+                    <div style="max-width: 420px; margin: 0 auto; background: #ffffff; border: 3px solid #111827; border-radius: 12px; padding: 25px; box-shadow: 5px 5px 0px #111827;">
+                        
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <span style="display: inline-block; background: #2563eb; color: #ffffff; padding: 6px 14px; font-size: 14px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; border-radius: 6px;">
+                                Keamanan Akun
+                            </span>
+                        </div>
+                        
+                        <p style="font-size: 14px; margin-bottom: 12px; line-height: 1.6;">
+                            Halo <strong style="background: #fde047; padding: 2px 6px; border: 2px solid #111827; border-radius: 4px;">${user.username}</strong>,
+                        </p>
+                        
+                        <p style="font-size: 13px; margin-bottom: 20px; line-height: 1.6; color: #4b5563;">
+                            Sistem menerima permintaan untuk mengubah kata sandi akun Anda. Berikut adalah kode verifikasi OTP Anda:
+                        </p>
+                        
+                        <div style="background: #fef08a; padding: 15px; border: 3px solid #111827; border-radius: 8px; box-shadow: 3px 3px 0px #111827; text-align: center; margin: 25px 0;">
+                            <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 6px; color: #4b5563;">
+                                Kode OTP (Berlaku 5 Menit)
+                            </div>
+                            <div style="font-size: 28px; font-weight: 900; letter-spacing: 8px; font-family: monospace, monospace; color: #111827;">
+                                ${otp}
+                            </div>
+                        </div>
+                        
+                        <div style="background: #fee2e2; border: 2px solid #ef4444; padding: 10px 12px; font-size: 12px; font-weight: 600; border-radius: 6px; margin-bottom: 5px; line-height: 1.5; color: #991b1b;">
+                            <strong><em>Perhatian:</em></strong> Jangan pernah memberikan kode rahasia ini kepada pihak mana pun, termasuk admin kami.
+                        </div>
+
+                    </div>
+                    
+                    <div style="max-width: 420px; margin: 20px auto 0; text-align: center; font-size: 11px; font-weight: 600; color: #6b7280; line-height: 1.5;">
+                        Pesan otomatis ini dihasilkan secara internal.<br>
+                        Tautan valid untuk domain: <span style="color: #374151;">${dynamicDomain}</span>
+                    </div>
+
+                </div>
+            </body>
+            </html>`
+        };
+
+        await transporter.sendMail(mailOptions);
+        res.json({ success: true, message: 'Kode OTP perubahan password berhasil dikirim ke email.' });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ success: false, message: 'Gagal memproses pengiriman kode verifikasi OTP.' });
+    }
+});
+
+
+// ==========================================
+// D. REQUEST OTP: UNTUK HAPUS AKUN PERMANEN (NODEMAILER)
+// ==========================================
+app.post('/api/user/request-delete-otp', protect, async (req, res) => {
+    try {
+        const user = await User.findById(req.user._id);
+        
+        const otp = Math.floor(100000 + Math.random() * 900000).toString();
+        otpStore[user._id.toString() + '_del'] = {
+            code: otp,
+            expiresAt: Date.now() + 5 * 60 * 1000
+        };
+
+        // Menentukan Domain Dinamis
+        const protocol = req.headers['x-forwarded-proto'] || req.protocol; 
+        const host = req.get('host');
+        const dynamicDomain = `${protocol}://${host}`;
+
+        const transporter = nodemailer.createTransport({
+            host: 'smtp.gmail.com',
+            port: 465,
+            secure: true,
+            auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS }
+        });
+
+        const mailOptions = {
+            from: `"Paymu Danger Alert" <${process.env.EMAIL_USER}>`,
+            to: user.email,
+            subject: '⚠️ PERINGATAN KRITIS: OTP Penghancuran Akun Merchant',
+            text: `Halo ${user.username}, kode OTP PENGHANCURAN AKUN Anda adalah: ${otp}. Jika ini bukan Anda, segera abaikan!`,
+            html: `<!DOCTYPE html>
+            <html lang="id">
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            </head>
+            <body style="margin: 0; padding: 0; background-color: #fef2f2; font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #111827;">
+                <div style="padding: 30px 15px;">
+                    
+                    <div style="max-width: 420px; margin: 0 auto; background: #ffffff; border: 3px solid #ef4444; border-radius: 12px; padding: 25px; box-shadow: 5px 5px 0px #ef4444;">
+                        
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <span style="display: inline-block; background: #ef4444; color: #ffffff; padding: 6px 14px; font-size: 14px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; border-radius: 6px; border: 2px solid #7f1d1d;">
+                                ⚠️ Peringatan Final
+                            </span>
+                        </div>
+                        
+                        <p style="font-size: 14px; margin-bottom: 12px; line-height: 1.6;">
+                            Halo <strong style="background: #fde047; padding: 2px 6px; border: 2px solid #111827; border-radius: 4px;">${user.username}</strong>,
+                        </p>
+                        
+                        <p style="font-size: 13px; margin-bottom: 20px; line-height: 1.6; color: #4b5563;">
+                            Sistem mendeteksi permintaan tindakan penutupan dan <strong>penghapusan akun secara permanen</strong>. Berikut adalah kode verifikasi OTP final Anda:
+                        </p>
+                        
+                        <div style="background: #fef2f2; padding: 15px; border: 3px solid #ef4444; border-radius: 8px; box-shadow: 3px 3px 0px #ef4444; text-align: center; margin: 25px 0;">
+                            <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 6px; color: #b91c1c;">
+                                KODE OTP FINAL (5 MENIT)
+                            </div>
+                            <div style="font-size: 28px; font-weight: 900; letter-spacing: 8px; font-family: monospace, monospace; color: #ef4444;">
+                                ${otp}
+                            </div>
+                        </div>
+                        
+                        <div style="background: #111827; border: 2px solid #000; padding: 10px 12px; font-size: 12px; font-weight: 600; border-radius: 6px; margin-bottom: 5px; line-height: 1.5; color: #f87171;">
+                            <strong><em>PERINGATAN ABSOLUT:</em></strong> Memasukkan kode ini akan menghapus seluruh sisa saldo, data integrasi merchant, e-wallet, dan histori transaksi selamanya tanpa bisa dipulihkan.
+                        </div>
+
+                    </div>
+                    
+                    <div style="max-width: 420px; margin: 20px auto 0; text-align: center; font-size: 11px; font-weight: 600; color: #991b1b; line-height: 1.5;">
+                        Pesan otomatis ini dihasilkan secara internal.<br>
+                        Tautan valid untuk domain: <span style="color: #7f1d1d;">${dynamicDomain}</span>
+                    </div>
+
+                </div>
+            </body>
+            </html>`
+        };
+
+        await transporter.sendMail(mailOptions);
+        res.json({ success: true, message: 'Kode OTP pemusnahan akun berhasil dikirim ke email.' });
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Sistem gagal memproses pengiriman OTP penghancuran akun.' });
+    }
+});
 
 
 
