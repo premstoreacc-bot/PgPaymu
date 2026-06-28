@@ -1273,6 +1273,8 @@ app.post('/api/admin/deposit/update-status', protect, adminOnly, async (req, res
 
             if (botToken) {
                 const timeStr = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' });
+                
+                // Tampilan notifikasi lama dipertahankan sepenuhnya
                 const tgMessage = `
 <b>✅ DEPOSIT BERHASIL</b>
 
@@ -1307,6 +1309,22 @@ Saldo otomatis masuk ke akun merchant.`.trim();
                     reply_markup: teleOptions
                 }).catch(e => console.error("Gagal mengirim laporan ke channel Telegram:", e.message));
             }
+
+            // ==========================================
+            // TRIGGER API NOTIFIKASI USER (STATUS SUCCESS)
+            // ==========================================
+            // Memanggil route notifikasi terpisah agar user di whitelist juga menerimanya
+            const protocol = req.headers['x-forwarded-proto'] || req.protocol; 
+            const host = req.get('host');
+            const dynamicDomain = `${protocol}://${host}`;
+            
+            axios.post(`${dynamicDomain}/api/notifications/telegram/transaction`, {
+                trxId: trx.trxId,
+                status: 'success'
+            }, {
+                headers: { 'Authorization': `Bearer ${process.env.PAYHOOK_TOKEN}` }
+            }).catch(err => console.error("Gagal trigger notifikasi user:", err.message));
+            // ==========================================
             
             return res.json({ success: true, message: 'Deposit disetujui, saldo masuk ke user dan notifikasi terkirim ke Channel.' });
 
