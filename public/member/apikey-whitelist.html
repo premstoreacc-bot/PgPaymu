@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title id="meta-title">Integrasi API - Paymu Payment Gateway</title>
+    <meta name="description" id="meta-desc" content="Kelola API Key dan Webhook Telegram untuk notifikasi transaksi otomatis.">
+    <meta property="og:title" id="og-title" content="Integrasi API - Paymu">
+    <meta property="og:description" id="og-desc" content="Kelola webhook dan kunci API Anda.">
+    <meta property="og:image" id="og-image" content="">
+    <link rel="icon" id="favicon" href="" type="image/x-icon">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-body: #f0f4f8;
+            --bg-card: #ffffff;
+            
+            --main-border: 2px solid #111827;
+            --brutal-shadow: 4px 4px 0px #111827;
+            --brutal-shadow-sm: 2px 2px 0px #111827;
+            
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --success: #10b981;
+            --success-light: #dcfce7;
+            --warning: #f59e0b;
+            --warning-light: #fef3c7;
+            --danger: #ef4444;
+            --danger-light: #fee2e2;
+            
+            --text-main: #111827;
+            --text-muted: #4b5563;
+            --border-light: #cbd5e1;
+            
+            --sidebar-width: 260px;
+            --radius-box: 10px;
+            --transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --font-main: 'Space Grotesk', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg-body); color: var(--text-main); font-family: var(--font-main); display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; }
+
+        button { font-family: inherit; cursor: pointer; outline: none; border: none; background: none; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+
+        /* SIDEBAR (Konsisten) */
+        .sidebar { width: var(--sidebar-width); background: #e0e7ff; border-right: var(--main-border); display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 1000; transition: transform 0.3s ease; }
+        .sidebar-header { padding: 25px 20px 20px; border-bottom: var(--main-border); display: flex; align-items: center; justify-content: center; background: var(--bg-card); position: relative; }
+        .sidebar-logo { width: 85%; max-height: 80px; object-fit: contain; display: block; }
+        .close-sidebar { display: none; font-size: 1.5rem; color: var(--text-main); font-weight: 700; cursor: pointer; position: absolute; right: 15px; top: 15px; }
+
+        .sidebar-user { padding: 15px 20px; border-bottom: var(--main-border); background: #fff; }
+        .user-card { display: flex; align-items: center; gap: 12px; }
+        .u-icon { width: 40px; height: 40px; background: var(--text-main); color: #fff; border-radius: 6px; display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 1.1rem; border: 2px solid #000; flex-shrink: 0; }
+        .sidebar-username-wrap h4 { font-size: 0.95rem; color: var(--text-main); font-weight: 800; text-transform: uppercase; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+        .sidebar-username-wrap p { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+
+        .sidebar-nav { padding: 15px 12px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1; overflow-y: auto; }
+        .nav-label { font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; padding: 10px 14px 2px; }
+        .nav-item { display: flex; align-items: center; padding: 10px 14px; font-weight: 700; font-size: 0.85rem; border-radius: 8px; color: var(--text-main); border: 2px solid transparent; transition: var(--transition); text-transform: uppercase; }
+        .nav-left { display: flex; align-items: center; gap: 12px; width: 100%; }
+        .nav-item svg { width: 18px; height: 18px; stroke-width: 2.2; }
+        .nav-item:hover { background: #fff; border: 2px solid var(--text-main); box-shadow: var(--brutal-shadow-sm); transform: translate(-1px, -1px); }
+
+        .nav-item-group { display: flex; flex-direction: column; margin-bottom: 2px; }
+        .nav-item.has-dropdown { justify-content: space-between; cursor: pointer; }
+        .chevron-icon { width: 16px !important; height: 16px !important; transition: transform 0.3s ease; }
+        .nav-item-group.active .chevron-icon { transform: rotate(180deg); }
+        .nav-item-group.active .nav-item.has-dropdown { border: 2px solid var(--text-main); background: #fff; box-shadow: var(--brutal-shadow-sm); color: var(--text-main); }
+        
+        .nav-submenu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease; }
+        .nav-item-group.active .nav-submenu { grid-template-rows: 1fr; }
+        .submenu-inner { overflow: hidden; display: flex; flex-direction: column; padding-left: 20px; margin-top: 6px; }
+        .submenu-list { border-left: 2px solid var(--text-main); padding-left: 12px; padding-bottom: 4px; display: flex; flex-direction: column; gap: 6px; }
+        
+        .sub-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); border-radius: 6px; transition: var(--transition); text-transform: uppercase; }
+        .sub-item svg { width: 16px; height: 16px; stroke-width: 2.5; }
+        .sub-item:hover { color: var(--text-main); background: #fff; border: 1px solid var(--text-main); box-shadow: 2px 2px 0px var(--text-main); transform: translate(-1px, -1px); }
+        .sub-item.active { color: var(--text-main); background: #fff; border: 2px solid var(--text-main); box-shadow: 2px 2px 0px #000; font-weight: 800; }
+        
+        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 990; opacity: 0; transition: opacity 0.3s; }
+
+        /* MAIN CONTENT */
+        .main-content { margin-left: var(--sidebar-width); padding: 25px 30px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; align-items: center; flex-grow: 1; }
+        .content-wrapper { width: 100%; max-width: 850px; display: flex; flex-direction: column; gap: 20px; }
+
+        .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; width: 100%; }
+        .top-left { display: flex; align-items: center; gap: 16px; }
+        .menu-toggle { display: none; background: #fff; border: var(--main-border); border-radius: 6px; padding: 6px; box-shadow: var(--brutal-shadow-sm); cursor: pointer; }
+        .welcome-text h1 { font-size: 1.6rem; font-weight: 900; color: var(--text-main); text-transform: uppercase; letter-spacing: -0.5px; margin-bottom: 2px; }
+        .welcome-text p { color: var(--text-muted); font-size: 0.85rem; font-weight: 600; }
+
+        .top-right { position: relative; }
+        .user-trigger { width: 42px; height: 42px; border-radius: 6px; background: #fff; border: var(--main-border); display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 1.1rem; color: var(--text-main); cursor: pointer; box-shadow: var(--brutal-shadow-sm); transition: var(--transition); }
+        .user-trigger:active { transform: translate(2px, 2px); box-shadow: none; }
+        .dropdown-menu { position: absolute; right: 0; top: 50px; width: 180px; background: #fff; border: var(--main-border); border-radius: 8px; box-shadow: var(--brutal-shadow); padding: 8px; display: none; flex-direction: column; gap: 4px; z-index: 50; }
+        .dropdown-menu.show { display: flex; }
+        .dp-item { padding: 10px; border-radius: 6px; font-size: 0.85rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 10px; cursor: pointer; text-transform: uppercase; transition: 0.1s;}
+        .dp-item svg { width: 16px; height: 16px; stroke-width: 2.5; }
+        .dp-item:hover { background: var(--text-main); color: #fff; }
+
+        /* API & WEBHOOK GRID */
+        .api-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+        
+        .card { background: var(--bg-card); border: var(--main-border); border-radius: var(--radius-box); padding: 25px; box-shadow: var(--brutal-shadow); position: relative; display: flex; flex-direction: column; }
+        .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; border-bottom: 2px dashed var(--border-light); padding-bottom: 15px; }
+        .ch-title { display: flex; align-items: center; gap: 10px; }
+        .card-header svg { width: 22px; height: 22px; color: var(--text-main); stroke-width: 2.5; }
+        .card-header h3 { font-size: 1.05rem; font-weight: 900; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* Toggle Switch Neo Brutalism */
+        .switch-wrap { display: flex; align-items: center; gap: 8px; }
+        .switch-label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
+        .switch { position: relative; display: inline-block; width: 46px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--danger-light); transition: .3s; border: 2px solid #000; border-radius: 24px; }
+        .slider:before { position: absolute; content: ""; height: 14px; width: 14px; left: 3px; bottom: 3px; background-color: #fff; border: 2px solid #000; transition: .3s cubic-bezier(0.68, -0.55, 0.265, 1.55); border-radius: 50%; }
+        input:checked + .slider { background-color: var(--success); }
+        input:checked + .slider:before { transform: translateX(22px); }
+
+        .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; position: relative; }
+        .form-group label { font-size: 0.8rem; font-weight: 800; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.5px; }
+        .input-control { width: 100%; padding: 11px 13px; background: #fff; border: 2px solid #000; border-radius: 8px; font-family: inherit; font-size: 0.9rem; font-weight: 700; color: var(--text-main); outline: none; transition: 0.2s; box-shadow: inset 2px 2px 0px rgba(0,0,0,0.05); }
+        .input-control:focus { border-color: var(--primary); box-shadow: 2px 2px 0px var(--primary); }
+        .input-control:disabled { background: var(--bg-body); cursor: not-allowed; }
+
+        .input-group { position: relative; display: flex; align-items: center; gap: 8px; }
+        .input-group .input-wrapper { position: relative; flex-grow: 1; }
+        .input-group .input-wrapper .input-control { padding-right: 42px; width: 100%; }
+        .btn-input-icon { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-main); display: flex; align-items: center; justify-content: center; padding: 4px; cursor: pointer; border-radius: 4px; transition: 0.1s;}
+        .btn-input-icon:hover { background: var(--bg-body); }
+        .btn-input-icon svg { width: 18px; height: 18px; stroke-width: 2.5; }
+
+        /* Custom Alert Banner */
+        .alert-box { background: var(--warning-light); border-radius: 8px; padding: 12px; margin-bottom: 16px; display: flex; align-items: flex-start; gap: 10px; border: 2px solid var(--warning); box-shadow: 2px 2px 0px var(--warning); }
+        .alert-box svg { width: 22px; height: 22px; color: var(--warning); flex-shrink: 0; stroke-width: 2.5; margin-top: 2px;}
+        .alert-text h4 { font-size: 0.8rem; font-weight: 900; color: #92400e; margin-bottom: 2px; text-transform: uppercase; }
+        .alert-text p { font-size: 0.75rem; color: #92400e; line-height: 1.4; font-weight: 600; margin: 0;}
+
+        /* Telegram List */
+        .tg-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+        .tg-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #fff; border: 2px solid #000; border-radius: 8px; font-size: 0.85rem; font-weight: 700; box-shadow: 2px 2px 0px rgba(0,0,0,0.1); }
+        .tg-item .id-text { display: flex; align-items: center; gap: 8px; }
+        .tg-item .id-text svg { width: 16px; height: 16px; color: #0088cc; }
+        .btn-del-item { background: var(--danger-light); color: var(--danger); border: 2px solid var(--danger); border-radius: 6px; padding: 4px 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.1s; box-shadow: 2px 2px 0px var(--danger); }
+        .btn-del-item:active { transform: translate(2px, 2px); box-shadow: none; }
+        .btn-del-item svg { width: 14px; height: 14px; stroke-width: 3; }
+        
+        .empty-state { text-align: center; padding: 15px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); border: 2px dashed var(--border-light); border-radius: 8px; }
+
+        /* Buttons Aksi */
+        .btn { width: 100%; padding: 12px; border-radius: 8px; font-family: inherit; font-size: 0.85rem; font-weight: 900; transition: 0.1s; display: flex; justify-content: center; align-items: center; gap: 8px; cursor: pointer; border: 2px solid #000; box-shadow: 3px 3px 0px #000; letter-spacing: 0.5px; text-transform: uppercase; position: relative; overflow: hidden; margin-top: auto; }
+        .btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none !important; }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: translate(2px, 2px); box-shadow: none; border-color: #94a3b8; }
+        .btn svg { width: 16px; height: 16px; stroke-width: 2.5; position: relative; z-index: 2; }
+        .btn-primary { background: var(--text-main); color: #fff; }
+        .btn-outline { background: #fff; color: var(--text-main); }
+        .btn-add { width: auto; padding: 0 16px; height: 42px; background: var(--text-main); color: #fff; border: 2px solid #000; border-radius: 8px; font-weight: 900; cursor: pointer; box-shadow: 2px 2px 0px #000; transition: 0.1s; flex-shrink: 0;}
+        .btn-add:active { transform: translate(2px, 2px); box-shadow: none; }
+
+        /* NAV CARDS (Shortcut) */
+        .section-title { font-size: 1.05rem; font-weight: 900; color: var(--text-main); text-transform: uppercase; margin-top: 10px; margin-bottom: 5px; display: flex; align-items: center; gap: 10px;}
+        .section-title::after { content: ''; flex-grow: 1; height: 2px; background: var(--text-main); }
+
+        .nav-cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; width: 100%; }
+        .menu-card { background: #fff; border: var(--main-border); border-radius: 12px; padding: 18px 15px; display: flex; align-items: center; gap: 14px; box-shadow: var(--brutal-shadow); transition: 0.2s cubic-bezier(0.25, 0.8, 0.25, 1); text-decoration: none; color: var(--text-main); }
+        .menu-card:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0px #000; }
+        .menu-card:active { transform: translate(2px, 2px); box-shadow: 0px 0px 0px #000; }
+        .menu-card.active { border-color: var(--primary); background: var(--primary-light); box-shadow: var(--brutal-shadow-sm); transform: none; pointer-events: none;}
+
+        .mc-icon { width: 42px; height: 42px; border: 2px solid #000; border-radius: 8px; display: flex; justify-content: center; align-items: center; box-shadow: 2px 2px 0px #000; flex-shrink: 0; }
+        .mc-icon svg { width: 20px; height: 20px; stroke-width: 2.5; }
+        
+        .mc-profile { background: #e0e7ff; color: #2563eb; }
+        .mc-shield { background: #fee2e2; color: #dc2626; }
+        .mc-key { background: #fef3c7; color: #d97706; }
+
+        .mc-info { display: flex; flex-direction: column; justify-content: center; }
+        .mc-info h4 { font-size: 0.85rem; font-weight: 900; text-transform: uppercase; margin-bottom: 2px; letter-spacing: 0.5px;}
+        .mc-info p { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); line-height: 1.3; margin: 0;}
+
+        /* MODAL NEO-BRUTALISM */
+        .custom-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(3px); z-index: 9999; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease; }
+        .custom-modal { background: #fff; width: 90%; max-width: 360px; border: 2px solid #000; border-radius: 12px; padding: 25px; text-align: center; box-shadow: 8px 8px 0px #000; transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .custom-modal-overlay.show { display: flex; opacity: 1; }
+        .custom-modal-overlay.show .custom-modal { transform: scale(1); }
+        .modal-icon { width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 16px; border: 2px solid #000; box-shadow: 3px 3px 0px #000; background: #fff; color: var(--warning); }
+        .modal-icon svg { width: 28px; height: 28px; stroke-width: 2.5; }
+        .modal-title { font-size: 1.2rem; font-weight: 900; color: var(--text-main); margin-bottom: 8px; text-transform: uppercase; letter-spacing: -0.5px; }
+        .modal-desc { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; margin-bottom: 25px; line-height: 1.5; }
+        .modal-actions { display: flex; gap: 10px; }
+        .btn-modal { flex: 1; padding: 10px; border-radius: 8px; font-weight: 800; font-size: 0.8rem; cursor: pointer; border: 2px solid #000; box-shadow: 3px 3px 0px #000; text-transform: uppercase; transition: 0.1s;}
+        .btn-modal:active { transform: translate(3px, 3px); box-shadow: none; }
+        .btn-cancel { background: #fff; color: var(--text-main); }
+        .btn-confirm-warn { background: var(--warning); color: #000; }
+
+        /* TOAST */
+        .toast-container { position: fixed; top: 24px; right: 24px; z-index: 10000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+        .toast { background: #ffffff; border: 2px solid #111827; box-shadow: 3px 3px 0px #111827; padding: 10px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; gap: 12px; color: #111827; transform: translateX(120%); opacity: 0; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); pointer-events: auto; max-width: 320px; text-transform: uppercase; }
+        .toast.show { transform: translateX(0); opacity: 1; }
+        .toast-icon { display: flex; justify-content: center; align-items: center; width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; border: 2px solid #000;}
+        .toast-icon.success { background: var(--success-light); color: var(--success); }
+        .toast-icon.error { background: var(--danger-light); color: var(--danger); }
+
+        .footer { text-align: center; padding: 20px 0; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.5px; margin-top: auto; border-top: 1px solid var(--border-light); width: 100%; }
+
+        @media (max-width: 800px) {
+            .api-layout { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .sidebar-overlay.active { display: block; opacity: 1; }
+            .main-content { margin-left: 0; width: 100%; padding: 20px 15px; }
+            .menu-toggle { display: block; }
+            .close-sidebar { display: block; }
+            .nav-cards-grid { grid-template-columns: 1fr; gap: 12px; }
+            .toast-container { top: 15px; right: 15px; left: 15px; align-items: flex-end; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="custom-modal-overlay" id="modal-overlay">
+        <div class="custom-modal">
+            <div class="modal-icon" id="modal-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 8 12 12 14 15"></polyline></svg>
+            </div>
+            <div class="modal-title" id="modal-title">Konfirmasi Aksi</div>
+            <div class="modal-desc" id="modal-desc">Apakah Anda yakin ingin melanjutkan?</div>
+            <div class="modal-actions">
+                <button class="btn-modal btn-cancel" onclick="closeModal()">Batal</button>
+                <button class="btn-modal btn-confirm-warn" id="modal-confirm-btn">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="" alt="Logo" class="sidebar-logo" id="sidebar-logo" style="display: none;">
+            <div class="close-sidebar" onclick="toggleSidebar()">X</div>
+        </div>
+        <div class="sidebar-user">
+            <div class="user-card">
+                <div class="u-icon" id="sidebar-initial">M</div>
+                <div class="sidebar-username-wrap">
+                    <h4 id="sidebar-username">Merchant</h4>
+                    <p>Merchant Aktif</p>
+                </div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-label">Menu Utama</div>
+            <a href="/member/dashboard" class="nav-item">
+                <div class="nav-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg> Dashboard</div>
+            </a>
+            <div class="nav-item-group" id="group-keuangan">
+                <div class="nav-item has-dropdown" onclick="toggleDropdownGroup('group-keuangan')">
+                    <div class="nav-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg> Keuangan</div>
+                    <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+                <div class="nav-submenu">
+                    <div class="submenu-inner">
+                        <div class="submenu-list">
+                            <a href="/member/deposit" class="sub-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="19 12 12 19 5 12"></polyline><line x1="12" y1="19" x2="12" y2="5"></line></svg> Deposit</a>
+                            <a href="/member/withdraw" class="sub-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="5 12 12 5 19 12"></polyline><line x1="12" y1="5" x2="12" y2="19"></line></svg> Withdraw</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <a href="/member/mutasi" class="nav-item">
+                <div class="nav-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> Riwayat Transaksi</div>
+            </a>
+            
+            <div class="nav-label" style="margin-top: 10px;">Lainnya</div>
+            <a href="/member/documentaci" class="nav-item">
+                <div class="nav-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> API Dokumentasi</div>
+            </a>
+            <a href="https://t.me/channelpaymu" target="_blank" class="nav-item">
+                <div class="nav-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> Channel Info</div>
+            </a>
+            <a href="https://wa.me/6283136711869" target="_blank" class="nav-item">
+                <div class="nav-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Customer Service</div>
+            </a>
+
+            <!-- PENANDA ACTIVE DI PROFIL & AKUN -->
+            <div class="nav-item-group active" id="group-pengaturan">
+                <div class="nav-item has-dropdown" onclick="toggleDropdownGroup('group-pengaturan')">
+                    <div class="nav-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg> Pengaturan</div>
+                    <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+                <div class="nav-submenu">
+                    <div class="submenu-inner">
+                        <div class="submenu-list">
+                            <a href="/member/pengaturan/rekening" class="sub-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line></svg> Rekening e-Wallet</a>
+                            <a href="/member/profile" class="sub-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Profil & Akun</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <div class="content-wrapper">
+            
+            <div class="top-header">
+                <div class="top-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    </button>
+                    <div class="welcome-text">
+                        <h1>Integrasi API</h1>
+                        <p>Kelola konfigurasi API Key dan Webhook Telegram.</p>
+                    </div>
+                </div>
+                
+                <div class="top-right">
+                    <button class="user-trigger" id="top-user-initial" onclick="toggleDropdownUser()">M</button>
+                    <div class="dropdown-menu" id="user-dropdown">
+                        <a href="/member/profile" class="dp-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Profil Saya</a>
+                        <a href="#" class="dp-item" onclick="logout(event)" style="color:var(--danger);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Logout</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- API & WEBHOOK LAYOUT -->
+            <div class="api-layout">
+                
+                <!-- KARTU 1: API KEY MANAGEMENT -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="ch-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+                            <h3>Akses API Key</h3>
+                        </div>
+                        <div class="switch-wrap">
+                            <span class="switch-label" id="api-status-text">OFF</span>
+                            <label class="switch">
+                                <input type="checkbox" id="api-toggle" onchange="toggleApiStatus(this)">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="flex-grow:1;">
+                        <label>Secret Key Anda</label>
+                        <div class="input-group">
+                            <div class="input-wrapper">
+                                <input type="password" id="api-key-input" class="input-control" value="Belum Digenerate" readonly style="font-family: monospace; letter-spacing: 1px; color:#4b5563; background:#f8fafc;">
+                                <button type="button" class="btn-input-icon" onclick="toggleVisibility('api-key-input')">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p style="font-size:0.75rem; font-weight:600; color:var(--text-muted); margin-top:2px;">Gunakan kunci ini untuk memproses pembayaran dari website eksternal. Jika dimatikan (OFF), seluruh akses API akan ditolak.</p>
+                    </div>
+                    
+                    <button type="button" class="btn btn-outline" id="btn-reset-api" onclick="triggerResetApiKey()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg>
+                        GENERATE / RESET ULANG KEY
+                    </button>
+                </div>
+
+                <!-- KARTU 2: TELEGRAM WEBHOOK -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="ch-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            <h3>Webhook Telegram</h3>
+                        </div>
+                    </div>
+                    
+                    <div class="alert-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        <div class="alert-text">
+                            <h4>Syarat Integrasi</h4>
+                            <p>Anda wajib klik <b>/start</b> pada bot <a href="#" style="color:#2563eb; text-decoration:underline;">@PaymuGateway_Bot</a> di Telegram terlebih dahulu sebelum mendaftarkan ID Anda di sini agar pesan dapat masuk.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom:8px;">
+                        <label>Tambahkan ID / Channel ID</label>
+                        <div class="input-group">
+                            <input type="text" id="tg-input" class="input-control" placeholder="Cth: 123456789 atau -100xxx">
+                            <button type="button" class="btn-add" id="btn-add-tg" onclick="addTelegramId()">ADD</button>
+                        </div>
+                    </div>
+
+                    <ul class="tg-list" id="tg-list-container">
+                        <!-- Dimuat otomatis via JS -->
+                        <div class="empty-state">Belum ada ID Telegram tertaut.</div>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- SHORTCUT MENU CARDS (NAV CARDS) -->
+            <div class="section-title">Akses Pengaturan Lainnya</div>
+            <div class="nav-cards-grid">
+                
+                <a href="/member/profile" class="menu-card" id="nav-profile">
+                    <div class="mc-icon mc-profile">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    </div>
+                    <div class="mc-info">
+                        <h4>Profil Akun</h4>
+                        <p>Kelola identitas dasar dan profil merchant Anda.</p>
+                    </div>
+                </a>
+
+                <a href="/member/keamanan-akun" class="menu-card" id="nav-security">
+                    <div class="mc-icon mc-shield">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><rect x="9" y="11" width="6" height="4" rx="1"></rect></svg>
+                    </div>
+                    <div class="mc-info">
+                        <h4>Keamanan Akun</h4>
+                        <p>Ubah kata sandi dan amankan otentikasi login.</p>
+                    </div>
+                </a>
+
+                <a href="/member/apikey-whitlist" class="menu-card" id="nav-api">
+                    <div class="mc-icon mc-key">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+                    </div>
+                    <div class="mc-info">
+                        <h4>Integrasi API</h4>
+                        <p>Kunci rahasia untuk integrasi ke website eksternal.</p>
+                    </div>
+                </a>
+
+            </div>
+
+            <div class="footer">
+                <p>PART OF JADELISTWO CORE &copy; 2026 Paymu Gateway</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // === STATE VARIABLES ===
+        const token = localStorage.getItem('paymu_token');
+        const role = localStorage.getItem('paymu_role');
+        const username = localStorage.getItem('paymu_username') || 'Member';
+
+        const svgError = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+        const svgCheck = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
+
+        if (!token || role !== 'member') window.location.href = '/member/login';
+
+        let tgWhitelist = []; // Menyimpan state whitelist id
+
+        // Inisialisasi Klien
+        document.addEventListener("DOMContentLoaded", () => {
+            const initial = username ? username.charAt(0).toUpperCase() : 'M';
+            const fName = username ? (username.charAt(0).toUpperCase() + username.slice(1)) : 'Merchant';
+            document.getElementById('sidebar-username').innerText = fName;
+            document.getElementById('sidebar-initial').innerText = initial;
+            document.getElementById('top-user-initial').innerText = initial;
+            
+            initApiPage();
+            checkActiveShortcutCard();
+        });
+
+        // === FUNGSI DETEKSI NAV CARD AKTIF ===
+        function checkActiveShortcutCard() {
+            const currentPath = window.location.pathname;
+            const cards = document.querySelectorAll('.menu-card');
+            cards.forEach(card => {
+                if (card.getAttribute('href') === currentPath) card.classList.add('active');
+                else card.classList.remove('active');
+            });
+        }
+
+        // === UI UTILS ===
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebar-overlay').classList.toggle('active'); }
+        function toggleDropdownUser() { document.getElementById('user-dropdown').classList.toggle('show'); }
+        function toggleDropdownGroup(groupId) { document.getElementById(groupId).classList.toggle('active'); }
+        function logout(e) { e.preventDefault(); localStorage.clear(); window.location.href = '/member/login'; }
+        
+        document.addEventListener('click', (e) => {
+            const btnTop = document.getElementById('top-user-initial');
+            const boxTop = document.getElementById('user-dropdown');
+            if(btnTop && boxTop && !btnTop.contains(e.target) && !boxTop.contains(e.target)) boxTop.classList.remove('show');
+        });
+
+        function toggleVisibility(id) {
+            const input = document.getElementById(id);
+            const btn = input.nextElementSibling;
+            if(input.type === 'password') {
+                input.type = 'text';
+                btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
+            } else {
+                input.type = 'password';
+                btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>`;
+            }
+        }
+
+        // TOAST NOTIFIKASI
+        function showToast(msg, type='error') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast`;
+            toast.style.borderLeft = `4px solid ${type==='error'?'var(--danger)':'var(--success)'}`;
+            const iconClass = type === 'error' ? 'error' : 'success';
+            const iconSvg = type === 'error' ? svgError : svgCheck;
+            
+            toast.innerHTML = `<div class="toast-icon ${iconClass}">${iconSvg}</div><div style="line-height:1.4;">${msg}</div>`;
+            container.appendChild(toast);
+            
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => { toast.classList.remove('show'); setTimeout(()=>toast.remove(),400); }, 3500);
+        }
+
+        // MODAL
+        let currentModalAction = null;
+        function openModal(title, desc, actionCallback) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-desc').innerText = desc;
+            currentModalAction = actionCallback;
+            document.getElementById('modal-overlay').classList.add('show');
+        }
+        function closeModal() { document.getElementById('modal-overlay').classList.remove('show'); currentModalAction = null; }
+        document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+            if(typeof currentModalAction === 'function') { currentModalAction(); closeModal(); }
+        });
+
+        // === API LOGICS ===
+        async function initApiPage() {
+            try {
+                // Fetch Settings & Profile Data in parallel
+                const [resSet, resProf] = await Promise.all([
+                    fetch('/api/settings').catch(()=>null),
+                    fetch('/api/user/profile', { headers: { 'Authorization': `Bearer ${token}` } }).catch(()=>null)
+                ]);
+
+                if (resSet) {
+                    const r = await resSet.json();
+                    if(r.success && r.data) {
+                        if(r.data.site_name) document.getElementById('meta-title').innerText = `Integrasi API - ${r.data.site_name}`;
+                        if(r.data.favicon_url) document.getElementById('favicon').href = r.data.favicon_url;
+                        if(r.data.logo_url) { document.getElementById('sidebar-logo').src = r.data.logo_url; document.getElementById('sidebar-logo').style.display = 'block'; }
+                    }
+                }
+
+                if (resProf) {
+                    const p = await resProf.json();
+                    if (p.success && p.data) {
+                        const u = p.data;
+                        document.getElementById('api-key-input').value = u.apiKey || "Belum Digenerate";
+                        
+                        // Setel Toggle ON/OFF
+                        const apiToggle = document.getElementById('api-toggle');
+                        const statusTxt = document.getElementById('api-status-text');
+                        apiToggle.checked = u.isApiActive !== false; // Default true jika undefined
+                        statusTxt.innerText = apiToggle.checked ? 'AKTIF' : 'OFF';
+                        statusTxt.style.color = apiToggle.checked ? 'var(--success)' : 'var(--text-muted)';
+
+                        // Setel Daftar Whitelist Telegram
+                        tgWhitelist = u.telegramWhitelist || [];
+                        renderTelegramList();
+                    }
+                }
+            } catch(e) { showToast("Gagal memuat data", "error"); }
+        }
+
+        // ==========================================
+        // FITUR 1: API KEY MANAGEMENT
+        // ==========================================
+        async function toggleApiStatus(checkbox) {
+            const isChecked = checkbox.checked;
+            const statusTxt = document.getElementById('api-status-text');
+            
+            try {
+                const res = await fetch('/api/user/toggle-apikey', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({ isApiActive: isChecked })
+                });
+                const data = await res.json();
+                
+                if(data.success) {
+                    showToast(`API Key berhasil di-${isChecked ? 'aktifkan' : 'nonaktifkan'}!`, "success");
+                    statusTxt.innerText = isChecked ? 'AKTIF' : 'OFF';
+                    statusTxt.style.color = isChecked ? 'var(--success)' : 'var(--text-muted)';
+                } else {
+                    checkbox.checked = !isChecked; // Revert jika gagal
+                    showToast("Gagal mengubah status API", "error");
+                }
+            } catch(e) {
+                checkbox.checked = !isChecked;
+                showToast("Sistem gagal merespon.", "error");
+            }
+        }
+
+        function triggerResetApiKey() {
+            openModal('Konfirmasi Reset API', 'Yakin ingin generate atau reset ulang API Key Anda? \nKey lama akan hangus dan koneksi web eksternal Anda akan terputus.', processResetApiKey);
+        }
+
+        async function processResetApiKey() {
+            const btn = document.getElementById('btn-reset-api');
+            btn.innerHTML = `MEMPROSES...`; btn.disabled = true;
+            
+            try {
+                const res = await fetch('/api/user/reset-apikey', {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                
+                if(data.success) {
+                    showToast("API Key berhasil diperbarui!", "success");
+                    document.getElementById('api-key-input').value = data.apiKey;
+                } else { showToast(data.message, "error"); }
+            } catch(e) { showToast("Kesalahan jaringan.", "error"); }
+            finally {
+                btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg> GENERATE / RESET ULANG KEY`;
+                btn.disabled = false;
+            }
+        }
+
+        // ==========================================
+        // FITUR 2: TELEGRAM WEBHOOK WHITELIST
+        // ==========================================
+        function renderTelegramList() {
+            const container = document.getElementById('tg-list-container');
+            container.innerHTML = '';
+
+            if (tgWhitelist.length === 0) {
+                container.innerHTML = `<div class="empty-state">Belum ada ID Telegram tertaut.</div>`;
+                return;
+            }
+
+            tgWhitelist.forEach(id => {
+                const li = document.createElement('li');
+                li.className = 'tg-item';
+                li.innerHTML = `
+                    <div class="id-text">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        ${id}
+                    </div>
+                    <button class="btn-del-item" onclick="removeTelegramId('${id}')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    </button>
+                `;
+                container.appendChild(li);
+            });
+        }
+
+        async function addTelegramId() {
+            const input = document.getElementById('tg-input');
+            const val = input.value.trim();
+            
+            if(!val) return showToast("ID Telegram tidak boleh kosong.", "error");
+            if(tgWhitelist.length >= 3) return showToast("Batas maksimal 3 ID tercapai.", "error");
+            if(tgWhitelist.includes(val)) return showToast("ID ini sudah terdaftar.", "error");
+
+            const btnAdd = document.getElementById('btn-add-tg');
+            btnAdd.innerText = '...'; btnAdd.disabled = true;
+
+            try {
+                const res = await fetch('/api/user/whitelist/add', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({ telegramId: val })
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    tgWhitelist.push(val);
+                    input.value = '';
+                    renderTelegramList();
+                    showToast("ID Telegram berhasil ditambahkan!", "success");
+                } else {
+                    showToast(data.message, "error");
+                }
+            } catch(e) { showToast("Sistem gagal menyimpan ID", "error"); }
+            finally { btnAdd.innerText = 'ADD'; btnAdd.disabled = false; }
+        }
+
+        async function removeTelegramId(idToRemove) {
+            try {
+                const res = await fetch('/api/user/whitelist/remove', {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({ telegramId: idToRemove })
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    tgWhitelist = tgWhitelist.filter(id => id !== idToRemove);
+                    renderTelegramList();
+                    showToast("ID Telegram dihapus.", "success");
+                } else {
+                    showToast(data.message, "error");
+                }
+            } catch(e) { showToast("Gagal menghapus ID.", "error"); }
+        }
+
+    </script>
+</body>
+</html>
