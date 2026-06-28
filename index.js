@@ -2016,8 +2016,6 @@ app.post('/api/notifications/telegram/transaction', async (req, res) => {
 
         // Desain Teks Super Bersih, Minimalis, Tanpa Emoji
         const messageText = `
-        // Desain Teks Super Bersih, Minimalis, Tanpa Emoji, dengan 2 Kotak Pre
-        const messageText = `
 <b>[SISTEM NOTIFIKASI]</b>
 <b>${headerStatus}</b>
 
