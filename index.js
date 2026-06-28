@@ -2048,6 +2048,78 @@ Pastikan Anda telah mengirimkan pesan /start pada bot Telegram kami agar komunik
     }
 });
 
+// ==========================================
+// ENDPOINT: MANAJEMEN API & TELEGRAM WHITELIST
+// ==========================================
+
+// 1. Matikan / Hidupkan Akses API Key (Toggle ON/OFF)
+app.post('/api/user/toggle-apikey', protect, async (req, res) => {
+    try {
+        const { isApiActive } = req.body;
+        
+        // Cari user berdasarkan token login
+        const user = await User.findById(req.user._id);
+        if (!user) {
+            return res.status(404).json({ success: false, message: 'User tidak ditemukan.' });
+        }
+        
+        // Ubah status dan simpan ke database
+        user.isApiActive = isApiActive;
+        await user.save();
+        
+        res.json({ 
+            success: true, 
+            message: `API Key berhasil di${isApiActive ? 'aktifkan' : 'nonaktifkan'}!` 
+        });
+    } catch (err) { 
+        console.error("Toggle API Error:", err);
+        res.status(500).json({ success: false, message: 'Server gagal merubah status API.' }); 
+    }
+});
+
+// 2. Tambah ID Webhook Telegram (Maks 3)
+app.post('/api/user/whitelist/add', protect, async (req, res) => {
+    try {
+        const { telegramId } = req.body;
+        if (!telegramId) return res.status(400).json({ success: false, message: 'ID Telegram wajib diisi.' });
+
+        const user = await User.findById(req.user._id);
+        
+        if (user.telegramWhitelist.length >= 3) {
+            return res.status(400).json({ success: false, message: 'Batas maksimal 3 ID Telegram tercapai.' });
+        }
+        if (user.telegramWhitelist.includes(telegramId)) {
+            return res.status(400).json({ success: false, message: 'ID ini sudah ada di dalam daftar.' });
+        }
+        
+        user.telegramWhitelist.push(telegramId);
+        await user.save();
+        
+        res.json({ success: true, message: 'ID Telegram berhasil ditautkan.' });
+    } catch (err) { 
+        console.error("Add Whitelist Error:", err);
+        res.status(500).json({ success: false, message: 'Sistem gagal menyimpan ID.' }); 
+    }
+});
+
+// 3. Hapus ID Webhook Telegram
+app.delete('/api/user/whitelist/remove', protect, async (req, res) => {
+    try {
+        const { telegramId } = req.body;
+        if (!telegramId) return res.status(400).json({ success: false, message: 'ID Telegram wajib disertakan.' });
+
+        const user = await User.findById(req.user._id);
+        
+        // Saring dan buang ID yang ingin dihapus
+        user.telegramWhitelist = user.telegramWhitelist.filter(id => id !== telegramId);
+        await user.save();
+        
+        res.json({ success: true, message: 'ID Telegram berhasil dihapus.' });
+    } catch (err) { 
+        console.error("Remove Whitelist Error:", err);
+        res.status(500).json({ success: false, message: 'Sistem gagal menghapus ID.' }); 
+    }
+});
 
 
 
