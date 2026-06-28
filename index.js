@@ -1931,6 +1931,75 @@ app.post('/api/user/request-delete-otp', protect, async (req, res) => {
     }
 });
 
+// ==========================================
+// ENDPOINT KHUSUS: PENGIRIMAN NOTIFIKASI TELEGRAM KE USER
+// ==========================================
+app.post('/api/notifications/telegram/transaction', async (req, res) => {
+    try {
+        const { trxId, status } = req.body;
+
+        // PENGAMAN OPSIONAL: Hanya bisa dipanggil menggunakan token rahasia sistem
+        // Pastikan Anda mem-passing header Authorization: Bearer PAYHOOK_TOKEN saat memanggilnya
+        const authHeader = req.headers['authorization'];
+        const token = authHeader && authHeader.split(' ')[1];
+        if (token !== process.env.PAYHOOK_TOKEN) {
+            return res.status(401).json({ success: false, message: 'Akses tidak sah ke sistem notifikasi.' });
+        }
+
+        if (!trxId || !status) {
+            return res.status(400).json({ success: false, message: 'Parameter trxId dan status wajib disertakan.' });
+        }
+
+        await connectDB();
+        const trx = await Transaction.findOne({ trxId: trxId });
+        if (!trx) {
+            return res.status(404).json({ success: false, message: 'Data transaksi tidak ditemukan.' });
+        }
+
+        const user = await User.findById(trx.userId);
+        
+        // Cek apakah user memiliki ID di dalam whitelist Telegram
+        if (!user || !user.telegramWhitelist || user.telegramWhitelist.length === 0) {
+            return res.status(200).json({ success: true, message: 'Pengguna tidak memiliki daftar whitelist Telegram aktif.' });
+        }
+
+        const timeStr = new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" });
+        const headerStatus = status === 'success' ? 'PEMBAYARAN BERHASIL' : 'TAGIHAN BARU DIBUAT';
+        const displayStatus = status === 'success' ? 'SUCCESS' : 'PENDING';
+
+        // Desain Teks Super Bersih, Minimalis, Tanpa Emoji
+        const messageText = `
+[SISTEM NOTIFIKASI]
+${headerStatus}
+
+<pre><code class="language-info">
+ID Transaksi : ${trx.trxId}
+Nominal      : Rp ${trx.amount.toLocaleString('id-ID')}
+Biaya Sistem : Rp ${trx.fee.toLocaleString('id-ID')}
+Total Tagihan: Rp ${trx.total.toLocaleString('id-ID')}
+Status       : ${displayStatus}
+Waktu        : ${timeStr} WIB
+</code></pre>
+
+Catatan Sistem:
+Pastikan Anda telah mengirimkan pesan /start pada bot Telegram kami agar komunikasi sistem tetap berjalan dengan lancar.
+`.trim();
+
+        // Eksekusi pengiriman ke semua ID dalam array whitelist
+        const notificationPromises = user.telegramWhitelist.map(tgId => {
+            // Panggil fungsi sendTelegramNotification bawaan di index.js kamu
+            return sendTelegramNotification(messageText, { chat_id: tgId }, 'HTML');
+        });
+
+        await Promise.all(notificationPromises);
+
+        return res.status(200).json({ success: true, message: 'Notifikasi berhasil didistribusikan ke daftar whitelist.' });
+
+    } catch (error) {
+        console.error("Kesalahan Endpoint Notifikasi:", error.message);
+        return res.status(500).json({ success: false, message: 'Terjadi kegagalan pada server notifikasi.' });
+    }
+});
 
 
 
