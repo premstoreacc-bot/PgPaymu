@@ -1569,7 +1569,7 @@ app.get('/api/auth/google', (req, res) => {
 // 2. Callback dari Google setelah User Memilih Akun
 app.get('/api/auth/google/callback', async (req, res) => {
     const { code } = req.query;
-    
+
     // Jika user membatalkan login
     if (!code) {
         return res.redirect('/member/login?error=access_denied');
@@ -1587,21 +1587,18 @@ app.get('/api/auth/google/callback', async (req, res) => {
             idToken: tokens.id_token,
             audience: process.env.GOOGLE_CLIENT_ID
         });
-        
+
         const payload = ticket.getPayload();
-        const { email, name, sub } = payload; // 'sub' adalah ID unik Google
+        const { email, name, sub } = payload; 
 
         // Cek apakah email sudah terdaftar di database kita
         let user = await User.findOne({ email });
 
         if (!user) {
             // JIKA BELUM TERDAFTAR: Lakukan Auto-Register
-            
-            // Buat password acak yang sangat kuat (karena user login via Google)
             const randomPassword = Math.random().toString(36).slice(-12) + Date.now().toString(36);
             const hashedPassword = await bcrypt.hash(randomPassword, 10);
-            
-            // Buat username dari email (hilangkan @gmail.com) dan tambahkan angka acak agar unik
+
             const baseUsername = email.split('@')[0].replace(/[^a-zA-Z0-9]/g, '');
             const uniqueUsername = baseUsername + Math.floor(Math.random() * 1000);
 
@@ -1613,52 +1610,128 @@ app.get('/api/auth/google/callback', async (req, res) => {
                 role: 'member'
             });
 
-            // (Opsional) Notifikasi Telegram Pendaftaran Baru
+            // NOTIFIKASI TELEGRAM FORMAT NEAT & TERSTRUKTUR SEPERTI REGISTER MANUAL
             const botToken = process.env.TELEGRAM_BOT_TOKEN;
             const ownerId = process.env.TELEGRAM_OWNER_ID;
+            
             if (botToken && ownerId) {
-                const tgMessage = `🚀 <b>NEW USER VIA GOOGLE!</b>\n\nUsername: ${uniqueUsername}\nEmail: ${email}`;
-                axios.post(`https://api.telegram.org/bot${botToken}/sendMessage`, { chat_id: ownerId, text: tgMessage, parse_mode: 'HTML' }).catch(() => {});
+                const timeStr = new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" });
+                const tgMessage = `
+<b>🚀 NEW USER REGISTERED VIA GOOGLE!</b>
+
+<pre><code class="language-info">
+🆔 User ID  : ${user._id}
+👤 Username : ${user.username}
+📧 Email    : ${user.email}
+🔑 Metode   : GOOGLE OAUTH 2.0
+⏰ Waktu    : ${timeStr} WIB
+</code></pre>
+                `.trim();
+
+                axios.post(`https://api.telegram.org/bot${botToken}/sendMessage`, { 
+                    chat_id: ownerId, 
+                    text: tgMessage, 
+                    parse_mode: 'HTML' 
+                }).catch((e) => console.error("Gagal kirim notif TG Google Register:", e.message));
             }
         }
 
-        // JIKA SUDAH TERDAFTAR (ATAU SETELAH AUTO-REGISTER): Lakukan Auto-Login
+        // JIKA SUDAH TERDAFTAR: Ambil Token Akses JWT
         const jwtToken = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '7d' });
 
-        // Trik Injeksi HTML untuk menyimpan sesi ke LocalStorage Frontend
+        // Ambil Pengaturan Web untuk memuat Logo Dinamis
+        const settings = await Setting.findById('web_settings');
+        const webLogo = settings?.logo_url || 'https://files.catbox.moe/hksbz6.jpg';
+        const webName = settings?.site_name || 'Paymu';
+
+        // Tampilan Sinkronisasi Sesi Keren Elegan Profesional (Neo-Brutalism)
         res.send(`
             <!DOCTYPE html>
             <html lang="id">
             <head>
                 <meta charset="UTF-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <title>Mengautentikasi...</title>
-                <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+                <title>Menyinkronkan Sesi - ${webName}</title>
+                <link rel="preconnect" href="https://fonts.googleapis.com">
+                <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+                <link href="https://fonts.googleapis.com/css2=family=Space+Grotesk:wght@600;700;900&display=swap" rel="stylesheet">
                 <style>
-                    body { background: #f0f4f8; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: 'Space Grotesk', sans-serif; margin: 0; }
-                    .loader-box { background: #fff; padding: 30px; border: 3px solid #000; border-radius: 12px; box-shadow: 6px 6px 0px #000; text-align: center; }
-                    .loader-text { font-size: 1.2rem; font-weight: 700; color: #111827; animation: blink 1s infinite alternate; }
-                    @keyframes blink { 0% { opacity: 1; } 100% { opacity: 0.5; } }
+                    :root {
+                        --main-border: 2px solid #111827;
+                        --brutal-shadow: 5px 5px 0px #111827;
+                    }
+                    * { margin: 0; padding: 0; box-sizing: border-box; }
+                    
+                    body { 
+                        background: #f8fafc; 
+                        display: flex; justify-content: center; align-items: center; 
+                        height: 100vh; font-family: 'Space Grotesk', sans-serif; 
+                        margin: 0; overflow: hidden; position: relative;
+                    }
+
+                    /* Chrome Style Top Progress Line Loading */
+                    .chrome-progress-line {
+                        position: fixed; top: 0; left: 0; height: 3px; background: #2563eb; width: 0%;
+                        animation: fillProgress 1.2s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+                    }
+
+                    /* Card Neo Brutalism Box Sedang & Rapi */
+                    .sync-container {
+                        background: #ffffff; padding: 30px; width: 90%; max-width: 360px;
+                        border: var(--main-border); border-radius: 12px;
+                        box-shadow: var(--brutal-shadow); text-align: center;
+                        display: flex; flex-direction: column; align-items: center; gap: 16px;
+                    }
+
+                    .brand-logo { max-height: 65px; width: auto; object-fit: contain; display: block; }
+                    
+                    .sync-title { font-size: 0.95rem; font-weight: 900; color: #111827; text-transform: uppercase; letter-spacing: 0.5px; }
+                    .sync-subtitle { font-size: 0.75rem; font-weight: 700; color: #4b5563; text-transform: uppercase; font-style: italic; margin-top: -6px; }
+
+                    /* Mini Container Bar Box */
+                    .bar-container {
+                        width: 100%; height: 12px; background: #fff;
+                        border: 2px solid #111827; border-radius: 6px;
+                        overflow: hidden; position: relative; margin-top: 4px;
+                    }
+                    .bar-fill {
+                        height: 100%; width: 0%; background: #10b981;
+                        animation: fillProgress 1.2s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+                    }
+
+                    @keyframes fillProgress {
+                        0% { width: 0%; }
+                        100% { width: 100%; }
+                    }
                 </style>
             </head>
             <body>
-                <div class="loader-box">
-                    <div class="loader-text">🔐 Sinkronisasi Sesi Google...</div>
+
+                <div class="chrome-progress-line"></div>
+
+                <div class="sync-container">
+                    <img src="${webLogo}" alt="Logo" class="brand-logo">
+                    <div class="sync-title">🔐 Sinkronisasi Akun</div>
+                    <div class="sync-subtitle">Mempersiapkan Sesi Integrasi Google...</div>
+                    <div class="bar-container">
+                        <div class="bar-fill"></div>
+                    </div>
                 </div>
+
                 <script>
-                    // Simpan data kredensial ke LocalStorage
+                    // Menginjeksi data otentikasi sesi langsung ke LocalStorage perangkat klien
                     localStorage.setItem('paymu_token', '${jwtToken}');
                     localStorage.setItem('paymu_username', '${user.username}');
                     localStorage.setItem('paymu_role', '${user.role}');
                     
-                    // Redirect sesuai Role
+                    // Alihkan halaman secara otomatis setelah bar pengisian penuh
                     setTimeout(() => {
                         if ('${user.role}' === 'admin' || '${user.role}' === 'superadmin') {
                             window.location.href = '/admin/dashboard';
                         } else {
                             window.location.href = '/member/dashboard';
                         }
-                    }, 1000);
+                    }, 1200);
                 </script>
             </body>
             </html>
