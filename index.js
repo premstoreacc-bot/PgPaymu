@@ -7,6 +7,7 @@ const jwt = require('jsonwebtoken');
 const nodemailer = require('nodemailer');
 const axios = require('axios');
 const bcrypt = require('bcryptjs');
+const { OAuth2Client } = require('google-auth-library');
 require('dotenv').config();
 
 const app = express();
@@ -280,6 +281,12 @@ async function sendTelegramNotification(text, options = {}, parseMode = 'Markdow
     }
 }
 
+// Inisialisasi Google Client
+const googleClient = new OAuth2Client(
+    process.env.GOOGLE_CLIENT_ID,
+    process.env.GOOGLE_CLIENT_SECRET,
+    process.env.GOOGLE_REDIRECT_URI
+);
 
 // ==========================================
 // 3. ENDPOINT: CREATE DEPOSIT (ALUR BARU)
