@@ -488,20 +488,20 @@ app.post('/api/payment-webhook', async (req, res) => {
                     // 1. FORMAT NOTIFIKASI KE CHANNEL ADMIN (Bersih, Rapi, Tanpa Emoji)
                     const targetChannelId = "-1003833430668";
                     const adminMessage = `
-[SISTEM INFORMASI]
-DEPOSIT BERHASIL DIKONFIRMASI
-----------------------------------------
-<pre><code class="language-info">
-ID TRX       : ${trx.trxId}
-Merchant     : ${user.username}
-Nominal      : Rp ${trx.amount.toLocaleString('id-ID')}
-Kode Unik    : Rp ${trx.fee.toLocaleString('id-ID')}
-Total Tagihan: Rp ${trx.total.toLocaleString('id-ID')}
-Waktu        : ${timeStr} WIB
-Status       : SUCCESS
-</code></pre>
-----------------------------------------
-`.trim();
+<b>✅ DEPOSIT BERHASIL</b>
+
+<pre>
+ID Trx     : ${trx.trxId}
+Merchant   : ${user.username}
+---------------------------
+Nominal    : Rp ${trx.amount.toLocaleString('id-ID')}
+Kode Unik  : Rp ${trx.fee.toLocaleString('id-ID')}
+Total      : Rp ${trx.total.toLocaleString('id-ID')}
+---------------------------
+Waktu      : ${timeStr} WIB
+Status     : SUCCESS
+</pre>
+Saldo otomatis masuk ke akun merchant.`.trim();
 
                     // Eksekusi kirim ke Admin
                     axios.post(`https://api.telegram.org/bot${botToken}/sendMessage`, {
