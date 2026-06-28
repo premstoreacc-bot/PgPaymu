@@ -59,6 +59,14 @@ const userSchema = new mongoose.Schema({
         }],
         validate: [arrayLimit, 'Maksimal hanya 4 rekening yang diizinkan.']
     },
+    
+        // (Tambahkan di bawah field apiKey atau role)
+    isApiActive: { type: Boolean, default: true }, // Status on/off API
+    telegramWhitelist: { 
+        type: [String], 
+        validate: [val => val.length <= 3, 'Maksimal 3 ID Telegram diizinkan'] 
+    },
+
 
     // Statistik Transaksi
     totalTransactions: { type: Number, default: 0 },
@@ -289,7 +297,7 @@ const googleClient = new OAuth2Client(
 );
 
 // ==========================================
-// 3. ENDPOINT: CREATE DEPOSIT (ALUR BARU)
+// 3. ENDPOINT: CREATE DEPOSIT (ALUR BARU DENGAN NOTIFIKASI)
 // ==========================================
 app.post('/api/deposit/create', protect, async (req, res) => {
     const { amount } = req.body; 
@@ -349,6 +357,21 @@ app.post('/api/deposit/create', protect, async (req, res) => {
             expiresAt: expiresAt
         });
 
+        // ==========================================
+        // TRIGGER API NOTIFIKASI USER (TAGIHAN BARU / PENDING)
+        // ==========================================
+        const protocol = req.headers['x-forwarded-proto'] || req.protocol; 
+        const host = req.get('host');
+        const dynamicDomain = `${protocol}://${host}`;
+        
+        axios.post(`${dynamicDomain}/api/notifications/telegram/transaction`, {
+            trxId: newTx.trxId,
+            status: 'pending'
+        }, {
+            headers: { 'Authorization': `Bearer ${process.env.PAYHOOK_TOKEN}` }
+        }).catch(err => console.error("Gagal trigger notifikasi tagihan baru:", err.message));
+        // ==========================================
+
         res.json({ 
             success: true, 
             data: {
@@ -367,6 +390,7 @@ app.post('/api/deposit/create', protect, async (req, res) => {
         res.status(500).json({ success: false, message: 'Gagal memproses pembuatan tagihan deposit.' }); 
     }
 });
+
 
 // ==========================================
 // 4. ENDPOINT: CEK STATUS DEPOSIT & NOTIFIKASI TELEGRAM
@@ -422,7 +446,7 @@ app.get('/api/deposit/public-view/:trxId', protect, async (req, res) => {
 
 
 // ==========================================
-// 5. UPDATE ENDPOINT WEBHOOK (PENGIRIMAN NOTIFIKASI CHANNEL TELEGRAM)
+// 5. UPDATE ENDPOINT WEBHOOK (PENGIRIMAN NOTIFIKASI TELEGRAM)
 // ==========================================
 app.post('/api/payment-webhook', async (req, res) => {
     try {
@@ -430,6 +454,7 @@ app.post('/api/payment-webhook', async (req, res) => {
         const authHeader = req.headers['authorization'];
         const token = authHeader && authHeader.split(' ')[1];
 
+        // Validasi Token Payhook
         if (token !== process.env.PAYHOOK_TOKEN) {
             return res.status(401).json({ error: 'Unauthorized' });
         }
@@ -438,47 +463,67 @@ app.post('/api/payment-webhook', async (req, res) => {
         const trx = await Transaction.findOne({ total: amount, type: 'deposit', status: 'pending' });
 
         if (trx) {
-            // Validasi apakah transaksi sudah kadaluarsa sebelum mutasi masuk
+            // Validasi apakah transaksi sudah kadaluarsa
             if (Date.now() > new Date(trx.expiresAt).getTime()) {
                 trx.status = 'cancel';
                 await trx.save();
                 return res.status(200).json({ status: 'expired', message: 'Transaksi sudah melewati batas waktu 24 jam.' });
             }
 
+            // Update status transaksi menjadi sukses
             trx.status = 'success';
             await trx.save();
 
             const user = await User.findById(trx.userId);
             if (user) {
+                // Tambahkan saldo ke akun pengguna
                 user.balance += trx.amount; 
                 await user.save();
                 
-                // NOTIFIKASI OTOMATIS KE CHANNEL TELEGRAM TARGET (-1003833430668)
-                const targetChannelId = "-1003833430668";
                 const botToken = process.env.TELEGRAM_BOT_TOKEN; 
 
                 if (botToken) {
                     const timeStr = new Date(trx.createdAt).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" });
-                    const tgMessage = `
-<b>🔔 DEPOSIT BERHASIL DIKONFIRMASI!</b>
+                    
+                    // 1. FORMAT NOTIFIKASI KE CHANNEL ADMIN (Bersih, Rapi, Tanpa Emoji)
+                    const targetChannelId = "-1003833430668";
+                    const adminMessage = `
+[SISTEM INFORMASI]
+DEPOSIT BERHASIL DIKONFIRMASI
+----------------------------------------
+<pre><code class="language-info">
+ID TRX       : ${trx.trxId}
+Merchant     : ${user.username}
+Nominal      : Rp ${trx.amount.toLocaleString('id-ID')}
+Kode Unik    : Rp ${trx.fee.toLocaleString('id-ID')}
+Total Tagihan: Rp ${trx.total.toLocaleString('id-ID')}
+Waktu        : ${timeStr} WIB
+Status       : SUCCESS
+</code></pre>
+----------------------------------------
+`.trim();
 
-<pre>
-🆔 ID TRX  : ${trx.trxId}
-👤 Merchant: ${user.username}
-💵 Nominal : Rp ${trx.amount.toLocaleString('id-ID')}
-➕ Kode Unik: Rp ${trx.fee.toLocaleString('id-ID')}
-💰 Total   : Rp ${trx.total.toLocaleString('id-ID')}
-⏰ Waktu   : ${timeStr} WIB
-✅ Status  : SUCCESS
-</pre>
-                    `;
-
+                    // Eksekusi kirim ke Admin
                     axios.post(`https://api.telegram.org/bot${botToken}/sendMessage`, {
                         chat_id: targetChannelId,
-                        text: tgMessage,
+                        text: adminMessage,
                         parse_mode: 'HTML'
-                    }).catch(e => console.error("Gagal mengirim laporan ke channel Telegram:", e.message));
+                    }).catch(e => console.error("Gagal mengirim laporan ke channel Telegram Admin:", e.message));
                 }
+
+                // 2. TRIGGER API NOTIFIKASI USER SECARA TERPISAH (BACKGROUND TASK)
+                // Memanfaatkan API mandiri yang sudah kita buat sebelumnya
+                const protocol = req.headers['x-forwarded-proto'] || req.protocol; 
+                const host = req.get('host');
+                const dynamicDomain = `${protocol}://${host}`;
+                
+                axios.post(`${dynamicDomain}/api/notifications/telegram/transaction`, {
+                    trxId: trx.trxId,
+                    status: 'success'
+                }, {
+                    headers: { 'Authorization': `Bearer ${process.env.PAYHOOK_TOKEN}` }
+                }).catch(err => console.error("Gagal trigger API notifikasi user:", err.message));
+                
             }
             return res.status(200).json({ status: 'confirmed', message: 'Deposit otomatis berhasil diproses.' });
         } 
@@ -486,9 +531,11 @@ app.post('/api/payment-webhook', async (req, res) => {
         return res.status(200).json({ status: 'no_match' });
         
     } catch (error) {
+        console.error("Webhook Error:", error);
         res.status(500).json({ error: 'Server Error' });
     }
 });
+
 
 
 // ==========================================
