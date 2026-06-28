@@ -1545,6 +1545,123 @@ app.delete('/api/admin/users/:id', protect, adminOnly, async (req, res) => {
     }
 });
 
+// ==========================================
+// ENDPOINT: GOOGLE SSO (LOGIN & REGISTER OTOMATIS)
+// ==========================================
+
+// 1. Redirect User ke Halaman Login Google
+app.get('/api/auth/google', (req, res) => {
+    const url = googleClient.generateAuthUrl({
+        access_type: 'offline',
+        scope: ['profile', 'email'],
+        prompt: 'consent'
+    });
+    res.redirect(url);
+});
+
+// 2. Callback dari Google setelah User Memilih Akun
+app.get('/api/auth/google/callback', async (req, res) => {
+    const { code } = req.query;
+    
+    // Jika user membatalkan login
+    if (!code) {
+        return res.redirect('/member/login?error=access_denied');
+    }
+
+    try {
+        await connectDB();
+
+        // Tukar kode dengan token dari Google
+        const { tokens } = await googleClient.getToken(code);
+        googleClient.setCredentials(tokens);
+
+        // Ambil data profil dari Google
+        const ticket = await googleClient.verifyIdToken({
+            idToken: tokens.id_token,
+            audience: process.env.GOOGLE_CLIENT_ID
+        });
+        
+        const payload = ticket.getPayload();
+        const { email, name, sub } = payload; // 'sub' adalah ID unik Google
+
+        // Cek apakah email sudah terdaftar di database kita
+        let user = await User.findOne({ email });
+
+        if (!user) {
+            // JIKA BELUM TERDAFTAR: Lakukan Auto-Register
+            
+            // Buat password acak yang sangat kuat (karena user login via Google)
+            const randomPassword = Math.random().toString(36).slice(-12) + Date.now().toString(36);
+            const hashedPassword = await bcrypt.hash(randomPassword, 10);
+            
+            // Buat username dari email (hilangkan @gmail.com) dan tambahkan angka acak agar unik
+            const baseUsername = email.split('@')[0].replace(/[^a-zA-Z0-9]/g, '');
+            const uniqueUsername = baseUsername + Math.floor(Math.random() * 1000);
+
+            user = await User.create({
+                username: uniqueUsername,
+                email: email,
+                password: hashedPassword,
+                balance: 0,
+                role: 'member'
+            });
+
+            // (Opsional) Notifikasi Telegram Pendaftaran Baru
+            const botToken = process.env.TELEGRAM_BOT_TOKEN;
+            const ownerId = process.env.TELEGRAM_OWNER_ID;
+            if (botToken && ownerId) {
+                const tgMessage = `🚀 <b>NEW USER VIA GOOGLE!</b>\n\nUsername: ${uniqueUsername}\nEmail: ${email}`;
+                axios.post(`https://api.telegram.org/bot${botToken}/sendMessage`, { chat_id: ownerId, text: tgMessage, parse_mode: 'HTML' }).catch(() => {});
+            }
+        }
+
+        // JIKA SUDAH TERDAFTAR (ATAU SETELAH AUTO-REGISTER): Lakukan Auto-Login
+        const jwtToken = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '7d' });
+
+        // Trik Injeksi HTML untuk menyimpan sesi ke LocalStorage Frontend
+        res.send(`
+            <!DOCTYPE html>
+            <html lang="id">
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>Mengautentikasi...</title>
+                <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+                <style>
+                    body { background: #f0f4f8; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: 'Space Grotesk', sans-serif; margin: 0; }
+                    .loader-box { background: #fff; padding: 30px; border: 3px solid #000; border-radius: 12px; box-shadow: 6px 6px 0px #000; text-align: center; }
+                    .loader-text { font-size: 1.2rem; font-weight: 700; color: #111827; animation: blink 1s infinite alternate; }
+                    @keyframes blink { 0% { opacity: 1; } 100% { opacity: 0.5; } }
+                </style>
+            </head>
+            <body>
+                <div class="loader-box">
+                    <div class="loader-text">🔐 Sinkronisasi Sesi Google...</div>
+                </div>
+                <script>
+                    // Simpan data kredensial ke LocalStorage
+                    localStorage.setItem('paymu_token', '${jwtToken}');
+                    localStorage.setItem('paymu_username', '${user.username}');
+                    localStorage.setItem('paymu_role', '${user.role}');
+                    
+                    // Redirect sesuai Role
+                    setTimeout(() => {
+                        if ('${user.role}' === 'admin' || '${user.role}' === 'superadmin') {
+                            window.location.href = '/admin/dashboard';
+                        } else {
+                            window.location.href = '/member/dashboard';
+                        }
+                    }, 1000);
+                </script>
+            </body>
+            </html>
+        `);
+
+    } catch (error) {
+        console.error("Google Auth Error:", error);
+        res.redirect('/member/login?error=google_auth_failed');
+    }
+});
 
 
 
