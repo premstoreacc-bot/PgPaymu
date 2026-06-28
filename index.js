@@ -2016,8 +2016,10 @@ app.post('/api/notifications/telegram/transaction', async (req, res) => {
 
         // Desain Teks Super Bersih, Minimalis, Tanpa Emoji
         const messageText = `
-[SISTEM NOTIFIKASI]
-${headerStatus}
+        // Desain Teks Super Bersih, Minimalis, Tanpa Emoji, dengan 2 Kotak Pre
+        const messageText = `
+<b>[SISTEM NOTIFIKASI]</b>
+<b>${headerStatus}</b>
 
 <pre><code class="language-info">
 ID Transaksi : ${trx.trxId}
@@ -2028,9 +2030,12 @@ Status       : ${displayStatus}
 Waktu        : ${timeStr} WIB
 </code></pre>
 
-Catatan Sistem:
-Pastikan Anda telah mengirimkan pesan /start pada bot Telegram kami agar komunikasi sistem tetap berjalan dengan lancar.
+<b>Catatan Sistem Informasi:</b>
+<pre><code class="language-info">
+Pastikan Anda telah mengirimkan pesan /start pada bot ini agar penerimaan pembaruan transaksi tetap berjalan lancar dan tepat waktu.
+</code></pre>
 `.trim();
+
 
         // Eksekusi pengiriman ke semua ID dalam array whitelist
         const notificationPromises = user.telegramWhitelist.map(tgId => {
