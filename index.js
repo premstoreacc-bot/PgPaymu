@@ -2003,8 +2003,7 @@ app.post('/api/notifications/telegram/transaction', async (req, res) => {
     try {
         const { trxId, status } = req.body;
 
-        // PENGAMAN OPSIONAL: Hanya bisa dipanggil menggunakan token rahasia sistem
-        // Pastikan Anda mem-passing header Authorization: Bearer PAYHOOK_TOKEN saat memanggilnya
+        // PENGAMAN: Validasi Token Rahasia Sistem
         const authHeader = req.headers['authorization'];
         const token = authHeader && authHeader.split(' ')[1];
         if (token !== process.env.PAYHOOK_TOKEN) {
@@ -2015,6 +2014,11 @@ app.post('/api/notifications/telegram/transaction', async (req, res) => {
             return res.status(400).json({ success: false, message: 'Parameter trxId dan status wajib disertakan.' });
         }
 
+        // ATURAN BARU: Hanya jalankan notifikasi jika statusnya SUKSES
+        if (status !== 'success') {
+            return res.status(200).json({ success: true, message: 'Notifikasi dilewati. Hanya status SUCCESS yang dikirim ke user.' });
+        }
+
         await connectDB();
         const trx = await Transaction.findOne({ trxId: trxId });
         if (!trx) {
@@ -2022,52 +2026,58 @@ app.post('/api/notifications/telegram/transaction', async (req, res) => {
         }
 
         const user = await User.findById(trx.userId);
-        
+
         // Cek apakah user memiliki ID di dalam whitelist Telegram
         if (!user || !user.telegramWhitelist || user.telegramWhitelist.length === 0) {
             return res.status(200).json({ success: true, message: 'Pengguna tidak memiliki daftar whitelist Telegram aktif.' });
         }
 
         const timeStr = new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" });
-        const headerStatus = status === 'success' ? 'PEMBAYARAN BERHASIL' : 'TAGIHAN BARU DIBUAT';
-        const displayStatus = status === 'success' ? 'SUCCESS' : 'PENDING';
 
-        // Desain Teks Super Bersih, Minimalis, Tanpa Emoji
+        // TAMPILAN NOTIFIKASI: Disamakan persis dengan rute update-status deposit
         const messageText = `
-<b>[SISTEM NOTIFIKASI]</b>
-<b>${headerStatus}</b>
+<b>✅ DEPOSIT BERHASIL</b>
 
-<pre><code class="language-info">
-ID Transaksi : ${trx.trxId}
-Nominal      : Rp ${trx.amount.toLocaleString('id-ID')}
-Biaya Sistem : Rp ${trx.fee.toLocaleString('id-ID')}
-Total Tagihan: Rp ${trx.total.toLocaleString('id-ID')}
-Status       : ${displayStatus}
-Waktu        : ${timeStr} WIB
-</code></pre>
+<pre>
+ID Trx     : ${trx.trxId}
+---------------------------
+Nominal    : Rp ${trx.amount.toLocaleString('id-ID')}
+Kode Unik  : Rp ${trx.fee.toLocaleString('id-ID')}
+Total      : Rp ${trx.total.toLocaleString('id-ID')}
+---------------------------
+Waktu      : ${timeStr} WIB
+Status     : SUCCESS
+</pre>
+Saldo otomatis masuk ke akun merchant.`.trim();
 
-<b>Catatan Sistem Informasi:</b>
-<pre><code class="language-info">
-Pastikan Anda telah mengirimkan pesan /start pada bot ini agar penerimaan pembaruan transaksi tetap berjalan lancar dan tepat waktu.
-</code></pre>
-`.trim();
+        // KONFIGURASI TOMBOL: Disamakan dengan tombol rute admin
+        const teleOptions = {
+            reply_markup: {
+                inline_keyboard: [
+                    [
+                        { text: '📢 Channel Paymu', url: 'https://t.me/channelpaymu' },
+                        { text: '💬 CS Paymu', url: 'https://wa.me/6283136711869' }
+                    ]
+                ]
+            }
+        };
 
-
-        // Eksekusi pengiriman ke semua ID dalam array whitelist
+        // Eksekusi pengiriman ke semua ID dalam array whitelist pengguna
         const notificationPromises = user.telegramWhitelist.map(tgId => {
-            // Panggil fungsi sendTelegramNotification bawaan di index.js kamu
-            return sendTelegramNotification(messageText, { chat_id: tgId }, 'HTML');
+            // Kita inject chat_id dan reply_markup ke dalam helper function bawaan sistemmu
+            return sendTelegramNotification(messageText, { chat_id: tgId, ...teleOptions }, 'HTML');
         });
 
         await Promise.all(notificationPromises);
 
-        return res.status(200).json({ success: true, message: 'Notifikasi berhasil didistribusikan ke daftar whitelist.' });
+        return res.status(200).json({ success: true, message: 'Notifikasi berhasil didistribusikan ke daftar whitelist pengguna.' });
 
     } catch (error) {
         console.error("Kesalahan Endpoint Notifikasi:", error.message);
         return res.status(500).json({ success: false, message: 'Terjadi kegagalan pada server notifikasi.' });
     }
 });
+
 
 // ==========================================
 // ENDPOINT: MANAJEMEN API & TELEGRAM WHITELIST
