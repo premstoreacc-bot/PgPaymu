@@ -2170,6 +2170,7 @@ app.get('/member/pengaturan/rekening', (req, res) => res.sendFile(path.join(__di
 app.get('/member/withdraw', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'withdraw.html')));
 app.get('/member/keamanan-akun', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'keamanan-akun.html')));
 app.get('/member/apikey-whitlist', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'apikey-whitelist.html')));
+app.get('/member/documentaci', (req, res) => res.sendFile(path.join(__dirname, 'public', 'member', 'documentaci.html')));
 
 
 // daftar dan login
