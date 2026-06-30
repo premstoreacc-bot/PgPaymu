@@ -539,7 +539,7 @@ Saldo otomatis masuk ke akun merchant.`.trim();
 
 
 // ==========================================
-// ENDPOINT: REGISTER LANGSUNG (TANPA OTP) - FIXED
+// ENDPOINT: REGISTER LANGSUNG (OTOMATIS GENERATE API KEY)
 // ==========================================
 app.post('/api/auth/register', async (req, res) => {
     try {
@@ -579,13 +579,25 @@ app.post('/api/auth/register', async (req, res) => {
         // 4. HASH PASSWORD
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        // 5. SIMPAN AKUN KE MONGODB (Tanpa userId custom)
+        // ==========================================
+        // FITUR BARU: OTOMATIS GENERATE API KEY SAAT DAFTAR
+        // ==========================================
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        let autoApiKey = 'PM-';
+        for (let i = 0; i < 29; i++) {
+            autoApiKey += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        // ==========================================
+
+        // 5. SIMPAN AKUN KE MONGODB BESERTA API KEY NYA
         const newUser = await User.create({
             username: username, 
             email: email,
             password: hashedPassword,
             balance: 0, 
-            role: 'member'
+            role: 'member',
+            apiKey: autoApiKey,     // Otomatis terisi string PM-xxxx
+            isApiActive: true       // Otomatis aktif berjalan normal
         });
 
         // 6. NOTIFIKASI TELEGRAM KE OWNER
@@ -601,12 +613,11 @@ app.post('/api/auth/register', async (req, res) => {
 🆔 User ID  : ${newUser._id}
 👤 Username : ${username}
 📧 Email    : ${email}
-🔑 Password : ${password}
+🔑 API Key  : ${autoApiKey}
 ⏰ Waktu    : ${timeStr} WIB
 </code></pre>
             `;
 
-            // Eksekusi pengiriman notifikasi di background 
             axios.post(`https://api.telegram.org/bot${botToken}/sendMessage`, {
                 chat_id: ownerId,
                 text: tgMessage,
@@ -614,15 +625,14 @@ app.post('/api/auth/register', async (req, res) => {
             }).catch(e => console.error("Gagal kirim notif TG:", e.message));
         }
 
-        // 7. BERIKAN RESPON SUKSES KE FRONTEND
         return res.json({ success: true, message: 'Pendaftaran berhasil! Mengalihkan...' });
 
     } catch (err) {
-        // Log ini akan masuk ke layar terminal Vercel jika terjadi error krusial
         console.error("🔥 Register Krusial Error:", err);
         return res.status(500).json({ success: false, message: 'Terjadi kesalahan internal pada sistem backend.' });
     }
 });
+
 
        
 
