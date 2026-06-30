@@ -7,8 +7,8 @@
 <meta id="pageDesc" name="description" content="Dokumentasi lengkap REST API Paymu untuk integrasi deposit, withdraw, profil, dan manajemen akun merchant.">
 <meta id="ogTitle" property="og:title" content="Paymu — Dokumentasi API Merchant">
 <meta id="ogDesc" property="og:description" content="Dokumentasi lengkap REST API Paymu untuk integrasi deposit, withdraw, profil, dan manajemen akun merchant.">
-<meta id="ogImage" property="og:image" content="https://files.catbox.moe/2ic08g.png">
-<link id="faviconLink" rel="icon" type="image/png" href="https://files.catbox.moe/2ic08g.png">
+<meta property="og:image" id="og-image" content="">
+<link rel="icon" id="favicon" href="" type="image/x-icon">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -369,12 +369,8 @@ h2 a.anchor-link{color:inherit; text-decoration:none;}
   <div class="nav-item" data-target="auth"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span>Autentikasi</div>
 
   <div class="nav-section-title">Akun &amp; Profil</div>
-  <div class="nav-item" data-target="ep-register"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c1-3.6 4-5 7-5s6 1.4 7 5"/></svg></span>Register<span class="nav-method" style="color:#1f7a5c">POST</span></div>
-  <div class="nav-item" data-target="ep-login"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></span>Login<span class="nav-method" style="color:#1f7a5c">POST</span></div>
   <div class="nav-item" data-target="ep-profile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c1-3.6 4-5 7-5s6 1.4 7 5"/></svg></span>Profil Saya<span class="nav-method" style="color:#3a5ba0">GET</span></div>
-  <div class="nav-item" data-target="ep-update-profile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 17.25V20h2.75L17 9.75l-2.75-2.75L4 17.25zM18.4 5.6a1.94 1.94 0 010 2.75l-1.4 1.4-2.75-2.75 1.4-1.4a1.94 1.94 0 012.75 0z"/></svg></span>Update Profil<span class="nav-method" style="color:#1f7a5c">POST</span></div>
-  <div class="nav-item" data-target="ep-change-pass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span>Ubah Password<span class="nav-method" style="color:#1f7a5c">POST</span></div>
-  <div class="nav-item" data-target="ep-delete-account"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0l-1 14a2 2 0 01-2 2H7a2 2 0 01-2-2L4 6"/></svg></span>Hapus Akun<span class="nav-method" style="color:#c0392b">DEL</span></div>
+  
 
   <div class="nav-section-title">Rekening E-Wallet</div>
   <div class="nav-item" data-target="ep-add-account"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>Tambah Rekening<span class="nav-method" style="color:#1f7a5c">POST</span></div>
@@ -387,22 +383,6 @@ h2 a.anchor-link{color:inherit; text-decoration:none;}
   <div class="nav-item" data-target="ep-withdraw-create"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21V3M5 16l7 5 7-5M5 8l7-5 7 5"/></svg></span>Tarik Dana<span class="nav-method" style="color:#1f7a5c">POST</span></div>
   <div class="nav-item" data-target="ep-history"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 109-9 9 9 0 00-9 9zM12 7v5l3 2"/></svg></span>Riwayat Transaksi<span class="nav-method" style="color:#3a5ba0">GET</span></div>
   <div class="nav-item" data-target="ep-webhook"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>Payment Webhook<span class="nav-method" style="color:#1f7a5c">POST</span></div>
-
-  <div class="nav-section-title">API Key &amp; Notifikasi</div>
-  <div class="nav-item" data-target="ep-reset-apikey"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="8" cy="15" r="4"/><path d="M10.5 12.5L20 3l1 1-2 2 2 2-2 2-2-2-2 2"/></svg></span>Reset API Key<span class="nav-method" style="color:#1f7a5c">POST</span></div>
-  <div class="nav-item" data-target="ep-toggle-apikey"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="8" width="20" height="8" rx="4"/><circle cx="16" cy="12" r="2.6"/></svg></span>Toggle API Key<span class="nav-method" style="color:#1f7a5c">POST</span></div>
-  <div class="nav-item" data-target="ep-whitelist-add"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>Tambah Whitelist TG<span class="nav-method" style="color:#1f7a5c">POST</span></div>
-  <div class="nav-item" data-target="ep-whitelist-remove"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>Hapus Whitelist TG<span class="nav-method" style="color:#c0392b">DEL</span></div>
-
-  <div class="nav-section-title">Pengumuman</div>
-  <div class="nav-item" data-target="ep-announcements"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l18-7-7 18-2-8-9-3z"/></svg></span>Lihat Pengumuman<span class="nav-method" style="color:#3a5ba0">GET</span></div>
-
-  <div class="nav-section-title">Pengaturan Web</div>
-  <div class="nav-item" data-target="ep-settings"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a1.6 1.6 0 00.32 1.77l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.6 1.6 0 00-1.77-.32 1.6 1.6 0 00-1 1.46V19a2 2 0 11-4 0v-.09a1.6 1.6 0 00-1-1.46 1.6 1.6 0 00-1.77.32l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.6 1.6 0 00.32-1.77 1.6 1.6 0 00-1.46-1H4a2 2 0 110-4h.09a1.6 1.6 0 001.46-1 1.6 1.6 0 00-.32-1.77l-.06-.06a2 2 0 112.83-2.83l.06.06a1.6 1.6 0 001.77.32H10a1.6 1.6 0 001-1.46V4a2 2 0 114 0v.09a1.6 1.6 0 001 1.46 1.6 1.6 0 001.77-.32l.06-.06a2 2 0 112.83 2.83l-.06.06a1.6 1.6 0 00-.32 1.77V10a1.6 1.6 0 001.46 1H20a2 2 0 110 4h-.09a1.6 1.6 0 00-1.46 1z"/></svg></span>Get Settings<span class="nav-method" style="color:#3a5ba0">GET</span></div>
-
-  <div class="nav-section-title">Admin <span class="tag admin" style="margin-left:6px; padding:1px 6px; font-size:9.5px;">restricted</span></div>
-  <div class="nav-item" data-target="ep-admin-users"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></span>Kelola Member<span class="nav-method" style="color:#3a5ba0">GET</span></div>
-  <div class="nav-item" data-target="ep-admin-trx"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 109-9 9 9 0 00-9 9zM12 7v5l3 2"/></svg></span>Semua Transaksi<span class="nav-method" style="color:#3a5ba0">GET</span></div>
 </nav>
 
 <div class="topbar">
@@ -470,143 +450,7 @@ h2 a.anchor-link{color:inherit; text-decoration:none;}
     </div>
   </section>
 
-  <!-- REGISTER -->
-  <section class="block" id="ep-register">
-    <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c1-3.6 4-5 7-5s6 1.4 7 5"/></svg></span>Register Member</h2>
-    <div class="tag-row"><span class="tag post">POST</span><span class="tag" style="background:#eee">Publik</span></div>
-    <div class="ep-row"><span class="ep-path">/api/auth/register</span></div>
-    <p class="lead">Mendaftarkan akun member baru. Wajib menyertakan token reCAPTCHA yang valid. Notifikasi pendaftaran otomatis dikirim ke Telegram owner.</p>
 
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Parameter</th><th>Tipe</th><th>Wajib</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          <tr><td><span class="param-name">username</span></td><td>string</td><td class="req">Ya</td><td>Username unik, minimal 3 karakter</td></tr>
-          <tr><td><span class="param-name">email</span></td><td>email</td><td class="req">Ya</td><td>Email unik, dipakai untuk reset password &amp; OTP</td></tr>
-          <tr><td><span class="param-name">password</span></td><td>string</td><td class="req">Ya</td><td>Akan di-hash dengan bcrypt sebelum disimpan</td></tr>
-          <tr><td><span class="param-name">recaptchaToken</span></td><td>string</td><td class="req">Ya</td><td>Token hasil verifikasi Google reCAPTCHA v2/v3</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="lang-tabs" data-group="g1">
-      <button class="lang-tab active" data-lang="curl">cURL</button>
-      <button class="lang-tab" data-lang="js">JavaScript</button>
-      <button class="lang-tab" data-lang="php">PHP</button>
-    </div>
-    <div class="lang-panel active" data-group="g1" data-lang="curl">
-      <div class="code-block">
-        <div class="cb-head"><span class="cb-label">Contoh Request</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-        <pre class="code"><code><span class="tk-method">curl</span> -X <span class="tk-str">POST</span> \
-  <span class="tk-url">https://domain-anda.com/api/auth/register</span> \
-  -H <span class="tk-str">"Content-Type: application/json"</span> \
-  -d <span class="tk-str">'{
-    "username": "budisantoso",
-    "email": "budi@example.com",
-    "password": "RahasiaKuat123",
-    "recaptchaToken": "03AGdBq25xxxxxxxxxxxxxxxxxx"
-  }'</span></code></pre>
-      </div>
-    </div>
-    <div class="lang-panel" data-group="g1" data-lang="js">
-      <div class="code-block">
-        <div class="cb-head"><span class="cb-label">Contoh Request</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-        <pre class="code"><code><span class="tk-key">const</span> res = <span class="tk-key">await</span> fetch(<span class="tk-str">`${baseUrl}/api/auth/register`</span>, {
-  method<span class="tk-punc">:</span> <span class="tk-str">'POST'</span>,
-  headers<span class="tk-punc">:</span> { <span class="tk-str">'Content-Type'</span>: <span class="tk-str">'application/json'</span> },
-  body<span class="tk-punc">:</span> JSON.stringify({
-    username<span class="tk-punc">:</span> <span class="tk-str">'budisantoso'</span>,
-    email<span class="tk-punc">:</span> <span class="tk-str">'budi@example.com'</span>,
-    password<span class="tk-punc">:</span> <span class="tk-str">'RahasiaKuat123'</span>,
-    recaptchaToken<span class="tk-punc">:</span> <span class="tk-str">'03AGdBq25xxxxxxxxxxxxxxxxxx'</span>
-  })
-});
-<span class="tk-key">const</span> data = <span class="tk-key">await</span> res.json();</code></pre>
-      </div>
-    </div>
-    <div class="lang-panel" data-group="g1" data-lang="php">
-      <div class="code-block">
-        <div class="cb-head"><span class="cb-label">Contoh Request</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-        <pre class="code"><code><span class="tk-punc">&lt;?php</span>
-<span class="tk-key">$ch</span> = curl_init(<span class="tk-str">"https://domain-anda.com/api/auth/register"</span>);
-curl_setopt(<span class="tk-key">$ch</span>, CURLOPT_POST, <span class="tk-bool">true</span>);
-curl_setopt(<span class="tk-key">$ch</span>, CURLOPT_RETURNTRANSFER, <span class="tk-bool">true</span>);
-curl_setopt(<span class="tk-key">$ch</span>, CURLOPT_HTTPHEADER, [<span class="tk-str">"Content-Type: application/json"</span>]);
-curl_setopt(<span class="tk-key">$ch</span>, CURLOPT_POSTFIELDS, json_encode([
-  <span class="tk-str">"username"</span> =&gt; <span class="tk-str">"budisantoso"</span>,
-  <span class="tk-str">"email"</span> =&gt; <span class="tk-str">"budi@example.com"</span>,
-  <span class="tk-str">"password"</span> =&gt; <span class="tk-str">"RahasiaKuat123"</span>,
-  <span class="tk-str">"recaptchaToken"</span> =&gt; <span class="tk-str">"03AGdBq25xxxxxxxxxxxxxxxxxx"</span>
-]));
-<span class="tk-key">$response</span> = curl_exec(<span class="tk-key">$ch</span>);</code></pre>
-      </div>
-    </div>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 200 — Sukses</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{
-  <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">true</span>,
-  <span class="tk-key">"message"</span><span class="tk-punc">:</span> <span class="tk-str">"Pendaftaran berhasil! Mengalihkan..."</span>
-}</code></pre>
-    </div>
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 400 — Validasi Gagal</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{
-  <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">false</span>,
-  <span class="tk-key">"message"</span><span class="tk-punc">:</span> <span class="tk-str">"Username sudah terdaftar!"</span>
-}</code></pre>
-    </div>
-  </section>
-
-  <!-- LOGIN -->
-  <section class="block" id="ep-login">
-    <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></span>Login</h2>
-    <div class="tag-row"><span class="tag post">POST</span><span class="tag" style="background:#eee">Publik</span></div>
-    <div class="ep-row"><span class="ep-path">/api/auth/login</span></div>
-    <p class="lead">Autentikasi username/email dan password. Mengembalikan JWT token berlaku 7 hari beserta role untuk redirect.</p>
-
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Parameter</th><th>Tipe</th><th>Wajib</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          <tr><td><span class="param-name">username</span></td><td>string</td><td class="req">Ya</td><td>Boleh diisi username atau email terdaftar</td></tr>
-          <tr><td><span class="param-name">password</span></td><td>string</td><td class="req">Ya</td><td>Password akun</td></tr>
-          <tr><td><span class="param-name">recaptchaToken</span></td><td>string</td><td class="req">Ya</td><td>Token verifikasi reCAPTCHA</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Contoh Request</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code><span class="tk-method">curl</span> -X <span class="tk-str">POST</span> <span class="tk-url">https://domain-anda.com/api/auth/login</span> \
-  -H <span class="tk-str">"Content-Type: application/json"</span> \
-  -d <span class="tk-str">'{
-    "username": "budisantoso",
-    "password": "RahasiaKuat123",
-    "recaptchaToken": "03AGdBq25xxxxxxxxxxxxxxxxxx"
-  }'</span></code></pre>
-    </div>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 200 — Sukses</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{
-  <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">true</span>,
-  <span class="tk-key">"token"</span><span class="tk-punc">:</span> <span class="tk-str">"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."</span>,
-  <span class="tk-key">"user"</span><span class="tk-punc">:</span> {
-    <span class="tk-key">"username"</span><span class="tk-punc">:</span> <span class="tk-str">"budisantoso"</span>,
-    <span class="tk-key">"email"</span><span class="tk-punc">:</span> <span class="tk-str">"budi@example.com"</span>,
-    <span class="tk-key">"role"</span><span class="tk-punc">:</span> <span class="tk-str">"member"</span>
-  }
-}</code></pre>
-    </div>
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 401 — Gagal</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{
-  <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">false</span>,
-  <span class="tk-key">"message"</span><span class="tk-punc">:</span> <span class="tk-str">"Akun tidak ditemukan atau Password salah."</span>
-}</code></pre>
-    </div>
-  </section>
 
   <!-- PROFILE GET -->
   <section class="block" id="ep-profile">
@@ -651,89 +495,7 @@ curl_setopt(<span class="tk-key">$ch</span>, CURLOPT_POSTFIELDS, json_encode([
     </div>
   </section>
 
-  <!-- UPDATE PROFILE -->
-  <section class="block" id="ep-update-profile">
-    <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 17.25V20h2.75L17 9.75l-2.75-2.75L4 17.25zM18.4 5.6a1.94 1.94 0 010 2.75l-1.4 1.4-2.75-2.75 1.4-1.4a1.94 1.94 0 012.75 0z"/></svg></span>Update Profil</h2>
-    <div class="tag-row"><span class="tag post">POST</span><span class="tag auth-jwt">JWT</span></div>
-    <div class="ep-row"><span class="ep-path">/api/user/update-profile</span></div>
-    <p class="lead">Mengubah username. Sistem memvalidasi keunikan sebelum menyimpan.</p>
 
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Parameter</th><th>Tipe</th><th>Wajib</th><th>Keterangan</th></tr></thead>
-        <tbody><tr><td><span class="param-name">username</span></td><td>string</td><td class="req">Ya</td><td>Minimal 3 karakter, belum dipakai user lain</td></tr></tbody>
-      </table>
-    </div>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Contoh Request</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code><span class="tk-method">curl</span> -X <span class="tk-str">POST</span> <span class="tk-url">https://domain-anda.com/api/user/update-profile</span> \
-  -H <span class="tk-str">"Authorization: Bearer &lt;JWT_TOKEN&gt;"</span> \
-  -H <span class="tk-str">"Content-Type: application/json"</span> \
-  -d <span class="tk-str">'{ "username": "budisantoso_baru" }'</span></code></pre>
-    </div>
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 200</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{
-  <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">true</span>,
-  <span class="tk-key">"message"</span><span class="tk-punc">:</span> <span class="tk-str">"Profil berhasil diperbarui."</span>,
-  <span class="tk-key">"data"</span><span class="tk-punc">:</span> { <span class="tk-key">"username"</span><span class="tk-punc">:</span> <span class="tk-str">"budisantoso_baru"</span> }
-}</code></pre>
-    </div>
-  </section>
-
-  <!-- CHANGE PASSWORD -->
-  <section class="block" id="ep-change-pass">
-    <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span>Ubah Password</h2>
-    <div class="tag-row"><span class="tag post">POST</span><span class="tag auth-jwt">JWT</span></div>
-    <div class="ep-row"><span class="ep-path">/api/user/change-password</span></div>
-    <p class="lead">Mengganti password setelah verifikasi password lama. Untuk alur dengan OTP email, gunakan <span class="mono">/api/user/request-password-otp</span> terlebih dahulu.</p>
-
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Parameter</th><th>Tipe</th><th>Wajib</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          <tr><td><span class="param-name">oldPassword</span></td><td>string</td><td class="req">Ya</td><td>Password saat ini</td></tr>
-          <tr><td><span class="param-name">newPassword</span></td><td>string</td><td class="req">Ya</td><td>Minimal 6 karakter</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Contoh Request</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code><span class="tk-method">curl</span> -X <span class="tk-str">POST</span> <span class="tk-url">https://domain-anda.com/api/user/change-password</span> \
-  -H <span class="tk-str">"Authorization: Bearer &lt;JWT_TOKEN&gt;"</span> \
-  -H <span class="tk-str">"Content-Type: application/json"</span> \
-  -d <span class="tk-str">'{ "oldPassword": "Lama123", "newPassword": "BaruKuat456" }'</span></code></pre>
-    </div>
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 200</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{ <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">true</span>, <span class="tk-key">"message"</span><span class="tk-punc">:</span> <span class="tk-str">"Password berhasil diganti."</span> }</code></pre>
-    </div>
-  </section>
-
-  <!-- DELETE ACCOUNT -->
-  <section class="block" id="ep-delete-account">
-    <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0l-1 14a2 2 0 01-2 2H7a2 2 0 01-2-2L4 6"/></svg></span>Hapus Akun Permanen</h2>
-    <div class="tag-row"><span class="tag delete">DELETE</span><span class="tag auth-jwt">JWT</span></div>
-    <div class="ep-row"><span class="ep-path">/api/user/delete-account</span></div>
-    <p class="lead">Menghapus akun beserta seluruh riwayat transaksi secara permanen. Tidak dapat dibatalkan. Disarankan diawali verifikasi OTP via <span class="mono">/api/user/request-delete-otp</span>.</p>
-
-    <div class="note danger">
-      <svg class="nico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 9v4M12 17h.01M10.3 3.86L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.86a2 2 0 00-3.4 0z"/></svg>
-      <div>Aksi ini tidak dapat dipulihkan. Saldo, rekening, dan semua histori transaksi akan dihapus permanen dari database.</div>
-    </div>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Contoh Request</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code><span class="tk-method">curl</span> -X <span class="tk-str">DELETE</span> <span class="tk-url">https://domain-anda.com/api/user/delete-account</span> \
-  -H <span class="tk-str">"Authorization: Bearer &lt;JWT_TOKEN&gt;"</span></code></pre>
-    </div>
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 200</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{ <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">true</span>, <span class="tk-key">"message"</span><span class="tk-punc">:</span> <span class="tk-str">"Akun Anda telah dihapus secara permanen."</span> }</code></pre>
-    </div>
-  </section>
 
   <!-- ADD ACCOUNT -->
   <section class="block" id="ep-add-account">
@@ -1011,222 +773,7 @@ curl_setopt(<span class="tk-key">$ch</span>, CURLOPT_POSTFIELDS, json_encode([
     </div>
   </section>
 
-  <!-- RESET API KEY -->
-  <section class="block" id="ep-reset-apikey">
-    <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="8" cy="15" r="4"/><path d="M10.5 12.5L20 3l1 1-2 2 2 2-2 2-2-2-2 2"/></svg></span>Generate / Reset API Key</h2>
-    <div class="tag-row"><span class="tag post">POST</span><span class="tag auth-jwt">JWT</span></div>
-    <div class="ep-row"><span class="ep-path">/api/user/reset-apikey</span></div>
-    <p class="lead">Membuat API Key baru (format <span class="mono">PM-</span> + 29 karakter acak). Key lama otomatis tidak berlaku.</p>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Contoh Request</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code><span class="tk-method">curl</span> -X <span class="tk-str">POST</span> <span class="tk-url">https://domain-anda.com/api/user/reset-apikey</span> \
-  -H <span class="tk-str">"Authorization: Bearer &lt;JWT_TOKEN&gt;"</span></code></pre>
-    </div>
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 200</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{
-  <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">true</span>,
-  <span class="tk-key">"message"</span><span class="tk-punc">:</span> <span class="tk-str">"API Key berhasil diperbarui!"</span>,
-  <span class="tk-key">"apiKey"</span><span class="tk-punc">:</span> <span class="tk-str">"PM-aZ9kLm3Qw7Xy1Vb5Tn8Rc2Fp4Hs6Jd"</span>
-}</code></pre>
-    </div>
-  </section>
-
-  <!-- TOGGLE API KEY -->
-  <section class="block" id="ep-toggle-apikey">
-    <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="2" y="8" width="20" height="8" rx="4"/><circle cx="16" cy="12" r="2.6"/></svg></span>Toggle Status API Key</h2>
-    <div class="tag-row"><span class="tag post">POST</span><span class="tag auth-jwt">JWT</span></div>
-    <div class="ep-row"><span class="ep-path">/api/user/toggle-apikey</span></div>
-
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Parameter</th><th>Tipe</th><th>Wajib</th><th>Keterangan</th></tr></thead>
-        <tbody><tr><td><span class="param-name">isApiActive</span></td><td>boolean</td><td class="req">Ya</td><td><span class="mono">true</span> aktifkan, <span class="mono">false</span> nonaktifkan akses API Key</td></tr></tbody>
-      </table>
-    </div>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Contoh Request</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code><span class="tk-method">curl</span> -X <span class="tk-str">POST</span> <span class="tk-url">https://domain-anda.com/api/user/toggle-apikey</span> \
-  -H <span class="tk-str">"Authorization: Bearer &lt;JWT_TOKEN&gt;"</span> \
-  -H <span class="tk-str">"Content-Type: application/json"</span> \
-  -d <span class="tk-str">'{ "isApiActive": false }'</span></code></pre>
-    </div>
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 200</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{ <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">true</span>, <span class="tk-key">"message"</span><span class="tk-punc">:</span> <span class="tk-str">"API Key berhasil dinonaktifkan!"</span> }</code></pre>
-    </div>
-  </section>
-
-  <!-- WHITELIST ADD -->
-  <section class="block" id="ep-whitelist-add">
-    <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>Tambah Whitelist Telegram</h2>
-    <div class="tag-row"><span class="tag post">POST</span><span class="tag auth-jwt">JWT</span></div>
-    <div class="ep-row"><span class="ep-path">/api/user/whitelist/add</span></div>
-    <p class="lead">ID Telegram yang didaftarkan akan menerima notifikasi otomatis saat deposit berhasil. Maksimal 3 ID.</p>
-
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Parameter</th><th>Tipe</th><th>Wajib</th><th>Keterangan</th></tr></thead>
-        <tbody><tr><td><span class="param-name">telegramId</span></td><td>string</td><td class="req">Ya</td><td>Chat ID Telegram tujuan notifikasi</td></tr></tbody>
-      </table>
-    </div>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Contoh Request</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code><span class="tk-method">curl</span> -X <span class="tk-str">POST</span> <span class="tk-url">https://domain-anda.com/api/user/whitelist/add</span> \
-  -H <span class="tk-str">"Authorization: Bearer &lt;JWT_TOKEN&gt;"</span> \
-  -H <span class="tk-str">"Content-Type: application/json"</span> \
-  -d <span class="tk-str">'{ "telegramId": "8439294209" }'</span></code></pre>
-    </div>
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 200</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{ <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">true</span>, <span class="tk-key">"message"</span><span class="tk-punc">:</span> <span class="tk-str">"ID Telegram berhasil ditautkan."</span> }</code></pre>
-    </div>
-  </section>
-
-  <!-- WHITELIST REMOVE -->
-  <section class="block" id="ep-whitelist-remove">
-    <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>Hapus Whitelist Telegram</h2>
-    <div class="tag-row"><span class="tag delete">DELETE</span><span class="tag auth-jwt">JWT</span></div>
-    <div class="ep-row"><span class="ep-path">/api/user/whitelist/remove</span></div>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Contoh Request</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code><span class="tk-method">curl</span> -X <span class="tk-str">DELETE</span> <span class="tk-url">https://domain-anda.com/api/user/whitelist/remove</span> \
-  -H <span class="tk-str">"Authorization: Bearer &lt;JWT_TOKEN&gt;"</span> \
-  -H <span class="tk-str">"Content-Type: application/json"</span> \
-  -d <span class="tk-str">'{ "telegramId": "8439294209" }'</span></code></pre>
-    </div>
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 200</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{ <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">true</span>, <span class="tk-key">"message"</span><span class="tk-punc">:</span> <span class="tk-str">"ID Telegram berhasil dihapus."</span> }</code></pre>
-    </div>
-  </section>
-
-  <!-- ANNOUNCEMENTS -->
-  <section class="block" id="ep-announcements">
-    <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 11l18-7-7 18-2-8-9-3z"/></svg></span>Lihat Pengumuman</h2>
-    <div class="tag-row"><span class="tag get">GET</span><span class="tag" style="background:#eee">Publik</span></div>
-    <div class="ep-row"><span class="ep-path">/api/announcements</span></div>
-    <p class="lead">Mengambil maksimal 10 pengumuman aktif terbaru, untuk ditampilkan di dashboard member.</p>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Contoh Request</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code><span class="tk-method">curl</span> <span class="tk-url">https://domain-anda.com/api/announcements</span></code></pre>
-    </div>
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 200</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{
-  <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">true</span>,
-  <span class="tk-key">"data"</span><span class="tk-punc">:</span> [
-    {
-      <span class="tk-key">"_id"</span><span class="tk-punc">:</span> <span class="tk-str">"66f2b1a0c4d5e6f7a8b9c0d1"</span>,
-      <span class="tk-key">"title"</span><span class="tk-punc">:</span> <span class="tk-str">"Pemeliharaan Sistem Terjadwal"</span>,
-      <span class="tk-key">"content"</span><span class="tk-punc">:</span> <span class="tk-str">"Sistem akan menjalani maintenance pukul 02.00–03.00 WIB."</span>,
-      <span class="tk-key">"isActive"</span><span class="tk-punc">:</span> <span class="tk-bool">true</span>,
-      <span class="tk-key">"createdAt"</span><span class="tk-punc">:</span> <span class="tk-str">"2026-06-28T19:00:00.000Z"</span>
-    }
-  ]
-}</code></pre>
-    </div>
-  </section>
-
-  <!-- SETTINGS -->
-  <section class="block" id="ep-settings">
-    <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a1.6 1.6 0 00.32 1.77l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.6 1.6 0 00-1.77-.32 1.6 1.6 0 00-1 1.46V19a2 2 0 11-4 0v-.09a1.6 1.6 0 00-1-1.46 1.6 1.6 0 00-1.77.32l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.6 1.6 0 00.32-1.77 1.6 1.6 0 00-1.46-1H4a2 2 0 110-4h.09a1.6 1.6 0 001.46-1 1.6 1.6 0 00-.32-1.77l-.06-.06a2 2 0 112.83-2.83l.06.06a1.6 1.6 0 001.77.32H10a1.6 1.6 0 001-1.46V4a2 2 0 114 0v.09a1.6 1.6 0 001 1.46 1.6 1.6 0 001.77-.32l.06-.06a2 2 0 112.83 2.83l-.06.06a1.6 1.6 0 00-.32 1.77V10a1.6 1.6 0 001.46 1H20a2 2 0 110 4h-.09a1.6 1.6 0 00-1.46 1z"/></svg></span>Ambil Pengaturan Website</h2>
-    <div class="tag-row"><span class="tag get">GET</span><span class="tag" style="background:#eee">Publik</span></div>
-    <div class="ep-row"><span class="ep-path">/api/settings</span></div>
-    <p class="lead">Mengembalikan konfigurasi tampilan global: <span class="mono">site_name</span>, <span class="mono">description</span>, <span class="mono">logo_url</span>, <span class="mono">favicon_url</span>, <span class="mono">og_image</span> — dipakai frontend untuk title, meta description, favicon, dan og:image secara dinamis.</p>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Contoh Request</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code><span class="tk-method">curl</span> <span class="tk-url">https://domain-anda.com/api/settings</span></code></pre>
-    </div>
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 200</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{
-  <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">true</span>,
-  <span class="tk-key">"data"</span><span class="tk-punc">:</span> {
-    <span class="tk-key">"_id"</span><span class="tk-punc">:</span> <span class="tk-str">"web_settings"</span>,
-    <span class="tk-key">"site_name"</span><span class="tk-punc">:</span> <span class="tk-str">"Paymu"</span>,
-    <span class="tk-key">"description"</span><span class="tk-punc">:</span> <span class="tk-str">"Paymu - Solusi Payment Gateway Modern."</span>,
-    <span class="tk-key">"logo_url"</span><span class="tk-punc">:</span> <span class="tk-str">"https://files.catbox.moe/hksbz6.jpg"</span>,
-    <span class="tk-key">"favicon_url"</span><span class="tk-punc">:</span> <span class="tk-str">"https://files.catbox.moe/2ic08g.png"</span>,
-    <span class="tk-key">"og_image"</span><span class="tk-punc">:</span> <span class="tk-str">"https://files.catbox.moe/2ic08g.png"</span>,
-    <span class="tk-key">"static_qris_1"</span><span class="tk-punc">:</span> <span class="tk-str">"00020101021126..."</span>,
-    <span class="tk-key">"static_qris_2"</span><span class="tk-punc">:</span> <span class="tk-str">""</span>
-  }
-}</code></pre>
-    </div>
-
-    <div class="note info">
-      <svg class="nico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
-      <div>Halaman ini sendiri membaca endpoint ini saat dimuat untuk mengisi <span class="mono">&lt;title&gt;</span>, meta description, favicon, dan og:image secara otomatis sesuai pengaturan admin terbaru.</div>
-    </div>
-  </section>
-
-  <!-- ADMIN USERS -->
-  <section class="block" id="ep-admin-users">
-    <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></span>Kelola Member (Admin)</h2>
-    <div class="tag-row"><span class="tag get">GET</span><span class="tag auth-jwt">JWT</span><span class="tag admin">Admin Only</span></div>
-    <div class="ep-row"><span class="ep-path">/api/admin/users</span></div>
-    <p class="lead">Daftar seluruh member dengan statistik transaksi real-time (dihitung langsung dari koleksi transaksi, bukan field cache).</p>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Contoh Request</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code><span class="tk-method">curl</span> <span class="tk-url">https://domain-anda.com/api/admin/users</span> \
-  -H <span class="tk-str">"Authorization: Bearer &lt;JWT_TOKEN_ADMIN&gt;"</span></code></pre>
-    </div>
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 200</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{
-  <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">true</span>,
-  <span class="tk-key">"data"</span><span class="tk-punc">:</span> [
-    {
-      <span class="tk-key">"_id"</span><span class="tk-punc">:</span> <span class="tk-str">"65f1a2b3c4d5e6f7a8b9c0d1"</span>,
-      <span class="tk-key">"username"</span><span class="tk-punc">:</span> <span class="tk-str">"budisantoso"</span>,
-      <span class="tk-key">"balance"</span><span class="tk-punc">:</span> <span class="tk-num">2450000</span>,
-      <span class="tk-key">"totalTransactions"</span><span class="tk-punc">:</span> <span class="tk-num">18</span>,
-      <span class="tk-key">"totalSuccess"</span><span class="tk-punc">:</span> <span class="tk-num">15</span>,
-      <span class="tk-key">"totalCancelled"</span><span class="tk-punc">:</span> <span class="tk-num">3</span>,
-      <span class="tk-key">"depositSuccess"</span><span class="tk-punc">:</span> <span class="tk-num">10</span>,
-      <span class="tk-key">"wdSuccess"</span><span class="tk-punc">:</span> <span class="tk-num">5</span>
-    }
-  ]
-}</code></pre>
-    </div>
-  </section>
-
-  <!-- ADMIN TRANSACTIONS -->
-  <section class="block" id="ep-admin-trx">
-    <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 12a9 9 0 109-9 9 9 0 00-9 9zM12 7v5l3 2"/></svg></span>Semua Transaksi (Admin)</h2>
-    <div class="tag-row"><span class="tag get">GET</span><span class="tag auth-jwt">JWT</span><span class="tag admin">Admin Only</span></div>
-    <div class="ep-row"><span class="ep-path">/api/admin/transactions</span></div>
-    <p class="lead">Seluruh transaksi sistem lintas member, lengkap dengan username merchant terkait.</p>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Contoh Request</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code><span class="tk-method">curl</span> <span class="tk-url">https://domain-anda.com/api/admin/transactions</span> \
-  -H <span class="tk-str">"Authorization: Bearer &lt;JWT_TOKEN_ADMIN&gt;"</span></code></pre>
-    </div>
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 200</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{
-  <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">true</span>,
-  <span class="tk-key">"data"</span><span class="tk-punc">:</span> [
-    {
-      <span class="tk-key">"trxId"</span><span class="tk-punc">:</span> <span class="tk-str">"aZ9kLm3Qw7Xy1V"</span>,
-      <span class="tk-key">"type"</span><span class="tk-punc">:</span> <span class="tk-str">"deposit"</span>,
-      <span class="tk-key">"amount"</span><span class="tk-punc">:</span> <span class="tk-num">100000</span>,
-      <span class="tk-key">"status"</span><span class="tk-punc">:</span> <span class="tk-str">"success"</span>,
-      <span class="tk-key">"userId"</span><span class="tk-punc">:</span> { <span class="tk-key">"username"</span><span class="tk-punc">:</span> <span class="tk-str">"budisantoso"</span> }
-    }
-  ]
-}</code></pre>
-    </div>
-  </section>
+  
 
   <footer>
     <span class="fbrand">Paymu</span> — Dokumentasi dihasilkan dari implementasi backend aktual. © 2026.
@@ -1357,11 +904,11 @@ function closeModal(){ document.getElementById('copyModal').classList.remove('sh
         document.getElementById('pageDesc').setAttribute('content', s.description);
         document.getElementById('ogDesc').setAttribute('content', s.description);
       }
-      if(s.favicon_url){
-        document.getElementById('faviconLink').setAttribute('href', s.favicon_url);
+      if(s.favicon){
+        document.getElementById('favicon').setAttribute('href', s.favicon);
       }
-      if(s.og_image){
-        document.getElementById('ogImage').setAttribute('content', s.og_image);
+      if(s.og-image){
+        document.getElementById('og-image').setAttribute('content', s.og-image);
       }
     })
     .catch(()=>{ /* silent — keep defaults if settings endpoint unreachable */ });
