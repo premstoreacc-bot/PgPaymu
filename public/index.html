@@ -11,7 +11,7 @@
 <link rel="icon" id="favicon" href="https://files.catbox.moe/2ic08g.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#16140f;
@@ -34,12 +34,19 @@
 html{scroll-behavior:smooth;}
 body{
   background:radial-gradient(circle at 1px 1px,rgba(22,20,15,.06) 1px,transparent 1.6px) 0 0/22px 22px,var(--paper);
-  color:var(--ink);font-family:'Space Grotesk',sans-serif;font-size:15px;line-height:1.55;
+  color:var(--ink);font-family:'Inter',sans-serif;font-size:15px;line-height:1.6;
   overflow-x:hidden;
 }
 a{text-decoration:none;color:inherit;}
 button{font-family:inherit;cursor:pointer;}
 code,pre,.mono{font-family:'JetBrains Mono',monospace;}
+h1,h2,h3,h4,
+.hero-badge,.section-badge,.sb-item,.sb-logo .brand,.btn-login,.btn-daftar,
+.cta-primary,.cta-secondary,.tb-brand,.step-num,.step-tag,.stat-val,.stat-label,
+.flow-header h3,.blog-tag,.footer-col h4,.fb-badge,.code-tab,.copy-btn,
+.api-doc-link,.api-info h3,.hero-img-badge,.fee-hl,.fee-box .fee-row span:first-child{
+  font-family:'Space Grotesk',sans-serif;
+}
 ::-webkit-scrollbar{width:8px;}
 ::-webkit-scrollbar-track{background:var(--paper-2);}
 ::-webkit-scrollbar-thumb{background:var(--ink);border-radius:6px;border:2px solid var(--paper-2);}
@@ -160,20 +167,21 @@ section{scroll-margin-top:70px;}
 }
 .cta-secondary:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--shadow);}
 .cta-secondary svg{width:18px;height:18px;}
-.hero-right{flex:0 0 auto;position:relative;z-index:2;}
+.hero-right{flex:1 1 420px;max-width:460px;position:relative;z-index:2;display:flex;justify-content:center;}
 .hero-img-wrap{
-  width:280px;height:320px;
-  border:var(--bw) solid var(--ink);border-radius:18px;
-  background:var(--card);box-shadow:8px 8px 0 var(--shadow);
-  overflow:hidden;display:flex;align-items:center;justify-content:center;
-  position:relative;
+  width:100%;max-width:400px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:20px;position:relative;
 }
-.hero-img-wrap img{width:100%;height:100%;object-fit:contain;padding:20px;}
+.hero-img-wrap img{
+  width:100%;max-width:360px;height:auto;object-fit:contain;
+  filter:drop-shadow(10px 12px 0 rgba(22,20,15,.1));
+}
 .hero-img-badge{
-  position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
-  background:var(--ink);color:var(--paper);border-radius:8px;
-  padding:8px 16px;font-size:11px;font-weight:800;text-transform:uppercase;
-  white-space:nowrap;letter-spacing:.4px;
+  background:var(--ink);color:var(--paper);border-radius:99px;
+  padding:9px 20px;font-size:11px;font-weight:800;text-transform:uppercase;
+  white-space:nowrap;letter-spacing:.6px;
+  box-shadow:3px 3px 0 var(--accent-c);
 }
 
 /* ===== STATS CARDS ===== */
@@ -301,10 +309,13 @@ section{scroll-margin-top:70px;}
 }
 .api-feat-item svg{width:15px;height:15px;flex-shrink:0;}
 .api-doc-logo{
-  width:100%;max-width:260px;border:var(--bw) solid var(--ink);border-radius:14px;
-  background:var(--card);box-shadow:5px 5px 0 var(--shadow);overflow:hidden;margin-bottom:16px;
+  width:100%;max-width:340px;margin:0 auto 26px;
+  display:flex;align-items:center;justify-content:center;
 }
-.api-doc-logo img{width:100%;object-fit:contain;padding:20px;display:block;}
+.api-doc-logo img{
+  width:100%;max-width:300px;height:auto;object-fit:contain;display:block;
+  filter:drop-shadow(6px 8px 0 rgba(22,20,15,.1));
+}
 .api-doc-link{
   display:inline-flex;align-items:center;gap:8px;
   background:var(--accent-d);color:#fff;
@@ -376,34 +387,34 @@ pre.codeblock{
 footer{
   border-top:var(--bw) solid var(--ink);
   background:var(--ink);color:var(--paper);
-  padding:50px 48px 32px;
+  padding:38px 48px 22px;
 }
-.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;margin-bottom:40px;}
-.footer-brand img{height:48px;object-fit:contain;margin-bottom:14px;display:block;}
-.footer-brand p{font-size:13px;color:rgba(244,237,224,.65);line-height:1.65;}
-.footer-col h4{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;margin-bottom:14px;color:rgba(244,237,224,.55);}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:26px;margin-bottom:26px;}
+.footer-brand img{height:34px;object-fit:contain;margin-bottom:10px;display:block;}
+.footer-brand p{font-size:12px;color:rgba(244,237,224,.6);line-height:1.6;max-width:220px;}
+.footer-col h4{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.9px;margin-bottom:10px;color:rgba(244,237,224,.5);}
 .footer-link{
-  display:flex;align-items:center;gap:8px;
-  padding:7px 0;font-size:13.5px;font-weight:600;
-  color:var(--paper);opacity:.85;
+  display:flex;align-items:center;gap:7px;
+  padding:5px 0;font-size:12.5px;font-weight:600;
+  color:var(--paper);opacity:.82;
   transition:opacity .15s;
 }
 .footer-link:hover{opacity:1;}
-.footer-link svg{width:15px;height:15px;flex-shrink:0;}
+.footer-link svg{width:13px;height:13px;flex-shrink:0;}
 .footer-contact-item{
-  display:flex;align-items:center;gap:9px;
-  padding:7px 0;font-size:13px;color:rgba(244,237,224,.75);font-weight:500;
+  display:flex;align-items:center;gap:8px;
+  padding:5px 0;font-size:12px;color:rgba(244,237,224,.7);font-weight:500;
 }
-.footer-contact-item svg{width:15px;height:15px;flex-shrink:0;opacity:.8;}
+.footer-contact-item svg{width:13px;height:13px;flex-shrink:0;opacity:.8;}
 .footer-bottom{
   border-top:1px solid rgba(244,237,224,.15);
-  padding-top:22px;display:flex;align-items:center;justify-content:space-between;
-  flex-wrap:wrap;gap:12px;font-size:12px;color:rgba(244,237,224,.45);font-weight:600;
+  padding-top:16px;display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;font-size:11px;color:rgba(244,237,224,.42);font-weight:600;
 }
 .footer-bottom .fb-badge{
   background:var(--accent-c);color:var(--ink);
   border:2px solid rgba(244,237,224,.3);border-radius:7px;
-  padding:5px 12px;font-size:11px;font-weight:800;text-transform:uppercase;
+  padding:4px 10px;font-size:10px;font-weight:800;text-transform:uppercase;
 }
 
 /* ===== TOAST ===== */
@@ -889,27 +900,27 @@ BASE_URL = <span class="tk-s">"https://domain-anda.com"</span>
   </section>
 
   <!-- TENTANG -->
-  <section class="section" id="tentang">
-    <div class="section-head">
+  <section class="section" id="tentang" style="padding-top:50px;padding-bottom:44px;">
+    <div class="section-head" style="margin-bottom:26px;">
       <div class="section-badge" style="background:var(--accent-a);color:#fff;">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
         Tentang
       </div>
-      <h2>Tentang Paymu</h2>
-      <p>Payment gateway modern yang dibangun untuk memudahkan merchant menerima pembayaran digital di Indonesia.</p>
+      <h2 style="font-size:clamp(20px,3vw,28px);">Tentang Paymu</h2>
+      <p style="font-size:13.5px;">Payment gateway modern yang dibangun untuk memudahkan merchant menerima pembayaran digital di Indonesia.</p>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
-      <div style="background:var(--card);border:var(--bw) solid var(--ink);border-radius:14px;padding:26px;box-shadow:5px 5px 0 var(--shadow);">
-        <h3 style="font-size:15px;font-weight:900;text-transform:uppercase;margin-bottom:16px;">Misi Kami</h3>
-        <p style="font-size:14px;color:var(--muted);line-height:1.7;">Paymu hadir untuk mempermudah merchant Indonesia menerima pembayaran digital via QRIS dengan sistem yang andal, transparan, dan mudah diintegrasikan ke platform apapun.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+      <div style="background:var(--card);border:var(--bw) solid var(--ink);border-radius:12px;padding:20px 22px;box-shadow:4px 4px 0 var(--shadow);">
+        <h3 style="font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px;">Misi Kami</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.65;">Paymu hadir untuk mempermudah merchant Indonesia menerima pembayaran digital via QRIS dengan sistem yang andal, transparan, dan mudah diintegrasikan ke platform apapun.</p>
       </div>
-      <div style="background:var(--card);border:var(--bw) solid var(--ink);border-radius:14px;padding:26px;box-shadow:5px 5px 0 var(--shadow);">
-        <h3 style="font-size:15px;font-weight:900;text-transform:uppercase;margin-bottom:16px;">Lokasi</h3>
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span style="font-weight:700;font-size:14px;">Tokyo, Jepang 🇯🇵</span>
+      <div style="background:var(--card);border:var(--bw) solid var(--ink);border-radius:12px;padding:20px 22px;box-shadow:4px 4px 0 var(--shadow);">
+        <h3 style="font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px;">Lokasi</h3>
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span style="font-weight:700;font-size:13px;">Tokyo, Jepang 🇯🇵</span>
         </div>
-        <p style="font-size:13px;color:var(--muted);">Beroperasi secara penuh remote, melayani merchant seluruh Indonesia.</p>
+        <p style="font-size:12.5px;color:var(--muted);">Beroperasi secara penuh remote, melayani merchant seluruh Indonesia.</p>
       </div>
     </div>
   </section>
