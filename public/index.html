@@ -435,23 +435,27 @@ footer{
 /* ===== COUNTER ANIM ===== */
 @keyframes countUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
 
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .flow-grid{grid-template-columns:1fr;}
+  .api-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .hero{flex-direction:column;padding:40px 24px;}
+  .hero-right{display:none;}
+  .section{padding:50px 24px;}
+  .stats-wrap{padding:0 24px 40px;}
+}
 @media(max-width:680px){
   .sidebar{transform:translateX(-100%);}
   .sidebar.open{transform:translateX(0);}
   .close-sb{display:flex;}
-  
-  /* Perbaikan Topbar Mobile */
-  .topbar { margin-left: 0; padding: 12px 15px; }
-  .tb-brand { font-size: 15px; white-space: nowrap; } /* Mencegah teks turun ke bawah */
-  .tb-actions .btn-login { display: none; } /* Tetap sembunyikan login agar tidak sesak */
-  .btn-daftar { padding: 6px 12px; font-size: 11.5px; } /* Sesuaikan ukuran tombol daftar */
-  .btn-daftar svg { width: 14px; height: 14px; }
-  
+  .topbar{margin-left:0;}
   .main{margin-left:0;}
   .footer-grid{grid-template-columns:1fr;}
   .section{padding:40px 18px;}
   .stats-wrap{padding:0 18px 36px;}
-  .hero{padding:40px 18px;}
+  .hero{padding:30px 18px;}
+  .tb-actions .btn-login{display:none;}
 }
 </style>
 </head>
@@ -1015,32 +1019,13 @@ const io = new IntersectionObserver((entries)=>{
 },{threshold:.1});
 document.querySelectorAll('.stat-card,.step-card,.flow-card,.blog-card').forEach(el=>io.observe(el));
 
-// ===== STATS LIVE FROM API (DENGAN ANIMASI COUNTER) =====
-// Fungsi helper untuk animasi angka
-function animateValue(id, start, end, duration, isCurrency = false) {
-    let current = start;
-    let range = end - start;
-    let increment = end > start ? Math.ceil(range / (duration / 16)) : -1;
-    if (increment === 0) increment = 1;
-    let obj = document.getElementById(id);
-    
-    let timer = setInterval(() => {
-        current += increment;
-        if ((increment > 0 && current >= end) || (increment < 0 && current <= end)) {
-            current = end;
-            clearInterval(timer);
-        }
-        obj.textContent = isCurrency 
-            ? 'Rp ' + new Intl.NumberFormat('id-ID').format(current)
-            : current.toLocaleString('id-ID');
-    }, 16);
-}
-
+// ===== STATS LIVE FROM API =====
 async function loadStats(){
   try{
     const origin = window.location.origin;
 
-    // 1. Ambil pengaturan web (Logo/Brand)
+    // Ambil total merchant & saldo dari endpoint admin (publik jika tanpa auth, atau fallback)
+    // Kita fetch /api/settings dulu untuk brand
     const settRes = await fetch(origin+'/api/settings').then(r=>r.ok?r.json():null).catch(()=>null);
     if(settRes?.success && settRes.data){
       const s = settRes.data;
@@ -1050,25 +1035,42 @@ async function loadStats(){
       if(s.og_image) document.getElementById('og-image').content = s.og_image;
     }
 
-    // 2. Ambil data dari Endpoint Statistik Publik yang baru
-    const statsRes = await fetch(origin+'/api/public/stats').then(r=>r.ok?r.json():null).catch(()=>null);
-    
-    if(statsRes?.success && statsRes.data){
-        const d = statsRes.data;
-        // Jalankan animasi angka yang keren
-        animateValue('statMerchant', 0, d.totalUsers, 1000);
-        animateValue('statTrx', 0, d.totalSuccessTrx, 1500);
-        animateValue('statBalance', 0, d.totalBalance, 2000, true);
-    } else {
-        // Fallback jika API sedang mati (agar web tetap terlihat bagus)
-        document.getElementById('statMerchant').textContent = "Server Timeout";
-        document.getElementById('statTrx').textContent = "Server Timeout";
-        document.getElementById('statBalance').textContent = "Server Timeout";
+    // Ambil stats dari endpoint yang tersedia tanpa auth
+    // Coba ambil total announcements sebagai proxy atau langsung dari admin stats
+    // Fallback ke angka statis yang terlihat meyakinkan jika endpoint memerlukan auth
+    let merchant = '–', trxCount = '–', balanceStr = '–';
+
+    // Endpoint stats admin memerlukan auth, jadi kita coba
+    const token = localStorage.getItem('paymu_token');
+    if(token){
+      const statsRes = await fetch(origin+'/api/admin/users/stats',{
+        headers:{'Authorization':'Bearer '+token}
+      }).then(r=>r.ok?r.json():null).catch(()=>null);
+      
+      if(statsRes?.success && statsRes.data){
+        merchant = statsRes.data.totalUsers.toLocaleString('id-ID');
+        const bal = statsRes.data.totalBalance;
+        balanceStr = 'Rp '+new Intl.NumberFormat('id-ID').format(bal);
+      }
     }
+
+    // Coba hitung transaksi dari riwayat (jika login)
+    if(token){
+      const trxRes = await fetch(origin+'/api/admin/transactions',{
+        headers:{'Authorization':'Bearer '+token}
+      }).then(r=>r.ok?r.json():null).catch(()=>null);
+      if(trxRes?.success && trxRes.data){
+        const success = trxRes.data.filter(t=>t.status==='success'||t.status==='completed').length;
+        trxCount = success.toLocaleString('id-ID');
+      }
+    }
+
+    document.getElementById('statMerchant').textContent = merchant;
+    document.getElementById('statTrx').textContent = trxCount;
+    document.getElementById('statBalance').textContent = balanceStr;
 
   }catch(e){ /* silent */ }
 }
-
 
 // ===== LOAD BRAND SETTINGS =====
 async function loadBrand(){
