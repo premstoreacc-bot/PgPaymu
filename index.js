@@ -162,33 +162,57 @@ const Announcement = mongoose.models.Announcement || mongoose.model('Announcemen
 const otpStore = {};
 
 // ==========================================
-// MIDDLEWARE: PROTEKSI TOKEN JWT
+// MIDDLEWARE: PROTEKSI HYBRID (JWT & API KEY)
 // ==========================================
 const protect = async (req, res, next) => {
     let token;
+    
+    // Ambil kredensial dari Header (Format: Bearer <Token/API_Key>)
     if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
         token = req.headers.authorization.split(' ')[1];
     }
 
     if (!token) {
-        return res.status(401).json({ success: false, message: 'Akses ditolak. Token tidak ada.' });
+        return res.status(401).json({ success: false, message: 'Akses ditolak. Token atau API Key tidak ditemukan.' });
     }
 
     try {
         await connectDB();
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+        // LOGIKA 1: JALUR API KEY (Untuk endpoint dokumentasi/integrasi eksternal)
+        if (token.startsWith('PM-')) {
+            const user = await User.findOne({ apiKey: token }).select('-password');
+            
+            if (!user) {
+                return res.status(401).json({ success: false, message: 'API Key tidak valid atau tidak terdaftar di sistem.' });
+            }
+            
+            // Validasi apakah status API Key sedang dimatikan (OFF)
+            if (user.isApiActive === false) {
+                return res.status(403).json({ success: false, message: 'Akses ditolak. Status Integrasi API Anda sedang dinonaktifkan.' });
+            }
+            
+            req.user = user;
+            return next();
+        } 
         
-        // Cari user berdasarkan ID yang ada di token, kecualikan password
-        req.user = await User.findById(decoded.id).select('-password');
-        
-        if (!req.user) {
-            return res.status(401).json({ success: false, message: 'User tidak ditemukan.' });
+        // LOGIKA 2: JALUR JWT (Untuk login internal dashboard)
+        else {
+            const decoded = jwt.verify(token, process.env.JWT_SECRET);
+            req.user = await User.findById(decoded.id).select('-password');
+            
+            if (!req.user) {
+                return res.status(401).json({ success: false, message: 'Sesi pengguna tidak ditemukan.' });
+            }
+            
+            return next();
         }
-        next();
+
     } catch (err) {
-        res.status(401).json({ success: false, message: 'Sesi kedaluwarsa atau token tidak valid.' });
+        res.status(401).json({ success: false, message: 'Sesi kedaluwarsa atau kredensial tidak valid.' });
     }
 };
+
 
 // Fungsi pembantu untuk membuat ID Transaksi Alphanumeric Acak
 function generateAlphanumericTrxId(length = 12) {
