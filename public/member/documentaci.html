@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title id="pageTitle">Paymu — Dokumentasi API Merchant</title>
-<meta id="pageDesc" name="description" content="Dokumentasi lengkap REST API Paymu untuk integrasi deposit, withdraw, profil, dan manajemen akun merchant.">
+<meta id="pageDesc" name="description" content="Dokumentasi lengkap REST API Paymu untuk integrasi deposit, withdraw, profil, dan manajemen akun merchant menggunakan API Key.">
 <meta id="ogTitle" property="og:title" content="Paymu — Dokumentasi API Merchant">
-<meta id="ogDesc" property="og:description" content="Dokumentasi lengkap REST API Paymu untuk integrasi deposit, withdraw, profil, dan manajemen akun merchant.">
+<meta id="ogDesc" property="og:description" content="Dokumentasi lengkap REST API Paymu untuk integrasi deposit, withdraw, profil, dan manajemen akun merchant menggunakan API Key.">
 <meta property="og:image" id="og-image" content="">
 <link rel="icon" id="favicon" href="" type="image/x-icon">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -202,7 +202,7 @@ section.block h2 .icowrap svg{width:16px; height:16px;}
 }
 .kv-box .k{color:var(--accent-d); font-weight:700;}
 
-.tag-row{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;}
+.tag-row{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; align-items:center;}
 .tag{
   font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.4px;
   padding:4px 10px; border-radius:7px; border:2px solid var(--ink);
@@ -211,7 +211,6 @@ section.block h2 .icowrap svg{width:16px; height:16px;}
 .tag.post{background:#bfe0ff;}
 .tag.delete{background:#ffc9c0;}
 .tag.auth-key{background:var(--accent-c);}
-.tag.auth-jwt{background:#e3d4ff;}
 .tag.admin{background:var(--ink); color:var(--paper);}
 
 /* ===== Tables ===== */
@@ -239,7 +238,7 @@ td .opt{color:var(--muted);}
 .cb-head .dots span:nth-child(1){background:#ff5f57;}
 .cb-head .dots span:nth-child(2){background:#febc2e;}
 .cb-head .dots span:nth-child(3){background:#28c840;}
-.cb-label{font-family:'JetBrains Mono', monospace; font-weight:600; letter-spacing:.3px;}
+.cb-label{font-family:'JetBrains Mono', monospace; font-weight:600; letter-spacing:.3px; flex:1; padding-left:4px;}
 .copy-btn{
   display:flex; align-items:center; gap:5px; background:var(--accent-c); color:var(--ink);
   border:2px solid var(--ink); border-radius:7px; padding:4px 10px; font-size:11px; font-weight:700;
@@ -264,15 +263,32 @@ pre.code code{white-space:pre;}
 .tk-url{color:#9bd1ff;}
 .tk-hdr{color:#c9b6ff;}
 
-.example-grid{display:grid; grid-template-columns:1fr; gap:16px;}
+/* ===== Language tabs (multi-language code examples) ===== */
 .lang-tabs{display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;}
 .lang-tab{
-  font-size:11.5px; font-weight:700; padding:6px 12px; border:2.5px solid var(--ink); border-radius:8px;
-  background:var(--card); cursor:pointer; box-shadow:2px 2px 0 var(--shadow);
+  font-size:11.5px; font-weight:700; padding:6px 13px; border:2.5px solid var(--ink); border-radius:8px;
+  background:var(--card); cursor:pointer; box-shadow:2px 2px 0 var(--shadow); color:var(--muted);
+  font-family:'Space Grotesk', sans-serif; transition:transform .1s ease, box-shadow .1s ease;
 }
+.lang-tab:hover{color:var(--ink); transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--shadow);}
 .lang-tab.active{background:var(--ink); color:var(--paper);}
 .lang-panel{display:none;}
-.lang-panel.active{display:block;}
+.lang-panel.active{display:block; animation:fadeSlide .2s ease;}
+@keyframes fadeSlide{ from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);} }
+
+/* ===== Try-endpoint trigger button ===== */
+.try-btn{
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--card); color:var(--accent-d);
+  border:2.5px solid var(--accent-d); border-radius:9px;
+  padding:9px 16px; font-size:12.8px; font-weight:700; cursor:pointer;
+  font-family:'Space Grotesk', sans-serif; margin-bottom:16px;
+  box-shadow:3px 3px 0 var(--accent-d);
+  transition:transform .12s ease, box-shadow .12s ease, background .12s ease, color .12s ease;
+}
+.try-btn:hover{background:var(--accent-d); color:#fff; transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--shadow);}
+.try-btn:active{transform:translate(2px,2px); box-shadow:0 0 0 var(--shadow);}
+.try-btn svg{width:14px; height:14px;}
 
 /* ===== Note boxes ===== */
 .note{
@@ -306,9 +322,10 @@ footer .fbrand{font-weight:800; color:var(--ink);}
 .toast .tic{width:20px; height:20px; flex-shrink:0; border-radius:50%; display:flex; align-items:center; justify-content:center; border:2px solid var(--paper);}
 .toast.success .tic{background:var(--accent-b);}
 .toast.info .tic{background:var(--accent-d);}
+.toast.error .tic{background:var(--accent-a);}
 .toast .tic svg{width:11px; height:11px;}
 
-/* ===== Popup modal ===== */
+/* ===== Try-Endpoint Modal (redesigned: clean, responsive, structured) ===== */
 .modal-backdrop{
   position:fixed; inset:0; background:rgba(22,20,15,.55); z-index:300;
   display:flex; align-items:center; justify-content:center; padding:18px;
@@ -317,26 +334,82 @@ footer .fbrand{font-weight:800; color:var(--ink);}
 .modal-backdrop.show{opacity:1; pointer-events:auto;}
 .modal-box{
   background:var(--card); border:var(--bw) solid var(--ink); border-radius:16px;
-  max-width:380px; width:100%; padding:24px; box-shadow:8px 8px 0 var(--accent-a);
+  max-width:480px; width:100%; padding:0;
+  box-shadow:8px 8px 0 var(--accent-a); max-height:88vh; overflow:hidden;
+  display:flex; flex-direction:column;
   transform:translateY(18px) scale(.97); transition:transform .28s cubic-bezier(.2,.9,.25,1);
 }
 .modal-backdrop.show .modal-box{transform:translateY(0) scale(1);}
-.modal-icon{
-  width:48px; height:48px; border-radius:12px; border:2.5px solid var(--ink); background:var(--accent-c);
-  display:flex; align-items:center; justify-content:center; margin-bottom:14px;
+.modal-head{
+  padding:18px 20px; background:var(--ink); color:var(--paper);
+  border-bottom:var(--bw) solid var(--ink);
+  display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-shrink:0;
 }
-.modal-icon svg{width:24px; height:24px;}
-.modal-box h3{margin:0 0 8px; font-size:18px; font-weight:800;}
-.modal-box p{margin:0 0 18px; font-size:13.5px; color:var(--muted); line-height:1.55;}
-.modal-actions{display:flex; gap:10px;}
-.btn{
-  border:2.5px solid var(--ink); border-radius:9px; padding:10px 16px; font-weight:700; font-size:13px;
-  cursor:pointer; font-family:'Space Grotesk', sans-serif; box-shadow:3px 3px 0 var(--shadow);
-  transition:transform .1s ease; flex:1; text-align:center;
+.modal-head h3{margin:0 0 4px; font-size:16px; font-weight:800;}
+.modal-head .mep{font-family:'JetBrains Mono', monospace; font-size:11px; opacity:.75;}
+.modal-close{
+  width:30px; height:30px; border-radius:8px; flex-shrink:0;
+  background:rgba(244,237,224,.12); border:2px solid rgba(244,237,224,.35);
+  color:var(--paper); cursor:pointer; display:flex; align-items:center; justify-content:center;
+  transition:background .12s ease;
 }
-.btn:active{transform:translate(2px,2px); box-shadow:1px 1px 0 var(--shadow);}
-.btn-primary{background:var(--ink); color:var(--paper);}
-.btn-ghost{background:var(--card);}
+.modal-close:hover{background:rgba(244,237,224,.25);}
+.modal-body{padding:20px; overflow-y:auto;}
+.field{margin-bottom:14px;}
+.field:last-child{margin-bottom:0;}
+.field label{
+  display:flex; align-items:center; gap:6px; font-size:11px; font-weight:800;
+  color:var(--ink); margin-bottom:6px; text-transform:uppercase; letter-spacing:.5px;
+}
+.field label .req-star{color:var(--accent-a);}
+.field label .path-tag{font-weight:600; text-transform:none; color:var(--muted); letter-spacing:0;}
+.field input{
+  width:100%; padding:10px 12px;
+  border:2.5px solid var(--ink); border-radius:9px;
+  font-size:13px; font-family:'JetBrains Mono', monospace;
+  color:var(--ink); background:var(--paper-2);
+  transition:background .15s ease, box-shadow .15s ease;
+}
+.field input:focus{outline:none; background:var(--card); box-shadow:0 0 0 3px rgba(58,91,160,.18);}
+.field .hint{font-size:11px; color:var(--muted); margin-top:5px; font-family:'Space Grotesk', sans-serif;}
+.modal-foot{padding:14px 20px 18px; border-top:2px solid var(--ink); flex-shrink:0; background:var(--paper-2);}
+.send-btn{
+  width:100%; padding:12px;
+  border:2.5px solid var(--ink); border-radius:9px;
+  background:var(--accent-d); color:#fff;
+  font-weight:800; font-size:13.5px; cursor:pointer;
+  font-family:'Space Grotesk', sans-serif;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  box-shadow:3px 3px 0 var(--shadow);
+  transition:transform .1s ease, box-shadow .1s ease;
+}
+.send-btn:hover{transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--shadow);}
+.send-btn:active{transform:translate(2px,2px); box-shadow:1px 1px 0 var(--shadow);}
+.send-btn:disabled{opacity:.6; cursor:not-allowed; transform:none; box-shadow:3px 3px 0 var(--shadow);}
+.spin{
+  width:15px; height:15px;
+  border:2.5px solid rgba(255,255,255,.35); border-top-color:#fff;
+  border-radius:50%; animation:spin .7s linear infinite; display:none;
+}
+.send-btn.loading .spin{display:inline-block;}
+.send-btn.loading .send-label{display:none;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.result-box{
+  margin-top:14px; border-radius:9px; overflow:hidden;
+  border:2.5px solid var(--ink); display:none;
+}
+.result-box.show{display:block; animation:fadeSlide .3s ease;}
+.result-head{
+  padding:8px 12px; font-size:11px; font-weight:800;
+  display:flex; align-items:center; gap:7px; text-transform:uppercase; letter-spacing:.4px;
+}
+.result-head.ok{background:#c7e9d8; color:var(--accent-b); border-bottom:2px solid var(--ink);}
+.result-head.fail{background:#ffc9c0; color:var(--accent-a); border-bottom:2px solid var(--ink);}
+.result-pre{
+  margin:0; background:var(--code-bg); color:var(--code-text);
+  padding:13px; font-size:11.5px; max-height:220px; overflow:auto;
+  font-family:'JetBrains Mono', monospace; white-space:pre-wrap; word-break:break-word;
+}
 
 .toc-jump{position:fixed; bottom:20px; left:20px; z-index:55;}
 .fab{
@@ -366,11 +439,10 @@ h2 a.anchor-link{color:inherit; text-decoration:none;}
 
   <div class="nav-section-title">Mulai</div>
   <div class="nav-item" data-target="overview"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h7"/></svg></span>Pengenalan</div>
-  <div class="nav-item" data-target="auth"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span>Autentikasi</div>
+  <div class="nav-item" data-target="auth"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg></span>Autentikasi</div>
 
   <div class="nav-section-title">Akun &amp; Profil</div>
   <div class="nav-item" data-target="ep-profile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c1-3.6 4-5 7-5s6 1.4 7 5"/></svg></span>Profil Saya<span class="nav-method" style="color:#3a5ba0">GET</span></div>
-  
 
   <div class="nav-section-title">Rekening E-Wallet</div>
   <div class="nav-item" data-target="ep-add-account"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>Tambah Rekening<span class="nav-method" style="color:#1f7a5c">POST</span></div>
@@ -404,42 +476,35 @@ h2 a.anchor-link{color:inherit; text-decoration:none;}
     <div class="hero-inner">
       <span class="badge-ref">⌁ API Reference v1</span>
       <h1>Dokumentasi REST API Paymu</h1>
-      <p>Panduan lengkap seluruh endpoint backend merchant — autentikasi, deposit QRIS dinamis, penarikan dana, manajemen rekening, hingga notifikasi Telegram real-time. Disusun langsung dari implementasi <span class="mono">index.js</span> yang sedang berjalan.</p>
+      <p>Panduan lengkap seluruh endpoint backend merchant — autentikasi API Key, deposit QRIS dinamis, penarikan dana, manajemen rekening, hingga notifikasi Telegram real-time. Disusun langsung dari implementasi <span class="mono">index.js</span> yang sedang berjalan.</p>
       <div class="hero-base">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 17l-5-5 5-5M15 7l5 5-5 5"/></svg>
         <span id="baseUrlText">https://domain-anda.com/api</span>
       </div>
       <div class="stat-row">
-        <div class="stat-chip"><b id="statEndpoints">19</b><span>Endpoint</span></div>
+        <div class="stat-chip"><b id="statEndpoints">7</b><span>Endpoint</span></div>
         <div class="stat-chip"><b>JSON</b><span>Format</span></div>
-        <div class="stat-chip"><b>v1</b><span>Versi</span></div>
+        <div class="stat-chip"><b>Key</b><span>Auth</span></div>
         <div class="stat-chip"><b>QRIS</b><span>Dinamis</span></div>
       </div>
     </div>
   </section>
 
   <section class="block" id="auth">
-    <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span>Autentikasi</h2>
-    <p class="lead">Sistem mendukung dua jenis kredensial sesuai implementasi backend. Pilih sesuai kebutuhan integrasi kamu.</p>
+    <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg></span>Autentikasi dengan API Key</h2>
+    <p class="lead">Seluruh endpoint diakses menggunakan satu jenis kredensial: <strong>API Key</strong> (field <span class="mono">apiKey</span> pada akun, di-generate via endpoint Reset API Key). Cocok dipakai server-to-server tanpa proses login, dan bisa dinonaktifkan kapan saja lewat toggle.</p>
 
     <div class="note info">
       <svg class="nico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
-      <div><strong>JWT Bearer Token</strong> dipakai untuk sesi member (hasil dari endpoint Login/Register) — cocok untuk aksi atas nama user yang sedang login di web/app. <strong>API Key</strong> (field <span class="mono">apiKey</span> pada akun, di-generate via endpoint Reset API Key) cocok dipakai server-to-server tanpa proses login ulang, dan bisa dinonaktifkan kapan saja lewat toggle.</div>
+      <div>Kirim API Key pada header <span class="mono">Authorization: Bearer &lt;API_KEY&gt;</span> di setiap request. Tombol <strong>Coba Endpoint Ini</strong> pada tiap bagian otomatis mengatur header tersebut untukmu.</div>
     </div>
 
     <div class="tag-row">
-      <span class="tag auth-jwt">JWT — header Authorization</span>
       <span class="tag auth-key">API Key — header Authorization</span>
     </div>
 
     <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Header (JWT — sesi login)</span></div>
-      <pre class="code"><code><span class="tk-hdr">Authorization</span><span class="tk-punc">:</span> <span class="tk-str">Bearer &lt;JWT_TOKEN&gt;</span>
-<span class="tk-hdr">Content-Type</span><span class="tk-punc">:</span> <span class="tk-str">application/json</span></code></pre>
-    </div>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Header (API Key — server-to-server)</span></div>
+      <div class="cb-head"><div class="dots"><span></span><span></span><span></span></div><span class="cb-label">Header Wajib</span></div>
       <pre class="code"><code><span class="tk-hdr">Authorization</span><span class="tk-punc">:</span> <span class="tk-str">Bearer PM-xxxxxxxxxxxxxxxxxxxxxxxxxxxxx</span>
 <span class="tk-hdr">Content-Type</span><span class="tk-punc">:</span> <span class="tk-str">application/json</span></code></pre>
     </div>
@@ -450,330 +515,8 @@ h2 a.anchor-link{color:inherit; text-decoration:none;}
     </div>
   </section>
 
-
-
-  <!-- PROFILE GET -->
-  <section class="block" id="ep-profile">
-    <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c1-3.6 4-5 7-5s6 1.4 7 5"/></svg></span>Ambil Profil &amp; Saldo</h2>
-    <div class="tag-row"><span class="tag get">GET</span><span class="tag auth-jwt">JWT</span></div>
-    <div class="ep-row"><span class="ep-path">/api/user/profile</span></div>
-    <p class="lead">Mengambil data lengkap user yang sedang login, termasuk saldo, role, rekening, dan statistik transaksi.</p>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Contoh Request</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code><span class="tk-method">curl</span> <span class="tk-url">https://domain-anda.com/api/user/profile</span> \
-  -H <span class="tk-str">"Authorization: Bearer &lt;JWT_TOKEN&gt;"</span></code></pre>
-    </div>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 200</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{
-  <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">true</span>,
-  <span class="tk-key">"data"</span><span class="tk-punc">:</span> {
-    <span class="tk-key">"_id"</span><span class="tk-punc">:</span> <span class="tk-str">"65f1a2b3c4d5e6f7a8b9c0d1"</span>,
-    <span class="tk-key">"username"</span><span class="tk-punc">:</span> <span class="tk-str">"budisantoso"</span>,
-    <span class="tk-key">"email"</span><span class="tk-punc">:</span> <span class="tk-str">"budi@example.com"</span>,
-    <span class="tk-key">"balance"</span><span class="tk-punc">:</span> <span class="tk-num">2450000</span>,
-    <span class="tk-key">"role"</span><span class="tk-punc">:</span> <span class="tk-str">"member"</span>,
-    <span class="tk-key">"apiKey"</span><span class="tk-punc">:</span> <span class="tk-str">"PM-aZ9kLm3Qw7Xy1Vb5Tn8Rc2Fp4Hs6Jd"</span>,
-    <span class="tk-key">"isApiActive"</span><span class="tk-punc">:</span> <span class="tk-bool">true</span>,
-    <span class="tk-key">"telegramWhitelist"</span><span class="tk-punc">:</span> [<span class="tk-str">"8439294209"</span>],
-    <span class="tk-key">"accounts"</span><span class="tk-punc">:</span> [
-      {
-        <span class="tk-key">"id"</span><span class="tk-punc">:</span> <span class="tk-str">"1735300012345"</span>,
-        <span class="tk-key">"bank"</span><span class="tk-punc">:</span> <span class="tk-str">"DANA"</span>,
-        <span class="tk-key">"number"</span><span class="tk-punc">:</span> <span class="tk-str">"081234567890"</span>,
-        <span class="tk-key">"name"</span><span class="tk-punc">:</span> <span class="tk-str">"Budi Santoso"</span>
-      }
-    ],
-    <span class="tk-key">"totalTransactions"</span><span class="tk-punc">:</span> <span class="tk-num">18</span>,
-    <span class="tk-key">"totalSuccess"</span><span class="tk-punc">:</span> <span class="tk-num">15</span>,
-    <span class="tk-key">"totalCancelled"</span><span class="tk-punc">:</span> <span class="tk-num">3</span>,
-    <span class="tk-key">"createdAt"</span><span class="tk-punc">:</span> <span class="tk-str">"2026-01-12T03:21:09.000Z"</span>
-  }
-}</code></pre>
-    </div>
-  </section>
-
-
-
-  <!-- ADD ACCOUNT -->
-  <section class="block" id="ep-add-account">
-    <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>Tambah Rekening E-Wallet</h2>
-    <div class="tag-row"><span class="tag post">POST</span><span class="tag auth-jwt">JWT</span></div>
-    <div class="ep-row"><span class="ep-path">/api/user/add-account</span></div>
-    <p class="lead">Menyimpan rekening tujuan penarikan dana. Maksimal 4 rekening per akun.</p>
-
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Parameter</th><th>Tipe</th><th>Wajib</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          <tr><td><span class="param-name">bank</span></td><td>string</td><td class="req">Ya</td><td>Salah satu: OVO, DANA, GoPay, ShopeePay</td></tr>
-          <tr><td><span class="param-name">number</span></td><td>string</td><td class="req">Ya</td><td>Nomor e-wallet tujuan</td></tr>
-          <tr><td><span class="param-name">name</span></td><td>string</td><td class="req">Ya</td><td>Nama pemilik rekening</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Contoh Request</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code><span class="tk-method">curl</span> -X <span class="tk-str">POST</span> <span class="tk-url">https://domain-anda.com/api/user/add-account</span> \
-  -H <span class="tk-str">"Authorization: Bearer &lt;JWT_TOKEN&gt;"</span> \
-  -H <span class="tk-str">"Content-Type: application/json"</span> \
-  -d <span class="tk-str">'{ "bank": "DANA", "number": "081234567890", "name": "Budi Santoso" }'</span></code></pre>
-    </div>
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 200</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{
-  <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">true</span>,
-  <span class="tk-key">"message"</span><span class="tk-punc">:</span> <span class="tk-str">"Rekening berhasil disimpan!"</span>,
-  <span class="tk-key">"data"</span><span class="tk-punc">:</span> [
-    { <span class="tk-key">"id"</span><span class="tk-punc">:</span> <span class="tk-str">"1735300012345"</span>, <span class="tk-key">"bank"</span><span class="tk-punc">:</span> <span class="tk-str">"DANA"</span>, <span class="tk-key">"number"</span><span class="tk-punc">:</span> <span class="tk-str">"081234567890"</span>, <span class="tk-key">"name"</span><span class="tk-punc">:</span> <span class="tk-str">"Budi Santoso"</span> }
-  ]
-}</code></pre>
-    </div>
-  </section>
-
-  <!-- GET ACCOUNTS -->
-  <section class="block" id="ep-get-accounts">
-    <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>Ambil Daftar Rekening</h2>
-    <div class="tag-row"><span class="tag get">GET</span><span class="tag auth-jwt">JWT</span></div>
-    <div class="ep-row"><span class="ep-path">/api/user/get-accounts</span></div>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Contoh Request</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code><span class="tk-method">curl</span> <span class="tk-url">https://domain-anda.com/api/user/get-accounts</span> \
-  -H <span class="tk-str">"Authorization: Bearer &lt;JWT_TOKEN&gt;"</span></code></pre>
-    </div>
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 200</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{
-  <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">true</span>,
-  <span class="tk-key">"data"</span><span class="tk-punc">:</span> [
-    { <span class="tk-key">"id"</span><span class="tk-punc">:</span> <span class="tk-str">"1735300012345"</span>, <span class="tk-key">"bank"</span><span class="tk-punc">:</span> <span class="tk-str">"DANA"</span>, <span class="tk-key">"number"</span><span class="tk-punc">:</span> <span class="tk-str">"081234567890"</span>, <span class="tk-key">"name"</span><span class="tk-punc">:</span> <span class="tk-str">"Budi Santoso"</span> },
-    { <span class="tk-key">"id"</span><span class="tk-punc">:</span> <span class="tk-str">"1735300099821"</span>, <span class="tk-key">"bank"</span><span class="tk-punc">:</span> <span class="tk-str">"OVO"</span>, <span class="tk-key">"number"</span><span class="tk-punc">:</span> <span class="tk-str">"081298765432"</span>, <span class="tk-key">"name"</span><span class="tk-punc">:</span> <span class="tk-str">"Budi Santoso"</span> }
-  ]
-}</code></pre>
-    </div>
-  </section>
-
-  <!-- DELETE REKENING -->
-  <section class="block" id="ep-delete-rek">
-    <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>Hapus Rekening</h2>
-    <div class="tag-row"><span class="tag delete">DELETE</span><span class="tag auth-jwt">JWT</span></div>
-    <div class="ep-row"><span class="ep-path">/api/user/delete-account/:id</span></div>
-    <p class="lead">Path parameter <span class="mono">:id</span> adalah ID rekening (field <span class="mono">id</span> pada object akun, bukan ID user).</p>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Contoh Request</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code><span class="tk-method">curl</span> -X <span class="tk-str">DELETE</span> <span class="tk-url">https://domain-anda.com/api/user/delete-account/1735300012345</span> \
-  -H <span class="tk-str">"Authorization: Bearer &lt;JWT_TOKEN&gt;"</span></code></pre>
-    </div>
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 200</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{ <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">true</span>, <span class="tk-key">"message"</span><span class="tk-punc">:</span> <span class="tk-str">"Rekening berhasil dihapus."</span>, <span class="tk-key">"data"</span><span class="tk-punc">:</span> [] }</code></pre>
-    </div>
-  </section>
-
-  <!-- DEPOSIT CREATE -->
-  <section class="block" id="ep-deposit-create">
-    <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></span>Buat Tagihan Deposit (QRIS)</h2>
-    <div class="tag-row"><span class="tag post">POST</span><span class="tag auth-jwt">JWT</span></div>
-    <div class="ep-row"><span class="ep-path">/api/deposit/create</span></div>
-    <p class="lead">Membuat tagihan QRIS dinamis. Sistem otomatis menambahkan kode unik acak, memilih QRIS statis utama/cadangan secara acak, dan tagihan kedaluwarsa otomatis dalam 24 jam.</p>
-
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Parameter</th><th>Tipe</th><th>Wajib</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          <tr><td><span class="param-name">amount</span></td><td>number</td><td class="req">Ya</td><td>Nominal bersih, minimal Rp 500. Maks Rp 20.000.000</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note info">
-      <svg class="nico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
-      <div>Kode unik: <strong>Rp 50–99</strong> untuk nominal 500–999, dan <strong>Rp 100–500</strong> untuk nominal ≥1000. Total tagihan = nominal + kode unik.</div>
-    </div>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Contoh Request</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code><span class="tk-method">curl</span> -X <span class="tk-str">POST</span> <span class="tk-url">https://domain-anda.com/api/deposit/create</span> \
-  -H <span class="tk-str">"Authorization: Bearer &lt;JWT_TOKEN&gt;"</span> \
-  -H <span class="tk-str">"Content-Type: application/json"</span> \
-  -d <span class="tk-str">'{ "amount": 100000 }'</span></code></pre>
-    </div>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 200 — Tagihan Dibuat</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{
-  <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">true</span>,
-  <span class="tk-key">"data"</span><span class="tk-punc">:</span> {
-    <span class="tk-key">"trxId"</span><span class="tk-punc">:</span> <span class="tk-str">"aZ9kLm3Qw7Xy1V"</span>,
-    <span class="tk-key">"qr_image"</span><span class="tk-punc">:</span> <span class="tk-str">"data:image/png;base64,iVBORw0KGgo..."</span>,
-    <span class="tk-key">"amount"</span><span class="tk-punc">:</span> <span class="tk-num">100000</span>,
-    <span class="tk-key">"fee"</span><span class="tk-punc">:</span> <span class="tk-num">237</span>,
-    <span class="tk-key">"total"</span><span class="tk-punc">:</span> <span class="tk-num">100237</span>,
-    <span class="tk-key">"expiresAt"</span><span class="tk-punc">:</span> <span class="tk-str">"2026-07-01T05:06:55.000Z"</span>,
-    <span class="tk-key">"status"</span><span class="tk-punc">:</span> <span class="tk-str">"pending"</span>
-  }
-}</code></pre>
-    </div>
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 400 — Minimal Deposit</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{ <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">false</span>, <span class="tk-key">"message"</span><span class="tk-punc">:</span> <span class="tk-str">"Minimal deposit adalah Rp 500"</span> }</code></pre>
-    </div>
-  </section>
-
-  <!-- DEPOSIT STATUS -->
-  <section class="block" id="ep-deposit-status">
-    <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>Cek Status Deposit</h2>
-    <div class="tag-row"><span class="tag get">GET</span><span class="tag auth-jwt">JWT</span></div>
-    <div class="ep-row"><span class="ep-path">/api/deposit/status/:trxId</span></div>
-    <p class="lead">Status otomatis berubah menjadi <span class="mono">cancel</span> jika sudah melewati batas 24 jam saat endpoint ini dipanggil.</p>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Contoh Request</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code><span class="tk-method">curl</span> <span class="tk-url">https://domain-anda.com/api/deposit/status/aZ9kLm3Qw7Xy1V</span> \
-  -H <span class="tk-str">"Authorization: Bearer &lt;JWT_TOKEN&gt;"</span></code></pre>
-    </div>
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 200</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{
-  <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">true</span>,
-  <span class="tk-key">"status"</span><span class="tk-punc">:</span> <span class="tk-str">"success"</span>,
-  <span class="tk-key">"data"</span><span class="tk-punc">:</span> {
-    <span class="tk-key">"trxId"</span><span class="tk-punc">:</span> <span class="tk-str">"aZ9kLm3Qw7Xy1V"</span>,
-    <span class="tk-key">"type"</span><span class="tk-punc">:</span> <span class="tk-str">"deposit"</span>,
-    <span class="tk-key">"amount"</span><span class="tk-punc">:</span> <span class="tk-num">100000</span>,
-    <span class="tk-key">"fee"</span><span class="tk-punc">:</span> <span class="tk-num">237</span>,
-    <span class="tk-key">"total"</span><span class="tk-punc">:</span> <span class="tk-num">100237</span>,
-    <span class="tk-key">"status"</span><span class="tk-punc">:</span> <span class="tk-str">"success"</span>,
-    <span class="tk-key">"createdAt"</span><span class="tk-punc">:</span> <span class="tk-str">"2026-06-30T05:06:55.000Z"</span>,
-    <span class="tk-key">"expiresAt"</span><span class="tk-punc">:</span> <span class="tk-str">"2026-07-01T05:06:55.000Z"</span>
-  }
-}</code></pre>
-    </div>
-  </section>
-
-  <!-- WITHDRAW CREATE -->
-  <section class="block" id="ep-withdraw-create">
-    <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 21V3M5 16l7 5 7-5M5 8l7-5 7 5"/></svg></span>Buat Penarikan Dana</h2>
-    <div class="tag-row"><span class="tag post">POST</span><span class="tag auth-jwt">JWT</span></div>
-    <div class="ep-row"><span class="ep-path">/api/withdraw/create</span></div>
-    <p class="lead">Saldo dipotong langsung saat pengajuan dibuat. Jika gagal disimpan, saldo otomatis dikembalikan (rollback).</p>
-
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Parameter</th><th>Tipe</th><th>Wajib</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          <tr><td><span class="param-name">amount</span></td><td>number</td><td class="req">Ya</td><td>Minimal Rp 10.000</td></tr>
-          <tr><td><span class="param-name">accountId</span></td><td>string</td><td class="req">Ya</td><td>ID rekening tujuan (dari Daftar Rekening)</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="note warn">
-      <svg class="nico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 9v4M12 17h.01M10.3 3.86L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.86a2 2 0 00-3.4 0z"/></svg>
-      <div>Biaya admin flat <strong>Rp 1.000</strong> ditambahkan ke setiap penarikan. Total potongan = nominal + Rp 1.000.</div>
-    </div>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Contoh Request</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code><span class="tk-method">curl</span> -X <span class="tk-str">POST</span> <span class="tk-url">https://domain-anda.com/api/withdraw/create</span> \
-  -H <span class="tk-str">"Authorization: Bearer &lt;JWT_TOKEN&gt;"</span> \
-  -H <span class="tk-str">"Content-Type: application/json"</span> \
-  -d <span class="tk-str">'{ "amount": 50000, "accountId": "1735300012345" }'</span></code></pre>
-    </div>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 200</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{
-  <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">true</span>,
-  <span class="tk-key">"message"</span><span class="tk-punc">:</span> <span class="tk-str">"Pengajuan penarikan dana berhasil dibuat dan sedang diproses."</span>,
-  <span class="tk-key">"data"</span><span class="tk-punc">:</span> {
-    <span class="tk-key">"trxId"</span><span class="tk-punc">:</span> <span class="tk-str">"WD-1751260015321887"</span>,
-    <span class="tk-key">"type"</span><span class="tk-punc">:</span> <span class="tk-str">"withdraw"</span>,
-    <span class="tk-key">"amount"</span><span class="tk-punc">:</span> <span class="tk-num">50000</span>,
-    <span class="tk-key">"fee"</span><span class="tk-punc">:</span> <span class="tk-num">1000</span>,
-    <span class="tk-key">"total"</span><span class="tk-punc">:</span> <span class="tk-num">51000</span>,
-    <span class="tk-key">"status"</span><span class="tk-punc">:</span> <span class="tk-str">"pending"</span>,
-    <span class="tk-key">"details"</span><span class="tk-punc">:</span> { <span class="tk-key">"bank"</span><span class="tk-punc">:</span> <span class="tk-str">"DANA"</span>, <span class="tk-key">"number"</span><span class="tk-punc">:</span> <span class="tk-str">"081234567890"</span>, <span class="tk-key">"name"</span><span class="tk-punc">:</span> <span class="tk-str">"Budi Santoso"</span> }
-  }
-}</code></pre>
-    </div>
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 400 — Saldo Kurang</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{ <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">false</span>, <span class="tk-key">"message"</span><span class="tk-punc">:</span> <span class="tk-str">"Saldo tidak cukup. Saldo Anda: Rp 30000, Total dibutuhkan: Rp 51000"</span> }</code></pre>
-    </div>
-  </section>
-
-  <!-- HISTORY -->
-  <section class="block" id="ep-history">
-    <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 12a9 9 0 109-9 9 9 0 00-9 9zM12 7v5l3 2"/></svg></span>Riwayat Transaksi</h2>
-    <div class="tag-row"><span class="tag get">GET</span><span class="tag auth-jwt">JWT</span></div>
-    <div class="ep-row"><span class="ep-path">/api/transactions/history</span></div>
-    <p class="lead">Mengambil seluruh transaksi milik user, diurutkan dari yang terbaru.</p>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Contoh Request</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code><span class="tk-method">curl</span> <span class="tk-url">https://domain-anda.com/api/transactions/history</span> \
-  -H <span class="tk-str">"Authorization: Bearer &lt;JWT_TOKEN&gt;"</span></code></pre>
-    </div>
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 200</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{
-  <span class="tk-key">"success"</span><span class="tk-punc">:</span> <span class="tk-bool">true</span>,
-  <span class="tk-key">"data"</span><span class="tk-punc">:</span> [
-    {
-      <span class="tk-key">"trxId"</span><span class="tk-punc">:</span> <span class="tk-str">"aZ9kLm3Qw7Xy1V"</span>,
-      <span class="tk-key">"type"</span><span class="tk-punc">:</span> <span class="tk-str">"deposit"</span>,
-      <span class="tk-key">"amount"</span><span class="tk-punc">:</span> <span class="tk-num">100000</span>,
-      <span class="tk-key">"total"</span><span class="tk-punc">:</span> <span class="tk-num">100237</span>,
-      <span class="tk-key">"status"</span><span class="tk-punc">:</span> <span class="tk-str">"success"</span>,
-      <span class="tk-key">"createdAt"</span><span class="tk-punc">:</span> <span class="tk-str">"2026-06-30T05:06:55.000Z"</span>
-    },
-    {
-      <span class="tk-key">"trxId"</span><span class="tk-punc">:</span> <span class="tk-str">"WD-1751260015321887"</span>,
-      <span class="tk-key">"type"</span><span class="tk-punc">:</span> <span class="tk-str">"withdraw"</span>,
-      <span class="tk-key">"amount"</span><span class="tk-punc">:</span> <span class="tk-num">50000</span>,
-      <span class="tk-key">"total"</span><span class="tk-punc">:</span> <span class="tk-num">51000</span>,
-      <span class="tk-key">"status"</span><span class="tk-punc">:</span> <span class="tk-str">"pending"</span>,
-      <span class="tk-key">"createdAt"</span><span class="tk-punc">:</span> <span class="tk-str">"2026-06-29T11:40:21.000Z"</span>
-    }
-  ]
-}</code></pre>
-    </div>
-  </section>
-
-  <!-- WEBHOOK -->
-  <section class="block" id="ep-webhook">
-    <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>Payment Webhook</h2>
-    <div class="tag-row"><span class="tag post">POST</span><span class="tag" style="background:#eee">Token Khusus</span></div>
-    <div class="ep-row"><span class="ep-path">/api/payment-webhook</span></div>
-    <p class="lead">Dipanggil oleh penyedia/QRIS gateway saat pembayaran masuk. Dicocokkan berdasarkan nominal total pending. Diamankan dengan <span class="mono">PAYHOOK_TOKEN</span>, bukan apiKey user.</p>
-
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Parameter</th><th>Tipe</th><th>Wajib</th><th>Keterangan</th></tr></thead>
-        <tbody><tr><td><span class="param-name">amount</span></td><td>number</td><td class="req">Ya</td><td>Nominal total yang diterima, dicocokkan ke transaksi pending</td></tr></tbody>
-      </table>
-    </div>
-
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Contoh Request</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code><span class="tk-method">curl</span> -X <span class="tk-str">POST</span> <span class="tk-url">https://domain-anda.com/api/payment-webhook</span> \
-  -H <span class="tk-str">"Authorization: Bearer &lt;PAYHOOK_TOKEN&gt;"</span> \
-  -H <span class="tk-str">"Content-Type: application/json"</span> \
-  -d <span class="tk-str">'{ "amount": 100237 }'</span></code></pre>
-    </div>
-    <div class="code-block">
-      <div class="cb-head"><span class="cb-label">Response 200 — Cocok</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
-      <pre class="code"><code>{ <span class="tk-key">"status"</span><span class="tk-punc">:</span> <span class="tk-str">"confirmed"</span>, <span class="tk-key">"message"</span><span class="tk-punc">:</span> <span class="tk-str">"Deposit otomatis berhasil diproses."</span> }</code></pre>
-    </div>
-  </section>
-
-  
+  <!-- Endpoint sections rendered dynamically -->
+  <div id="endpoints-root"></div>
 
   <footer>
     <span class="fbrand">Paymu</span> — Dokumentasi dihasilkan dari implementasi backend aktual. © 2026.
@@ -787,21 +530,560 @@ h2 a.anchor-link{color:inherit; text-decoration:none;}
   </div>
 </div>
 
-<div class="modal-backdrop" id="copyModal">
+<!-- ===== Try-Endpoint Modal ===== -->
+<div class="modal-backdrop" id="tryModal">
   <div class="modal-box">
-    <div class="modal-icon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#16140f" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+    <div class="modal-head">
+      <div>
+        <h3 id="tryTitle">Coba Endpoint</h3>
+        <div class="mep" id="tryMethodPath">POST /api/...</div>
+      </div>
+      <button class="modal-close" id="tryClose">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </div>
-    <h3>Kode Berhasil Disalin</h3>
-    <p>Contoh request siap ditempelkan ke terminal atau editor kamu. Jangan lupa ganti token/API key dengan milikmu sendiri sebelum dijalankan.</p>
-    <div class="modal-actions">
-      <button class="btn btn-primary" onclick="closeModal()">Mengerti</button>
+    <div class="modal-body">
+      <div id="tryFields"></div>
+      <div class="result-box" id="tryResultBox">
+        <div class="result-head" id="tryResultHead">Response</div>
+        <pre class="result-pre" id="tryResultPre"></pre>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="send-btn" id="trySend" type="button">
+        <span class="spin"></span>
+        <span class="send-label">⚡ Kirim Request</span>
+      </button>
     </div>
   </div>
 </div>
 
 <script>
-// ===== Sidebar control =====
+/* ================================================================
+   ENDPOINT DATA SOURCE — single source of truth for docs + try-it
+   ================================================================ */
+const ENDPOINTS = [
+  {
+    id:'ep-profile', title:'Ambil Profil &amp; Saldo',
+    icon:'<circle cx="12" cy="8" r="3.4"/><path d="M5 20c1-3.6 4-5 7-5s6 1.4 7 5"/>',
+    method:'GET', path:'/api/user/profile',
+    desc:'Mengambil data lengkap user yang sedang aktif, termasuk saldo, role, rekening, dan statistik transaksi.',
+    params:[],
+    response:`{
+  "success": true,
+  "data": {
+    "_id": "65f1a2b3c4d5e6f7a8b9c0d1",
+    "username": "budisantoso",
+    "email": "budi@example.com",
+    "balance": 2450000,
+    "role": "member",
+    "apiKey": "PM-aZ9kLm3Qw7Xy1Vb5Tn8Rc2Fp4Hs6Jd",
+    "isApiActive": true,
+    "telegramWhitelist": ["8439294209"],
+    "accounts": [
+      { "id": "1735300012345", "bank": "DANA", "number": "081234567890", "name": "Budi Santoso" }
+    ],
+    "totalTransactions": 18,
+    "totalSuccess": 15,
+    "totalCancelled": 3,
+    "createdAt": "2026-01-12T03:21:09.000Z"
+  }
+}`
+  },
+  {
+    id:'ep-add-account', title:'Tambah Rekening E-Wallet',
+    icon:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
+    method:'POST', path:'/api/user/add-account',
+    desc:'Menyimpan rekening tujuan penarikan dana. Maksimal 4 rekening per akun.',
+    params:[
+      {name:'bank', type:'string', required:true, desc:'Salah satu: OVO, DANA, GoPay, ShopeePay', example:'DANA'},
+      {name:'number', type:'string', required:true, desc:'Nomor e-wallet tujuan', example:'081234567890'},
+      {name:'name', type:'string', required:true, desc:'Nama pemilik rekening', example:'Budi Santoso'}
+    ],
+    response:`{
+  "success": true,
+  "message": "Rekening berhasil disimpan!",
+  "data": [
+    { "id": "1735300012345", "bank": "DANA", "number": "081234567890", "name": "Budi Santoso" }
+  ]
+}`
+  },
+  {
+    id:'ep-get-accounts', title:'Ambil Daftar Rekening',
+    icon:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h10"/>',
+    method:'GET', path:'/api/user/get-accounts',
+    desc:'Mengambil seluruh rekening e-wallet yang tersimpan pada akun.',
+    params:[],
+    response:`{
+  "success": true,
+  "data": [
+    { "id": "1735300012345", "bank": "DANA", "number": "081234567890", "name": "Budi Santoso" },
+    { "id": "1735300099821", "bank": "OVO",  "number": "081298765432", "name": "Budi Santoso"  }
+  ]
+}`
+  },
+  {
+    id:'ep-delete-rek', title:'Hapus Rekening',
+    icon:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 14l2 2 4-4"/>',
+    method:'DELETE', path:'/api/user/delete-account/:id',
+    desc:'Path parameter :id adalah ID rekening (field id pada object akun, bukan ID user).',
+    params:[
+      {name:'id', type:'string', required:true, in:'path', desc:'ID rekening yang ingin dihapus', example:'1735300012345'}
+    ],
+    response:`{
+  "success": true,
+  "message": "Rekening berhasil dihapus.",
+  "data": []
+}`
+  },
+  {
+    id:'ep-deposit-create', title:'Buat Tagihan Deposit (QRIS)',
+    icon:'<path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/>',
+    method:'POST', path:'/api/deposit/create',
+    desc:'Membuat tagihan QRIS dinamis. Sistem otomatis menambahkan kode unik acak, memilih QRIS statis utama/cadangan secara acak, dan tagihan kedaluwarsa otomatis dalam 24 jam.',
+    params:[
+      {name:'amount', type:'number', required:true, desc:'Nominal bersih, minimal Rp 500. Maks Rp 20.000.000', example:'100000'}
+    ],
+    note:{type:'info', text:'Kode unik: <strong>Rp 50–99</strong> untuk nominal 500–999, dan <strong>Rp 100–500</strong> untuk nominal ≥1000. Total tagihan = nominal + kode unik.'},
+    response:`{
+  "success": true,
+  "data": {
+    "trxId": "aZ9kLm3Qw7Xy1V",
+    "qr_image": "data:image/png;base64,iVBORw0KGgo...",
+    "amount": 100000,
+    "fee": 237,
+    "total": 100237,
+    "expiresAt": "2026-07-02T05:06:55.000Z",
+    "status": "pending"
+  }
+}`,
+    responseAlt:{label:'Response 400 — Minimal Deposit', body:`{ "success": false, "message": "Minimal deposit adalah Rp 500" }`}
+  },
+  {
+    id:'ep-deposit-status', title:'Cek Status Deposit',
+    icon:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+    method:'GET', path:'/api/deposit/status/:trxId',
+    desc:'Status otomatis berubah menjadi cancel jika sudah melewati batas 24 jam saat endpoint ini dipanggil.',
+    params:[
+      {name:'trxId', type:'string', required:true, in:'path', desc:'ID transaksi deposit yang ingin dicek', example:'aZ9kLm3Qw7Xy1V'}
+    ],
+    response:`{
+  "success": true,
+  "status": "success",
+  "data": {
+    "trxId": "aZ9kLm3Qw7Xy1V",
+    "type": "deposit",
+    "amount": 100000,
+    "fee": 237,
+    "total": 100237,
+    "status": "success",
+    "createdAt": "2026-06-30T05:06:55.000Z",
+    "expiresAt": "2026-07-01T05:06:55.000Z"
+  }
+}`
+  },
+  {
+    id:'ep-withdraw-create', title:'Buat Penarikan Dana',
+    icon:'<path d="M12 21V3M5 16l7 5 7-5M5 8l7-5 7 5"/>',
+    method:'POST', path:'/api/withdraw/create',
+    desc:'Saldo dipotong langsung saat pengajuan dibuat. Jika gagal disimpan, saldo otomatis dikembalikan (rollback).',
+    params:[
+      {name:'amount', type:'number', required:true, desc:'Minimal Rp 10.000', example:'50000'},
+      {name:'accountId', type:'string', required:true, desc:'ID rekening tujuan (dari Daftar Rekening)', example:'1735300012345'}
+    ],
+    note:{type:'warn', text:'Biaya admin flat <strong>Rp 1.000</strong> ditambahkan ke setiap penarikan. Total potongan = nominal + Rp 1.000.'},
+    response:`{
+  "success": true,
+  "message": "Pengajuan penarikan dana berhasil dibuat dan sedang diproses.",
+  "data": {
+    "trxId": "WD-1751260015321887",
+    "type": "withdraw",
+    "amount": 50000,
+    "fee": 1000,
+    "total": 51000,
+    "status": "pending",
+    "details": { "bank": "DANA", "number": "081234567890", "name": "Budi Santoso" }
+  }
+}`,
+    responseAlt:{label:'Response 400 — Saldo Kurang', body:`{ "success": false, "message": "Saldo tidak cukup. Saldo Anda: Rp 30000, Total dibutuhkan: Rp 51000" }`}
+  },
+  {
+    id:'ep-history', title:'Riwayat Transaksi',
+    icon:'<path d="M3 12a9 9 0 109-9 9 9 0 00-9 9zM12 7v5l3 2"/>',
+    method:'GET', path:'/api/transactions/history',
+    desc:'Mengambil seluruh transaksi milik user, diurutkan dari yang terbaru.',
+    params:[],
+    response:`{
+  "success": true,
+  "data": [
+    {
+      "trxId": "aZ9kLm3Qw7Xy1V",
+      "type": "deposit",
+      "amount": 100000,
+      "total": 100237,
+      "status": "success",
+      "createdAt": "2026-06-30T05:06:55.000Z"
+    },
+    {
+      "trxId": "WD-1751260015321887",
+      "type": "withdraw",
+      "amount": 50000,
+      "total": 51000,
+      "status": "pending",
+      "createdAt": "2026-06-29T11:40:21.000Z"
+    }
+  ]
+}`
+  },
+  {
+    id:'ep-webhook', title:'Payment Webhook',
+    icon:'<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>',
+    method:'POST', path:'/api/payment-webhook',
+    desc:'Dipanggil oleh penyedia/QRIS gateway saat pembayaran masuk. Dicocokkan berdasarkan nominal total pending. Diamankan dengan token webhook khusus, bukan API Key user.',
+    special:true,
+    params:[
+      {name:'amount', type:'number', required:true, desc:'Nominal total yang diterima, dicocokkan ke transaksi pending', example:'100237'}
+    ],
+    note:{type:'warn', text:'Endpoint ini diamankan dengan <span class="mono">PAYHOOK_TOKEN</span>, bukan API Key user. Gunakan token webhook yang diberikan oleh admin sistem.'},
+    response:`{ "status": "confirmed", "message": "Deposit otomatis berhasil diproses." }`
+  }
+];
+
+const METHOD_STYLE={GET:'color:#3a5ba0',POST:'color:#1f7a5c',DELETE:'color:#c0392b'};
+const TAG_CLASS={GET:'get',POST:'post',DELETE:'delete'};
+
+/* ================================================================
+   CODE GENERATORS — Node.js, Go, Python, PHP (with try/catch)
+   ================================================================ */
+function bodyParams(ep){ return (ep.params||[]).filter(p=>p.in!=='path'); }
+function pathParams(ep){ return (ep.params||[]).filter(p=>p.in==='path'); }
+function authHeaderName(ep){ return ep.special ? 'PAYHOOK_TOKEN' : 'API_KEY'; }
+
+function nodeEx(ep){
+  const bp=bodyParams(ep), pp=pathParams(ep);
+  let path=ep.path;
+  pp.forEach(p=>path=path.replace(':'+p.name,'${'+p.name+'}'));
+  const authVar=authHeaderName(ep);
+  const L=[];
+  L.push(`const BASE_URL = 'https://domain-anda.com';`);
+  L.push(`const ${authVar} = '${ep.special ? '<PAYHOOK_TOKEN_ANDA>' : 'PM-xxxxxxxxxxxxxxxxxxxxxxxxxxxxx'}';`);
+  pp.forEach(p=>L.push(`const ${p.name} = '${p.example}';`));
+  L.push('');
+  L.push(`try {`);
+  L.push(`  const res = await fetch(\`\${BASE_URL}${path}\`, {`);
+  L.push(`    method: '${ep.method}',`);
+  L.push(`    headers: {`);
+  L.push(`      'Authorization': \`Bearer \${${authVar}}\`,`);
+  L.push(`      'Content-Type': 'application/json'`);
+  L.push(`    }${bp.length?',':''}`);
+  if(bp.length){
+    L.push(`    body: JSON.stringify({`);
+    bp.forEach((p,i)=>L.push(`      ${p.name}: ${p.type==='number'?p.example:`'${p.example}'`}${i<bp.length-1?',':''}`));
+    L.push(`    })`);
+  }
+  L.push(`  });`);
+  L.push(`  const data = await res.json();`);
+  L.push(`  console.log(data);`);
+  L.push(`} catch (err) {`);
+  L.push(`  console.error('Request gagal:', err.message);`);
+  L.push(`}`);
+  return L.join('\n');
+}
+
+function pyEx(ep){
+  const bp=bodyParams(ep), pp=pathParams(ep);
+  let path=ep.path;
+  pp.forEach(p=>path=path.replace(':'+p.name,'{'+p.name+'}'));
+  const authVar=authHeaderName(ep);
+  const L=[];
+  L.push(`import requests`);
+  L.push('');
+  L.push(`BASE_URL = "https://domain-anda.com"`);
+  L.push(`${authVar} = "${ep.special ? '<PAYHOOK_TOKEN_ANDA>' : 'PM-xxxxxxxxxxxxxxxxxxxxxxxxxxxxx'}"`);
+  pp.forEach(p=>L.push(`${p.name} = "${p.example}"`));
+  L.push('');
+  L.push(`headers = {`);
+  L.push(`    "Authorization": f"Bearer {${authVar}}",`);
+  L.push(`    "Content-Type": "application/json"`);
+  L.push(`}`);
+  if(bp.length){
+    L.push(`payload = {`);
+    bp.forEach((p,i)=>L.push(`    "${p.name}": ${p.type==='number'?p.example:`"${p.example}"`}${i<bp.length-1?',':''}`));
+    L.push(`}`);
+  }
+  L.push('');
+  L.push(`try:`);
+  L.push(`    resp = requests.${ep.method.toLowerCase()}(`);
+  L.push(`        f"{BASE_URL}${path}",`);
+  L.push(`        headers=headers${bp.length?',\n        json=payload':''}`);
+  L.push(`    )`);
+  L.push(`    resp.raise_for_status()`);
+  L.push(`    print(resp.json())`);
+  L.push(`except requests.exceptions.RequestException as err:`);
+  L.push(`    print("Request gagal:", err)`);
+  return L.join('\n');
+}
+
+function phpEx(ep){
+  const bp=bodyParams(ep), pp=pathParams(ep);
+  let path=ep.path;
+  pp.forEach(p=>path=path.replace(':'+p.name,'{$'+p.name+'}'));
+  const authVar=authHeaderName(ep);
+  const L=[];
+  L.push(`<?php`);
+  L.push('');
+  L.push(`$BASE_URL = "https://domain-anda.com";`);
+  L.push(`$${authVar} = "${ep.special ? '<PAYHOOK_TOKEN_ANDA>' : 'PM-xxxxxxxxxxxxxxxxxxxxxxxxxxxxx'}";`);
+  pp.forEach(p=>L.push(`$${p.name} = "${p.example}";`));
+  L.push('');
+  L.push(`try {`);
+  L.push(`    $ch = curl_init("$BASE_URL${path}");`);
+  L.push(`    curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "${ep.method}");`);
+  L.push(`    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);`);
+  L.push(`    curl_setopt($ch, CURLOPT_HTTPHEADER, [`);
+  L.push(`        "Authorization: Bearer $${authVar}",`);
+  L.push(`        "Content-Type: application/json"`);
+  L.push(`    ]);`);
+  if(bp.length){
+    L.push(`    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([`);
+    bp.forEach((p,i)=>L.push(`        "${p.name}" => ${p.type==='number'?p.example:`"${p.example}"`}${i<bp.length-1?',':''}`));
+    L.push(`    ]));`);
+  }
+  L.push(`    $resp = curl_exec($ch);`);
+  L.push(`    if (curl_errno($ch)) {`);
+  L.push(`        throw new Exception(curl_error($ch));`);
+  L.push(`    }`);
+  L.push(`    curl_close($ch);`);
+  L.push(`    echo $resp;`);
+  L.push(`} catch (Exception $e) {`);
+  L.push(`    echo "Request gagal: " . $e->getMessage();`);
+  L.push(`}`);
+  return L.join('\n');
+}
+
+function goEx(ep){
+  const bp=bodyParams(ep), pp=pathParams(ep);
+  let path=ep.path;
+  pp.forEach(p=>path=path.replace(':'+p.name,'"+'+p.name+'+"'));
+  const authVar=authHeaderName(ep).toLowerCase();
+  const L=[];
+  L.push(`package main`);
+  L.push('');
+  L.push(`import (`);
+  L.push(`\t"bytes"`);
+  L.push(`\t"encoding/json"`);
+  L.push(`\t"fmt"`);
+  L.push(`\t"net/http"`);
+  L.push(`)`);
+  L.push('');
+  L.push(`func main() {`);
+  L.push(`\tbaseURL := "https://domain-anda.com"`);
+  L.push(`\t${authVar} := "${ep.special ? '<PAYHOOK_TOKEN_ANDA>' : 'PM-xxxxxxxxxxxxxxxxxxxxxxxxxxxxx'}"`);
+  pp.forEach(p=>L.push(`\t${p.name} := "${p.example}"`));
+  L.push('');
+  if(bp.length){
+    L.push(`\tbody, err := json.Marshal(map[string]interface{}{`);
+    bp.forEach(p=>L.push(`\t\t"${p.name}": ${p.type==='number'?p.example:`"${p.example}"`},`));
+    L.push(`\t})`);
+    L.push(`\tif err != nil {`);
+    L.push(`\t\tfmt.Println("Gagal encode body:", err)`);
+    L.push(`\t\treturn`);
+    L.push(`\t}`);
+    L.push(`\treq, err := http.NewRequest("${ep.method}", baseURL+"${path}", bytes.NewBuffer(body))`);
+  }else{
+    L.push(`\treq, err := http.NewRequest("${ep.method}", baseURL+"${path}", nil)`);
+  }
+  L.push(`\tif err != nil {`);
+  L.push(`\t\tfmt.Println("Gagal membuat request:", err)`);
+  L.push(`\t\treturn`);
+  L.push(`\t}`);
+  L.push(`\treq.Header.Set("Authorization", "Bearer "+${authVar})`);
+  L.push(`\treq.Header.Set("Content-Type", "application/json")`);
+  L.push('');
+  L.push(`\tclient := &http.Client{}`);
+  L.push(`\tresp, err := client.Do(req)`);
+  L.push(`\tif err != nil {`);
+  L.push(`\t\tfmt.Println("Request gagal:", err)`);
+  L.push(`\t\treturn`);
+  L.push(`\t}`);
+  L.push(`\tdefer resp.Body.Close()`);
+  L.push(`\tfmt.Println(resp.Status)`);
+  L.push(`}`);
+  return L.join('\n');
+}
+
+/* ---- Syntax highlighter ---- */
+function hl(code,lang){
+  let s=code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  if(lang==='node'){
+    s=s.replace(/\b(const|let|await|return|async|try|catch)\b/g,'<span class="tk-key">$1</span>');
+    s=s.replace(/('(?:[^'\\]|\\.)*')/g,'<span class="tk-str">$1</span>');
+    s=s.replace(/(`(?:[^`\\]|\\.)*`)/g,'<span class="tk-str">$1</span>');
+    s=s.replace(/\/\/.*/g,'<span class="tk-comment">$&</span>');
+  }else if(lang==='py'){
+    s=s.replace(/\b(import|print|def|return|f|try|except|as)\b/g,'<span class="tk-key">$1</span>');
+    s=s.replace(/("(?:[^"\\]|\\.)*")/g,'<span class="tk-str">$1</span>');
+    s=s.replace(/#.*/g,'<span class="tk-comment">$&</span>');
+  }else if(lang==='php'){
+    s=s.replace(/\b(try|catch|throw|new|echo)\b/g,'<span class="tk-key">$1</span>');
+    s=s.replace(/(\$[a-zA-Z_][a-zA-Z0-9_]*)/g,'<span class="tk-key">$1</span>');
+    s=s.replace(/("(?:[^"\\]|\\.)*")/g,'<span class="tk-str">$1</span>');
+    s=s.replace(/\/\/.*/g,'<span class="tk-comment">$&</span>');
+  }else if(lang==='go'){
+    s=s.replace(/\b(package|import|func|map|interface|defer|return|nil|if|err)\b/g,'<span class="tk-key">$1</span>');
+    s=s.replace(/("(?:[^"\\]|\\.)*")/g,'<span class="tk-str">$1</span>');
+    s=s.replace(/\/\/.*/g,'<span class="tk-comment">$&</span>');
+  }
+  return s;
+}
+function hlJson(json){
+  return json.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"([a-zA-Z0-9_]+)":/g,'<span class="tk-key">"$1"</span><span class="tk-punc">:</span>')
+    .replace(/: "([^"]*)"/g,': <span class="tk-str">"$1"</span>')
+    .replace(/: (\d+)/g,': <span class="tk-num">$1</span>')
+    .replace(/: (true|false)/g,': <span class="tk-bool">$1</span>');
+}
+
+/* ================================================================
+   RENDER HELPERS
+   ================================================================ */
+function cpBtn(){
+  return `<button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button>`;
+}
+function dots(){ return `<div class="dots"><span></span><span></span><span></span></div>`; }
+
+function renderSection(ep,idx){
+  const gId='grp'+idx;
+  const langs=[
+    {k:'node',l:'Node.js',fn:nodeEx},
+    {k:'go',l:'Go',fn:goEx},
+    {k:'py',l:'Python',fn:pyEx},
+    {k:'php',l:'PHP',fn:phpEx}
+  ];
+
+  // Params table — every endpoint requires the auth credential as a listed parameter
+  const authRow = ep.special
+    ? {name:'Authorization', type:'header', desc:'Header <span class="mono">Bearer &lt;PAYHOOK_TOKEN&gt;</span> — token webhook khusus dari admin, bukan API Key user.'}
+    : {name:'apiKey', type:'header', desc:'Header <span class="mono">Authorization: Bearer &lt;API_KEY&gt;</span> — API Key akun kamu.'};
+
+  let tbl=`<div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Tipe</th><th>Wajib</th><th>Keterangan</th></tr></thead><tbody>`;
+  tbl+=`<tr>
+      <td><span class="param-name">${authRow.name}</span></td>
+      <td>${authRow.type}</td>
+      <td class="req">Ya</td>
+      <td>${authRow.desc}</td>
+    </tr>`;
+  (ep.params||[]).forEach(p=>{
+    tbl+=`<tr>
+      <td><span class="param-name">${p.name}</span>${p.in==='path'?' <span class="opt">(path)</span>':''}</td>
+      <td>${p.type}</td>
+      <td class="req">Ya</td>
+      <td>${p.desc}</td>
+    </tr>`;
+  });
+  tbl+=`</tbody></table></div>`;
+
+  // Note box
+  let noteHtml='';
+  if(ep.note){
+    const ni=ep.note.type==='info'
+      ? '<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/>'
+      : '<path d="M12 9v4M12 17h.01M10.3 3.86L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.86a2 2 0 00-3.4 0z"/>';
+    noteHtml=`<div class="note ${ep.note.type}">
+      <svg class="nico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">${ni}</svg>
+      <div>${ep.note.text}</div>
+    </div>`;
+  }
+
+  // Language tabs + panels
+  let tabs=`<div class="lang-tabs" data-group="${gId}">`;
+  langs.forEach((l,i)=>tabs+=`<button class="lang-tab${i===0?' active':''}" data-lang="${l.k}">${l.l}</button>`);
+  tabs+=`</div>`;
+  let panels='';
+  langs.forEach((l,i)=>{
+    panels+=`<div class="lang-panel${i===0?' active':''}" data-group="${gId}" data-lang="${l.k}">
+      <div class="code-block">
+        <div class="cb-head">${dots()}<span class="cb-label">Contoh — ${l.l}</span>${cpBtn()}</div>
+        <pre class="code"><code>${hl(l.fn(ep),l.k)}</code></pre>
+      </div>
+    </div>`;
+  });
+
+  // Alt response block (error case), if defined
+  let altHtml='';
+  if(ep.responseAlt){
+    altHtml=`<div class="code-block">
+      <div class="cb-head">${dots()}<span class="cb-label">${ep.responseAlt.label}</span>${cpBtn()}</div>
+      <pre class="code"><code>${hlJson(ep.responseAlt.body)}</code></pre>
+    </div>`;
+  }
+
+  // Try button — only for endpoints that aren't webhook-only server callbacks; webhook still gets one since it's a normal POST
+  const tryBtnHtml=`<button class="try-btn" onclick="openTry('${ep.id}')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 3l14 9-14 9V3z"/></svg>
+    Coba Endpoint Ini
+  </button>`;
+
+  return `<section class="block" id="${ep.id}">
+  <h2><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">${ep.icon}</svg></span>${ep.title}</h2>
+  <div class="tag-row">
+    <span class="tag ${TAG_CLASS[ep.method]||'get'}">${ep.method}</span>
+    <span class="tag auth-key">${ep.special ? 'Token Khusus' : 'API Key'}</span>
+  </div>
+  <div class="ep-row"><span class="ep-path">${ep.path}</span></div>
+  <p class="lead">${ep.desc}</p>
+  ${tbl}
+  ${noteHtml}
+  ${tryBtnHtml}
+  ${tabs}
+  ${panels}
+  <div class="code-block">
+    <div class="cb-head">${dots()}<span class="cb-label">Response 200</span>${cpBtn()}</div>
+    <pre class="code"><code>${hlJson(ep.response)}</code></pre>
+  </div>
+  ${altHtml}
+</section>`;
+}
+
+function renderAll(){
+  const root=document.getElementById('endpoints-root');
+  root.innerHTML=ENDPOINTS.map((ep,i)=>renderSection(ep,i)).join('');
+  document.getElementById('statEndpoints').textContent=ENDPOINTS.length;
+
+  // Set nav method labels from data source (kept in sync automatically)
+  ENDPOINTS.forEach(ep=>{
+    const navItem=document.querySelector(`.nav-item[data-target="${ep.id}"] .nav-method`);
+    if(navItem){
+      navItem.textContent = ep.method === 'DELETE' ? 'DEL' : ep.method;
+      navItem.style.cssText = METHOD_STYLE[ep.method] || '';
+    }
+  });
+
+  // Bind language tabs
+  document.querySelectorAll('.lang-tabs').forEach(group=>{
+    const gname=group.dataset.group;
+    group.querySelectorAll('.lang-tab').forEach(tab=>{
+      tab.addEventListener('click', ()=>{
+        group.querySelectorAll('.lang-tab').forEach(t=>t.classList.remove('active'));
+        tab.classList.add('active');
+        document.querySelectorAll(`.lang-panel[data-group="${gname}"]`).forEach(p=>p.classList.remove('active'));
+        document.querySelector(`.lang-panel[data-group="${gname}"][data-lang="${tab.dataset.lang}"]`).classList.add('active');
+      });
+    });
+  });
+
+  // Replace placeholder domain with actual origin across rendered code
+  const origin=window.location.origin || 'https://domain-anda.com';
+  if(origin!=='https://domain-anda.com'){
+    document.querySelectorAll('pre.code code').forEach(el=>{
+      el.innerHTML=el.innerHTML.replaceAll('https://domain-anda.com', origin);
+    });
+  }
+
+  bindNav();
+}
+
+/* ===== Sidebar control ===== */
 const sidebar = document.getElementById('sidebar');
 const overlay = document.getElementById('overlay');
 function openSb(){ sidebar.classList.add('open'); overlay.classList.add('show'); }
@@ -810,45 +1092,35 @@ document.getElementById('openSidebar').addEventListener('click', openSb);
 document.getElementById('closeSidebar').addEventListener('click', closeSb);
 overlay.addEventListener('click', closeSb);
 
-document.querySelectorAll('.nav-item').forEach(item=>{
-  item.addEventListener('click', ()=>{
-    const target = document.getElementById(item.dataset.target);
-    if(target){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
-    document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
-    item.classList.add('active');
-    if(window.innerWidth < 860) closeSb();
-  });
-});
-
-// Highlight active nav on scroll
-const sections = Array.from(document.querySelectorAll('section.block[id]'));
-const navMap = {};
-document.querySelectorAll('.nav-item[data-target]').forEach(n=>navMap[n.dataset.target]=n);
-const io = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
+function bindNav(){
+  document.querySelectorAll('.nav-item').forEach(item=>{
+    item.onclick = ()=>{
+      const target = document.getElementById(item.dataset.target);
+      if(target){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
       document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
-      const nav = navMap[e.target.id];
-      if(nav) nav.classList.add('active');
-    }
+      item.classList.add('active');
+      if(window.innerWidth < 860) closeSb();
+    };
   });
-}, {rootMargin:'-20% 0px -70% 0px'});
-sections.forEach(s=>io.observe(s));
 
-// ===== Lang tabs =====
-document.querySelectorAll('.lang-tabs').forEach(group=>{
-  const gname = group.dataset.group;
-  group.querySelectorAll('.lang-tab').forEach(tab=>{
-    tab.addEventListener('click', ()=>{
-      group.querySelectorAll('.lang-tab').forEach(t=>t.classList.remove('active'));
-      tab.classList.add('active');
-      document.querySelectorAll(`.lang-panel[data-group="${gname}"]`).forEach(p=>p.classList.remove('active'));
-      document.querySelector(`.lang-panel[data-group="${gname}"][data-lang="${tab.dataset.lang}"]`).classList.add('active');
+  const sections = Array.from(document.querySelectorAll('section.block[id]'));
+  const navMap = {};
+  document.querySelectorAll('.nav-item[data-target]').forEach(n=>navMap[n.dataset.target]=n);
+
+  if(window._navIo) window._navIo.disconnect();
+  window._navIo = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+        const nav = navMap[e.target.id];
+        if(nav) nav.classList.add('active');
+      }
     });
-  });
-});
+  }, {rootMargin:'-20% 0px -70% 0px'});
+  sections.forEach(s=>window._navIo.observe(s));
+}
 
-// ===== Copy to clipboard =====
+/* ===== Copy to clipboard ===== */
 function copyCode(btn){
   const pre = btn.closest('.code-block').querySelector('pre.code');
   const text = pre.innerText;
@@ -859,17 +1131,19 @@ function copyCode(btn){
     showToast('success','Kode berhasil disalin ke clipboard');
     setTimeout(()=>{ btn.classList.remove('copied'); btn.innerHTML = original; }, 1800);
   }).catch(()=>{
-    showToast('info','Gagal menyalin, salin manual ya');
+    showToast('error','Gagal menyalin, salin manual ya');
   });
 }
 
-// ===== Toast system =====
+/* ===== Toast system ===== */
 function showToast(type, message){
   const host = document.getElementById('toast-host');
   const el = document.createElement('div');
   el.className = 'toast ' + type;
   const icon = type === 'success'
     ? '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>'
+    : type === 'error'
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M18 6L6 18M6 6l12 12"/></svg>'
     : '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>';
   el.innerHTML = `<span class="tic">${icon}</span><span>${message}</span>`;
   host.appendChild(el);
@@ -880,13 +1154,99 @@ function showToast(type, message){
   }, 3200);
 }
 
-// ===== Modal control (kept available, optional trigger) =====
-function closeModal(){ document.getElementById('copyModal').classList.remove('show'); }
+/* ================================================================
+   TRY-ENDPOINT MODAL — structured, responsive, consistent with API Key auth
+   ================================================================ */
+let activeEp=null;
+const tryModal=document.getElementById('tryModal');
 
-// ===== Dynamic domain + settings fetch (real-time, no simulation) =====
+function openTry(epId){
+  const ep=ENDPOINTS.find(e=>e.id===epId); if(!ep) return;
+  activeEp=ep;
+  document.getElementById('tryTitle').textContent=ep.title.replace(/&amp;/g,'&');
+  document.getElementById('tryMethodPath').textContent=ep.method+' '+ep.path;
+
+  const authLabel = ep.special ? 'Token Webhook' : 'API Key';
+  const authPlaceholder = ep.special ? '<PAYHOOK_TOKEN_ANDA>' : 'PM-xxxxxxxxxxxxxxxxxxxxxxxxxxxxx';
+
+  let html=`<div class="field">
+    <label>${authLabel} <span class="req-star">*</span></label>
+    <input type="text" id="f_apiKey" placeholder="${authPlaceholder}" autocomplete="off" spellcheck="false">
+    <div class="hint">Header: Authorization: Bearer &lt;${ep.special ? 'PAYHOOK_TOKEN' : 'API_KEY'}&gt;</div>
+  </div>`;
+  (ep.params||[]).forEach(p=>{
+    html+=`<div class="field">
+      <label>${p.name} <span class="req-star">*</span>${p.in==='path'?' <span class="path-tag">(path)</span>':''}</label>
+      <input type="${p.type==='number'?'number':'text'}" id="f_${p.name}" placeholder="${p.example}" spellcheck="false">
+      <div class="hint">${p.desc}</div>
+    </div>`;
+  });
+  document.getElementById('tryFields').innerHTML=html;
+  document.getElementById('tryResultBox').classList.remove('show');
+  document.getElementById('tryResultPre').textContent='';
+  tryModal.classList.add('show');
+  setTimeout(()=>document.getElementById('f_apiKey').focus(), 150);
+}
+function closeTry(){ tryModal.classList.remove('show'); activeEp=null; }
+document.getElementById('tryClose').addEventListener('click', closeTry);
+tryModal.addEventListener('click', e=>{ if(e.target===tryModal) closeTry(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeTry(); });
+
+document.getElementById('trySend').addEventListener('click', async ()=>{
+  if(!activeEp) return;
+  const ep=activeEp;
+  const btn=document.getElementById('trySend');
+  const apiKey=document.getElementById('f_apiKey').value.trim();
+  if(!apiKey){ showToast('error', (ep.special?'Token webhook':'API Key') + ' wajib diisi'); return; }
+
+  let path=ep.path;
+  const bodyObj={};
+  let missing=false;
+  (ep.params||[]).forEach(p=>{
+    const el=document.getElementById('f_'+p.name);
+    if(!el) return;
+    const val=el.value.trim();
+    if(!val){ missing=true; el.style.borderColor='var(--accent-a)'; return; }
+    el.style.borderColor='';
+    if(p.in==='path') path=path.replace(':'+p.name, encodeURIComponent(val));
+    else bodyObj[p.name]=p.type==='number'?Number(val):val;
+  });
+  if(missing){ showToast('error','Lengkapi semua parameter wajib'); return; }
+
+  btn.classList.add('loading'); btn.disabled=true;
+  const origin=window.location.origin;
+  const opts={ method:ep.method, headers:{ 'Authorization':'Bearer '+apiKey, 'Content-Type':'application/json' } };
+  if(Object.keys(bodyObj).length) opts.body=JSON.stringify(bodyObj);
+
+  try{
+    const res=await fetch(origin+path, opts);
+    let data; try{ data=await res.json(); }catch(e){ data={ raw: await res.text() }; }
+    const box=document.getElementById('tryResultBox');
+    const head=document.getElementById('tryResultHead');
+    const pre=document.getElementById('tryResultPre');
+    box.classList.add('show');
+    head.className='result-head '+(res.ok?'ok':'fail');
+    head.textContent=(res.ok?'✓ ':'✕ ')+res.status+' '+res.statusText;
+    pre.textContent=JSON.stringify(data, null, 2);
+    showToast(res.ok?'success':'error', res.ok?'Request berhasil!':'Cek response error');
+  }catch(err){
+    document.getElementById('tryResultBox').classList.add('show');
+    document.getElementById('tryResultHead').className='result-head fail';
+    document.getElementById('tryResultHead').textContent='✕ Network Error';
+    document.getElementById('tryResultPre').textContent=String(err);
+    showToast('error','Gagal menghubungi server');
+  }finally{
+    btn.classList.remove('loading'); btn.disabled=false;
+  }
+});
+
+/* ===== Dynamic domain + settings fetch (real-time, no simulation) ===== */
 (function initDynamic(){
   const origin = window.location.origin || 'https://domain-anda.com';
   document.getElementById('baseUrlText').textContent = origin + '/api';
+
+  renderAll();
+
   document.querySelectorAll('.tk-url').forEach(el=>{
     el.textContent = el.textContent.replace('https://domain-anda.com', origin);
   });
@@ -907,15 +1267,12 @@ function closeModal(){ document.getElementById('copyModal').classList.remove('sh
       if(s.favicon){
         document.getElementById('favicon').setAttribute('href', s.favicon);
       }
-      if(s.og-image){
-        document.getElementById('og-image').setAttribute('content', s.og-image);
+      if(s.og_image){
+        document.getElementById('og-image').setAttribute('content', s.og_image);
       }
     })
     .catch(()=>{ /* silent — keep defaults if settings endpoint unreachable */ });
 })();
-
-// Count actual endpoint sections for the stat chip
-document.getElementById('statEndpoints').textContent = document.querySelectorAll('.ep-row').length;
 </script>
 
 </body>
