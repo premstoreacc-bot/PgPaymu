@@ -1,732 +1,1134 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- Meta Tags Dinamis -->
-    <title id="meta-title">Paymu - Payment Gateway Modern & Dinamis</title>
-    <meta name="description" id="meta-desc" content="Paymu adalah solusi payment gateway tanpa potongan dengan sistem QRIS dinamis.">
-    <meta property="og:title" id="og-title" content="Paymu - Payment Gateway Modern">
-    <meta property="og:description" id="og-desc" content="Terima pembayaran dengan mudah, cepat, dan validasi otomatis.">
-    <meta property="og:image" id="og-image" content="https://via.placeholder.com/1200x630?text=PAYMU+OG+IMAGE">
-    <link rel="icon" id="favicon" href="https://via.placeholder.com/32?text=P" type="image/x-icon">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="meta-title">Paymu — Payment Gateway Modern</title>
+<meta name="description" id="meta-desc" content="Paymu - Solusi Payment Gateway Modern untuk merchant Indonesia.">
+<meta property="og:title" id="og-title" content="Paymu — Payment Gateway Modern">
+<meta property="og:description" id="og-desc" content="Paymu - Solusi Payment Gateway Modern untuk merchant Indonesia.">
+<meta property="og:image" id="og-image" content="https://files.catbox.moe/2ic08g.png">
+<link rel="icon" id="favicon" href="https://files.catbox.moe/2ic08g.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16140f;
+  --paper:#f4ede0;
+  --paper-2:#eee3cf;
+  --card:#fffaf0;
+  --accent-a:#ff5e3a;
+  --accent-b:#1f7a5c;
+  --accent-c:#f2b705;
+  --accent-d:#3a5ba0;
+  --line:#16140f;
+  --shadow:#16140f;
+  --muted:#5b5645;
+  --code-bg:#1b1812;
+  --radius:10px;
+  --bw:2.5px;
+  --sb:260px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:radial-gradient(circle at 1px 1px,rgba(22,20,15,.06) 1px,transparent 1.6px) 0 0/22px 22px,var(--paper);
+  color:var(--ink);font-family:'Space Grotesk',sans-serif;font-size:15px;line-height:1.55;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+code,pre,.mono{font-family:'JetBrains Mono',monospace;}
+::-webkit-scrollbar{width:8px;}
+::-webkit-scrollbar-track{background:var(--paper-2);}
+::-webkit-scrollbar-thumb{background:var(--ink);border-radius:6px;border:2px solid var(--paper-2);}
 
-    <!-- Google Fonts: Syne (Heading) & Space Grotesk (Body) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+/* ===== SIDEBAR ===== */
+.sidebar{
+  position:fixed;top:0;left:0;height:100vh;width:var(--sb);
+  background:var(--paper-2);border-right:var(--bw) solid var(--line);
+  z-index:200;display:flex;flex-direction:column;overflow:hidden;
+  transition:transform .3s cubic-bezier(.2,.9,.25,1);
+}
+.sidebar-inner{display:flex;flex-direction:column;height:100%;overflow-y:auto;}
+.sb-logo{padding:22px 18px 18px;border-bottom:2px solid var(--ink);background:var(--card);display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.sb-logo img{height:46px;object-fit:contain;display:block;}
+.sb-logo .brand{font-weight:900;font-size:17px;letter-spacing:-.2px;}
+.sb-logo .dot{width:8px;height:8px;background:var(--accent-a);border:2px solid var(--ink);border-radius:2px;transform:rotate(10deg);flex-shrink:0;}
+.close-sb{display:none;width:30px;height:30px;border:2px solid var(--ink);border-radius:7px;background:var(--card);cursor:pointer;align-items:center;justify-content:center;margin-left:auto;flex-shrink:0;}
+.close-sb svg{width:15px;height:15px;}
+.sb-nav{padding:14px 12px;flex:1;display:flex;flex-direction:column;gap:4px;}
+.sb-section{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding:12px 10px 5px;}
+.sb-item{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;
+  font-weight:700;font-size:13px;text-transform:uppercase;border:2px solid transparent;
+  transition:all .15s ease;cursor:pointer;
+}
+.sb-item svg{width:16px;height:16px;flex-shrink:0;stroke-width:2.2;}
+.sb-item:hover{background:var(--card);border-color:var(--ink);transform:translateX(2px);}
+.sb-item.active{background:var(--ink);color:var(--paper);}
+.sb-item.highlight{background:var(--accent-a);color:#fff;border-color:var(--ink);box-shadow:3px 3px 0 var(--shadow);}
+.sb-item.highlight:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow);}
 
-    <style>
-        /* ==========================================
-           NEO-BRUTALISM CSS VARIABLES & RESET
-        ========================================== */
-        :root {
-            --bg-color: #f0f0f0; 
-            --primary: #4361ee; 
-            --accent: #fca311; 
-            --wa-color: #25D366;
-            --tg-color: #0088cc;
-            --text-main: #000000;
-            --border-heavy: 3px solid #000;
-            --shadow-brutal: 6px 6px 0px #000;
-            --shadow-brutal-press: 2px 2px 0px #000;
-            --radius: 12px;
-            --transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
-            
-            --font-heading: 'Syne', sans-serif;
-            --font-body: 'Space Grotesk', sans-serif;
-        }
+/* ===== OVERLAY ===== */
+.overlay{position:fixed;inset:0;background:rgba(22,20,15,.4);z-index:190;opacity:0;pointer-events:none;transition:opacity .25s;}
+.overlay.show{opacity:1;pointer-events:auto;}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+/* ===== TOPBAR ===== */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;gap:12px;
+  padding:11px 20px;background:var(--paper);
+  border-bottom:var(--bw) solid var(--line);
+  margin-left:var(--sb);
+}
+.burger{
+  width:40px;height:40px;border:var(--bw) solid var(--line);border-radius:8px;
+  background:var(--card);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;box-shadow:3px 3px 0 var(--shadow);flex-shrink:0;
+  transition:transform .1s;
+}
+.burger:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow);}
+.burger svg{width:18px;height:18px;}
+.topbar .tb-brand{font-weight:900;font-size:17px;display:flex;align-items:center;gap:8px;}
+.topbar .tb-brand .dot{width:9px;height:9px;background:var(--accent-a);border:2px solid var(--ink);border-radius:2px;transform:rotate(8deg);}
+.topbar .spacer{flex:1;}
+.topbar .pill{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;border:2px solid var(--ink);padding:5px 10px;border-radius:7px;background:var(--accent-c);box-shadow:2px 2px 0 var(--shadow);}
+.tb-actions{display:flex;gap:8px;align-items:center;}
+.btn-login{display:flex;align-items:center;gap:6px;border:2.5px solid var(--ink);border-radius:8px;padding:8px 14px;font-weight:800;font-size:12.5px;text-transform:uppercase;background:var(--card);box-shadow:3px 3px 0 var(--shadow);transition:.1s;}
+.btn-login:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow);}
+.btn-login svg{width:14px;height:14px;}
+.btn-daftar{display:flex;align-items:center;gap:6px;border:2.5px solid var(--ink);border-radius:8px;padding:8px 14px;font-weight:800;font-size:12.5px;text-transform:uppercase;background:var(--accent-a);color:#fff;box-shadow:3px 3px 0 var(--shadow);transition:.1s;}
+.btn-daftar:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow);}
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: var(--font-body);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+/* ===== MAIN ===== */
+.main{margin-left:var(--sb);display:flex;flex-direction:column;min-height:100vh;}
+section{scroll-margin-top:70px;}
 
-        h1, h2, h3, h4, h5, h6 {
-            font-family: var(--font-heading);
-            letter-spacing: -1px;
-        }
+/* ===== HERO ===== */
+.hero{
+  min-height:88vh;display:flex;align-items:center;
+  padding:60px 48px;gap:52px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;right:-80px;top:-80px;
+  width:340px;height:340px;background:var(--accent-c);
+  border:4px solid var(--ink);border-radius:50%;opacity:.55;
+  animation:floatOrb 6s ease-in-out infinite;
+}
+.hero::after{
+  content:"";position:absolute;left:-60px;bottom:-60px;
+  width:220px;height:220px;background:var(--accent-a);
+  border:4px solid var(--ink);border-radius:28px;opacity:.4;
+  transform:rotate(20deg);animation:floatOrb 8s ease-in-out infinite reverse;
+}
+@keyframes floatOrb{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-18px) rotate(4deg);}}
+.hero-left{flex:1;position:relative;z-index:2;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--ink);color:var(--paper);
+  padding:6px 14px;border-radius:99px;font-size:11.5px;font-weight:800;
+  text-transform:uppercase;letter-spacing:.7px;margin-bottom:22px;
+}
+.hero-badge .pulse{width:8px;height:8px;background:var(--accent-b);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.4);opacity:.7;}}
+.hero h1{
+  font-size:clamp(32px,5vw,56px);font-weight:900;line-height:1.08;
+  letter-spacing:-1px;margin-bottom:18px;
+}
+.hero h1 .hl{background:var(--accent-c);padding:0 6px;border:2.5px solid var(--ink);border-radius:6px;display:inline-block;}
+.hero p{font-size:16px;color:var(--muted);max-width:460px;line-height:1.65;margin-bottom:28px;font-weight:500;}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;}
+.cta-primary{
+  display:flex;align-items:center;gap:9px;
+  background:var(--ink);color:var(--paper);
+  border:2.5px solid var(--ink);border-radius:10px;
+  padding:14px 22px;font-weight:800;font-size:14px;text-transform:uppercase;
+  box-shadow:5px 5px 0 var(--accent-a);transition:.12s;
+}
+.cta-primary:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--accent-a);}
+.cta-primary:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--accent-a);}
+.cta-primary svg{width:18px;height:18px;}
+.cta-secondary{
+  display:flex;align-items:center;gap:9px;
+  background:var(--card);color:var(--ink);
+  border:2.5px solid var(--ink);border-radius:10px;
+  padding:14px 22px;font-weight:800;font-size:14px;text-transform:uppercase;
+  box-shadow:5px 5px 0 var(--shadow);transition:.12s;
+}
+.cta-secondary:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--shadow);}
+.cta-secondary svg{width:18px;height:18px;}
+.hero-right{flex:0 0 auto;position:relative;z-index:2;}
+.hero-img-wrap{
+  width:280px;height:320px;
+  border:var(--bw) solid var(--ink);border-radius:18px;
+  background:var(--card);box-shadow:8px 8px 0 var(--shadow);
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.hero-img-wrap img{width:100%;height:100%;object-fit:contain;padding:20px;}
+.hero-img-badge{
+  position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
+  background:var(--ink);color:var(--paper);border-radius:8px;
+  padding:8px 16px;font-size:11px;font-weight:800;text-transform:uppercase;
+  white-space:nowrap;letter-spacing:.4px;
+}
 
-        a {
-            text-decoration: none;
-            color: inherit;
-            cursor: pointer;
-        }
+/* ===== STATS CARDS ===== */
+.stats-wrap{
+  padding:0 48px 50px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;
+}
+.stat-card{
+  background:var(--card);border:var(--bw) solid var(--ink);border-radius:14px;
+  padding:20px 22px;box-shadow:4px 4px 0 var(--shadow);
+  display:flex;flex-direction:column;gap:8px;
+  opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease;
+}
+.stat-card.visible{opacity:1;transform:translateY(0);}
+.stat-icon{
+  width:38px;height:38px;border-radius:9px;border:2px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.stat-icon svg{width:18px;height:18px;}
+.stat-val{font-size:22px;font-weight:900;letter-spacing:-.5px;}
+.stat-label{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);}
+.stat-sub{font-size:11px;color:var(--muted);font-weight:600;}
 
-        /* ==========================================
-           COMPONENTS & ANIMATIONS
-        ========================================== */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+/* ===== SECTION GENERIC ===== */
+.section{padding:70px 48px;}
+.section-alt{background:radial-gradient(circle at 1px 1px,rgba(22,20,15,.04) 1px,transparent 1.6px) 0 0/20px 20px,var(--paper-2);}
+.section-head{margin-bottom:40px;}
+.section-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  border:2.5px solid var(--ink);border-radius:99px;
+  padding:5px 14px;font-size:11.5px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.6px;background:var(--accent-c);box-shadow:2px 2px 0 var(--shadow);
+  margin-bottom:14px;
+}
+.section-badge svg{width:13px;height:13px;}
+.section-head h2{font-size:clamp(24px,4vw,38px);font-weight:900;letter-spacing:-.5px;margin-bottom:10px;}
+.section-head p{color:var(--muted);font-size:15px;max-width:580px;font-weight:500;}
 
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 14px 28px;
-            font-weight: 700;
-            font-size: 1.1rem;
-            border: var(--border-heavy);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-brutal);
-            transition: var(--transition);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            position: relative;
-            overflow: hidden;
-        }
+/* ===== HOW IT WORKS ===== */
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+.step-card{
+  background:var(--card);border:var(--bw) solid var(--ink);border-radius:14px;
+  padding:24px;box-shadow:5px 5px 0 var(--shadow);
+  position:relative;overflow:hidden;
+  opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease;
+}
+.step-card.visible{opacity:1;transform:translateY(0);}
+.step-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--shadow);}
+.step-num{
+  width:38px;height:38px;background:var(--ink);color:var(--paper);
+  border-radius:9px;font-weight:900;font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:14px;
+}
+.step-card h3{font-size:15px;font-weight:800;margin-bottom:7px;text-transform:uppercase;}
+.step-card p{font-size:13px;color:var(--muted);line-height:1.6;}
+.step-tag{
+  position:absolute;top:14px;right:14px;
+  font-size:9.5px;font-weight:800;text-transform:uppercase;
+  border:2px solid var(--ink);padding:2px 8px;border-radius:6px;
+  background:var(--accent-c);
+}
 
-        .btn-primary { background-color: var(--primary); color: #fff; }
-        .btn-accent { background-color: var(--accent); color: #000; }
-        .btn-white { background-color: #fff; color: #000; }
+/* ===== CAROUSEL E-WALLET ===== */
+.carousel-wrap{overflow:hidden;border-top:var(--bw) solid var(--ink);border-bottom:var(--bw) solid var(--ink);background:var(--card);padding:18px 0;margin:0 0 0 0;}
+.carousel-track{display:flex;gap:36px;width:max-content;animation:slide 18s linear infinite;}
+.carousel-track:hover{animation-play-state:paused;}
+@keyframes slide{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.carousel-item{
+  display:flex;align-items:center;gap:12px;
+  border:2.5px solid var(--ink);border-radius:12px;
+  padding:10px 18px;background:var(--paper);
+  box-shadow:3px 3px 0 var(--shadow);flex-shrink:0;
+  font-weight:800;font-size:13.5px;
+}
+.carousel-item img{height:32px;width:auto;object-fit:contain;}
 
-        .btn:hover {
-            transform: translate(2px, 2px);
-            box-shadow: 4px 4px 0px #000;
-        }
-        .btn:active {
-            transform: translate(6px, 6px);
-            box-shadow: 0px 0px 0px #000;
-        }
+/* ===== FLOW CARDS (Deposit/WD) ===== */
+.flow-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.flow-card{
+  background:var(--card);border:var(--bw) solid var(--ink);border-radius:14px;
+  padding:26px;box-shadow:5px 5px 0 var(--shadow);
+  opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease;
+}
+.flow-card.visible{opacity:1;transform:translateY(0);}
+.flow-header{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+.flow-icon{
+  width:44px;height:44px;border-radius:11px;border:2.5px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.flow-icon svg{width:22px;height:22px;}
+.flow-header h3{font-size:17px;font-weight:900;text-transform:uppercase;}
+.flow-steps{display:flex;flex-direction:column;gap:10px;}
+.flow-step{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:10px 12px;background:var(--paper-2);
+  border:2px solid var(--ink);border-radius:8px;
+}
+.flow-step .fn{
+  width:22px;height:22px;background:var(--ink);color:var(--paper);
+  border-radius:5px;font-size:11px;font-weight:900;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.flow-step p{font-size:13px;font-weight:600;color:var(--muted);line-height:1.5;}
+.fee-box{
+  margin-top:14px;padding:12px 14px;
+  border:2px dashed var(--ink);border-radius:8px;
+  background:var(--paper);font-size:12.5px;
+}
+.fee-box .fee-row{display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px;}
+.fee-box .fee-row:last-child{margin-bottom:0;}
+.fee-box .fee-hl{color:var(--accent-a);font-weight:900;}
 
-        .card {
-            background-color: #fff;
-            border: var(--border-heavy);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-brutal);
-            padding: 35px;
-            transition: var(--transition);
-        }
+/* ===== API DOCS SECTION ===== */
+.api-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:28px;align-items:start;}
+.api-info h3{font-size:20px;font-weight:900;margin-bottom:12px;text-transform:uppercase;}
+.api-info p{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:16px;}
+.api-feat{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+.api-feat-item{
+  display:flex;align-items:center;gap:9px;
+  padding:9px 12px;background:var(--paper-2);
+  border:2px solid var(--ink);border-radius:8px;
+  font-size:13px;font-weight:700;
+}
+.api-feat-item svg{width:15px;height:15px;flex-shrink:0;}
+.api-doc-logo{
+  width:100%;max-width:260px;border:var(--bw) solid var(--ink);border-radius:14px;
+  background:var(--card);box-shadow:5px 5px 0 var(--shadow);overflow:hidden;margin-bottom:16px;
+}
+.api-doc-logo img{width:100%;object-fit:contain;padding:20px;display:block;}
+.api-doc-link{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--accent-d);color:#fff;
+  border:2.5px solid var(--ink);border-radius:10px;
+  padding:12px 20px;font-weight:800;font-size:13px;text-transform:uppercase;
+  box-shadow:4px 4px 0 var(--shadow);transition:.12s;
+}
+.api-doc-link:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--shadow);}
+.api-doc-link svg{width:16px;height:16px;}
 
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: 10px 10px 0px #000;
-        }
+/* ===== CODE EXAMPLES ===== */
+.code-panel{background:var(--card);border:var(--bw) solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:5px 5px 0 var(--shadow);}
+.code-tabs{display:flex;border-bottom:2.5px solid var(--ink);background:var(--paper-2);}
+.code-tab{
+  padding:9px 16px;font-size:12px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.4px;cursor:pointer;border-right:2px solid var(--ink);
+  transition:background .15s;
+}
+.code-tab:last-child{border-right:none;}
+.code-tab.active{background:var(--ink);color:var(--paper);}
+.code-tab:hover:not(.active){background:var(--card);}
+.code-content{display:none;}
+.code-content.active{display:block;}
+.code-top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;background:#241f17;border-bottom:2px solid #3a342a;
+}
+.code-dots{display:flex;gap:5px;}
+.code-dots span{width:9px;height:9px;border-radius:50%;}
+.code-dots span:nth-child(1){background:#ff5f57;}
+.code-dots span:nth-child(2){background:#febc2e;}
+.code-dots span:nth-child(3){background:#28c840;}
+.copy-btn{
+  display:flex;align-items:center;gap:5px;
+  background:var(--accent-c);color:var(--ink);
+  border:2px solid var(--ink);border-radius:7px;
+  padding:4px 10px;font-size:11px;font-weight:800;
+  cursor:pointer;transition:.1s;
+}
+.copy-btn:active{transform:scale(.93);}
+.copy-btn.ok{background:var(--accent-b);color:#fff;}
+.copy-btn svg{width:12px;height:12px;}
+pre.codeblock{
+  margin:0;background:#1b1812;color:#f4ede0;
+  padding:18px;overflow-x:auto;font-size:12.5px;line-height:1.7;
+}
+.tk-k{color:#7fd9c4;}.tk-s{color:#f4c869;}.tk-n{color:#ff9d76;}
+.tk-b{color:#9bd1ff;}.tk-p{color:#8a8475;}.tk-c{color:#73705f;font-style:italic;}
+.tk-fn{color:#c9b6ff;}.tk-cm{color:#ff8a73;font-weight:700;}
 
-        /* ==========================================
-           HEADER / NAVBAR
-        ========================================== */
-        header {
-            background-color: #fff;
-            border-bottom: var(--border-heavy);
-            padding: 15px 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+/* ===== BLOG ===== */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
+.blog-card{
+  background:var(--card);border:var(--bw) solid var(--ink);border-radius:14px;
+  padding:22px;box-shadow:5px 5px 0 var(--shadow);
+  opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease;
+}
+.blog-card.visible{opacity:1;transform:translateY(0);}
+.blog-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--shadow);}
+.blog-tag{
+  display:inline-block;font-size:10px;font-weight:800;text-transform:uppercase;
+  border:2px solid var(--ink);padding:2px 9px;border-radius:6px;
+  margin-bottom:12px;
+}
+.blog-card h3{font-size:15px;font-weight:800;margin-bottom:8px;line-height:1.35;}
+.blog-card p{font-size:13px;color:var(--muted);line-height:1.6;}
 
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+/* ===== FOOTER ===== */
+footer{
+  border-top:var(--bw) solid var(--ink);
+  background:var(--ink);color:var(--paper);
+  padding:50px 48px 32px;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;margin-bottom:40px;}
+.footer-brand img{height:48px;object-fit:contain;margin-bottom:14px;display:block;}
+.footer-brand p{font-size:13px;color:rgba(244,237,224,.65);line-height:1.65;}
+.footer-col h4{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;margin-bottom:14px;color:rgba(244,237,224,.55);}
+.footer-link{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 0;font-size:13.5px;font-weight:600;
+  color:var(--paper);opacity:.85;
+  transition:opacity .15s;
+}
+.footer-link:hover{opacity:1;}
+.footer-link svg{width:15px;height:15px;flex-shrink:0;}
+.footer-contact-item{
+  display:flex;align-items:center;gap:9px;
+  padding:7px 0;font-size:13px;color:rgba(244,237,224,.75);font-weight:500;
+}
+.footer-contact-item svg{width:15px;height:15px;flex-shrink:0;opacity:.8;}
+.footer-bottom{
+  border-top:1px solid rgba(244,237,224,.15);
+  padding-top:22px;display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;font-size:12px;color:rgba(244,237,224,.45);font-weight:600;
+}
+.footer-bottom .fb-badge{
+  background:var(--accent-c);color:var(--ink);
+  border:2px solid rgba(244,237,224,.3);border-radius:7px;
+  padding:5px 12px;font-size:11px;font-weight:800;text-transform:uppercase;
+}
 
-        .nav-left {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
+/* ===== TOAST ===== */
+.toast-host{position:fixed;bottom:20px;right:20px;z-index:999;display:flex;flex-direction:column;gap:8px;}
+.toast{
+  display:flex;align-items:center;gap:10px;
+  background:var(--ink);color:var(--paper);
+  border:2.5px solid var(--ink);border-radius:10px;
+  padding:10px 15px;font-size:13px;font-weight:600;
+  box-shadow:4px 4px 0 var(--accent-c);
+  transform:translateX(120%);transition:transform .3s cubic-bezier(.2,.9,.25,1);
+  min-width:200px;max-width:300px;
+}
+.toast.show{transform:translateX(0);}
+.toast-ic{width:18px;height:18px;border-radius:50%;background:var(--accent-b);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.toast-ic svg{width:10px;height:10px;}
 
-        .menu-btn {
-            background: var(--accent);
-            border: 3px solid #000;
-            color: #000;
-            font-size: 1.8rem;
-            width: 50px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 4px 4px 0px #000;
-            border-radius: 8px;
-            transition: var(--transition);
-        }
+/* ===== COUNTER ANIM ===== */
+@keyframes countUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
 
-        .menu-btn:active {
-            transform: translate(4px, 4px);
-            box-shadow: 0px 0px 0px #000;
-        }
-
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.8rem;
-            font-weight: 800;
-            font-family: var(--font-heading);
-            text-transform: uppercase;
-        }
-
-        .logo-img { max-height: 40px; display: none; }
-
-        .nav-links {
-            display: flex;
-            gap: 20px;
-            align-items: center;
-        }
-
-        .nav-links a { font-weight: 700; position: relative; }
-        
-        .nav-links a:not(.btn)::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 3px;
-            bottom: -5px;
-            left: 0;
-            background-color: #000;
-            transition: width 0.3s;
-        }
-        .nav-links a:not(.btn):hover::after { width: 100%; }
-
-        /* ==========================================
-           MARQUEE (TEKS BERJALAN DINAMIS)
-        ========================================== */
-        .marquee-wrapper {
-            background: #000;
-            color: #fff;
-            padding: 10px 0;
-            overflow: hidden;
-            white-space: nowrap;
-            border-bottom: var(--border-heavy);
-            display: flex;
-            font-weight: 700;
-            letter-spacing: 1px;
-            font-size: 0.9rem;
-        }
-
-        .marquee-content {
-            display: inline-block;
-            animation: marquee 25s linear infinite;
-        }
-
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        /* ==========================================
-           SIDEBAR DINAMIS
-        ========================================== */
-        .sidebar-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(4px);
-            z-index: 998;
-            opacity: 0;
-            visibility: hidden;
-            transition: var(--transition);
-        }
-
-        .sidebar-overlay.active { opacity: 1; visibility: visible; }
-
-        .sidebar {
-            position: fixed;
-            top: 0; left: -350px;
-            width: 320px; height: 100vh;
-            background-color: #fff;
-            border-right: var(--border-heavy);
-            box-shadow: 15px 0 0 rgba(0,0,0,0.2);
-            z-index: 999;
-            transition: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-            padding: 30px 25px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .sidebar.active { left: 0; }
-
-        .sidebar-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 40px;
-            padding-bottom: 20px;
-            border-bottom: 3px solid #000;
-        }
-
-        .sidebar-title { font-size: 1.8rem; font-weight: 800; font-family: var(--font-heading); }
-
-        .close-btn {
-            background: #ff4757;
-            border: 3px solid #000;
-            color: #fff;
-            font-size: 1.5rem;
-            width: 45px; height: 45px;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer;
-            box-shadow: 4px 4px 0px #000;
-            border-radius: 8px;
-            transition: var(--transition);
-        }
-
-        .close-btn:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px #000; }
-
-        .sidebar-nav { display: flex; flex-direction: column; gap: 15px; }
-
-        .sidebar-nav a {
-            font-size: 1.3rem;
-            font-weight: 700;
-            padding: 12px 20px;
-            border: 3px solid transparent;
-            border-radius: 8px;
-            transition: var(--transition);
-        }
-
-        .sidebar-nav a:not(.btn):hover {
-            border: 3px solid #000;
-            background-color: var(--bg-color);
-            transform: translateX(10px);
-            box-shadow: 4px 4px 0px #000;
-        }
-
-        /* ==========================================
-           HERO SECTION
-        ========================================== */
-        .hero {
-            padding: 100px 0;
-            text-align: center;
-            background: url('data:image/svg+xml;utf8,<svg width="20" height="20" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="2" fill="%23000" fill-opacity="0.1"/></svg>');
-            border-bottom: var(--border-heavy);
-        }
-
-        .hero h1 {
-            font-size: clamp(3rem, 6vw, 5rem);
-            line-height: 1.05;
-            margin-bottom: 25px;
-        }
-
-        .hero h1 span {
-            color: #000;
-            display: inline-block;
-            transform: rotate(-3deg);
-            background: var(--accent);
-            padding: 5px 15px;
-            border: var(--border-heavy);
-            border-radius: 8px;
-            box-shadow: 6px 6px 0px #000;
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            max-width: 650px;
-            margin: 0 auto 40px;
-            font-weight: 600;
-            color: #222;
-        }
-
-        .hero-btns {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        /* ==========================================
-           CARA PENGGUNAAN
-        ========================================== */
-        .steps-section {
-            padding: 100px 0;
-            background-color: var(--primary);
-            color: #fff;
-            border-bottom: var(--border-heavy);
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 3rem;
-            margin-bottom: 60px;
-            color: #fff;
-            text-shadow: 4px 4px 0px #000;
-            -webkit-text-stroke: 1px #000;
-        }
-
-        .steps-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 35px;
-        }
-
-        .step-card {
-            background: #fff;
-            color: #000;
-            position: relative;
-            padding-top: 45px;
-        }
-
-        .step-number {
-            position: absolute;
-            top: -25px;
-            left: -20px;
-            background: var(--accent);
-            color: #000;
-            width: 60px;
-            height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            font-family: var(--font-heading);
-            border: var(--border-heavy);
-            border-radius: 12px;
-            box-shadow: 4px 4px 0px #000;
-            transform: rotate(-5deg);
-        }
-
-        .step-card h3 { font-size: 1.5rem; margin-bottom: 12px; }
-
-        /* ==========================================
-           FOOTER & CUSTOMER SERVICE
-        ========================================== */
-        footer {
-            background-color: #fff;
-            padding: 70px 0 30px;
-            border-top: var(--border-heavy);
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 50px;
-            margin-bottom: 50px;
-        }
-
-        .footer-brand { display: flex; flex-direction: column; gap: 20px; }
-
-        .company-name {
-            font-family: var(--font-heading);
-            font-weight: 800;
-            font-size: 1.5rem;
-            padding: 8px 15px;
-            background: var(--accent);
-            border: 3px solid #000;
-            display: inline-block;
-            box-shadow: 4px 4px 0px #000;
-            width: fit-content;
-            transform: rotate(-2deg);
-        }
-
-        .footer-links h4 {
-            font-size: 1.5rem;
-            margin-bottom: 20px;
-            border-bottom: 4px solid #000;
-            padding-bottom: 5px;
-            display: inline-block;
-        }
-
-        .footer-links ul { list-style: none; }
-        .footer-links li { margin-bottom: 12px; }
-        .footer-links a { font-weight: 700; font-size: 1.1rem; transition: var(--transition); }
-        .footer-links a:hover { color: var(--primary); padding-left: 8px; }
-
-        /* TOMBOL CUSTOMER SERVICE KHUSUS */
-        .cs-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin-top: 10px;
-        }
-
-        .cs-btn {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            padding: 12px 20px;
-            border: 3px solid #000;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 1.1rem;
-            box-shadow: 4px 4px 0px #000;
-            transition: var(--transition);
-        }
-
-        .cs-btn.wa { background-color: var(--wa-color); color: #fff; }
-        .cs-btn.tg { background-color: var(--tg-color); color: #fff; }
-
-        .cs-btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #000; }
-        .cs-btn:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px #000; }
-
-        .cs-icon {
-            background: #fff;
-            border: 2px solid #000;
-            border-radius: 50%;
-            width: 36px; height: 36px;
-            display: flex; align-items: center; justify-content: center;
-        }
-        
-        .cs-icon svg {
-            width: 20px;
-            height: 20px;
-            display: block;
-        }
-
-        .copyright {
-            text-align: center;
-            padding-top: 25px;
-            border-top: 3px dashed #000;
-            font-weight: 700;
-            font-size: 1rem;
-        }
-
-        @media (max-width: 768px) {
-            .nav-links.desktop-only { display: none; }
-            .hero h1 { font-size: 2.5rem; }
-            .hero-btns { flex-direction: column; }
-            .hero-btns .btn { width: 100%; }
-        }
-    </style>
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .flow-grid{grid-template-columns:1fr;}
+  .api-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .hero{flex-direction:column;padding:40px 24px;}
+  .hero-right{display:none;}
+  .section{padding:50px 24px;}
+  .stats-wrap{padding:0 24px 40px;}
+}
+@media(max-width:680px){
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);}
+  .close-sb{display:flex;}
+  .topbar{margin-left:0;}
+  .main{margin-left:0;}
+  .footer-grid{grid-template-columns:1fr;}
+  .section{padding:40px 18px;}
+  .stats-wrap{padding:0 18px 36px;}
+  .hero{padding:30px 18px;}
+  .tb-actions .btn-login{display:none;}
+}
+</style>
 </head>
 <body>
 
-    <!-- OVERLAY SIDEBAR -->
-    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+<div class="toast-host" id="toastHost"></div>
+<div class="overlay" id="overlay"></div>
 
-    <!-- SIDEBAR MENU -->
-    <aside id="sidebar" class="sidebar">
-        <div class="sidebar-header">
-            <div class="sidebar-title" id="site-name-sidebar">PAYMU</div>
-            <button id="close-sidebar" class="close-btn">✖</button>
-        </div>
-        <nav class="sidebar-nav">
-            <a href="#cara-pakai" class="sidebar-link">Cara Penggunaan</a>
-            <a href="/faq" class="sidebar-link">Bantuan / FAQ</a>
-            <a href="/documentaci" class="sidebar-link">API Dokumentasi</a>
-            <hr style="border: 2px solid #000; margin: 15px 0;">
-            <a href="/member/login" class="btn btn-white sidebar-link">Login Dashboard</a>
-            <a href="/member/register" class="btn btn-primary sidebar-link">Buat Akun Baru</a>
-        </nav>
-    </aside>
-
-    <!-- HEADER -->
-    <header>
-        <div class="container nav-container">
-            <div class="nav-left">
-                <button id="open-sidebar" class="menu-btn">☰</button>
-                <div class="logo-area">
-                    <img src="" alt="Logo" class="logo-img" id="nav-logo">
-                    <span id="site-name-nav">PAYMU</span>
-                </div>
-            </div>
-            
-            <nav class="nav-links desktop-only">
-                <a href="#cara-pakai">Cara Kerja</a>
-                <a href="/member/faq">Bantuan</a>
-                <a href="/member/login" class="btn btn-white">Login</a>
-                <a href="/member/register" class="btn btn-primary">Daftar</a>
-            </nav>
-        </div>
-    </header>
-
-    <!-- MARQUEE BERJALAN DINAMIS -->
-    <div class="marquee-wrapper">
-        <div class="marquee-content">
-            ✦ POTONGAN 0% FEE ✦ VALIDASI REAL-TIME OTOMATIS ✦ QRIS DINAMIS ✦ PENCAIRAN INSTAN KE REKENING ✦ API DEVELOPER FRIENDLY ✦ AMAN & TERPERCAYA ✦ POTONGAN 0% FEE ✦ VALIDASI REAL-TIME OTOMATIS ✦ QRIS DINAMIS ✦ PENCAIRAN INSTAN KE REKENING ✦
-        </div>
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-inner">
+    <div class="sb-logo">
+      <img src="member/image/logo-paymu.png" alt="Paymu" onerror="this.style.display='none'">
+      <span class="brand">Paymu</span>
+      <div class="dot"></div>
+      <div class="close-sb" id="closeSb">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </div>
     </div>
+    <nav class="sb-nav">
+      <div class="sb-section">Navigasi</div>
+      <a href="#hero" class="sb-item active" onclick="closeSidebar()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Beranda
+      </a>
+      <a href="#cara-kerja" class="sb-item" onclick="closeSidebar()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        Cara Kerja
+      </a>
+      <a href="#deposit-wd" class="sb-item" onclick="closeSidebar()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+        Deposit & Withdraw
+      </a>
+      <a href="#api-docs" class="sb-item" onclick="closeSidebar()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        API Dokumentasi
+      </a>
+      <a href="#blog" class="sb-item" onclick="closeSidebar()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Blog
+      </a>
+      <a href="#tentang" class="sb-item" onclick="closeSidebar()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        Tentang
+      </a>
+      <div class="sb-section" style="margin-top:10px;">Akun</div>
+      <a href="/member/login" class="sb-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+        Masuk / Login
+      </a>
+      <a href="/member/register" class="sb-item highlight">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+        Daftar Gratis
+      </a>
+    </nav>
+  </div>
+</aside>
 
-    <!-- HERO SECTION -->
-    <section class="hero">
-        <div class="container">
-            <h1 id="hero-title">Revolusi Payment Gateway <br><span>Tanpa Potongan</span></h1>
-            <p id="hero-subtitle">Terima pembayaran via QRIS Dinamis langsung ke akun paymu Anda. Validasi otomatis, pintar, rapi, dan instan.</p>
-            <div class="hero-btns">
-                <a href="/member/register" class="btn btn-primary">Mulai Sekarang ➔</a>
-                <a href="#cara-pakai" class="btn btn-white">Pelajari Cara Kerja</a>
-            </div>
+<!-- TOPBAR -->
+<div class="topbar" id="topbar">
+  <div class="burger" id="burger">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </div>
+  <div class="tb-brand"><span class="dot"></span>Paymu</div>
+  <div class="spacer"></div>
+  <div class="pill">v1 · Live</div>
+  <div class="tb-actions">
+    <a href="/member/login" class="btn-login">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+      Login
+    </a>
+    <a href="/member/register" class="btn-daftar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+      Daftar
+    </a>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="pulse"></span>
+        Sistem Aktif & Beroperasi
+      </div>
+      <h1>Payment<br>Gateway <span class="hl">Modern</span><br>untuk Merchant</h1>
+      <p>Terima pembayaran QRIS dinamis, kelola saldo merchant, dan integrasikan dengan API kami dalam hitungan menit. Tanpa ribet, tanpa kode rumit.</p>
+      <div class="hero-cta">
+        <a href="/member/register" class="cta-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M13 2L3 14h9l-1 8 9-12h-7l1-8z"/></svg>
+          Mulai Gratis
+        </a>
+        <a href="#cara-kerja" class="cta-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          Cara Kerja
+        </a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img-wrap">
+        <img src="member/image/logo-daftar.png" alt="Daftar Paymu" onerror="this.src=''; this.style.display='none';">
+        <div class="hero-img-badge">⚡ Daftar &amp; Langsung Aktif</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-wrap" id="statsWrap">
+    <div class="stat-card" data-delay="0">
+      <div class="stat-icon" style="background:#fef08a;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <div class="stat-val" id="statMerchant">–</div>
+      <div class="stat-label">Total Merchant</div>
+      <div class="stat-sub">Akun aktif terdaftar</div>
+    </div>
+    <div class="stat-card" data-delay="100">
+      <div class="stat-icon" style="background:#c7e9d8;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg>
+      </div>
+      <div class="stat-val" id="statTrx">–</div>
+      <div class="stat-label">Transaksi Sukses</div>
+      <div class="stat-sub">Total berhasil diproses</div>
+    </div>
+    <div class="stat-card" data-delay="200">
+      <div class="stat-icon" style="background:#bfe0ff;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+      </div>
+      <div class="stat-val" id="statBalance">–</div>
+      <div class="stat-label">Total Saldo Merchant</div>
+      <div class="stat-sub">Saldo aktif di platform</div>
+    </div>
+    <div class="stat-card" data-delay="300">
+      <div class="stat-icon" style="background:#ffd6cf;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      </div>
+      <div class="stat-val">24 Jam</div>
+      <div class="stat-label">Masa Aktif Invoice</div>
+      <div class="stat-sub">QRIS berlaku 24 jam penuh</div>
+    </div>
+  </div>
+
+  <!-- CARA KERJA -->
+  <section class="section" id="cara-kerja">
+    <div class="section-head">
+      <div class="section-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        Cara Kerja
+      </div>
+      <h2>Simpel. Cepat. Aman.</h2>
+      <p>Sistem Paymu dirancang agar merchant bisa langsung terima pembayaran dalam 3 langkah mudah.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card" data-delay="0">
+        <div class="step-tag" style="background:var(--accent-c);">Langkah 1</div>
+        <div class="step-num">01</div>
+        <h3>Daftar & Aktifkan Akun</h3>
+        <p>Buat akun merchant gratis. API Key otomatis di-generate saat pendaftaran, langsung siap pakai.</p>
+      </div>
+      <div class="step-card" data-delay="120">
+        <div class="step-tag" style="background:#c7e9d8;">Langkah 2</div>
+        <div class="step-num">02</div>
+        <h3>Buat Invoice QRIS</h3>
+        <p>Kirim nominal via API, sistem generate QRIS dinamis dengan kode unik otomatis untuk setiap transaksi.</p>
+      </div>
+      <div class="step-card" data-delay="240">
+        <div class="step-tag" style="background:#bfe0ff;">Langkah 3</div>
+        <div class="step-num">03</div>
+        <h3>Bayar & Saldo Masuk</h3>
+        <p>Customer scan QRIS, webhook otomatis mendeteksi pembayaran, saldo langsung masuk ke akun merchant.</p>
+      </div>
+      <div class="step-card" data-delay="360">
+        <div class="step-tag" style="background:#ffd6cf;">Langkah 4</div>
+        <div class="step-num">04</div>
+        <h3>Tarik Dana Kapan Saja</h3>
+        <p>Ajukan penarikan ke rekening e-wallet OVO, DANA, GoPay, atau ShopeePay kapan saja kamu mau.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- E-WALLET CAROUSEL -->
+  <div class="carousel-wrap">
+    <div class="carousel-track" id="carouselTrack">
+      <!-- Original items -->
+      <div class="carousel-item"><img src="member/image/logo-qris.png" alt="QRIS" onerror="this.style.display='none'">QRIS</div>
+      <div class="carousel-item"><img src="member/image/logo-dana.png" alt="DANA" onerror="this.style.display='none'">DANA</div>
+      <div class="carousel-item"><img src="member/image/logo-ovo.png" alt="OVO" onerror="this.style.display='none'">OVO</div>
+      <div class="carousel-item"><img src="member/image/logo-gopay.png" alt="GoPay" onerror="this.style.display='none'">GoPay</div>
+      <div class="carousel-item"><img src="member/image/logo-shopeepay.png" alt="ShopeePay" onerror="this.style.display='none'">ShopeePay</div>
+      <div class="carousel-item" style="background:var(--accent-c);border-color:var(--ink);">⚡ Pembayaran Instan</div>
+      <div class="carousel-item" style="background:#c7e9d8;border-color:var(--ink);">🔒 Transaksi Aman</div>
+      <div class="carousel-item" style="background:#bfe0ff;border-color:var(--ink);">📱 QRIS Dinamis</div>
+      <!-- Duplikat untuk loop mulus -->
+      <div class="carousel-item"><img src="member/image/logo-qris.png" alt="QRIS" onerror="this.style.display='none'">QRIS</div>
+      <div class="carousel-item"><img src="member/image/logo-dana.png" alt="DANA" onerror="this.style.display='none'">DANA</div>
+      <div class="carousel-item"><img src="member/image/logo-ovo.png" alt="OVO" onerror="this.style.display='none'">OVO</div>
+      <div class="carousel-item"><img src="member/image/logo-gopay.png" alt="GoPay" onerror="this.style.display='none'">GoPay</div>
+      <div class="carousel-item"><img src="member/image/logo-shopeepay.png" alt="ShopeePay" onerror="this.style.display='none'">ShopeePay</div>
+      <div class="carousel-item" style="background:var(--accent-c);border-color:var(--ink);">⚡ Pembayaran Instan</div>
+      <div class="carousel-item" style="background:#c7e9d8;border-color:var(--ink);">🔒 Transaksi Aman</div>
+      <div class="carousel-item" style="background:#bfe0ff;border-color:var(--ink);">📱 QRIS Dinamis</div>
+    </div>
+  </div>
+
+  <!-- DEPOSIT & WITHDRAW -->
+  <section class="section section-alt" id="deposit-wd">
+    <div class="section-head">
+      <div class="section-badge" style="background:var(--accent-b);color:#fff;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+        Keuangan
+      </div>
+      <h2>Deposit & Tarik Dana</h2>
+      <p>Proses deposit via QRIS dinamis dan penarikan ke e-wallet favorit kamu dengan fee yang transparan.</p>
+    </div>
+    <div class="flow-grid">
+      <div class="flow-card" data-delay="0">
+        <div class="flow-header">
+          <div class="flow-icon" style="background:#fef08a;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg>
+          </div>
+          <h3>Cara Deposit</h3>
         </div>
-    </section>
-
-    <!-- CARA PENGGUNAAN -->
-    <section id="cara-pakai" class="steps-section">
-        <div class="container">
-            <h2 class="section-title">Bagaimana Ini Bekerja?</h2>
-            <div class="steps-grid">
-                
-                <div class="card step-card">
-                    <div class="step-number">1</div>
-                    <h3>Registrasi Cepat</h3>
-                    <p>Buat akun gratis dalam 1 menit. Akses dashboard Anda dan dapatkan <b>Secret API Key</b> khusus untuk integrasi sistem.</p>
-                </div>
-
-                <div class="card step-card">
-                    <div class="step-number">2</div>
-                    <h3>Setup Akun Anda</h3>
-                    <p>Sistem QRIS sudah kami sediakan otomatis Sistem kami akan menyulapnya menjadi QRIS dinamis ber-kode unik.</p>
-                </div>
-
-                <div class="card step-card">
-                    <div class="step-number">3</div>
-                    <h3>Integrasi API</h3>
-                    <p>Gunakan endpoint API kami yang sangat mudah dipahami untuk menghubungkan website / bot Anda dengan sistem checkout Paymu.</p>
-                </div>
-
-                <div class="card step-card">
-                    <div class="step-number">4</div>
-                    <h3>Auto-Validasi</h3>
-                    <p>Customer transfer sesuai nominal unik. Sistem pintar kami melacak mutasi masuk dan otomatis mengubah tagihan jadi "Success".</p>
-                </div>
-
-            </div>
+        <div class="flow-steps">
+          <div class="flow-step"><div class="fn">1</div><p>Login ke dashboard, pilih menu <strong>Deposit</strong></p></div>
+          <div class="flow-step"><div class="fn">2</div><p>Masukkan nominal minimal <strong>Rp 500</strong></p></div>
+          <div class="flow-step"><div class="fn">3</div><p>Sistem generate QRIS dinamis dengan <strong>kode unik</strong> otomatis</p></div>
+          <div class="flow-step"><div class="fn">4</div><p>Scan & bayar — saldo masuk <strong>otomatis</strong> via webhook</p></div>
         </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                
-                <!-- Brand Info -->
-                <div class="footer-brand">
-                    <img src="" alt="Footer Logo" class="footer-logo-img" id="footer-logo">
-                    <div class="company-name">Paymu</div>
-                    <p style="font-weight: 700; font-size: 1.1rem; margin-top: -5px;">Part of PT JADELTWO CORE</p>
-                    <p style="font-size: 1rem; color: #444; line-height: 1.4;">
-                        Solusi payment gateway cerdas masa kini. Memangkas biaya admin demi keuntungan maksimal Anda.
-                    </p>
-                </div>
-                
-                <!-- Navigasi Cepat -->
-                <div class="footer-links">
-                    <h4>Pintasan</h4>
-                    <ul>
-                        <li><a href="/member/login">➔ Masuk Dashboard</a></li>
-                        <li><a href="/member/register">➔ Pendaftaran Akun</a></li>
-                        <li><a href="/member/documentaci">➔ Dokumentasi API</a></li>
-                        <li><a href="/member/faq">➔ Pusat Bantuan / FAQ</a></li>
-                    </ul>
-                </div>
-
-                <!-- Customer Service Interaktif -->
-                <div class="footer-links">
-                    <h4>Butuh Bantuan?</h4>
-                    <p style="margin-bottom: 15px; font-weight: 600;">Hubungi tim support kami yang online 24/7:</p>
-                    <div class="cs-buttons">
-                        <!-- Tombol WA dengan Icon SVG -->
-                        <a href="https://wa.me/6283136711869" target="_blank" class="cs-btn wa">
-                            <span class="cs-icon">
-                                <svg viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
-                                </svg>
-                            </span> 
-                            WhatsApp CS
-                        </a>
-                        <!-- Tombol Telegram dengan Icon SVG -->
-                        <a href="https://t.me/cswarungnokos" target="_blank" class="cs-btn tg">
-                            <span class="cs-icon">
-                                <svg viewBox="0 0 24 24" fill="#0088cc" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-                                </svg>
-                            </span> 
-                            Telegram CS
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-            
-            <div class="copyright">
-                &copy; <span id="current-year"></span> <span id="site-name-footer">Paymu</span>. Hak Cipta Dilindungi Oleh Undang-Undang.
-            </div>
+        <div class="fee-box">
+          <div class="fee-row"><span>Nominal Rp 500–999</span><span class="fee-hl">+Rp 50–99 kode unik</span></div>
+          <div class="fee-row"><span>Nominal Rp 1.000+</span><span class="fee-hl">+Rp 100–500 kode unik</span></div>
+          <div class="fee-row"><span>Masa berlaku</span><span class="fee-hl">24 jam</span></div>
         </div>
-    </footer>
+      </div>
+      <div class="flow-card" data-delay="150">
+        <div class="flow-header">
+          <div class="flow-icon" style="background:#c7e9d8;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21V3M5 16l7 5 7-5M5 8l7-5 7 5"/></svg>
+          </div>
+          <h3>Cara Withdraw</h3>
+        </div>
+        <div class="flow-steps">
+          <div class="flow-step"><div class="fn">1</div><p>Daftarkan rekening e-wallet di menu <strong>Rekening</strong> (maks 4)</p></div>
+          <div class="flow-step"><div class="fn">2</div><p>Pilih menu <strong>Withdraw</strong>, pilih rekening tujuan</p></div>
+          <div class="flow-step"><div class="fn">3</div><p>Masukkan nominal minimal <strong>Rp 10.000</strong></p></div>
+          <div class="flow-step"><div class="fn">4</div><p>Admin memproses, saldo dipotong + biaya admin</p></div>
+        </div>
+        <div class="fee-box">
+          <div class="fee-row"><span>E-wallet didukung</span><span class="fee-hl">OVO · DANA · GoPay · ShopeePay</span></div>
+          <div class="fee-row"><span>Biaya admin</span><span class="fee-hl">Rp 1.000 per tarik</span></div>
+          <div class="fee-row"><span>Minimal penarikan</span><span class="fee-hl">Rp 10.000</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- JAVASCRIPT LOGIC -->
-    <script>
-        // ==========================================
-        // LOGIKA SIDEBAR DINAMIS
-        // ==========================================
-        const openSidebarBtn = document.getElementById('open-sidebar');
-        const closeSidebarBtn = document.getElementById('close-sidebar');
-        const sidebar = document.getElementById('sidebar');
-        const sidebarOverlay = document.getElementById('sidebar-overlay');
-        const sidebarLinks = document.querySelectorAll('.sidebar-link');
+  <!-- API DOCS -->
+  <section class="section" id="api-docs">
+    <div class="section-head">
+      <div class="section-badge" style="background:var(--accent-d);color:#fff;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        Developer
+      </div>
+      <h2>Integrasi API Mudah</h2>
+      <p>REST API JSON lengkap dengan dokumentasi interaktif. Integrasikan dalam hitungan menit ke sistem apapun.</p>
+    </div>
+    <div class="api-grid">
+      <div>
+        <div class="api-doc-logo">
+          <img src="member/image/logo-api-documentaci.png" alt="API Docs" onerror="this.style.display='none'">
+        </div>
+        <div class="api-feat">
+          <div class="api-feat-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-b)" stroke-width="2.3"><path d="M20 6L9 17l-5-5"/></svg>
+            API Key otomatis saat daftar — format <code style="background:var(--paper-2);padding:1px 6px;border-radius:4px;">PM-xxxx</code>
+          </div>
+          <div class="api-feat-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-b)" stroke-width="2.3"><path d="M20 6L9 17l-5-5"/></svg>
+            QRIS Dinamis dengan CRC16 real-time
+          </div>
+          <div class="api-feat-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-b)" stroke-width="2.3"><path d="M20 6L9 17l-5-5"/></svg>
+            Webhook notifikasi otomatis via Telegram
+          </div>
+          <div class="api-feat-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-b)" stroke-width="2.3"><path d="M20 6L9 17l-5-5"/></svg>
+            Google SSO — Login tanpa password
+          </div>
+          <div class="api-feat-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-b)" stroke-width="2.3"><path d="M20 6L9 17l-5-5"/></svg>
+            19+ endpoint siap pakai, JSON response
+          </div>
+        </div>
+        <a href="/member/documentaci" class="api-doc-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Buka Dokumentasi API
+        </a>
+      </div>
+      <div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;font-weight:600;">Contoh integrasi deposit — pilih bahasa:</p>
+        <div class="code-panel">
+          <div class="code-tabs">
+            <div class="code-tab active" data-target="tab-node">Node.js</div>
+            <div class="code-tab" data-target="tab-php">PHP</div>
+            <div class="code-tab" data-target="tab-go">Go</div>
+            <div class="code-tab" data-target="tab-py">Python</div>
+          </div>
+          <!-- Node.js -->
+          <div class="code-content active" id="tab-node">
+            <div class="code-top"><div class="code-dots"><span></span><span></span><span></span></div><span style="color:#8a8475;font-size:11.5px;font-family:'JetBrains Mono',monospace;">deposit.js</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
+            <pre class="codeblock"><code><span class="tk-cm">const</span> axios = <span class="tk-fn">require</span>(<span class="tk-s">'axios'</span>);
 
-        function toggleSidebar() {
-            sidebar.classList.toggle('active');
-            sidebarOverlay.classList.toggle('active');
-        }
+<span class="tk-cm">async function</span> <span class="tk-fn">createDeposit</span>(amount) {
+  <span class="tk-cm">const</span> res = <span class="tk-cm">await</span> axios.<span class="tk-fn">post</span>(
+    <span class="tk-s">`<span class="tk-n">${BASE_URL}</span>/api/deposit/create`</span>,
+    { amount },
+    {
+      headers: {
+        <span class="tk-s">'Authorization'</span>: <span class="tk-s">`Bearer <span class="tk-n">${API_KEY}</span>`</span>,
+        <span class="tk-s">'Content-Type'</span>: <span class="tk-s">'application/json'</span>
+      }
+    }
+  );
+  <span class="tk-cm">const</span> { trxId, qr_image, total, fee } = res.data.data;
+  console.<span class="tk-fn">log</span>(<span class="tk-s">'Invoice:'</span>, trxId, <span class="tk-s">'Total:'</span>, total);
+  <span class="tk-cm">return</span> res.data.data;
+}
 
-        openSidebarBtn.addEventListener('click', toggleSidebar);
-        closeSidebarBtn.addEventListener('click', toggleSidebar);
-        sidebarOverlay.addEventListener('click', toggleSidebar);
+<span class="tk-fn">createDeposit</span>(<span class="tk-n">100000</span>);</code></pre>
+          </div>
+          <!-- PHP -->
+          <div class="code-content" id="tab-php">
+            <div class="code-top"><div class="code-dots"><span></span><span></span><span></span></div><span style="color:#8a8475;font-size:11.5px;font-family:'JetBrains Mono',monospace;">deposit.php</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
+            <pre class="codeblock"><code><span class="tk-p">&lt;?php</span>
+<span class="tk-cm">$apiKey</span> = <span class="tk-s">'PM-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'</span>;
+<span class="tk-cm">$baseUrl</span> = <span class="tk-s">'https://domain-anda.com'</span>;
 
-        sidebarLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                sidebar.classList.remove('active');
-                sidebarOverlay.classList.remove('active');
-            });
-        });
+<span class="tk-cm">$ch</span> = <span class="tk-fn">curl_init</span>(<span class="tk-s">"$baseUrl/api/deposit/create"</span>);
+<span class="tk-fn">curl_setopt_array</span>(<span class="tk-cm">$ch</span>, [
+  CURLOPT_POST           => <span class="tk-b">true</span>,
+  CURLOPT_RETURNTRANSFER => <span class="tk-b">true</span>,
+  CURLOPT_HTTPHEADER     => [
+    <span class="tk-s">"Authorization: Bearer <span class="tk-cm">$apiKey</span>"</span>,
+    <span class="tk-s">"Content-Type: application/json"</span>
+  ],
+  CURLOPT_POSTFIELDS => <span class="tk-fn">json_encode</span>([
+    <span class="tk-s">'amount'</span> => <span class="tk-n">100000</span>
+  ])
+]);
+<span class="tk-cm">$response</span> = <span class="tk-fn">json_decode</span>(<span class="tk-fn">curl_exec</span>(<span class="tk-cm">$ch</span>), <span class="tk-b">true</span>);
+<span class="tk-fn">echo</span> <span class="tk-s">"TrxID: "</span> . <span class="tk-cm">$response</span>[<span class="tk-s">'data'</span>][<span class="tk-s">'trxId'</span>];</code></pre>
+          </div>
+          <!-- Go -->
+          <div class="code-content" id="tab-go">
+            <div class="code-top"><div class="code-dots"><span></span><span></span><span></span></div><span style="color:#8a8475;font-size:11.5px;font-family:'JetBrains Mono',monospace;">deposit.go</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
+            <pre class="codeblock"><code><span class="tk-cm">package</span> main
 
-        // ==========================================
-        // LOGIKA SETTINGS WEB DINAMIS
-        // ==========================================
-        document.getElementById('current-year').textContent = new Date().getFullYear();
+<span class="tk-cm">import</span> (
+  <span class="tk-s">"bytes"</span>
+  <span class="tk-s">"encoding/json"</span>
+  <span class="tk-s">"fmt"</span>
+  <span class="tk-s">"net/http"</span>
+)
 
-        async function loadWebSettings() {
-            try {
-                // Placeholder Data dari Database (Bisa diisi via Admin nanti)
-                const defaultSettings = {
-                    site_name: "Paymu",
-                    description: "Terima pembayaran via QRIS Dinamis langsung ke akun paymu Anda.",
-                    logo_url: "", 
-                    favicon_url: "",
-                    og_image: ""
-                };
-                applySettings(defaultSettings);
-            } catch (error) {
-                console.error("Gagal memuat pengaturan web:", error);
-            }
-        }
+<span class="tk-cm">func</span> <span class="tk-fn">createDeposit</span>(apiKey, baseURL <span class="tk-b">string</span>, amount <span class="tk-b">int</span>) {
+  body, _ := json.<span class="tk-fn">Marshal</span>(<span class="tk-cm">map</span>[<span class="tk-b">string</span>]<span class="tk-b">int</span>{<span class="tk-s">"amount"</span>: amount})
+  req, _ := http.<span class="tk-fn">NewRequest</span>(<span class="tk-s">"POST"</span>,
+    baseURL+<span class="tk-s">"/api/deposit/create"</span>,
+    bytes.<span class="tk-fn">NewBuffer</span>(body))
 
-        function applySettings(settings) {
-            if(settings.site_name) {
-                document.getElementById('site-name-nav').textContent = settings.site_name;
-                document.getElementById('site-name-sidebar').textContent = settings.site_name;
-                document.getElementById('site-name-footer').textContent = settings.site_name;
-                document.getElementById('meta-title').textContent = `${settings.site_name} - Payment Gateway Modern`;
-                document.getElementById('og-title').content = `${settings.site_name} - Payment Gateway`;
-                document.querySelector('.company-name').textContent = settings.site_name;
-            }
+  req.Header.<span class="tk-fn">Set</span>(<span class="tk-s">"Authorization"</span>, <span class="tk-s">"Bearer "</span>+apiKey)
+  req.Header.<span class="tk-fn">Set</span>(<span class="tk-s">"Content-Type"</span>, <span class="tk-s">"application/json"</span>)
 
-            if(settings.description) {
-                document.getElementById('meta-desc').content = settings.description;
-                document.getElementById('og-desc').content = settings.description;
-            }
+  resp, _ := (&amp;http.Client{}).<span class="tk-fn">Do</span>(req)
+  <span class="tk-cm">defer</span> resp.Body.<span class="tk-fn">Close</span>()
+  fmt.<span class="tk-fn">Println</span>(<span class="tk-s">"Status:"</span>, resp.Status)
+}</code></pre>
+          </div>
+          <!-- Python -->
+          <div class="code-content" id="tab-py">
+            <div class="code-top"><div class="code-dots"><span></span><span></span><span></span></div><span style="color:#8a8475;font-size:11.5px;font-family:'JetBrains Mono',monospace;">deposit.py</span><button class="copy-btn" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Salin</button></div>
+            <pre class="codeblock"><code><span class="tk-cm">import</span> requests
 
-            if(settings.logo_url && settings.logo_url !== "") {
-                const navLogo = document.getElementById('nav-logo');
-                const footerLogo = document.getElementById('footer-logo');
-                
-                navLogo.src = settings.logo_url;
-                navLogo.style.display = 'block';
-                document.getElementById('site-name-nav').style.display = 'none'; 
+API_KEY = <span class="tk-s">"PM-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"</span>
+BASE_URL = <span class="tk-s">"https://domain-anda.com"</span>
 
-                footerLogo.src = settings.logo_url;
-                footerLogo.style.display = 'block';
-                document.querySelector('.company-name').style.display = 'none'; 
-            }
+<span class="tk-cm">def</span> <span class="tk-fn">create_deposit</span>(amount: <span class="tk-b">int</span>) -> <span class="tk-b">dict</span>:
+    headers = {
+        <span class="tk-s">"Authorization"</span>: <span class="tk-s">f"Bearer {API_KEY}"</span>,
+        <span class="tk-s">"Content-Type"</span>: <span class="tk-s">"application/json"</span>,
+    }
+    response = requests.<span class="tk-fn">post</span>(
+        <span class="tk-s">f"{BASE_URL}/api/deposit/create"</span>,
+        json={<span class="tk-s">"amount"</span>: amount},
+        headers=headers
+    )
+    data = response.<span class="tk-fn">json</span>()
+    <span class="tk-fn">print</span>(<span class="tk-s">f"TrxID: {data['data']['trxId']}"</span>)
+    <span class="tk-cm">return</span> data[<span class="tk-s">'data'</span>]
 
-            if(settings.favicon_url) document.getElementById('favicon').href = settings.favicon_url;
-            if(settings.og_image) document.getElementById('og-image').content = settings.og_image;
-        }
+<span class="tk-fn">create_deposit</span>(<span class="tk-n">100000</span>)</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        document.addEventListener('DOMContentLoaded', loadWebSettings);
-    </script>
+  <!-- BLOG -->
+  <section class="section section-alt" id="blog">
+    <div class="section-head">
+      <div class="section-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Blog
+      </div>
+      <h2>Artikel & Panduan</h2>
+      <p>Tips integrasi, cara kerja QRIS, dan panduan teknis untuk merchant Paymu.</p>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card" data-delay="0">
+        <div class="blog-tag" style="background:var(--accent-c);">Tutorial</div>
+        <h3>Cara Membuat Invoice QRIS Dinamis dengan API Paymu</h3>
+        <p>Panduan langkah demi langkah mengintegrasikan API Paymu untuk generate QRIS otomatis di sistem kamu.</p>
+      </div>
+      <div class="blog-card" data-delay="100">
+        <div class="blog-tag" style="background:#c7e9d8;">Keamanan</div>
+        <h3>Memahami Webhook & Validasi Token Payhook</h3>
+        <p>Bagaimana Paymu memastikan notifikasi pembayaran yang masuk benar-benar valid dan aman dari spoofing.</p>
+      </div>
+      <div class="blog-card" data-delay="200">
+        <div class="blog-tag" style="background:#bfe0ff;">API</div>
+        <h3>API Key vs JWT — Kapan Menggunakan Masing-Masing</h3>
+        <p>Penjelasan perbedaan autentikasi di sistem Paymu: kapan pakai API Key dan kapan gunakan JWT token sesi.</p>
+      </div>
+      <div class="blog-card" data-delay="300">
+        <div class="blog-tag" style="background:#ffd6cf;">Notifikasi</div>
+        <h3>Setup Telegram Whitelist untuk Notifikasi Deposit Realtime</h3>
+        <p>Daftarkan hingga 3 ID Telegram agar setiap deposit sukses langsung masuk ke chat kamu secara otomatis.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TENTANG -->
+  <section class="section" id="tentang">
+    <div class="section-head">
+      <div class="section-badge" style="background:var(--accent-a);color:#fff;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        Tentang
+      </div>
+      <h2>Tentang Paymu</h2>
+      <p>Payment gateway modern yang dibangun untuk memudahkan merchant menerima pembayaran digital di Indonesia.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+      <div style="background:var(--card);border:var(--bw) solid var(--ink);border-radius:14px;padding:26px;box-shadow:5px 5px 0 var(--shadow);">
+        <h3 style="font-size:15px;font-weight:900;text-transform:uppercase;margin-bottom:16px;">Misi Kami</h3>
+        <p style="font-size:14px;color:var(--muted);line-height:1.7;">Paymu hadir untuk mempermudah merchant Indonesia menerima pembayaran digital via QRIS dengan sistem yang andal, transparan, dan mudah diintegrasikan ke platform apapun.</p>
+      </div>
+      <div style="background:var(--card);border:var(--bw) solid var(--ink);border-radius:14px;padding:26px;box-shadow:5px 5px 0 var(--shadow);">
+        <h3 style="font-size:15px;font-weight:900;text-transform:uppercase;margin-bottom:16px;">Lokasi</h3>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span style="font-weight:700;font-size:14px;">Tokyo, Jepang 🇯🇵</span>
+        </div>
+        <p style="font-size:13px;color:var(--muted);">Beroperasi secara penuh remote, melayani merchant seluruh Indonesia.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="member/image/logo-paymu.png" alt="Paymu" onerror="this.style.display='none'">
+        <p>Solusi payment gateway modern untuk merchant Indonesia. QRIS dinamis, API lengkap, notifikasi realtime.</p>
+      </div>
+      <div>
+        <h4>Navigasi</h4>
+        <a href="#cara-kerja" class="footer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Cara Kerja</a>
+        <a href="#deposit-wd" class="footer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Deposit &amp; Withdraw</a>
+        <a href="/member/documentaci" class="footer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>API Dokumentasi</a>
+        <a href="#blog" class="footer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Blog</a>
+      </div>
+      <div>
+        <h4>Akun</h4>
+        <a href="/member/register" class="footer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>Daftar Merchant</a>
+        <a href="/member/login" class="footer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>Login Dashboard</a>
+        <a href="/member/documentaci" class="footer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 17l-5-5 5-5M15 7l5 5-5 5"/></svg>Dokumentasi API</a>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <a href="https://wa.me/6283136711869" target="_blank" class="footer-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 0111.19 19a19.5 19.5 0 01-6-6A19.79 19.79 0 012.1 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          WhatsApp CS
+        </a>
+        <a href="https://t.me/channelpaymu" target="_blank" class="footer-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.2 2.8L1 10.4l7.6 2.7 2 6.8 4.4-4.5 5.2 3.7 1-15.3z"/></svg>
+          Channel Telegram
+        </a>
+        <a href="https://t.me/channelpaymu" target="_blank" class="footer-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 0111.19 19a19.5 19.5 0 01-6-6A19.79 19.79 0 012.1 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Telegram CS
+        </a>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Tokyo, Jepang 🇯🇵
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Paymu. All rights reserved.</span>
+      <span class="fb-badge">⚡ Payment Gateway</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+// ===== SIDEBAR =====
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('overlay');
+function openSidebar(){ sidebar.classList.add('open'); overlay.classList.add('show'); }
+function closeSidebar(){ sidebar.classList.remove('open'); overlay.classList.remove('show'); }
+document.getElementById('burger').addEventListener('click', openSidebar);
+document.getElementById('closeSb').addEventListener('click', closeSidebar);
+overlay.addEventListener('click', closeSidebar);
+
+// ===== TOPBAR RESPONSIVE =====
+const topbar = document.getElementById('topbar');
+let lastScroll = 0;
+window.addEventListener('scroll', ()=>{
+  const cur = window.scrollY;
+  if(cur > lastScroll && cur > 80){ topbar.style.transform = 'translateY(-100%)'; }
+  else { topbar.style.transform = 'translateY(0)'; }
+  lastScroll = cur;
+}, {passive:true});
+topbar.style.transition = 'transform .3s ease';
+
+// ===== CODE TABS =====
+document.querySelectorAll('.code-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    const panel = tab.closest('.code-panel');
+    panel.querySelectorAll('.code-tab').forEach(t=>t.classList.remove('active'));
+    panel.querySelectorAll('.code-content').forEach(c=>c.classList.remove('active'));
+    tab.classList.add('active');
+    const target = document.getElementById(tab.dataset.target);
+    if(target) target.classList.add('active');
+  });
+});
+
+// ===== COPY CODE =====
+function copyCode(btn){
+  const pre = btn.closest('.code-top').nextElementSibling;
+  navigator.clipboard.writeText(pre.innerText).then(()=>{
+    const orig = btn.innerHTML;
+    btn.classList.add('ok');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Tersalin';
+    showToast('Kode berhasil disalin!');
+    setTimeout(()=>{ btn.classList.remove('ok'); btn.innerHTML = orig; }, 1800);
+  });
+}
+
+// ===== TOAST =====
+function showToast(msg){
+  const host = document.getElementById('toastHost');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = `<span class="toast-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><span>${msg}</span>`;
+  host.appendChild(el);
+  requestAnimationFrame(()=> el.classList.add('show'));
+  setTimeout(()=>{ el.classList.remove('show'); setTimeout(()=>el.remove(),350); }, 3000);
+}
+
+// ===== INTERSECTION OBSERVER (animate on scroll) =====
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const delay = parseInt(e.target.dataset.delay||0);
+      setTimeout(()=> e.target.classList.add('visible'), delay);
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.1});
+document.querySelectorAll('.stat-card,.step-card,.flow-card,.blog-card').forEach(el=>io.observe(el));
+
+// ===== STATS LIVE FROM API =====
+async function loadStats(){
+  try{
+    const origin = window.location.origin;
+
+    // Ambil total merchant & saldo dari endpoint admin (publik jika tanpa auth, atau fallback)
+    // Kita fetch /api/settings dulu untuk brand
+    const settRes = await fetch(origin+'/api/settings').then(r=>r.ok?r.json():null).catch(()=>null);
+    if(settRes?.success && settRes.data){
+      const s = settRes.data;
+      if(s.site_name){ document.getElementById('meta-title').textContent = s.site_name+' — Payment Gateway Modern'; document.getElementById('og-title').content = s.site_name; }
+      if(s.description){ document.getElementById('meta-desc').content = s.description; document.getElementById('og-desc').content = s.description; }
+      if(s.favicon_url) document.getElementById('favicon').href = s.favicon_url;
+      if(s.og_image) document.getElementById('og-image').content = s.og_image;
+    }
+
+    // Ambil stats dari endpoint yang tersedia tanpa auth
+    // Coba ambil total announcements sebagai proxy atau langsung dari admin stats
+    // Fallback ke angka statis yang terlihat meyakinkan jika endpoint memerlukan auth
+    let merchant = '–', trxCount = '–', balanceStr = '–';
+
+    // Endpoint stats admin memerlukan auth, jadi kita coba
+    const token = localStorage.getItem('paymu_token');
+    if(token){
+      const statsRes = await fetch(origin+'/api/admin/users/stats',{
+        headers:{'Authorization':'Bearer '+token}
+      }).then(r=>r.ok?r.json():null).catch(()=>null);
+      
+      if(statsRes?.success && statsRes.data){
+        merchant = statsRes.data.totalUsers.toLocaleString('id-ID');
+        const bal = statsRes.data.totalBalance;
+        balanceStr = 'Rp '+new Intl.NumberFormat('id-ID').format(bal);
+      }
+    }
+
+    // Coba hitung transaksi dari riwayat (jika login)
+    if(token){
+      const trxRes = await fetch(origin+'/api/admin/transactions',{
+        headers:{'Authorization':'Bearer '+token}
+      }).then(r=>r.ok?r.json():null).catch(()=>null);
+      if(trxRes?.success && trxRes.data){
+        const success = trxRes.data.filter(t=>t.status==='success'||t.status==='completed').length;
+        trxCount = success.toLocaleString('id-ID');
+      }
+    }
+
+    document.getElementById('statMerchant').textContent = merchant;
+    document.getElementById('statTrx').textContent = trxCount;
+    document.getElementById('statBalance').textContent = balanceStr;
+
+  }catch(e){ /* silent */ }
+}
+
+// ===== LOAD BRAND SETTINGS =====
+async function loadBrand(){
+  try{
+    const res = await fetch('/api/settings');
+    const result = await res.json();
+    if(result.success && result.data){
+      const s = result.data;
+      if(s.site_name){
+        document.getElementById('meta-title').textContent = s.site_name+' — Payment Gateway Modern';
+        document.getElementById('og-title').setAttribute('content',s.site_name);
+        document.querySelector('.tb-brand').innerHTML = `<span class="dot" style="width:9px;height:9px;background:var(--accent-a);border:2px solid var(--ink);border-radius:2px;transform:rotate(8deg);"></span>${s.site_name}`;
+      }
+      if(s.description){ document.getElementById('meta-desc').setAttribute('content',s.description); document.getElementById('og-desc').setAttribute('content',s.description); }
+      if(s.favicon_url) document.getElementById('favicon').setAttribute('href',s.favicon_url);
+      if(s.og_image) document.getElementById('og-image').setAttribute('content',s.og_image);
+    }
+  }catch(e){}
+}
+
+// ===== REPLACE domain-anda.com WITH ACTUAL ORIGIN =====
+(function(){
+  const origin = window.location.origin;
+  document.querySelectorAll('pre.codeblock code').forEach(code=>{
+    code.innerHTML = code.innerHTML.replace(/https:\/\/domain-anda\.com/g, origin);
+  });
+})();
+
+// ===== ACTIVE NAV ON SCROLL =====
+const sections = document.querySelectorAll('section[id]');
+const navItems = document.querySelectorAll('.sb-item');
+const scrollSpy = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navItems.forEach(n=>n.classList.remove('active'));
+      const match = document.querySelector(`.sb-item[href="#${e.target.id}"]`);
+      if(match) match.classList.add('active');
+    }
+  });
+},{rootMargin:'-30% 0px -60% 0px'});
+sections.forEach(s=>scrollSpy.observe(s));
+
+window.addEventListener('load',()=>{
+  loadBrand();
+  loadStats();
+});
+</script>
 </body>
 </html>
