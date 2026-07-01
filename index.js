@@ -2163,6 +2163,36 @@ app.delete('/api/user/whitelist/remove', protect, async (req, res) => {
 });
 
 
+// ==========================================
+// ENDPOINT: STATISTIK PUBLIK (UNTUK LANDING PAGE)
+// ==========================================
+app.get('/api/public/stats', async (req, res) => {
+    try {
+        await connectDB();
+        
+        // Hitung total member
+        const totalUsers = await User.countDocuments({ role: 'member' });
+        
+        // Hitung total saldo member
+        const balanceAgg = await User.aggregate([
+            { $match: { role: 'member' } },
+            { $group: { _id: null, totalBalance: { $sum: "$balance" } } }
+        ]);
+        const totalBalance = balanceAgg.length > 0 ? balanceAgg[0].totalBalance : 0;
+
+        // Hitung total transaksi deposit/withdraw yang berstatus success
+        const totalSuccessTrx = await Transaction.countDocuments({ 
+            status: { $in: ['success', 'completed'] } 
+        });
+
+        res.json({ 
+            success: true, 
+            data: { totalUsers, totalBalance, totalSuccessTrx } 
+        });
+    } catch (error) {
+        res.status(500).json({ success: false, message: 'Gagal memuat statistik publik.' });
+    }
+});
 
                      
 
