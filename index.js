@@ -1069,12 +1069,10 @@ Dana telah sukses ditransfer ke rekening merchant. Terimakasih!`;
 app.post('/api/withdraw/create', protect, async (req, res) => {
     try {
         const { amount, accountId } = req.body;
-        
-        const withdrawAmount = parseInt(amount);
-        const withdrawFee = 1000; // Biaya Admin Flat
-        const totalDeduction = withdrawAmount + withdrawFee;
 
-        // 1. Validasi Input
+        const withdrawAmount = parseInt(amount);
+
+        // 1. Validasi Input Awal
         if (!withdrawAmount || withdrawAmount < 10000) {
             return res.status(400).json({ success: false, message: 'Minimal penarikan adalah Rp 10.000' });
         }
@@ -1082,10 +1080,35 @@ app.post('/api/withdraw/create', protect, async (req, res) => {
             return res.status(400).json({ success: false, message: 'Harap pilih rekening tujuan penarikan' });
         }
 
+        // ==========================================
+        // FITUR BARU: KALKULASI FEE DINAMIS
+        // ==========================================
+        let withdrawFee = 0;
+        
+        // Rp 10.000 - Rp 99.999 -> Fee Rp 1.000
+        if (withdrawAmount >= 10000 && withdrawAmount < 100000) {
+            withdrawFee = 1000;
+        } 
+        // Rp 100.000 - Rp 999.999 -> Fee Rp 2.000
+        else if (withdrawAmount >= 100000 && withdrawAmount < 1000000) {
+            withdrawFee = 2000;
+        } 
+        // Rp 1.000.000 - Rp 20.000.000 -> Fee 2%
+        else if (withdrawAmount >= 1000000 && withdrawAmount <= 20000000) {
+            withdrawFee = Math.floor(withdrawAmount * 0.02); // Dikalikan 2% dan dibulatkan
+        } 
+        // Pengaman jika lebih dari 20 Juta
+        else if (withdrawAmount > 20000000) {
+            return res.status(400).json({ success: false, message: 'Maksimal penarikan adalah Rp 20.000.000' });
+        }
+        // ==========================================
+
+        const totalDeduction = withdrawAmount + withdrawFee;
+
         // 2. Ambil Data User & Cek Rekening
         const user = await User.findById(req.user._id);
         const selectedAccount = user.accounts.find(acc => acc.id === accountId);
-        
+
         if (!selectedAccount) {
             return res.status(400).json({ success: false, message: 'Rekening tujuan tidak valid atau tidak ditemukan.' });
         }
@@ -1103,7 +1126,7 @@ app.post('/api/withdraw/create', protect, async (req, res) => {
         await user.save();
 
         let newWithdraw;
-        
+
         // 5. Coba Buat Record Transaksi (Dibungkus Try-Catch Khusus untuk Rollback)
         try {
             const trxId = 'WD-' + Date.now() + Math.floor(Math.random() * 1000);
@@ -1112,7 +1135,7 @@ app.post('/api/withdraw/create', protect, async (req, res) => {
                 userId: user._id,
                 type: 'withdraw',
                 amount: withdrawAmount,
-                fee: withdrawFee,
+                fee: withdrawFee, // Menyimpan fee dinamis yang baru dihitung
                 total: totalDeduction,
                 status: 'pending',
                 details: {
@@ -1131,7 +1154,7 @@ app.post('/api/withdraw/create', protect, async (req, res) => {
             return res.status(500).json({ success: false, message: 'Gagal membuat transaksi. Saldo Anda telah dikembalikan.' });
         }
 
-        // 6. Kirim Notifikasi Telegram (Format HTML & Pre yang Rapi)
+        // 6. Kirim Notifikasi Telegram (Format HTML & Pre yang Rapi dipertahankan)
         const timeStr = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' });
         const waText = `
 <b>🔔 PENGAJUAN WITHDRAW BARU</b>
@@ -1160,6 +1183,7 @@ Mohon segera diproses di halaman Admin.`.trim();
         res.status(500).json({ success: false, message: 'Sistem gagal memproses penarikan dana.' });
     }
 });
+
 
 
 // ==========================================
