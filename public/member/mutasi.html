@@ -1,939 +1,995 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title id="meta-title">Mutasi Saldo - Payment Gateway</title>
-    <meta name="description" id="meta-desc" content="Riwayat mutasi saldo merchant.">
-    <meta property="og:title" id="og-title" content="Mutasi Saldo">
-    <meta property="og:description" id="og-desc" content="Pantau riwayat uang masuk dan keluar dari akun Anda.">
-    <meta property="og:image" id="og-image" content="">
-    <link rel="icon" id="favicon" href="" type="image/x-icon">
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        :root {
-            /* Palet Neo-Brutalism Minimalis */
-            --bg-body: #f0f4f8;
-            --bg-card: #ffffff;
-            
-            --main-border: 2px solid #111827;
-            --brutal-shadow: 3px 3px 0px #111827;
-            --brutal-shadow-sm: 2px 2px 0px #111827;
-            
-            --primary: #2563eb;
-            --primary-light: #eff6ff;
-            
-            --success: #10b981;
-            --success-light: #dcfce7;
-            
-            --warning: #f59e0b;
-            --warning-light: #fef3c7;
-            
-            --danger: #ef4444;
-            --danger-light: #fee2e2;
-            
-            --text-main: #111827;
-            --text-muted: #4b5563;
-            --border-light: #cbd5e1;
-            
-            --sidebar-width: 260px;
-            --radius-box: 10px;
-            --transition: all 0.2s ease;
-            --font-main: 'Space Grotesk', sans-serif;
-        }
+<title id="meta-title">Mutasi Saldo — Payment Gateway</title>
+<meta name="description" id="meta-desc" content="Riwayat mutasi saldo merchant.">
+<meta property="og:title" id="og-title" content="Mutasi Saldo">
+<meta property="og:description" id="og-desc" content="Pantau riwayat uang masuk dan keluar dari akun Anda.">
+<meta property="og:image" id="og-image" content="">
+<link rel="icon" id="favicon" href="" type="image/x-icon">
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background-color: var(--bg-body); color: var(--text-main); font-family: var(--font-main); display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        button { font-family: inherit; cursor: pointer; outline: none; border: none; background: none; }
-        a { text-decoration: none; color: inherit; transition: var(--transition); }
+<style>
+:root{
+  --ink:#16140f;
+  --paper:#f4ede0;
+  --paper-2:#eee3cf;
+  --card:#fffaf0;
+  --accent-a:#ff5e3a;
+  --accent-b:#1f7a5c;
+  --accent-c:#f2b705;
+  --accent-d:#3a5ba0;
+  --accent-e:#8b5cf6;
+  --line:#16140f;
+  --shadow:#16140f;
+  --muted:#5b5645;
+  --radius:14px;
+  --bw:2.5px;
+  --sidebar-width:290px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(22,20,15,.07) 1px, transparent 1.6px) 0 0/22px 22px,
+    var(--paper);
+  color:var(--ink);
+  font-family:'Space Grotesk', sans-serif;
+  font-size:15px;
+  line-height:1.55;
+  display:flex; flex-direction:column; min-height:100vh;
+}
+code, pre, .mono{font-family:'JetBrains Mono', monospace;}
+button{font-family:inherit; cursor:pointer; outline:none; border:none; background:none;}
+a{text-decoration:none; color:inherit; transition:.15s ease;}
 
-        /* ==========================================
-           SIDEBAR NEO-BRUTALISM 
-        ========================================== */
-        .sidebar { width: var(--sidebar-width); background: #e0e7ff; border-right: var(--main-border); display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 1000; transition: transform 0.3s ease; }
-        .sidebar-header { padding: 25px 20px 20px; border-bottom: var(--main-border); display: flex; align-items: center; justify-content: center; background: var(--bg-card); position: relative; }
-        .sidebar-logo { width: 85%; max-height: 80px; object-fit: contain; display: block; }
-        .close-sidebar { display: none; font-size: 1.5rem; color: var(--text-main); font-weight: 700; cursor: pointer; position: absolute; right: 15px; top: 15px; }
+::-webkit-scrollbar{width:10px; height:10px;}
+::-webkit-scrollbar-track{background:var(--paper-2);}
+::-webkit-scrollbar-thumb{background:var(--ink); border:2px solid var(--paper-2); border-radius:8px;}
 
-        .sidebar-user { padding: 15px 20px; border-bottom: var(--main-border); background: #fff; }
-        .user-card { display: flex; align-items: center; gap: 12px; }
-        .u-icon { width: 40px; height: 40px; background: var(--text-main); color: #fff; border-radius: 6px; display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1.1rem; border: 2px solid #000; }
-        .u-info h4 { font-size: 0.95rem; color: var(--text-main); font-weight: 700; text-transform: uppercase; margin-bottom: 2px; }
-        .u-info p { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+/* ==========================================
+   SIDEBAR (disamakan dengan withdraw.html)
+========================================== */
+.sidebar{
+  position:fixed; top:0; left:0; height:100vh; width:var(--sidebar-width);
+  background:var(--paper-2);
+  border-right:var(--bw) solid var(--line);
+  z-index:1000; overflow-y:auto; display:flex; flex-direction:column;
+  transition:transform .28s cubic-bezier(.2,.9,.25,1);
+}
+.sidebar-header{
+  padding:20px 18px 16px; border-bottom:2.5px solid var(--ink);
+  display:flex; align-items:center; justify-content:center; position:relative;
+  background:var(--card); flex-shrink:0;
+}
+.sidebar-logo{width:78%; max-height:64px; object-fit:contain; display:none;}
+.close-sidebar{
+  display:none; position:absolute; right:14px; top:14px;
+  width:30px; height:30px; border:2.5px solid var(--ink); border-radius:8px;
+  background:var(--card); align-items:center; justify-content:center; cursor:pointer;
+  box-shadow:2px 2px 0 var(--shadow);
+}
+.close-sidebar svg{width:14px; height:14px;}
 
-        .sidebar-nav { padding: 15px 12px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1; overflow-y: auto; }
-        .nav-label { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; padding: 10px 14px 2px; }
-        
-        .nav-item { display: flex; align-items: center; padding: 10px 14px; font-weight: 600; font-size: 0.85rem; border-radius: 8px; color: var(--text-main); border: 2px solid transparent; transition: var(--transition); text-transform: uppercase; }
-        .nav-left { display: flex; align-items: center; gap: 12px; width: 100%; }
-        .nav-item svg { width: 18px; height: 18px; stroke-width: 2.2; }
-        .nav-item:hover { background: #fff; border: 2px solid var(--text-main); box-shadow: var(--brutal-shadow-sm); transform: translate(-1px, -1px); }
-        .nav-item.active { background: var(--text-main); color: #fff; }
+.sidebar-user{padding:14px 18px; border-bottom:2.5px solid var(--ink); background:var(--card); flex-shrink:0;}
+.user-card{display:flex; align-items:center; gap:11px;}
+.u-icon{
+  width:38px; height:38px; background:var(--ink); color:var(--paper);
+  border-radius:8px; display:flex; align-items:center; justify-content:center;
+  font-weight:800; font-size:15px; border:2px solid var(--ink); flex-shrink:0;
+}
+.u-info h4{font-size:13.5px; font-weight:800; letter-spacing:.1px; margin-bottom:1px;}
+.u-info p{font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.4px;}
 
-        .nav-item-group { display: flex; flex-direction: column; margin-bottom: 2px; }
-        .nav-item.has-dropdown { justify-content: space-between; cursor: pointer; }
-        .chevron-icon { width: 16px !important; height: 16px !important; transition: transform 0.3s ease; }
-        .nav-item-group.active .chevron-icon { transform: rotate(180deg); }
-        .nav-item-group.active .nav-item.has-dropdown { border: 2px solid var(--text-main); background: #fff; box-shadow: var(--brutal-shadow-sm); color: var(--text-main); }
-        
-        .nav-submenu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease; }
-        .nav-item-group.active .nav-submenu { grid-template-rows: 1fr; }
-        
-        .submenu-inner { overflow: hidden; display: flex; flex-direction: column; padding-left: 20px; margin-top: 6px; }
-        .submenu-list { border-left: 2px solid var(--text-main); padding-left: 12px; padding-bottom: 4px; display: flex; flex-direction: column; gap: 6px; }
-        
-        .sub-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); border-radius: 6px; transition: var(--transition); text-transform: uppercase; }
-        .sub-item svg { width: 16px; height: 16px; stroke-width: 2.2; }
-        .sub-item:hover { color: var(--text-main); background: #fff; border: 1px solid var(--text-main); box-shadow: 2px 2px 0px var(--text-main); transform: translate(-1px, -1px); }
-        .sub-item.active { color: var(--text-main); background: #fff; border: 2px solid var(--text-main); box-shadow: 2px 2px 0px #000; font-weight: 700; }
-        
-        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 990; opacity: 0; transition: opacity 0.3s; }
+.sidebar-nav{padding:14px 12px 24px; display:flex; flex-direction:column; gap:4px; flex-grow:1; overflow-y:auto;}
+.nav-label{font-size:10.5px; text-transform:uppercase; font-weight:800; letter-spacing:1.1px; color:var(--muted); margin:14px 8px 6px;}
+.nav-label:first-child{margin-top:4px;}
 
-        /* ==========================================
-           MAIN CONTENT & HEADER
-        ========================================== */
-        .main-content { margin-left: var(--sidebar-width); padding: 25px 30px; width: calc(100% - var(--sidebar-width)); display: flex; flex-direction: column; gap: 20px; flex-grow: 1; align-items: center; }
-        
-        .content-wrapper { width: 100%; max-width: 950px; display: flex; flex-direction: column; gap: 20px; }
+.nav-item{
+  display:flex; align-items:center; gap:11px; width:100%;
+  padding:9px 10px; border-radius:8px; cursor:pointer;
+  border:2.5px solid transparent; font-weight:600; font-size:13.2px;
+  transition:transform .1s ease, background .1s ease, border-color .1s ease;
+}
+.nav-left{display:flex; align-items:center; gap:11px; width:100%;}
+.nav-left svg{width:24px; height:24px; flex-shrink:0; stroke-width:2.2;}
+.nav-item:hover{background:var(--card); border-color:var(--ink); transform:translateX(2px);}
+.nav-item.active{background:var(--ink); color:var(--paper); border-color:var(--ink); box-shadow:3px 3px 0 var(--accent-a);}
 
-        .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; width: 100%; }
-        .top-left { display: flex; align-items: center; gap: 16px; }
-        .menu-toggle { display: none; background: #fff; border: var(--main-border); border-radius: 6px; padding: 6px; box-shadow: var(--brutal-shadow-sm); cursor: pointer; }
-        
-        .welcome-text h1 { font-size: 1.6rem; font-weight: 700; color: var(--text-main); text-transform: uppercase; }
-        .welcome-text p { color: var(--text-muted); font-size: 0.85rem; margin-top: 2px; font-weight: 500; }
+.nav-item-group{display:flex; flex-direction:column; margin-bottom:2px;}
+.nav-item.has-dropdown{justify-content:space-between;}
+.chevron-icon{width:15px !important; height:15px !important; flex-shrink:0; transition:transform .25s ease;}
+.nav-item-group.active .chevron-icon{transform:rotate(180deg);}
+.nav-item-group.active .nav-item.has-dropdown{background:var(--card); border-color:var(--ink); box-shadow:3px 3px 0 var(--shadow);}
 
-        /* HEADER RIGHT (Loncong Notifikasi & Profil Kotak) */
-        .top-right { display: flex; align-items: center; gap: 15px; position: relative; }
-        
-        /* Tombol Profil (Bentuk Kotak seperti Deposit & Withdraw) */
-        .user-trigger { width: 40px; height: 40px; border-radius: 6px; background: #fff; border: var(--main-border); display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1.1rem; color: var(--text-main); cursor: pointer; box-shadow: var(--brutal-shadow-sm); transition: var(--transition); }
-        .user-trigger:active { transform: translate(2px, 2px); box-shadow: 0px 0px 0px #000; }
-        
-        /* Tombol Lonceng (Tanpa Box & Shadow) */
-        .bell-trigger { position: relative; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; color: var(--text-main); cursor: pointer; transition: var(--transition); border-radius: 50%; }
-        .bell-trigger:hover { background: rgba(0,0,0,0.05); }
-        .bell-trigger svg { width: 22px; height: 22px; stroke-width: 2.2; }
-        
-        /* Animasi Indikator Lonceng */
-        .bell-indicator { position: absolute; top: 6px; right: 8px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--bg-body); }
-        .bell-indicator.active { background: var(--success); animation: pulseGreen 2s infinite; }
-        .bell-indicator.inactive { background: var(--danger); animation: pulseRed 2s infinite; }
-        
-        @keyframes pulseGreen { 0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); } 70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); } 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } }
-        @keyframes pulseRed { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); } 70% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
+.nav-submenu{display:grid; grid-template-rows:0fr; transition:grid-template-rows .28s ease;}
+.nav-item-group.active .nav-submenu{grid-template-rows:1fr;}
+.submenu-inner{overflow:hidden; display:flex; flex-direction:column; padding-left:18px; margin-top:6px;}
+.submenu-list{border-left:2.5px solid var(--ink); padding-left:12px; padding-bottom:2px; display:flex; flex-direction:column; gap:4px;}
 
-        /* Popup Notifikasi Setting */
-        .notif-popup { position: absolute; right: 55px; top: 50px; width: 280px; background: #fff; border: var(--main-border); border-radius: 8px; box-shadow: var(--brutal-shadow); display: none; flex-direction: column; z-index: 60; overflow: hidden; }
-        .notif-popup.show { display: flex; }
-        .notif-header { padding: 12px 15px; border-bottom: var(--main-border); font-weight: 800; font-size: 0.85rem; background: var(--text-main); color: #fff; text-transform: uppercase; }
-        .notif-body { padding: 18px 15px; font-size: 0.75rem; color: var(--text-muted); font-weight: 600; line-height: 1.5; }
-        
-        /* Toggle Switch Neo-Brutalism */
-        .toggle-wrap { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; padding-top: 15px; border-top: 2px dashed var(--border-light); font-weight: 800; color: var(--text-main); font-size: 0.8rem; text-transform: uppercase; }
-        .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
-        .switch input { opacity: 0; width: 0; height: 0; }
-        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .4s; border-radius: 34px; border: 2px solid #000; }
-        .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 2px; bottom: 2px; background-color: white; transition: .4s; border-radius: 50%; border: 2px solid #000; }
-        input:checked + .slider { background-color: var(--success); }
-        input:checked + .slider:before { transform: translateX(20px); }
+.sub-item{
+  display:flex; align-items:center; gap:9px; padding:7px 10px; font-size:12.4px; font-weight:600;
+  color:var(--muted); border-radius:7px; transition:.12s ease; border:2px solid transparent;
+}
+.sub-item svg{width:15px; height:15px; stroke-width:2.2; flex-shrink:0;}
+.sub-item:hover{color:var(--ink); background:var(--card); border-color:var(--ink); box-shadow:2px 2px 0 var(--shadow); transform:translateX(2px);}
+.sub-item.active{color:var(--ink); background:var(--card); border-color:var(--ink); box-shadow:2px 2px 0 var(--shadow); font-weight:800;}
 
-        /* Dropdown Profil */
-        .dropdown-menu { position: absolute; right: 0; top: 50px; width: 180px; background: #fff; border: var(--main-border); border-radius: 8px; box-shadow: var(--brutal-shadow); padding: 8px; display: none; flex-direction: column; gap: 4px; z-index: 50; }
-        .dropdown-menu.show { display: flex; }
-        .dp-item { padding: 10px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 10px; cursor: pointer; text-transform: uppercase; }
-        .dp-item svg { width: 16px; height: 16px; stroke-width: 2.5; }
-        .dp-item:hover { background: var(--text-main); color: #fff; }
+.sidebar-overlay{
+  display:none; position:fixed; inset:0; background:rgba(22,20,15,.4); z-index:990;
+  opacity:0; transition:opacity .25s ease;
+}
 
-        /* ==========================================
-           MUTASI INTERFACE & NEO-BRUTALISM
-        ========================================== */
-        .card { background: var(--bg-card); border: var(--main-border); border-radius: var(--radius-box); padding: 25px; box-shadow: var(--brutal-shadow); display: flex; flex-direction: column; }
-        
-        .mutasi-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--border-light); padding-bottom: 15px; margin-bottom: 20px; }
-        .mutasi-header h2 { font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 10px; color: var(--text-main); text-transform: uppercase; }
-        .mutasi-header h2 svg { color: var(--primary); width: 22px; height: 22px; stroke-width: 2.5; }
-        
-        /* Tombol Export CSV Animasi */
-        .btn-export { background: #fff; color: var(--text-main); border: 2px solid #000; padding: 10px 16px; border-radius: 8px; font-size: 0.8rem; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.1s; letter-spacing: 0.5px; cursor: pointer; box-shadow: 3px 3px 0px #000; text-transform: uppercase; min-width: 135px; }
-        .btn-export:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
-        .btn-export:disabled { opacity: 0.7; cursor: not-allowed; }
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+.main-content{
+  margin-left:var(--sidebar-width); padding:28px 30px 20px;
+  width:calc(100% - var(--sidebar-width));
+  display:flex; flex-direction:column; gap:22px; flex-grow:1;
+  min-width:0;
+}
 
-        /* Filter Controls */
-        .filter-grid { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 16px; margin-bottom: 20px; align-items: end; }
-        
-        .input-wrap { position: relative; display: flex; flex-direction: column; gap: 8px; }
-        .input-wrap label { font-size: 0.75rem; font-weight: 800; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.5px; }
-        
-        /* Custom Select Neo-Brutalism */
-        .custom-select { width: 100%; padding: 10px 14px; background: #fff; border: 2px solid #000; border-radius: 8px; font-size: 0.85rem; font-weight: 700; color: var(--text-main); cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; position: relative; transition: 0.2s; box-shadow: inset 2px 2px 0px rgba(0,0,0,0.05); }
-        .custom-select:hover { box-shadow: 2px 2px 0px #000; }
-        .custom-select svg { width: 18px; height: 18px; color: var(--text-main); stroke-width: 2.5; transition: transform 0.3s; }
-        .custom-select.active { border-color: var(--primary); box-shadow: 2px 2px 0px var(--primary); }
-        .custom-select.active svg { transform: rotate(180deg); color: var(--primary); }
-        
-        .select-options { position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: #fff; border: 2px solid #000; border-radius: 8px; box-shadow: 4px 4px 0px #000; z-index: 20; display: none; flex-direction: column; overflow: hidden; }
-        .select-options.show { display: flex; }
-        .option-item { padding: 12px 14px; font-size: 0.8rem; font-weight: 700; cursor: pointer; border-bottom: 1px solid var(--border-light); transition: var(--transition); text-transform: uppercase; }
-        .option-item:last-child { border-bottom: none; }
-        .option-item:hover { background: var(--text-main); color: #fff; }
+.content-wrapper{width:100%; max-width:960px; margin:0 auto; display:flex; flex-direction:column; gap:22px;}
 
-        /* Date Input Neo-Brutalism */
-        .date-input { width: 100%; padding: 9px 12px; background: #fff; border: 2px solid #000; border-radius: 8px; font-family: inherit; font-size: 0.85rem; font-weight: 700; color: var(--text-main); outline: none; transition: 0.2s; box-shadow: inset 2px 2px 0px rgba(0,0,0,0.05); cursor: pointer; }
-        .date-input:focus, .date-input:active { background: var(--text-main); color: #fff; border-color: #000; box-shadow: 3px 3px 0px var(--primary); }
-        ::-webkit-calendar-picker-indicator { cursor: pointer; transition: 0.2s; }
-        .date-input:focus::-webkit-calendar-picker-indicator { filter: invert(1); }
+.top-header{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;}
+.top-header-left{display:flex; align-items:center; gap:14px;}
+.menu-toggle{
+  display:none; background:var(--card); border:var(--bw) solid var(--ink); border-radius:9px;
+  padding:8px; box-shadow:3px 3px 0 var(--shadow); align-items:center; justify-content:center;
+}
+.menu-toggle svg{width:18px; height:18px;}
 
-        /* Filter Button */
-        .btn-filter { background: var(--text-main); color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 800; font-size: 0.8rem; display: flex; justify-content: center; align-items: center; gap: 8px; transition: 0.1s; border: 2px solid #000; box-shadow: 3px 3px 0px #000; letter-spacing: 0.5px; cursor: pointer; text-transform: uppercase; height: 38px; }
-        .btn-filter:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
-        .btn-filter:disabled { opacity: 0.7; cursor: not-allowed; }
+.welcome-text h1{font-size:21px; font-weight:800; letter-spacing:-.3px;}
+.welcome-text p{color:var(--muted); font-size:13px; margin-top:2px; font-weight:500;}
 
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-        .spin-icon { animation: spin 1s linear infinite; }
+.top-right{display:flex; align-items:center; gap:12px; position:relative;}
+.user-trigger{
+  width:42px; height:42px; border-radius:9px; background:var(--card); border:var(--bw) solid var(--ink);
+  display:flex; align-items:center; justify-content:center; font-weight:800; font-size:15px;
+  cursor:pointer; box-shadow:3px 3px 0 var(--shadow); transition:transform .1s ease;
+}
+.user-trigger:active{transform:translate(2px,2px); box-shadow:1px 1px 0 var(--shadow);}
+.dropdown-menu{
+  position:absolute; right:0; top:52px; width:190px; background:var(--card);
+  border:var(--bw) solid var(--ink); border-radius:12px; box-shadow:5px 5px 0 var(--shadow);
+  padding:8px; display:none; flex-direction:column; gap:3px; z-index:50;
+}
+.dropdown-menu.show{display:flex; animation:fadeSlide .18s ease;}
+@keyframes fadeSlide{from{opacity:0; transform:translateY(-4px);} to{opacity:1; transform:translateY(0);}}
+.dp-item{
+  padding:9px 10px; border-radius:7px; font-size:12.8px; font-weight:700;
+  display:flex; align-items:center; gap:9px; cursor:pointer; border:2px solid transparent;
+}
+.dp-item svg{width:15px; height:15px; stroke-width:2.4;}
+.dp-item:hover{background:var(--ink); color:var(--paper);}
+.dp-danger:hover{background:var(--accent-a); color:#fff;}
 
-        /* Table Rapi, Sedang & Solid */
-        .table-responsive { overflow-x: auto; margin-top: 5px; border: var(--main-border); border-radius: 8px; }
-        table { width: 100%; border-collapse: collapse; min-width: 800px; } 
-        
-        th { text-align: left; padding: 12px 14px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: #fff; background: var(--text-main); border-bottom: var(--main-border); border-right: 1px solid #4b5563; letter-spacing: 0.5px; }
-        th:last-child { border-right: none; }
-        
-        td { padding: 12px 14px; border-bottom: 1px solid var(--border-light); border-right: 1px solid var(--border-light); font-size: 0.8rem; font-weight: 600; color: var(--text-main); vertical-align: middle; }
-        td:last-child { border-right: none; }
-        tr:hover td { background: #f8fafc; }
-        
-        .t-date { color: var(--text-muted); font-size: 0.75rem; font-weight: 700; margin-top: 2px; }
-        .t-type { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 0.75rem; letter-spacing: 0.3px; text-transform: uppercase; }
-        .t-type.in { color: var(--success); }
-        .t-type.out { color: var(--danger); }
-        
-        /* Status Badges Compact */
-        .stat-wrap { display: inline-flex; align-items: center; gap: 4px; padding: 4px 6px; border-radius: 4px; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; border: 2px solid #000; }
-        .s-suc { background: var(--success); color: #fff; }
-        .s-pen { background: var(--warning); color: #000; }
-        .s-can { background: var(--danger); color: #fff; }
-        .stat-wrap svg { width: 12px; height: 12px; stroke-width: 3; }
+/* Bell notif trigger (fungsi lama dipertahankan) */
+.bell-trigger{
+  position:relative; width:42px; height:42px; border-radius:9px; background:var(--card); border:var(--bw) solid var(--ink);
+  display:flex; justify-content:center; align-items:center; color:var(--ink); cursor:pointer;
+  box-shadow:3px 3px 0 var(--shadow); transition:transform .1s ease;
+}
+.bell-trigger:active{transform:translate(2px,2px); box-shadow:1px 1px 0 var(--shadow);}
+.bell-trigger svg{width:19px; height:19px; stroke-width:2.2;}
+.bell-indicator{position:absolute; top:-3px; right:-3px; width:12px; height:12px; border-radius:50%; border:2px solid var(--paper);}
+.bell-indicator.active{background:var(--accent-b); animation:pulseGreen 2s infinite;}
+.bell-indicator.inactive{background:var(--accent-a); animation:pulseRed 2s infinite;}
+@keyframes pulseGreen{0%{box-shadow:0 0 0 0 rgba(31,122,92,.6);} 70%{box-shadow:0 0 0 6px rgba(31,122,92,0);} 100%{box-shadow:0 0 0 0 rgba(31,122,92,0);}}
+@keyframes pulseRed{0%{box-shadow:0 0 0 0 rgba(255,94,58,.6);} 70%{box-shadow:0 0 0 6px rgba(255,94,58,0);} 100%{box-shadow:0 0 0 0 rgba(255,94,58,0);}}
 
-        /* Font nominal (sedang) */
-        .amount-col { font-family: monospace; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.5px; }
+.notif-popup{
+  position:absolute; right:0; top:52px; width:270px; background:var(--card); border:var(--bw) solid var(--ink);
+  border-radius:12px; box-shadow:5px 5px 0 var(--shadow); display:none; flex-direction:column; overflow:hidden; z-index:60;
+}
+.notif-popup.show{display:flex; animation:fadeSlide .18s ease;}
+.notif-header{padding:11px 14px; border-bottom:2.5px solid var(--ink); font-weight:800; font-size:12px; background:var(--ink); color:var(--paper); text-transform:uppercase; letter-spacing:.4px;}
+.notif-body{padding:14px 15px; font-size:11.8px; color:var(--muted); font-weight:600; line-height:1.55;}
+.toggle-wrap{display:flex; justify-content:space-between; align-items:center; margin-top:14px; padding-top:14px; border-top:2px dashed var(--ink); font-weight:800; color:var(--ink); font-size:11.5px; text-transform:uppercase; letter-spacing:.3px;}
+.switch{position:relative; display:inline-block; width:42px; height:23px; flex-shrink:0;}
+.switch input{opacity:0; width:0; height:0;}
+.slider{position:absolute; cursor:pointer; inset:0; background:var(--paper-2); transition:.3s; border-radius:30px; border:2px solid var(--ink);}
+.slider:before{position:absolute; content:""; height:15px; width:15px; left:2px; bottom:2px; background:var(--card); transition:.3s; border-radius:50%; border:2px solid var(--ink);}
+input:checked + .slider{background:var(--accent-b);}
+input:checked + .slider:before{transform:translateX(18px); background:#fff;}
 
-        .empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 8px; }
-        .empty-state svg { width: 35px; height: 35px; stroke: #cbd5e1; margin-bottom: 0; }
-        .empty-state p { font-weight: 800; font-size: 0.9rem; color: var(--text-main); text-transform: uppercase; margin: 0;}
-        .empty-state span { font-weight: 600; font-size: 0.75rem; }
+/* ===== Card base ===== */
+.card{
+  background:var(--card); border:var(--bw) solid var(--ink); border-radius:var(--radius);
+  padding:20px 24px; box-shadow:5px 5px 0 var(--shadow);
+  opacity:0; transform:translateY(14px);
+  animation:cardIn .5s cubic-bezier(.2,.9,.25,1) forwards;
+  transition:box-shadow .18s ease, transform .18s ease;
+  min-width:0;
+}
+.card:hover{box-shadow:6px 6px 0 var(--shadow);}
+@keyframes cardIn{ to{opacity:1; transform:translateY(0);} }
 
-        /* Pagination Neo-Brutalism */
-        .pagination-container { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-        .page-btn { padding: 6px 12px; border: 2px solid #000; background: #fff; font-size: 0.8rem; font-weight: 800; color: var(--text-main); border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 2px 2px 0px #000; transition: 0.1s; min-width: 32px; }
-        .page-btn:active:not(.disabled) { transform: translate(2px, 2px); box-shadow: none; }
-        .page-btn.active { background: var(--text-main); color: #fff; }
-        .page-btn.disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; transform: translate(2px, 2px); }
+.card-header{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;}
+.card-header h3{font-size:16px; font-weight:800; display:flex; align-items:center; gap:9px;}
+.card-header h3 .icowrap{
+  width:28px; height:28px; border-radius:8px; border:2.5px solid var(--ink); background:var(--accent-c);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.card-header h3 .icowrap svg{width:14px; height:14px;}
 
-        /* Kotak Peringatan Merah */
-        .alert-box { background: var(--danger-light); border-radius: 8px; padding: 15px; margin-top: 20px; display: flex; align-items: flex-start; gap: 12px; border: 2px solid #000; box-shadow: var(--brutal-shadow-sm); }
-        .alert-box svg { width: 20px; height: 20px; color: var(--danger); flex-shrink: 0; stroke-width: 2.5; margin-top: 2px; }
-        .alert-text h4 { font-size: 0.8rem; font-weight: 800; color: #991b1b; margin-bottom: 4px; text-transform: uppercase; }
-        .alert-text p { font-size: 0.75rem; color: #991b1b; line-height: 1.5; font-weight: 600; margin: 0; }
+/* ==========================================
+   FILTER
+========================================== */
+.filter-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr auto; gap:14px; margin-bottom:18px; align-items:end;}
 
-        .footer { text-align: center; padding: 20px 0; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.5px; margin-top: auto; border-top: 1px solid var(--border-light); width: 100%; }
+.form-group{display:flex; flex-direction:column; gap:8px; min-width:0;}
+.form-group label{font-size:11px; font-weight:800; color:var(--ink); text-transform:uppercase; letter-spacing:.5px;}
 
-        /* ==========================================
-           TOAST NOTIFICATION 
-        ========================================== */
-        .toast-container { position: fixed; top: 24px; right: 24px; z-index: 10000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
-        .toast { background: #ffffff; border: 2px solid #111827; box-shadow: 2px 2px 0px #111827; padding: 10px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; gap: 12px; color: #111827; transform: translateX(120%); opacity: 0; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); pointer-events: auto; max-width: 320px; }
-        .toast.show { transform: translateX(0); opacity: 1; }
-        .toast-icon { display: flex; justify-content: center; align-items: center; width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; }
-        .toast-icon.success { background: var(--success-light); color: var(--success); }
-        .toast-icon.error { background: var(--danger-light); color: var(--danger); }
-        .toast-icon svg { width: 14px; height: 14px; stroke-width: 3; }
-        .toast-text { line-height: 1.4; word-wrap: break-word; }
+.custom-select{
+  width:100%; padding:13px 14px; background:var(--card); border:2.5px solid var(--ink); border-radius:10px;
+  font-size:13.5px; font-weight:600; cursor:pointer; display:flex; justify-content:space-between; align-items:center;
+  user-select:none; position:relative; transition:.15s ease; gap:8px;
+}
+.custom-select:hover{box-shadow:2px 2px 0 var(--shadow);}
+.custom-select svg.chevron{width:18px; height:18px; stroke-width:2.4; transition:transform .25s ease; flex-shrink:0;}
+.custom-select.active{border-color:var(--accent-d); box-shadow:3px 3px 0 var(--accent-d);}
+.custom-select.active svg.chevron{transform:rotate(180deg); color:var(--accent-d);}
+.custom-select span:first-child{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 
-        @media (max-width: 1024px) {
-            .filter-grid { grid-template-columns: 1fr 1fr; }
-        }
+.select-options{
+  position:absolute; top:calc(100% + 6px); left:0; right:0; background:var(--card); border:2.5px solid var(--ink);
+  border-radius:10px; box-shadow:4px 4px 0 var(--shadow); z-index:20; display:none; flex-direction:column;
+  overflow:hidden;
+}
+.select-options.show{display:flex; animation:fadeSlide .18s ease;}
+.option-item{padding:11px 13px; cursor:pointer; border-bottom:1.5px solid #ddd2b9; transition:.12s ease; font-size:12.8px; font-weight:700;}
+.option-item:last-child{border-bottom:none;}
+.option-item:hover{background:var(--paper-2);}
 
-        @media (max-width: 768px) {
-            .sidebar { transform: translateX(-100%); }
-            .sidebar.open { transform: translateX(0); }
-            .sidebar-overlay.active { display: block; opacity: 1; }
-            .main-content { margin-left: 0; width: 100%; padding: 20px 15px; gap: 15px; }
-            .menu-toggle { display: block; }
-            .welcome-text h1 { font-size: 1.25rem; }
-            .filter-grid { grid-template-columns: 1fr; gap: 12px; }
-            .toast-container { top: 15px; right: 15px; left: 15px; align-items: flex-end; }
-            .notif-popup { right: 15px; width: 260px; }
-        }
-    </style>
+.input-control{
+  width:100%; padding:12px 13px; background:var(--card); border:2.5px solid var(--ink); border-radius:10px;
+  font-family:'JetBrains Mono', monospace; font-size:13.5px; font-weight:700; color:var(--ink); outline:none;
+  transition:.15s ease; box-shadow:inset 2px 2px 0 rgba(22,20,15,.05); cursor:pointer;
+}
+.input-control:focus, .input-control:active{border-color:var(--accent-d); box-shadow:3px 3px 0 var(--accent-d);}
+::-webkit-calendar-picker-indicator{cursor:pointer; transition:.2s ease; padding:2px; border-radius:5px;}
+::-webkit-calendar-picker-indicator:hover{background:var(--paper-2);}
+
+.btn-filter{
+  background:var(--ink); color:var(--paper); padding:12px 20px; border-radius:10px; font-weight:800; font-size:12.5px;
+  display:flex; justify-content:center; align-items:center; gap:8px; transition:transform .1s ease, box-shadow .1s ease;
+  border:2.5px solid var(--ink); box-shadow:3px 3px 0 var(--accent-a); letter-spacing:.4px; cursor:pointer;
+  text-transform:uppercase; height:46px; white-space:nowrap;
+}
+.btn-filter:hover:not(:disabled){transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--accent-a);}
+.btn-filter:active:not(:disabled){transform:translate(2px,2px); box-shadow:0 0 0 var(--accent-a);}
+.btn-filter:disabled{opacity:.7; cursor:not-allowed;}
+.btn-filter svg{width:16px; height:16px;}
+
+@keyframes spin{100%{transform:rotate(360deg);}}
+.spin-icon{animation:spin .9s linear infinite;}
+
+/* ==========================================
+   TABLE
+========================================== */
+.table-responsive{overflow-x:auto; border:var(--bw) solid var(--ink); border-radius:10px; -webkit-overflow-scrolling:touch;}
+table{width:100%; border-collapse:collapse; min-width:760px; font-size:13px;}
+thead th{
+  text-align:left; padding:11px 13px; font-size:10.5px; font-weight:800; text-transform:uppercase;
+  letter-spacing:.5px; color:var(--paper); background:var(--ink); white-space:nowrap;
+}
+tbody td{padding:11px 13px; border-top:1.5px solid #ddd2b9; vertical-align:middle; font-weight:600;}
+tbody tr:nth-child(odd){background:rgba(31,122,92,.04);}
+tbody tr{transition:background .12s ease;}
+tbody tr:hover{background:rgba(58,91,160,.06);}
+
+.t-date-main{font-weight:800; color:var(--ink); font-size:13px;}
+.t-date-sub{color:var(--muted); font-size:10.8px; font-weight:700; margin-top:2px;}
+
+.t-type{display:flex; align-items:center; gap:6px; font-weight:800; font-size:11.8px; letter-spacing:.2px; text-transform:uppercase; white-space:nowrap;}
+.t-type svg{width:14px; height:14px; stroke-width:2.6; flex-shrink:0;}
+.t-type.in{color:var(--accent-b);}
+.t-type.out{color:var(--accent-a);}
+
+.badge{
+  padding:4px 9px; border-radius:6px; font-size:10px; font-weight:800; text-transform:uppercase;
+  display:inline-block; border:2px solid var(--ink); letter-spacing:.3px; white-space:nowrap;
+}
+.bg-success{background:#c7e9d8; color:var(--accent-b);}
+.bg-pending{background:#ffe8c2; color:#8a5c00;}
+.bg-cancel{background:#ffc9c0; color:#a32a17;}
+
+.amount-col{font-family:'JetBrains Mono', monospace; font-size:12.8px; font-weight:800; white-space:nowrap;}
+
+.empty-state{text-align:center; padding:36px 16px; color:var(--muted); font-weight:700; font-size:13px;}
+.empty-state svg{width:34px; height:34px; stroke:#c9bfa1; margin-bottom:9px; stroke-width:1.6;}
+.empty-state p{font-weight:800; font-size:13.5px; color:var(--ink); text-transform:uppercase; margin:0 0 4px;}
+.empty-state span{font-weight:600; font-size:11.8px;}
+
+/* Pagination */
+.pagination-container{display:flex; justify-content:center; flex-wrap:wrap; gap:7px; margin-top:16px;}
+.page-btn{
+  padding:7px 13px; border:2px solid var(--ink); background:var(--card); font-size:12.4px; font-weight:800;
+  color:var(--ink); border-radius:7px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  box-shadow:2px 2px 0 var(--shadow); transition:transform .1s ease; min-width:36px;
+}
+.page-btn:hover:not(.disabled):not(.active){background:var(--paper-2);}
+.page-btn:active:not(.disabled){transform:translate(2px,2px); box-shadow:0 0 0 var(--shadow);}
+.page-btn.active{background:var(--ink); color:var(--paper);}
+.page-btn.disabled{opacity:.45; cursor:not-allowed; box-shadow:none; transform:translate(1px,1px);}
+
+/* ===== Alert ===== */
+.alert-box{
+  background:#ffc9c0; border-radius:12px; padding:15px 18px; display:flex; align-items:flex-start; gap:12px;
+  border:var(--bw) solid var(--ink); box-shadow:4px 4px 0 var(--shadow); margin-top:18px;
+}
+.alert-box svg{width:22px; height:22px; color:#a32a17; stroke-width:2.4; flex-shrink:0;}
+.alert-text h4{font-size:13px; font-weight:800; color:#7a1e10; margin-bottom:3px; text-transform:uppercase; letter-spacing:.4px;}
+.alert-text p{font-size:12.4px; color:#7a1e10; line-height:1.55; font-weight:600;}
+
+/* ===== Toast ===== */
+.toast-container{position:fixed; bottom:20px; right:20px; z-index:10000; display:flex; flex-direction:column; gap:10px; align-items:flex-end;}
+.toast{
+  display:flex; align-items:center; gap:10px;
+  background:var(--ink); color:var(--paper); border:2.5px solid var(--ink);
+  border-radius:10px; padding:11px 16px; font-size:13px; font-weight:600;
+  box-shadow:4px 4px 0 var(--accent-c); min-width:200px; max-width:320px;
+  transform:translateX(120%); opacity:0; transition:all .35s cubic-bezier(.2,.9,.25,1);
+}
+.toast.show{transform:translateX(0); opacity:1;}
+.toast .tic{width:20px; height:20px; flex-shrink:0; border-radius:50%; display:flex; align-items:center; justify-content:center; border:2px solid var(--paper);}
+.toast.success .tic{background:var(--accent-b);}
+.toast.error .tic{background:var(--accent-a);}
+.toast .tic svg{width:11px; height:11px;}
+
+/* ===== Footer ===== */
+.footer{
+  text-align:center; padding:22px 0 14px; font-size:11px; font-weight:700; color:var(--muted);
+  letter-spacing:1px; display:flex; flex-direction:column; align-items:center; gap:9px;
+  margin-top:auto; text-transform:uppercase;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+@media (max-width:1024px){
+  .filter-grid{grid-template-columns:1fr 1fr;}
+}
+
+@media (max-width:768px){
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);}
+  .sidebar-overlay.active{display:block; opacity:1;}
+  .main-content{margin-left:0; width:100%; padding:18px 16px 20px; gap:18px;}
+  .menu-toggle{display:flex;}
+  .welcome-text h1{font-size:18px;}
+  .welcome-text p{font-size:12px;}
+  .close-sidebar{display:flex;}
+  .sidebar-logo{max-height:52px;}
+
+  .content-wrapper{gap:16px;}
+  .card{padding:17px 16px; border-radius:13px;}
+  .filter-grid{grid-template-columns:1fr; gap:12px;}
+  .btn-filter{height:44px;}
+
+  .toast-container{bottom:14px; right:14px; left:14px; align-items:flex-end;}
+  .notif-popup{right:0; width:100%; max-width:280px;}
+}
+
+@media (max-width:480px){
+  .card-header h3{font-size:14.5px;}
+  .welcome-text h1{font-size:17px;}
+}
+</style>
 </head>
 <body>
 
-    <div class="toast-container" id="toast-container"></div>
-    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+<div class="toast-container" id="toast-container"></div>
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
 
-    <aside class="sidebar" id="sidebar">
-        <div class="sidebar-header">
-            <img src="" alt="Logo" class="sidebar-logo" id="sidebar-logo" style="display: none;">
-            <div class="close-sidebar" onclick="toggleSidebar()">X</div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <img src="" alt="Logo" class="sidebar-logo" id="sidebar-logo">
+    <div class="close-sidebar" onclick="toggleSidebar()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </div>
+  </div>
+
+  <div class="sidebar-user">
+    <div class="user-card">
+      <div class="u-icon" id="sidebar-initial">M</div>
+      <div class="u-info">
+        <h4 id="sidebar-username">Merchant</h4>
+        <p>Merchant Aktif</p>
+      </div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-label">Menu Utama</div>
+    <a href="/member/dashboard" class="nav-item">
+      <div class="nav-left">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        Dashboard
+      </div>
+    </a>
+
+    <div class="nav-item-group" id="group-keuangan">
+      <div class="nav-item has-dropdown" onclick="toggleDropdownGroup('group-keuangan')">
+        <div class="nav-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+          Keuangan
         </div>
-        
-        <div class="sidebar-user">
-            <div class="user-card">
-                <div class="u-icon" id="sidebar-initial">M</div>
-                <div class="u-info">
-                    <h4 id="sidebar-username">Merchant</h4>
-                    <p>Merchant Aktif</p>
-                </div>
-            </div>
+        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </div>
+      <div class="nav-submenu">
+        <div class="submenu-inner">
+          <div class="submenu-list">
+            <a href="/member/deposit" class="sub-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="19 12 12 19 5 12"></polyline><line x1="12" y1="19" x2="12" y2="5"></line></svg> Deposit
+            </a>
+            <a href="/member/withdraw" class="sub-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="5 12 12 5 19 12"></polyline><line x1="12" y1="5" x2="12" y2="19"></line></svg> Withdraw
+            </a>
+          </div>
         </div>
-        
-        <nav class="sidebar-nav">
-            <div class="nav-label">Menu Utama</div>
-            <a href="/member/dashboard" class="nav-item">
-                <div class="nav-left">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg> Dashboard
-                </div>
-            </a>
-            
-            <div class="nav-item-group" id="group-keuangan">
-                <div class="nav-item has-dropdown" onclick="toggleDropdownGroup('group-keuangan')">
-                    <div class="nav-left">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
-                        Keuangan
-                    </div>
-                    <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </div>
-                <div class="nav-submenu">
-                    <div class="submenu-inner">
-                        <div class="submenu-list">
-                            <a href="/member/deposit" class="sub-item">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="19 12 12 19 5 12"></polyline><line x1="12" y1="19" x2="12" y2="5"></line></svg> Deposit
-                            </a>
-                            <a href="/member/withdraw" class="sub-item">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="5 12 12 5 19 12"></polyline><line x1="12" y1="5" x2="12" y2="19"></line></svg> Withdraw
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      </div>
+    </div>
 
-            <a href="/member/mutasi" class="nav-item active">
-                <div class="nav-left">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> Riwayat Transaksi
-                </div>
-            </a>
-            
-            <div class="nav-label" style="margin-top: 10px;">Lainnya</div>
-            <a href="/member/documentaci" class="nav-item">
-                <div class="nav-left">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> API Dokumentasi
-                </div>
-            </a>
-            <a href="https://t.me/channelpaymu" target="_blank" class="nav-item">
-                <div class="nav-left">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> Channel Info
-                </div>
-            </a>
-            <a href="https://wa.me/6283136711869" target="_blank" class="nav-item">
-                <div class="nav-left">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Customer Service
-                </div>
-            </a>
+    <a href="/member/mutasi" class="nav-item active">
+      <div class="nav-left">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+        Riwayat Transaksi
+      </div>
+    </a>
 
-            <div class="nav-item-group" id="group-pengaturan">
-                <div class="nav-item has-dropdown" onclick="toggleDropdownGroup('group-pengaturan')">
-                    <div class="nav-left">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg> Pengaturan
-                    </div>
-                    <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </div>
-                <div class="nav-submenu">
-                    <div class="submenu-inner">
-                        <div class="submenu-list">
-                            <a href="/member/pengaturan/rekening" class="sub-item">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line></svg> Rekening e-Wallet
-                            </a>
-                            <a href="/member/profile" class="sub-item">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Profil & Akun
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </nav>
-    </aside>
+    <div class="nav-label">Lainnya</div>
+    <a href="/member/documentaci" class="nav-item">
+      <div class="nav-left">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+        API Dokumentasi
+      </div>
+    </a>
 
-    <main class="main-content">
-        <div class="content-wrapper">
-            <div class="top-header">
-                <div class="top-left">
-                    <button class="menu-toggle" onclick="toggleSidebar()">
-                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-                    </button>
-                    <div class="welcome-text">
-                        <h1>Riwayat Mutasi</h1>
-                        <p>Pantau arus kas masuk dan keluar akun Anda.</p>
-                    </div>
-                </div>
-                
-                <div class="top-right">
-                    <div style="position: relative;">
-                        <button class="bell-trigger" id="bell-trigger" onclick="toggleNotifPopup()">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
-                            <span class="bell-indicator inactive" id="bell-indicator"></span>
-                        </button>
-                        <div class="notif-popup" id="notif-popup">
-                            <div class="notif-header">Notifikasi Sistem</div>
-                            <div class="notif-body">
-                                <p style="margin-bottom:0;">Aktifkan notifikasi browser untuk menerima pemberitahuan otomatis secara real-time saat ada transaksi masuk atau perubahan status di akun Anda.</p>
-                                <div class="toggle-wrap">
-                                    <span>Notifikasi Chrome</span>
-                                    <label class="switch">
-                                        <input type="checkbox" id="notif-toggle" onchange="handleNotifToggle(this)">
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+    <a href="https://t.me/channelpaymu" target="_blank" class="nav-item">
+      <div class="nav-left">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        Channel Info
+      </div>
+    </a>
 
-                    <button class="user-trigger" id="top-user-initial" onclick="toggleDropdownUser()">M</button>
-                    <div class="dropdown-menu" id="user-dropdown">
-                        <a href="/member/profile" class="dp-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Profil Saya</a>
-                        <a href="#" class="dp-item" onclick="logout(event)" style="color:var(--danger);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Logout</a>
-                    </div>
-                </div>
-            </div>
+    <a href="https://wa.me/6283136711869" target="_blank" class="nav-item">
+      <div class="nav-left">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        Customer Service
+      </div>
+    </a>
 
-            <div class="card">
-                <div class="mutasi-header">
-                    <h2>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-                        Rekapitulasi
-                    </h2>
-                    <button class="btn-export" id="btnExport" onclick="exportToCSV()">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                        EXPORT CSV
-                    </button>
-                </div>
-
-                <div class="filter-grid">
-                    <div class="input-wrap">
-                        <label>Tipe Transaksi</label>
-                        <div class="custom-select" id="type-select" onclick="toggleCustomSelect()">
-                            <span id="selected-type">Semua Transaksi</span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                            <div class="select-options" id="type-options">
-                                <div class="option-item" onclick="selectType('all', 'Semua Transaksi', event)">Semua Transaksi</div>
-                                <div class="option-item" onclick="selectType('deposit', 'Deposit Masuk', event)">Deposit Masuk</div>
-                                <div class="option-item" onclick="selectType('withdraw', 'Penarikan Dana', event)">Penarikan Dana</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="input-wrap">
-                        <label>Dari Tanggal</label>
-                        <input type="date" id="start-date" class="date-input">
-                    </div>
-                    
-                    <div class="input-wrap">
-                        <label>Hingga Tanggal</label>
-                        <input type="date" id="end-date" class="date-input">
-                    </div>
-
-                    <button class="btn-filter" id="btnFilter" onclick="triggerFilterAnimation()">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
-                        FILTER DATA
-                    </button>
-                </div>
-
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Tanggal</th>
-                                <th>Tipe</th>
-                                <th>Status</th>
-                                <th>Nominal</th>
-                                <th>Saldo Awal</th>
-                                <th>Saldo Akhir</th>
-                            </tr>
-                        </thead>
-                        <tbody id="table-body">
-                            </tbody>
-                    </table>
-                </div>
-
-                <div class="pagination-container" id="pagination"></div>
-
-                <div class="alert-box">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-                    <div class="alert-text">
-                        <h4>Info Kalkulasi</h4>
-                        <p>Hanya transaksi berstatus <strong>"Sukses"</strong> yang merubah <strong>Saldo Awal & Akhir</strong> dompet Anda.</p>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="footer">
-                <p>SISTEM PAYMENT GATEWAY</p>
-            </div>
+    <div class="nav-item-group" id="group-pengaturan">
+      <div class="nav-item has-dropdown" onclick="toggleDropdownGroup('group-pengaturan')">
+        <div class="nav-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          Pengaturan
         </div>
-    </main>
+        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </div>
+      <div class="nav-submenu">
+        <div class="submenu-inner">
+          <div class="submenu-list">
+            <a href="/member/pengaturan/rekening" class="sub-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line></svg> Rekening e-Wallet
+            </a>
+            <a href="/member/profile" class="sub-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Profil &amp; Akun
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</aside>
 
-    <script>
-        // === VARIABEL STATE & PAGINATION ===
-        const token = localStorage.getItem('paymu_token');
-        const role = localStorage.getItem('paymu_role');
-        const username = localStorage.getItem('paymu_username') || 'Member';
-        
-        let allTransactions = [];
-        let processedList = []; 
-        let currentUserBalance = 0;
-        let selectedFilterType = 'all';
-        
-        let currentPage = 1;
-        const rowsPerPage = 10;
+<main class="main-content">
+  <div class="content-wrapper">
 
-        // Variables untuk Polling & Notifikasi
-        let isInitialFetch = true;
-        let lastKnownTrxStatus = {}; 
+    <div class="top-header">
+      <div class="top-header-left">
+        <button class="menu-toggle" onclick="toggleSidebar()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="welcome-text">
+          <h1>Riwayat Mutasi</h1>
+          <p>Pantau arus kas masuk dan keluar akun Anda.</p>
+        </div>
+      </div>
 
-        const svgError = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
-        const svgCheck = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
+      <div class="top-right">
+        <div style="position:relative;">
+          <button class="bell-trigger" id="bell-trigger" onclick="toggleNotifPopup()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span class="bell-indicator inactive" id="bell-indicator"></span>
+          </button>
+          <div class="notif-popup" id="notif-popup">
+            <div class="notif-header">Notifikasi Sistem</div>
+            <div class="notif-body">
+              <p style="margin:0;">Aktifkan notifikasi browser untuk menerima pemberitahuan otomatis secara real-time saat ada transaksi masuk atau perubahan status di akun Anda.</p>
+              <div class="toggle-wrap">
+                <span>Notifikasi Chrome</span>
+                <label class="switch">
+                  <input type="checkbox" id="notif-toggle" onchange="handleNotifToggle(this)">
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
 
-        if (!token || role !== 'member') window.location.href = '/member/login';
+        <button class="user-trigger" id="top-user-initial" onclick="toggleDropdownUser()">M</button>
+        <div class="dropdown-menu" id="user-dropdown">
+          <a href="/member/profile" class="dp-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Profil Saya
+          </a>
+          <a href="#" class="dp-item dp-danger" onclick="logout(event)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Logout
+          </a>
+        </div>
+      </div>
+    </div>
 
-        // Setel Inisial User Sesuai Username di Header dan Sidebar
-        const initial = username ? username.charAt(0).toUpperCase() : 'M';
-        const formattedName = username ? (username.charAt(0).toUpperCase() + username.slice(1)) : 'Merchant';
-        document.getElementById('sidebar-username').innerText = formattedName;
-        document.getElementById('sidebar-initial').innerText = initial;
-        document.getElementById('top-user-initial').innerText = initial;
+    <div class="card" style="animation-delay:.05s">
+      <div class="card-header">
+        <h3><span class="icowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>Rekapitulasi</h3>
+      </div>
 
-        // === UI INTERACTIONS ===
-        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebar-overlay').classList.toggle('active'); }
-        function toggleDropdownUser() { document.getElementById('user-dropdown').classList.toggle('show'); document.getElementById('notif-popup').classList.remove('show'); }
-        function toggleNotifPopup() { document.getElementById('notif-popup').classList.toggle('show'); document.getElementById('user-dropdown').classList.remove('show'); }
-        function toggleDropdownGroup(groupId) { document.getElementById(groupId).classList.toggle('active'); }
-        function logout(e) { e.preventDefault(); localStorage.clear(); window.location.href = '/member/login'; }
+      <div class="filter-grid">
+        <div class="form-group">
+          <label>Tipe Transaksi</label>
+          <div class="custom-select" id="type-select" onclick="toggleCustomSelect()">
+            <span id="selected-type">Semua Transaksi</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            <div class="select-options" id="type-options">
+              <div class="option-item" onclick="selectType('all', 'Semua Transaksi', event)">Semua Transaksi</div>
+              <div class="option-item" onclick="selectType('deposit', 'Deposit Masuk', event)">Deposit Masuk</div>
+              <div class="option-item" onclick="selectType('withdraw', 'Penarikan Dana', event)">Penarikan Dana</div>
+            </div>
+          </div>
+        </div>
 
-        // Event listener klik diluar dropdown & popup notif
-        document.addEventListener('click', (e) => {
-            const btnUser = document.getElementById('top-user-initial');
-            const boxUser = document.getElementById('user-dropdown');
-            if(btnUser && boxUser && !btnUser.contains(e.target) && !boxUser.contains(e.target)) boxUser.classList.remove('show');
-            
-            const btnBell = document.getElementById('bell-trigger');
-            const boxNotif = document.getElementById('notif-popup');
-            if(btnBell && boxNotif && !btnBell.contains(e.target) && !boxNotif.contains(e.target)) boxNotif.classList.remove('show');
+        <div class="form-group">
+          <label>Dari Tanggal</label>
+          <input type="date" id="start-date" class="input-control">
+        </div>
 
-            const selectEl = document.getElementById('type-select');
-            if (selectEl && !selectEl.contains(e.target)) {
-                selectEl.classList.remove('active');
-                document.getElementById('type-options').classList.remove('show');
-            }
-        });
+        <div class="form-group">
+          <label>Hingga Tanggal</label>
+          <input type="date" id="end-date" class="input-control">
+        </div>
 
-        // Toast Modern Clean
-        function showToast(msg, type='error') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = `toast`;
-            
-            const iconClass = type === 'error' ? 'error' : 'success';
-            const iconSvg = type === 'error' ? svgError : svgCheck;
-            
-            toast.innerHTML = `
-                <div class="toast-icon ${iconClass}">
-                    ${iconSvg}
-                </div>
-                <div class="toast-text">${msg}</div>
-            `;
-            
-            container.appendChild(toast);
-            
-            setTimeout(() => { toast.classList.add('show'); }, 10);
-            setTimeout(() => { 
-                toast.classList.remove('show'); 
-                setTimeout(() => toast.remove(), 400); 
-            }, 3000);
+        <button class="btn-filter" id="btnFilter" onclick="triggerFilterAnimation()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+          Filter Data
+        </button>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Tipe</th>
+              <th>Status</th>
+              <th>Nominal</th>
+              <th>Saldo Awal</th>
+              <th>Saldo Akhir</th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <tr><td colspan="6" class="empty-state">Memuat data…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination-container" id="pagination"></div>
+
+      <div class="alert-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        <div class="alert-text">
+          <h4>Info Kalkulasi</h4>
+          <p>Hanya transaksi berstatus <strong>"Sukses"</strong> yang merubah Saldo Awal &amp; Akhir dompet Anda.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Sistem Payment Gateway</p>
+    </div>
+
+  </div>
+</main>
+
+<script>
+// === VARIABEL STATE & PAGINATION (dipertahankan) ===
+const token = localStorage.getItem('paymu_token');
+const role = localStorage.getItem('paymu_role');
+const username = localStorage.getItem('paymu_username') || 'Member';
+
+let allTransactions = [];
+let processedList = [];
+let currentUserBalance = 0;
+let selectedFilterType = 'all';
+
+let currentPage = 1;
+const rowsPerPage = 10;
+
+// Variables untuk Polling & Notifikasi
+let isInitialFetch = true;
+let lastKnownTrxStatus = {};
+
+const svgError = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+const svgCheck = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
+
+if (!token || role !== 'member') window.location.href = '/member/login';
+
+const initial = username ? username.charAt(0).toUpperCase() : 'M';
+const formattedName = username ? (username.charAt(0).toUpperCase() + username.slice(1)) : 'Merchant';
+document.getElementById('sidebar-username').innerText = formattedName;
+document.getElementById('sidebar-initial').innerText = initial;
+document.getElementById('top-user-initial').innerText = initial;
+
+// === UI INTERACTIONS ===
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebar-overlay').classList.toggle('active'); }
+function toggleDropdownUser() { document.getElementById('user-dropdown').classList.toggle('show'); document.getElementById('notif-popup').classList.remove('show'); }
+function toggleNotifPopup() { document.getElementById('notif-popup').classList.toggle('show'); document.getElementById('user-dropdown').classList.remove('show'); }
+function toggleDropdownGroup(groupId) { document.getElementById(groupId).classList.toggle('active'); }
+function logout(e) { e.preventDefault(); localStorage.clear(); window.location.href = '/member/login'; }
+
+document.addEventListener('click', (e) => {
+    const btnUser = document.getElementById('top-user-initial');
+    const boxUser = document.getElementById('user-dropdown');
+    if (btnUser && boxUser && !btnUser.contains(e.target) && !boxUser.contains(e.target)) boxUser.classList.remove('show');
+
+    const btnBell = document.getElementById('bell-trigger');
+    const boxNotif = document.getElementById('notif-popup');
+    if (btnBell && boxNotif && !btnBell.contains(e.target) && !boxNotif.contains(e.target)) boxNotif.classList.remove('show');
+
+    const selectEl = document.getElementById('type-select');
+    if (selectEl && !selectEl.contains(e.target)) {
+        selectEl.classList.remove('active');
+        document.getElementById('type-options').classList.remove('show');
+    }
+});
+
+// Toast
+function showToast(msg, type = 'error') {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    toast.className = 'toast ' + type;
+    const icon = type === 'success' ? svgCheck.replace('currentColor', '#fff') : svgError.replace('currentColor', '#fff');
+    toast.innerHTML = `<span class="tic">${icon}</span><span>${msg}</span>`;
+    container.appendChild(toast);
+    requestAnimationFrame(() => toast.classList.add('show'));
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 350); }, 3000);
+}
+
+const formatRupiah = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(n || 0);
+
+// === KONTROL NOTIFIKASI BROWSER (CHROME) — dipertahankan ===
+const notifToggleEl = document.getElementById('notif-toggle');
+const bellIndicatorEl = document.getElementById('bell-indicator');
+
+function updateBellUI() {
+    const isEnabled = localStorage.getItem('paymu_notif_enabled') === 'true' && Notification.permission === 'granted';
+    notifToggleEl.checked = isEnabled;
+    bellIndicatorEl.className = isEnabled ? 'bell-indicator active' : 'bell-indicator inactive';
+}
+
+async function handleNotifToggle(el) {
+    if (el.checked) {
+        if (!("Notification" in window)) {
+            showToast("Browser Anda tidak mendukung notifikasi push.", "error");
+            el.checked = false;
+            return;
         }
-
-        const formatRupiah = (n) => new Intl.NumberFormat('id-ID', { style:'currency', currency:'IDR', minimumFractionDigits:0 }).format(n || 0);
-
-        // === KONTROL NOTIFIKASI BROWSER (CHROME) ===
-        const notifToggleEl = document.getElementById('notif-toggle');
-        const bellIndicatorEl = document.getElementById('bell-indicator');
-
-        function updateBellUI() {
-            const isEnabled = localStorage.getItem('paymu_notif_enabled') === 'true' && Notification.permission === 'granted';
-            notifToggleEl.checked = isEnabled;
-            if (isEnabled) {
-                bellIndicatorEl.className = 'bell-indicator active';
-            } else {
-                bellIndicatorEl.className = 'bell-indicator inactive';
-            }
+        const permission = await Notification.requestPermission();
+        if (permission === 'granted') {
+            localStorage.setItem('paymu_notif_enabled', 'true');
+            showToast("Notifikasi berhasil diaktifkan!", "success");
+        } else {
+            el.checked = false;
+            localStorage.setItem('paymu_notif_enabled', 'false');
+            showToast("Izin notifikasi ditolak oleh browser.", "error");
         }
+    } else {
+        localStorage.setItem('paymu_notif_enabled', 'false');
+        showToast("Notifikasi dinonaktifkan.", "success");
+    }
+    updateBellUI();
+}
 
-        async function handleNotifToggle(el) {
-            if (el.checked) {
-                if (!("Notification" in window)) {
-                    showToast("Browser Anda tidak mendukung notifikasi push.", "error");
-                    el.checked = false;
-                    return;
+function triggerBrowserNotif(title, body) {
+    new Notification(title, { body: body });
+}
+
+// === POLLING UNTUK NOTIFIKASI TRANSAKSI BARU (BACKGROUND) — dipertahankan ===
+async function checkNewTransactions() {
+    const isEnabled = localStorage.getItem('paymu_notif_enabled') === 'true' && Notification.permission === 'granted';
+    if (!isEnabled) return;
+
+    try {
+        const res = await fetch('/api/transactions/history', { headers: { 'Authorization': `Bearer ${token}` } });
+        const result = await res.json();
+
+        if (result.success) {
+            const currentTrx = result.data;
+            let hasChanges = false;
+
+            currentTrx.forEach(t => {
+                const oldStatus = lastKnownTrxStatus[t.trxId];
+                if (!oldStatus && !isInitialFetch) {
+                    triggerBrowserNotif(`🔔 Transaksi Baru (${t.type.toUpperCase()})`, `ID: ${t.trxId}\nNominal: Rp ${t.amount.toLocaleString('id-ID')}\nStatus: ${t.status.toUpperCase()}`);
+                    lastKnownTrxStatus[t.trxId] = t.status;
+                    hasChanges = true;
+                } else if (oldStatus && oldStatus !== t.status && !isInitialFetch) {
+                    triggerBrowserNotif(`🔄 Status Diperbarui`, `ID: ${t.trxId}\nNominal: Rp ${t.amount.toLocaleString('id-ID')}\nStatus Baru: ${t.status.toUpperCase()}`);
+                    lastKnownTrxStatus[t.trxId] = t.status;
+                    hasChanges = true;
                 }
-                const permission = await Notification.requestPermission();
-                if (permission === 'granted') {
-                    localStorage.setItem('paymu_notif_enabled', 'true');
-                    showToast("Notifikasi berhasil diaktifkan!", "success");
-                } else {
-                    el.checked = false;
-                    localStorage.setItem('paymu_notif_enabled', 'false');
-                    showToast("Izin notifikasi ditolak oleh browser.", "error");
-                }
-            } else {
-                localStorage.setItem('paymu_notif_enabled', 'false');
-                showToast("Notifikasi dinonaktifkan.", "success");
-            }
-            updateBellUI();
-        }
-
-        // Fungsi memanggil Notifikasi Push Sistem Chrome tanpa icon (hanya teks sesuai permintaan)
-        function triggerBrowserNotif(title, body) {
-            new Notification(title, {
-                body: body
             });
-        }
 
-        // === POLLING UNTUK NOTIFIKASI TRANSAKSI BARU (BACKGROUND) ===
-        async function checkNewTransactions() {
-            const isEnabled = localStorage.getItem('paymu_notif_enabled') === 'true' && Notification.permission === 'granted';
-            if (!isEnabled) return; // Jangan request jika notif mati
-
-            try {
-                const res = await fetch('/api/transactions/history', { headers: { 'Authorization': `Bearer ${token}` } });
-                const result = await res.json();
-                
-                if (result.success) {
-                    const currentTrx = result.data;
-                    let hasChanges = false;
-
-                    currentTrx.forEach(t => {
-                        const oldStatus = lastKnownTrxStatus[t.trxId];
-                        // Jika TRX ini belum pernah terdeteksi sebelumnya = Transaksi Baru
-                        if (!oldStatus && !isInitialFetch) {
-                            triggerBrowserNotif(`🔔 Transaksi Baru (${t.type.toUpperCase()})`, `ID: ${t.trxId}\nNominal: Rp ${t.amount.toLocaleString('id-ID')}\nStatus: ${t.status.toUpperCase()}`);
-                            lastKnownTrxStatus[t.trxId] = t.status;
-                            hasChanges = true;
-                        } 
-                        // Jika TRX lama berubah status = Status Berubah
-                        else if (oldStatus && oldStatus !== t.status && !isInitialFetch) {
-                            triggerBrowserNotif(`🔄 Status Diperbarui`, `ID: ${t.trxId}\nNominal: Rp ${t.amount.toLocaleString('id-ID')}\nStatus Baru: ${t.status.toUpperCase()}`);
-                            lastKnownTrxStatus[t.trxId] = t.status;
-                            hasChanges = true;
-                        }
-                    });
-
-                    // Update UI Tabel jika ada perubahan dari background
-                    if (hasChanges && !isInitialFetch) {
-                        // Request ulang profile balance untuk akurasi lalu filter ulang tabel
-                        const profRes = await fetch('/api/user/profile', { headers: { 'Authorization': `Bearer ${token}` } });
-                        const profile = await profRes.json();
-                        if (profile.success) currentUserBalance = profile.data.balance || 0;
-                        
-                        allTransactions = currentTrx;
-                        applyFilter();
-                    }
-                }
-            } catch (e) {}
-        }
-
-        // Mulai Polling Otomatis Setiap 15 Detik
-        setInterval(checkNewTransactions, 15000);
-
-
-        // === CUSTOM SELECT FILTER LOGIC ===
-        function toggleCustomSelect() {
-            document.getElementById('type-select').classList.toggle('active');
-            document.getElementById('type-options').classList.toggle('show');
-        }
-
-        function selectType(val, text, e) {
-            e.stopPropagation();
-            selectedFilterType = val;
-            document.getElementById('selected-type').innerText = text;
-            document.getElementById('type-select').classList.remove('active');
-            document.getElementById('type-options').classList.remove('show');
-        }
-
-        // === INIT DATA FETCH ===
-        async function initMutasi() {
-            updateBellUI(); 
-
-            try {
-                const today = new Date();
-                const lastMonth = new Date(new Date().setDate(today.getDate() - 30));
-                document.getElementById('start-date').value = lastMonth.toISOString().split('T')[0];
-                document.getElementById('end-date').value = today.toISOString().split('T')[0];
-
-                const opt = { headers: { 'Authorization': `Bearer ${token}` } };
-                const [profRes, trxRes] = await Promise.all([
-                    fetch('/api/user/profile', opt),
-                    fetch('/api/transactions/history', opt)
-                ]);
-                
+            if (hasChanges && !isInitialFetch) {
+                const profRes = await fetch('/api/user/profile', { headers: { 'Authorization': `Bearer ${token}` } });
                 const profile = await profRes.json();
-                const trxs = await trxRes.json();
-
                 if (profile.success) currentUserBalance = profile.data.balance || 0;
-                
-                if (trxs.success) {
-                    allTransactions = trxs.data;
-                    
-                    // Simpan mapping ID dan Status saat pertama kali dimuat
-                    if (isInitialFetch) {
-                        allTransactions.forEach(t => lastKnownTrxStatus[t.trxId] = t.status);
-                        isInitialFetch = false; // Matikan flag setelah load pertama
-                    }
-                    
-                    applyFilter(); 
-                } else {
-                    renderTablePage(1);
-                }
-            } catch (err) {
-                showToast("Gagal terhubung ke server", "error");
-                renderTablePage(1);
-            }
-        }
 
-        // === ANIMASI TOMBOL FILTER ===
-        function triggerFilterAnimation() {
-            const btn = document.getElementById('btnFilter');
-            btn.innerHTML = `<svg class="spin-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg> MENCARI...`;
-            btn.disabled = true;
-
-            setTimeout(() => {
+                allTransactions = currentTrx;
                 applyFilter();
-                btn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg> FILTER DATA`;
-                btn.disabled = false;
-            }, 800); 
+            }
         }
+    } catch (e) {}
+}
 
-        // === FILTER & KALKULASI SALDO ===
-        function applyFilter() {
-            currentPage = 1; 
+setInterval(checkNewTransactions, 15000);
 
-            const startVal = document.getElementById('start-date').value;
-            const endVal = document.getElementById('end-date').value;
-            
-            const startDate = startVal ? new Date(startVal).setHours(0,0,0,0) : 0;
-            const endDate = endVal ? new Date(endVal).setHours(23,59,59,999) : Infinity;
+// === CUSTOM SELECT FILTER LOGIC ===
+function toggleCustomSelect() {
+    document.getElementById('type-select').classList.toggle('active');
+    document.getElementById('type-options').classList.toggle('show');
+}
 
-            const filteredTransactions = allTransactions.filter(t => {
-                const tTime = new Date(t.createdAt).getTime();
-                const dateMatch = tTime >= startDate && tTime <= endDate;
-                const typeMatch = selectedFilterType === 'all' || t.type === selectedFilterType;
-                return dateMatch && typeMatch;
-            });
+function selectType(val, text, e) {
+    e.stopPropagation();
+    selectedFilterType = val;
+    document.getElementById('selected-type').innerText = text;
+    document.getElementById('type-select').classList.remove('active');
+    document.getElementById('type-options').classList.remove('show');
+}
 
-            let currentRunBalance = currentUserBalance; 
-            
-            processedList = filteredTransactions.map(t => {
-                const item = { ...t };
-                item.saldoSesudah = currentRunBalance;
+// === INIT DATA FETCH ===
+async function initMutasi() {
+    updateBellUI();
 
-                if (t.status === 'success' || t.status === 'completed') {
-                    if (t.type === 'deposit') {
-                        item.saldoSebelum = currentRunBalance - t.amount;
-                        currentRunBalance = item.saldoSebelum; 
-                    } else if (t.type === 'withdraw') {
-                        item.saldoSebelum = currentRunBalance + t.amount;
-                        currentRunBalance = item.saldoSebelum;
-                    } else {
-                        item.saldoSebelum = currentRunBalance;
-                    }
-                } else {
-                    item.saldoSebelum = currentRunBalance;
-                }
-                
-                return item;
-            });
+    try {
+        const today = new Date();
+        const lastMonth = new Date(new Date().setDate(today.getDate() - 30));
+        document.getElementById('start-date').value = lastMonth.toISOString().split('T')[0];
+        document.getElementById('end-date').value = today.toISOString().split('T')[0];
 
-            renderTablePage(currentPage);
-        }
+        const opt = { headers: { 'Authorization': `Bearer ${token}` } };
+        const [profRes, trxRes] = await Promise.all([
+            fetch('/api/user/profile', opt),
+            fetch('/api/transactions/history', opt)
+        ]);
 
-        // === FUNGSI RENDER TABEL ===
-        function renderTablePage(page) {
-            currentPage = page;
-            const tbody = document.getElementById('table-body');
-            tbody.innerHTML = '';
+        const profile = await profRes.json();
+        const trxs = await trxRes.json();
 
-            if (!processedList || processedList.length === 0) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="6">
-                            <div class="empty-state">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                                <p>Data Kosong</p>
-                                <span>Coba sesuaikan filter pencarian.</span>
-                            </div>
-                        </td>
-                    </tr>
-                `;
-                document.getElementById('pagination').innerHTML = '';
-                return;
+        if (profile.success) currentUserBalance = profile.data.balance || 0;
+
+        if (trxs.success) {
+            allTransactions = trxs.data;
+
+            if (isInitialFetch) {
+                allTransactions.forEach(t => lastKnownTrxStatus[t.trxId] = t.status);
+                isInitialFetch = false;
             }
 
-            const startIndex = (page - 1) * rowsPerPage;
-            const endIndex = Math.min(startIndex + rowsPerPage, processedList.length);
-            const paginatedItems = processedList.slice(startIndex, endIndex);
-
-            paginatedItems.forEach(t => {
-                const dateObj = new Date(t.createdAt);
-                const dateStr = dateObj.toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric' });
-                const timeStr = dateObj.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
-
-                let typeHtml = '';
-                if (t.type === 'deposit') {
-                    typeHtml = `<span class="t-type in"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg> Deposit</span>`;
-                } else {
-                    typeHtml = `<span class="t-type out"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Withdraw</span>`;
-                }
-
-                let statusBadge = '';
-                const st = t.status.toLowerCase();
-                if (st === 'success' || st === 'completed') {
-                    statusBadge = `<div class="stat-wrap s-suc">Sukses</div>`;
-                } else if (st === 'pending' || st === 'waiting') {
-                    statusBadge = `<div class="stat-wrap s-pen">Pending</div>`;
-                } else {
-                    statusBadge = `<div class="stat-wrap s-can">Batal</div>`;
-                }
-
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td>
-                        <div style="font-weight:800; color:var(--text-main); font-size:0.85rem;">${dateStr}</div>
-                        <div class="t-date">${timeStr}</div>
-                    </td>
-                    <td>${typeHtml}</td>
-                    <td>${statusBadge}</td>
-                    <td class="amount-col" style="color: ${t.type === 'deposit' ? 'var(--success)' : 'var(--danger)'};">
-                        ${t.type === 'deposit' ? '+' : '-'}${formatRupiah(t.amount)}
-                    </td>
-                    <td class="amount-col">${formatRupiah(t.saldoSebelum)}</td>
-                    <td class="amount-col">${formatRupiah(t.saldoSesudah)}</td>
-                `;
-                tbody.appendChild(tr);
-            });
-
-            renderPaginationControls(processedList.length);
+            applyFilter();
+        } else {
+            renderTablePage(1);
         }
+    } catch (err) {
+        showToast("Gagal terhubung ke server", "error");
+        renderTablePage(1);
+    }
+}
 
-        // === PAGINASI ===
-        function renderPaginationControls(totalItems) {
-            const container = document.getElementById('pagination');
-            container.innerHTML = '';
-            
-            const totalPages = Math.ceil(totalItems / rowsPerPage);
-            if (totalPages <= 1) return;
+// === ANIMASI TOMBOL FILTER ===
+function triggerFilterAnimation() {
+    const btn = document.getElementById('btnFilter');
+    btn.innerHTML = `<svg class="spin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg> Mencari...`;
+    btn.disabled = true;
 
-            const prevBtn = document.createElement('button');
-            prevBtn.className = `page-btn ${currentPage === 1 ? 'disabled' : ''}`;
-            prevBtn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>';
-            if (currentPage > 1) prevBtn.onclick = () => renderTablePage(currentPage - 1);
-            container.appendChild(prevBtn);
+    setTimeout(() => {
+        applyFilter();
+        btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg> Filter Data`;
+        btn.disabled = false;
+    }, 800);
+}
 
-            for (let i = 1; i <= totalPages; i++) {
-                const pageBtn = document.createElement('button');
-                pageBtn.className = `page-btn ${currentPage === i ? 'active' : ''}`;
-                pageBtn.innerText = i;
-                pageBtn.onclick = () => renderTablePage(i);
-                container.appendChild(pageBtn);
+// === FILTER & KALKULASI SALDO (dipertahankan) ===
+function applyFilter() {
+    currentPage = 1;
+
+    const startVal = document.getElementById('start-date').value;
+    const endVal = document.getElementById('end-date').value;
+
+    const startDate = startVal ? new Date(startVal).setHours(0,0,0,0) : 0;
+    const endDate = endVal ? new Date(endVal).setHours(23,59,59,999) : Infinity;
+
+    const filteredTransactions = allTransactions.filter(t => {
+        const tTime = new Date(t.createdAt).getTime();
+        const dateMatch = tTime >= startDate && tTime <= endDate;
+        const typeMatch = selectedFilterType === 'all' || t.type === selectedFilterType;
+        return dateMatch && typeMatch;
+    });
+
+    let currentRunBalance = currentUserBalance;
+
+    processedList = filteredTransactions.map(t => {
+        const item = { ...t };
+        item.saldoSesudah = currentRunBalance;
+
+        if (t.status === 'success' || t.status === 'completed') {
+            if (t.type === 'deposit') {
+                item.saldoSebelum = currentRunBalance - t.amount;
+                currentRunBalance = item.saldoSebelum;
+            } else if (t.type === 'withdraw') {
+                item.saldoSebelum = currentRunBalance + t.amount;
+                currentRunBalance = item.saldoSebelum;
+            } else {
+                item.saldoSebelum = currentRunBalance;
             }
-
-            const nextBtn = document.createElement('button');
-            nextBtn.className = `page-btn ${currentPage === totalPages ? 'disabled' : ''}`;
-            nextBtn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>';
-            if (currentPage < totalPages) nextBtn.onclick = () => renderTablePage(currentPage + 1);
-            container.appendChild(nextBtn);
+        } else {
+            item.saldoSebelum = currentRunBalance;
         }
 
-        // === EXPORT CSV ANIMASI ===
-        function exportToCSV() {
-            if (processedList.length === 0) return showToast("Tidak ada data untuk diekspor", "error");
+        return item;
+    });
 
-            const btn = document.getElementById('btnExport');
-            const originalHTML = btn.innerHTML;
-            btn.innerHTML = `<svg class="spin-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg> MEMPROSES...`;
-            btn.disabled = true;
+    renderTablePage(currentPage);
+}
 
-            setTimeout(() => {
-                let csvContent = "data:text/csv;charset=utf-8,";
-                csvContent += "Tanggal,Waktu,Tipe Transaksi,Status,Nominal,Saldo Awal,Saldo Akhir,ID Transaksi\n";
+// === FUNGSI RENDER TABEL ===
+function renderTablePage(page) {
+    currentPage = page;
+    const tbody = document.getElementById('table-body');
+    tbody.innerHTML = '';
 
-                processedList.forEach(t => {
-                    const dateObj = new Date(t.createdAt);
-                    const date = dateObj.toLocaleDateString('id-ID');
-                    const time = dateObj.toLocaleTimeString('id-ID');
-                    const type = t.type === 'deposit' ? 'Masuk' : 'Keluar';
-                    const status = t.status.toUpperCase();
-                    const amount = t.amount;
-                    const saldoAwal = t.saldoSebelum;
-                    const saldoAkhir = t.saldoSesudah;
-                    const id = t.trxId;
-                    
-                    csvContent += `${date},${time},${type},${status},${amount},${saldoAwal},${saldoAkhir},${id}\n`;
-                });
+    if (!processedList || processedList.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6">
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <p>Data Kosong</p>
+                        <span>Coba sesuaikan filter pencarian.</span>
+                    </div>
+                </td>
+            </tr>
+        `;
+        document.getElementById('pagination').innerHTML = '';
+        return;
+    }
 
-                const encodedUri = encodeURI(csvContent);
-                const link = document.createElement("a");
-                link.setAttribute("href", encodedUri);
-                link.setAttribute("download", `Mutasi_Rekap_${new Date().getTime()}.csv`);
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                
-                showToast("Laporan CSV berhasil diunduh!", "success");
+    const startIndex = (page - 1) * rowsPerPage;
+    const endIndex = Math.min(startIndex + rowsPerPage, processedList.length);
+    const paginatedItems = processedList.slice(startIndex, endIndex);
 
-                btn.innerHTML = originalHTML;
-                btn.disabled = false;
-            }, 1000); 
+    paginatedItems.forEach(t => {
+        const dateObj = new Date(t.createdAt);
+        const dateStr = dateObj.toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric' });
+        const timeStr = dateObj.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' }) + ' WIB';
+
+        let typeHtml = '';
+        if (t.type === 'deposit') {
+            typeHtml = `<span class="t-type in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg> Deposit</span>`;
+        } else {
+            typeHtml = `<span class="t-type out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Withdraw</span>`;
         }
 
-        // AMBIL PENGATURAN BRAND 
-        async function loadBrandSettings() {
-            try {
-                const res = await fetch('/api/settings');
-                const result = await res.json();
-                if (result.success && result.data) {
-                    const s = result.data;
-                    if(s.site_name) document.getElementById('meta-title').innerText = `Mutasi Saldo - ${s.site_name}`;
-                    if(s.description) document.getElementById('meta-desc').content = s.description;
-                    if(s.favicon_url) document.getElementById('favicon').href = s.favicon_url;
-                    if(s.og_image) document.getElementById('og-image').content = s.og_image;
-                    
-                    if(s.logo_url) {
-                        document.getElementById('sidebar-logo').src = s.logo_url;
-                        document.getElementById('sidebar-logo').style.display = 'block';
-                    }
-                }
-            } catch(e){}
+        let statusBadge = '';
+        const st = t.status.toLowerCase();
+        if (st === 'success' || st === 'completed') {
+            statusBadge = `<span class="badge bg-success">Sukses</span>`;
+        } else if (st === 'pending' || st === 'waiting') {
+            statusBadge = `<span class="badge bg-pending">Pending</span>`;
+        } else {
+            statusBadge = `<span class="badge bg-cancel">Batal</span>`;
         }
 
-        window.onload = () => {
-            loadBrandSettings();
-            initMutasi();
-        };
-    </script>
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>
+                <div class="t-date-main">${dateStr}</div>
+                <div class="t-date-sub">${timeStr}</div>
+            </td>
+            <td>${typeHtml}</td>
+            <td>${statusBadge}</td>
+            <td class="amount-col" style="color:${t.type === 'deposit' ? 'var(--accent-b)' : 'var(--accent-a)'};">
+                ${t.type === 'deposit' ? '+' : '-'}${formatRupiah(t.amount)}
+            </td>
+            <td class="amount-col">${formatRupiah(t.saldoSebelum)}</td>
+            <td class="amount-col">${formatRupiah(t.saldoSesudah)}</td>
+        `;
+        tbody.appendChild(tr);
+    });
+
+    renderPaginationControls(processedList.length);
+}
+
+// === PAGINASI (dipertahankan) ===
+function renderPaginationControls(totalItems) {
+    const container = document.getElementById('pagination');
+    container.innerHTML = '';
+
+    const totalPages = Math.ceil(totalItems / rowsPerPage);
+    if (totalPages <= 1) return;
+
+    const prevBtn = document.createElement('button');
+    prevBtn.className = `page-btn ${currentPage === 1 ? 'disabled' : ''}`;
+    prevBtn.innerHTML = '‹';
+    if (currentPage > 1) prevBtn.onclick = () => renderTablePage(currentPage - 1);
+    container.appendChild(prevBtn);
+
+    for (let i = 1; i <= totalPages; i++) {
+        const pageBtn = document.createElement('button');
+        pageBtn.className = `page-btn ${currentPage === i ? 'active' : ''}`;
+        pageBtn.innerText = i;
+        pageBtn.onclick = () => renderTablePage(i);
+        container.appendChild(pageBtn);
+    }
+
+    const nextBtn = document.createElement('button');
+    nextBtn.className = `page-btn ${currentPage === totalPages ? 'disabled' : ''}`;
+    nextBtn.innerHTML = '›';
+    if (currentPage < totalPages) nextBtn.onclick = () => renderTablePage(currentPage + 1);
+    container.appendChild(nextBtn);
+}
+
+// === AMBIL PENGATURAN BRAND (endpoint & field dipertahankan) ===
+async function loadBrandSettings() {
+    try {
+        const res = await fetch('/api/settings');
+        const result = await res.json();
+        if (result.success && result.data) {
+            const s = result.data;
+            if (s.site_name) {
+                document.getElementById('meta-title').innerText = `Mutasi Saldo — ${s.site_name}`;
+                document.getElementById('og-title').setAttribute('content', `Mutasi Saldo — ${s.site_name}`);
+            }
+            if (s.description) {
+                document.getElementById('meta-desc').content = s.description;
+                document.getElementById('og-desc').setAttribute('content', s.description);
+            }
+            if (s.favicon_url) document.getElementById('favicon').href = s.favicon_url;
+            if (s.og_image) document.getElementById('og-image').content = s.og_image;
+
+            if (s.logo_url) {
+                document.getElementById('sidebar-logo').src = s.logo_url;
+                document.getElementById('sidebar-logo').style.display = 'block';
+            }
+        }
+    } catch (e) {}
+}
+
+window.onload = () => {
+    loadBrandSettings();
+    initMutasi();
+};
+</script>
 </body>
 </html>
