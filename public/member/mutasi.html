@@ -507,6 +507,27 @@ tbody tr:hover{background:rgba(58,91,160,.06);}
         </div>
       </div>
 
+      <div class="top-right">
+        <div style="position:relative;">
+          <button class="bell-trigger" id="bell-trigger" onclick="toggleNotifPopup()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span class="bell-indicator inactive" id="bell-indicator"></span>
+          </button>
+          <div class="notif-popup" id="notif-popup">
+            <div class="notif-header">Notifikasi Sistem</div>
+            <div class="notif-body">
+              <p style="margin:0;">Aktifkan notifikasi browser untuk menerima pemberitahuan otomatis secara real-time saat ada transaksi masuk atau perubahan status di akun Anda.</p>
+              <div class="toggle-wrap">
+                <span>Notifikasi Chrome</span>
+                <label class="switch">
+                  <input type="checkbox" id="notif-toggle" onchange="handleNotifToggle(this)">
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <button class="user-trigger" id="top-user-initial" onclick="toggleDropdownUser()">M</button>
         <div class="dropdown-menu" id="user-dropdown">
           <a href="/member/profile" class="dp-item">
