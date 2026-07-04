@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paymu Admin — API Reference</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* PREMIUM SKEUOMORPHISM PALETTE */
+            --bg-base: #e2e8f0; 
+            --bg-panel: #f1f5f9; 
+            
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            
+            --color-blue: #2563eb;
+            --color-green: #059669;
+            --color-red: #dc2626;
+            --color-yellow: #d97706;
+
+            --shadow-out: 6px 6px 12px #c1c9d2, -6px -6px 12px #ffffff;
+            --shadow-in: inset 4px 4px 8px #c1c9d2, inset -4px -4px 8px #ffffff;
+            --shadow-btn: 4px 4px 8px #c1c9d2, -4px -4px 8px #ffffff;
+            --shadow-btn-pressed: inset 3px 3px 6px #c1c9d2, inset -3px -3px 6px #ffffff;
+
+            --sidebar-w: 280px;
+            --topbar-h: 75px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-base); color: var(--text-main); overflow-x: hidden; display: flex; }
+
+        /* UI Elements Skeuomorphism */
+        .panel { background: var(--bg-panel); border-radius: 16px; box-shadow: var(--shadow-out); border: 1px solid #fff; }
+        .well { background: var(--bg-panel); border-radius: 10px; box-shadow: var(--shadow-in); border: 1px solid #fff; }
+        
+        .btn {
+            background: var(--bg-panel); color: var(--text-main); border: 1px solid #fff; border-radius: 8px;
+            padding: 10px 18px; font-family: inherit; font-weight: 800; font-size: 0.8rem; cursor: pointer;
+            box-shadow: var(--shadow-btn); transition: 0.15s ease; text-transform: uppercase; letter-spacing: 0.5px;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;
+            white-space: nowrap; /* Mencegah patah di mobile */
+        }
+        .btn:active { box-shadow: var(--shadow-btn-pressed); }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff; border: 1px solid #60a5fa;
+            box-shadow: 4px 4px 8px #c1c9d2, -4px -4px 8px #ffffff, inset 1px 1px 2px rgba(255,255,255,0.3); text-shadow: 1px 1px 1px rgba(0,0,0,0.3);
+        }
+        .btn-primary:active { box-shadow: inset 3px 3px 8px rgba(0,0,0,0.4); background: #1e40af; border-color: #1e3a8a; }
+
+        .input-well {
+            width: 100%; padding: 12px 16px; background: #e2e8f0; border: 1px solid #fff; border-radius: 8px;
+            box-shadow: var(--shadow-in); font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 700;
+            color: var(--text-main); outline: none; transition: 0.2s;
+        }
+        .input-well:focus { box-shadow: inset 4px 4px 8px #cbd5e1, inset -4px -4px 8px #ffffff, 0 0 0 3px rgba(37, 99, 235, 0.2); }
+
+        /* Layout */
+        .topbar {
+            position: fixed; top: 0; left: 0; width: 100%; height: var(--topbar-h); background: var(--bg-panel);
+            z-index: 1000; display: flex; align-items: center; justify-content: space-between; padding: 0 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); border-bottom: 1px solid #fff;
+        }
+        .brand { font-weight: 900; font-size: 1.25rem; display: flex; align-items: center; gap: 12px; letter-spacing: -0.5px; color: var(--text-main); text-shadow: 1px 1px 0 #fff;}
+        .brand-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; justify-content: center; align-items: center; color:var(--color-blue); flex-shrink: 0;}
+        
+        .sidebar {
+            position: fixed; top: var(--topbar-h); left: 0; width: var(--sidebar-w); height: calc(100vh - var(--topbar-h));
+            background: var(--bg-panel); padding: 25px 15px; overflow-y: auto; z-index: 900;
+            border-right: 1px solid #fff; box-shadow: 4px 0 15px rgba(0, 0, 0, 0.03); transition: 0.3s;
+        }
+        .nav-label { font-size: 0.75rem; font-weight: 900; color: var(--text-muted); text-transform: uppercase; margin: 15px 0 10px 8px; text-shadow: 1px 1px 0 #fff; letter-spacing: 0.5px;}
+        .nav-link {
+            display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-decoration: none; color: var(--text-main);
+            font-weight: 700; font-size: 0.8rem; border-radius: 10px; margin-bottom: 8px; transition: 0.2s;
+        }
+        .nav-link svg { width: 18px; height: 18px; stroke-width: 2.5; flex-shrink: 0; color: var(--text-muted); }
+        .nav-link:hover { background: #e2e8f0; box-shadow: var(--shadow-in); }
+        .nav-link.active { background: #e2e8f0; box-shadow: var(--shadow-in); color: var(--color-blue); }
+        .nav-link.active svg { color: var(--color-blue); }
+        .m-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; padding: 2px 6px; border-radius: 4px; font-weight: 800; box-shadow: 1px 1px 2px rgba(0,0,0,0.1); background: #fff;}
+
+        .main-content {
+            margin-left: var(--sidebar-w); margin-top: var(--topbar-h); padding: 40px 30px;
+            width: calc(100% - var(--sidebar-w)); display: flex; justify-content: center;
+        }
+        .content-box { max-width: 860px; width: 100%; display: flex; flex-direction: column; gap: 40px; }
+
+        /* API Key Widget */
+        .key-widget { padding: 30px; display: flex; flex-direction: column; gap: 15px; }
+        .widget-title { font-size: 1.1rem; font-weight: 900; text-transform: uppercase; text-shadow: 1px 1px 0 #fff; display: flex; align-items: center; gap: 10px;}
+        .key-display { font-family: 'JetBrains Mono', monospace; font-size: clamp(1rem, 4vw, 1.2rem); color: var(--color-blue); text-align: center; padding: 18px; font-weight: 800; letter-spacing: 1px; text-shadow: 1px 1px 0px #fff; word-break: break-all;}
+        .key-action-row { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+
+        /* Endpoint Cards */
+        .ep-card { padding: 35px; width: 100%;}
+        .ep-title { font-size: 1.35rem; font-weight: 900; margin-bottom: 12px; display: flex; align-items: center; gap: 12px; letter-spacing: -0.5px; text-shadow: 1px 1px 0 #fff; flex-wrap: wrap;}
+        .ep-title svg { width: 24px; height: 24px; stroke-width: 2.5; color: var(--color-blue); filter: drop-shadow(1px 1px 0px #fff); flex-shrink: 0;}
+        .ep-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; font-weight: 600; margin-bottom: 25px; }
+        
+        .url-box { padding: 14px 18px; display: flex; align-items: center; gap: 12px; margin-bottom: 25px; flex-wrap: wrap; }
+        .method-badge { padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 900; background: #fff; box-shadow: 2px 2px 5px rgba(0,0,0,0.1); text-transform: uppercase; font-family: 'JetBrains Mono', monospace; flex-shrink: 0;}
+        .url-text { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; font-weight: 800; color: var(--text-main); word-break: break-all; }
+        
+        /* Interactive Forms */
+        .form-area { border-top: 2px dashed #cbd5e1; padding-top: 25px; margin-top: 20px; width: 100%;}
+        .sec-label { font-size: 0.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 18px; color: var(--text-main); text-shadow: 1px 1px 0 #fff; display: flex; align-items: center; gap: 8px;}
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 20px; width: 100%;}
+        .input-group { display: flex; flex-direction: column; width: 100%;}
+        .input-group label { display: block; font-size: 0.75rem; font-weight: 900; text-transform: uppercase; margin-bottom: 8px; color: var(--text-muted); text-shadow: 1px 1px 0 #fff;}
+
+        /* Code Screen */
+        .screen-3d { background: #0f172a; border-radius: 12px; padding: 20px; overflow-x: auto; position: relative; border: 3px solid #334155; box-shadow: inset 4px 4px 10px rgba(0,0,0,0.6), 0 2px 0 rgba(255,255,255,0.5); margin-bottom: 20px; width: 100%; max-width: 100%;}
+        .screen-3d::before { content:''; position: absolute; top:0; left:0; width:100%; height:100%; background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, transparent 50%); pointer-events: none; }
+        .screen-3d pre { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #f8f8f2; line-height: 1.6; white-space: pre; margin: 0; padding-bottom: 10px;}
+        .code-copy { position: absolute; top: 12px; right: 12px; background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 4px 10px; border-radius: 6px; font-weight: 800; font-size: 0.7rem; cursor: pointer; text-transform: uppercase; transition: 0.2s; z-index: 10;}
+        .code-copy:hover { background: #334155; color: #fff;}
+
+        /* Syntax Colors */
+        .sy-k { color: #f472b6; font-weight: bold; } .sy-s { color: #fde047; } .sy-n { color: #818cf8; } .sy-b { color: #38bdf8; } .sy-c { color: #64748b; font-style: italic; }
+
+        /* Custom Modal & Toast */
+        .overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(5px); z-index: 10000; display: none; justify-content: center; align-items: center; opacity: 0; transition: 0.3s; }
+        .overlay.show { display: flex; opacity: 1; }
+        .modal { width: 90%; max-width: 380px; text-align: center; transform: translateY(20px); transition: 0.3s; padding: 30px;}
+        .overlay.show .modal { transform: translateY(0); }
+
+        .toast-host { position: fixed; top: 25px; right: 25px; z-index: 11000; display: flex; flex-direction: column; gap: 12px; pointer-events: none; }
+        .toast { background: var(--bg-panel); border-radius: 12px; padding: 14px 20px; font-size: 0.8rem; font-weight: 800; display: flex; align-items: center; gap: 12px; text-transform: uppercase; box-shadow: var(--shadow-out); border: 1px solid #fff; transform: translateX(120%); transition: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); pointer-events: auto; max-width: 340px; color: var(--text-main); }
+        .toast.show { transform: translateX(0); }
+
+        footer { text-align: center; padding: 40px 20px; font-size: 0.8rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; text-shadow: 1px 1px 0 #fff; margin-top: auto; }
+
+        /* RESPONSIVE MOBILE EXTREME */
+        @media (max-width: 900px) {
+            .sidebar { transform: translateX(-100%); z-index: 950; }
+            .sidebar.open { transform: translateX(0); box-shadow: 10px 0 20px rgba(0,0,0,0.15);}
+            .sb-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 940; opacity: 0; pointer-events: none; transition: 0.3s; }
+            .sb-overlay.show { opacity: 1; pointer-events: auto; }
+            
+            .topbar { padding: 0 15px; }
+            .topbar .btn { font-size: 0.7rem; padding: 8px 12px; }
+            .brand span.d-none-m { display: none; } /* Hide "Admin" text to save space */
+            
+            .main-content { margin-left: 0; width: 100%; padding: 25px 15px; }
+            .ep-card { padding: 25px 20px; }
+            .key-widget { padding: 25px 20px; }
+            
+            .form-grid { grid-template-columns: 1fr; } /* Stack input on mobile */
+            .key-action-row { flex-direction: column; }
+            .key-action-row .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toast-host" id="toastBox"></div>
+
+    <div class="overlay" id="customModal">
+        <div class="panel modal">
+            <div class="well" style="width: 60px; height: 60px; border-radius: 50%; display:flex; justify-content:center; align-items:center; margin: 0 auto 20px; color:var(--color-red);">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+            </div>
+            <h3 style="font-size:1.2rem; font-weight:900; margin-bottom:10px; text-transform:uppercase; text-shadow:1px 1px 0 #fff;" id="mTitle">Peringatan</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); font-weight:600; line-height:1.6; margin-bottom:25px;" id="mDesc">Pesan informasi</p>
+            <button class="btn btn-primary" style="width:100%;" onclick="closeModal()">Mengerti</button>
+        </div>
+    </div>
+
+    <header class="topbar">
+        <div class="brand">
+            <button class="btn" style="padding: 6px 10px; margin-right:5px;" onclick="toggleSidebar()" id="btnMenu">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+            <div class="brand-icon well"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
+            Paymu <span class="d-none-m">Admin</span>
+        </div>
+        <a href="/admin/dashboard" class="btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg> <span class="d-none-m">Dashboard</span>
+        </a>
+    </header>
+
+    <div class="sb-overlay" id="sbOverlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar" id="sidebar">
+        </aside>
+
+    <main class="main-content">
+        <div class="content-box">
+            
+            <div class="panel key-widget">
+                <div class="widget-title">
+                    <div class="well" style="padding:5px; border-radius:6px; color:var(--color-yellow);"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div>
+                    Master Admin API Key
+                </div>
+                <div class="well key-display" id="adminKeyDisplay">ADM-BELUM-DIGENERATE</div>
+                <p style="font-size:0.8rem; color:var(--text-muted); font-weight:600; text-align:center; margin: 5px 0;">Kunci ini dikirim melalui header <code>X-Admin-Key</code> untuk seluruh Request Admin di dokumentasi ini.</p>
+                <div class="key-action-row">
+                    <button class="btn" onclick="copyText('adminKeyDisplay', 'API Key Admin')"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Salin Key</button>
+                    <button class="btn btn-primary" onclick="generateAdminKey()"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.59-9.21L21.5 8"></path></svg> Buat Key Baru</button>
+                </div>
+            </div>
+
+            <div id="ep-host" style="display:flex; flex-direction:column; gap:40px;"></div>
+
+        </div>
+        <footer>Paymu System &copy; 2026 — Exclusive Admin Console</footer>
+    </main>
+
+    <script>
+        const API_BASE = window.location.origin;
+
+        // Data 12 Endpoints Admin (LENGKAP DENGAN DUMMY RESPONSE UNTUK CONTOH)
+        const endpoints = [
+            {
+                id: 'users', group: 'Member Control', title: 'Data Semua Member', desc: 'Menarik seluruh daftar user beserta statistik riwayat transaksinya.',
+                method: 'GET', path: '/api/admin/users', params: [], icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>',
+                resData: { "success": true, "data": [ { "_id": "64xyz...", "username": "merchant_a", "balance": 500000, "totalTransactions": 10, "totalSuccess": 8, "totalCancelled": 2, "depositSuccess": 5, "wdSuccess": 3 } ] }
+            },
+            {
+                id: 'stats', group: 'Member Control', title: 'Statistik Global', desc: 'Mengambil total akumulasi user dan gabungan saldo seluruh merchant.',
+                method: 'GET', path: '/api/admin/users/stats', params: [], icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>',
+                resData: { "success": true, "data": { "totalUsers": 145, "totalBalance": 125000000 } }
+            },
+            {
+                id: 'upd-bal', group: 'Member Control', title: 'Update Saldo Manual', desc: 'Menambah (add) atau memotong (sub) saldo milik spesifik user.',
+                method: 'POST', path: '/api/admin/users/update-balance',
+                params: [ { name: 'userId', type: 'text', val: '"64abc..."' }, { name: 'amount', type: 'number', val: '50000' }, { name: 'action', type: 'text', val: '"add"' } ], 
+                icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>',
+                resData: { "success": true, "message": "Saldo berhasil ditambahkan." }
+            },
+            {
+                id: 'rst-pwd', group: 'Member Control', title: 'Force Reset Password', desc: 'Mengacak ulang sandi pengguna dan mengirimkannya via Email.',
+                method: 'POST', path: '/api/admin/users/reset-password',
+                params: [ { name: 'userId', type: 'text', val: '"64abc..."' } ], 
+                icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>',
+                resData: { "success": true, "message": "Sandi baru telah dikirim ke email user." }
+            },
+            {
+                id: 'del-hist', group: 'Member Control', title: 'Hapus Riwayat TRX', desc: 'Menghapus seluruh histori transaksi milik satu member (Reset).',
+                method: 'DELETE', path: '/api/admin/users/:id/history', params: [], hasId: true, idLabel: 'User ID',
+                icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>',
+                resData: { "success": true, "message": "Riwayat transaksi berhasil dibersihkan." }
+            },
+            {
+                id: 'del-acc', group: 'Member Control', title: 'Hapus Akun Permanen', desc: 'Membasmi akun user beserta seluruh riwayat terkait selamanya.',
+                method: 'DELETE', path: '/api/admin/users/:id', params: [], hasId: true, idLabel: 'User ID',
+                icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="18" y1="8" x2="23" y2="13"></line><line x1="23" y1="8" x2="18" y2="13"></line></svg>',
+                resData: { "success": true, "message": "Akun dan semua data terkait dihapus permanen." }
+            },
+            {
+                id: 'all-trx', group: 'Transaksi', title: 'Semua Transaksi', desc: 'Mengambil log database seluruh transaksi lintas merchant.',
+                method: 'GET', path: '/api/admin/transactions', params: [], 
+                icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>',
+                resData: { "success": true, "data": [ { "trxId": "PM-123", "type": "deposit", "amount": 50000, "status": "success", "userId": { "username": "merchant_a" } } ] }
+            },
+            {
+                id: 'upd-dep', group: 'Transaksi', title: 'Persetujuan Deposit', desc: 'Setujui/Tolak deposit. Memicu notif Telegram & mutasi Saldo.',
+                method: 'POST', path: '/api/admin/deposit/update-status',
+                params: [ { name: 'trxId', type: 'text', val: '"PM-12345"' }, { name: 'status', type: 'text', val: '"success"' } ], 
+                icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>',
+                resData: { "success": true, "message": "Deposit disetujui, saldo masuk ke user dan notifikasi terkirim ke Channel." }
+            },
+            {
+                id: 'upd-wd', group: 'Transaksi', title: 'Persetujuan Withdraw', desc: 'ACC penarikan dana. Jika ditolak, saldo dipulihkan (rollback).',
+                method: 'POST', path: '/api/admin/withdraw/update-status',
+                params: [ { name: 'trxId', type: 'text', val: '"WD-98765"' }, { name: 'status', type: 'text', val: '"success"' } ], 
+                icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>',
+                resData: { "success": true, "message": "Penarikan disetujui dan berhasil diproses." }
+            },
+            {
+                id: 'upd-set', group: 'Sistem Web', title: 'Update Pengaturan Web', desc: 'Menyesuaikan properti utama aplikasi (Logo, QRIS Utama).',
+                method: 'POST', path: '/api/admin/settings',
+                params: [ { name: 'site_name', type: 'text', val: '"Paymu"' }, { name: 'static_qris_1', type: 'text', val: '"0002010..."' } ], 
+                icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>',
+                resData: { "success": true, "message": "Pengaturan website berhasil diperbarui secara global!", "data": {} }
+            },
+            {
+                id: 'add-ann', group: 'Sistem Web', title: 'Buat Informasi Baru', desc: 'Broadcast pengumuman ke dashboard merchant.',
+                method: 'POST', path: '/api/admin/announcements',
+                params: [ { name: 'title', type: 'text', val: '"Maintenance"' }, { name: 'content', type: 'text', val: '"Server down jam 2."' } ], 
+                icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>',
+                resData: { "success": true, "message": "Informasi/Pengumuman baru berhasil dipublish.", "data": {} }
+            },
+            {
+                id: 'del-ann', group: 'Sistem Web', title: 'Hapus Pengumuman', desc: 'Menghapus pengumuman dari database.',
+                method: 'DELETE', path: '/api/admin/announcements/:id', params: [], hasId: true, idLabel: 'ID Pengumuman',
+                icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg>',
+                resData: { "success": true, "message": "Informasi berhasil dihapus permanen." }
+            }
+        ];
+
+        // --- Render Mesin UI Skeuomorphic ---
+        function renderUI() {
+            let sbHtml = '', epHtml = '';
+            const groups = [...new Set(endpoints.map(e => e.group))];
+
+            groups.forEach(g => {
+                sbHtml += `<div class="nav-label">${g}</div>`;
+                
+                endpoints.filter(e => e.group === g).forEach(ep => {
+                    const bColor = ep.method === 'GET' ? 'green' : (ep.method === 'POST' ? 'yellow' : 'red');
+                    
+                    sbHtml += `
+                    <a href="#sec-${ep.id}" class="nav-link" id="link-${ep.id}" onclick="focusNav('${ep.id}')">
+                        <div style="display:flex; align-items:center; gap:10px;">${ep.icon} <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${ep.title}</span></div>
+                        <span class="m-tag ${bColor.substring(0,3)}">${ep.method}</span>
+                    </a>`;
+
+                    let inputsHtml = '';
+                    if (ep.hasId) {
+                        inputsHtml += `
+                        <div class="input-group" style="grid-column: 1 / -1;">
+                            <label>Path Parameter: ${ep.idLabel}</label>
+                            <input type="text" id="path-${ep.id}" class="input-well" placeholder="Wajib diisi">
+                        </div>`;
+                    }
+                    if (ep.params.length > 0) {
+                        ep.params.forEach(p => {
+                            inputsHtml += `
+                            <div class="input-group">
+                                <label>Body JSON: ${p.name}</label>
+                                <input type="${p.type}" id="body-${ep.id}-${p.name}" class="input-well" placeholder="${p.name}">
+                            </div>`;
+                        });
+                    }
+
+                    // Tambahan: Render statis contoh response (yang ada di array resData)
+                    const resStr = highlightJSON(ep.resData);
+
+                    epHtml += `
+                    <section class="panel ep-card" id="sec-${ep.id}">
+                        <div class="ep-title">${ep.icon} <span>${ep.title}</span></div>
+                        <p class="ep-desc">${ep.desc}</p>
+                        
+                        <div class="well url-box">
+                            <span class="method-badge" style="color: var(--color-${bColor})">${ep.method}</span>
+                            <span class="url-text">${ep.path}</span>
+                        </div>
+
+                        <div class="form-area">
+                            <div class="sec-label"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--color-blue)" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Uji Eksekusi API Waktu Nyata</div>
+                            <div class="form-grid">${inputsHtml}</div>
+                            <button class="btn btn-primary" style="width:100%; padding: 14px;" onclick="runTest('${ep.id}')">EKSEKUSI ENDPOINT (ADMIN)</button>
+                            
+                            <div style="margin-top:25px; display:none;" id="rescon-${ep.id}">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                                    <span style="font-size:0.8rem; font-weight:900; text-transform:uppercase; color:var(--text-main);" id="resstat-${ep.id}">Status: Menunggu...</span>
+                                </div>
+                                <div class="screen-3d" style="margin-bottom:0;"><pre id="resjson-${ep.id}"></pre></div>
+                            </div>
+                        </div>
+
+                        <div class="form-area">
+                            <div class="sec-label"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> Dokumentasi Node.js</div>
+                            <div class="screen-3d" style="margin-top:15px; margin-bottom:0;">
+                                <button class="code-copy" onclick="copyText('code-${ep.id}', 'Contoh Kode')">Salin Kode</button>
+                                <pre id="code-${ep.id}"></pre>
+                            </div>
+                        </div>
+
+                        <div class="form-area" style="border-top:none; padding-top:0;">
+                            <div style="font-size:0.75rem; font-weight:800; color:var(--text-muted); margin-bottom:10px;">CONTOH RESPONS BERHASIL:</div>
+                            <div class="screen-3d" style="background:#020617; margin-bottom:0;"><pre>${resStr}</pre></div>
+                        </div>
+                    </section>`;
+                });
+            });
+
+            document.getElementById('sidebar').innerHTML = sbHtml;
+            document.getElementById('ep-host').innerHTML = epHtml;
+            endpoints.forEach(ep => document.getElementById(`code-${ep.id}`).innerHTML = getNodeSnippet(ep));
+        }
+
+        // Generate Syntax Nodejs
+        function getNodeSnippet(ep) {
+            const url = `${API_BASE}${ep.path}`;
+            let bodyStr = '';
+            
+            if(ep.params.length > 0) {
+                let jStyled = `{ ` + ep.params.map(p => `<span class="sy-s">"${p.name}"</span>: <span class="sy-${p.type==='number'?'n':'s'}">${p.val}</span>`).join(', ') + ` }`;
+                bodyStr = `, ${jStyled}, { \n  <span class="sy-k">headers</span>: { <span class="sy-s">'X-Admin-Key'</span>: <span class="sy-s">'{MASTER_ADMIN_KEY}'</span> }\n}`;
+            } else {
+                bodyStr = `, {\n  <span class="sy-k">headers</span>: { <span class="sy-s">'X-Admin-Key'</span>: <span class="sy-s">'{MASTER_ADMIN_KEY}'</span> }\n}`;
+            }
+
+            return `<span class="sy-k">const</span> axios = <span class="sy-f">require</span>(<span class="sy-s">'axios'</span>);\n\naxios.<span class="sy-f">${ep.method.toLowerCase()}</span>(<span class="sy-s">'${url}'</span>${bodyStr})\n.<span class="sy-f">then</span>(res => console.<span class="sy-f">log</span>(res.data))\n.<span class="sy-f">catch</span>(err => console.<span class="sy-f">error</span>(err));`;
+        }
+
+        // Syntax Highlighter
+        function highlightJSON(json) {
+            let str = JSON.stringify(json, null, 2);
+            str = str.replace(/"([^"]+)":/g, '<span class="sy-k">"$1"</span>:');
+            str = str.replace(/: "(.*?)"/g, ': <span class="sy-s">"$1"</span>');
+            str = str.replace(/: (\d+)/g, ': <span class="sy-n">$1</span>');
+            str = str.replace(/: (true|false|null)/g, ': <span class="sy-b">$1</span>');
+            return str;
+        }
+
+        // Test Endpoint Execution
+        async function runTest(epId) {
+            const ep = endpoints.find(e => e.id === epId);
+            const authVal = document.getElementById('adminKeyDisplay').innerText;
+            const resCon = document.getElementById(`rescon-${epId}`);
+            const resJson = document.getElementById(`resjson-${epId}`);
+            const resStat = document.getElementById(`resstat-${epId}`);
+
+            const fallbackToken = localStorage.getItem('paymu_token');
+
+            if(authVal === "ADM-BELUM-DIGENERATE" && !fallbackToken) {
+                return openModal("Akses Ditolak", "Harap klik tombol 'Buat Key Baru' di Master Control Panel atau login terlebih dahulu.", true);
+            }
+
+            let finalPath = ep.path;
+            if(ep.hasId) {
+                const pathVal = document.getElementById(`path-${epId}`).value.trim();
+                if(!pathVal) return openModal("Data Tidak Lengkap", "Path parameter ID wajib diisi untuk rute ini.", true);
+                finalPath = finalPath.replace(/:[^\s/]+/, pathVal);
+            }
+
+            let headers = { 'Content-Type': 'application/json' };
+            if (authVal !== "ADM-BELUM-DIGENERATE") {
+                headers['X-Admin-Key'] = authVal;
+            } else if (fallbackToken) {
+                headers['Authorization'] = `Bearer ${fallbackToken}`;
+            }
+
+            let options = {
+                method: ep.method,
+                headers: headers
+            };
+
+            if(ep.params.length > 0) {
+                let bodyObj = {};
+                ep.params.forEach(p => {
+                    let val = document.getElementById(`body-${epId}-${p.name}`).value;
+                    if(p.type === 'number') val = parseInt(val) || 0;
+                    bodyObj[p.name] = val;
+                });
+                options.body = JSON.stringify(bodyObj);
+            }
+
+            resCon.style.display = 'block';
+            resJson.innerHTML = "<span class='sy-c'>// Mengirim request ke core server...</span>";
+
+            try {
+                const response = await fetch(API_BASE + finalPath, options);
+                const data = await response.json();
+                
+                resStat.innerText = `Status: ${response.status} ${response.ok ? 'OK' : 'ERR'}`;
+                resStat.style.color = response.ok ? 'var(--color-green)' : 'var(--color-red)';
+                resJson.innerHTML = highlightJSON(data);
+
+                if(response.ok) showToast("Request Server Berhasil");
+                else showToast("Request Gagal: " + (data.message || 'Ditolak'), "error");
+            } catch(e) {
+                resStat.innerText = "Status: NETWORK FAULT";
+                resStat.style.color = 'var(--color-red)';
+                resJson.innerHTML = `<span class='sy-c'>// Kegagalan jaringan:\n// ${e.message}</span>`;
+                showToast("Gangguan Koneksi Server", "error");
+            }
+        }
+
+        // --- GLOBAL UI CONTROLS ---
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('sbOverlay').classList.toggle('show');
+        }
+        function focusNav(id) {
+            document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            if(window.innerWidth <= 900) toggleSidebar();
+        }
+        function showToast(msg, type='success') {
+            const box = document.getElementById('toastBox');
+            const t = document.createElement('div');
+            t.className = `toast panel ${type}`;
+            const ic = type === 'success' ? '<svg viewBox="0 0 24 24" fill="none" stroke="var(--color-green)" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="var(--color-red)" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+            t.innerHTML = `<div class="well" style="width:24px; height:24px; display:flex; justify-content:center; align-items:center; border-radius:6px; flex-shrink:0;">${ic}</div> <span style="line-height:1.4;">${msg}</span>`;
+            box.appendChild(t);
+            setTimeout(() => t.classList.add('show'), 10);
+            setTimeout(() => { t.classList.remove('show'); setTimeout(()=>t.remove(), 400); }, 3500);
+        }
+        function copyText(id, label) {
+            navigator.clipboard.writeText(document.getElementById(id).innerText);
+            showToast(`${label} disalin!`);
+        }
+        function openModal(title, desc, isDanger=false) {
+            document.getElementById('mTitle').innerText = title;
+            document.getElementById('mDesc').innerText = desc;
+            document.getElementById('customModal').classList.add('show');
+        }
+        function closeModal() { document.getElementById('customModal').classList.remove('show'); }
+
+        // Fetch User Data for API Key display
+        async function loadAdminKey() {
+            try {
+                const token = localStorage.getItem('paymu_token');
+                if(!token) return;
+                const res = await fetch('/api/user/profile', { headers: { 'Authorization': `Bearer ${token}` } });
+                const data = await res.json();
+                if(data.success && data.data.apiKey) {
+                    const customKey = data.data.apiKey.replace('PM-', 'ADM-');
+                    document.getElementById('adminKeyDisplay').innerText = customKey;
+                }
+            } catch(e) {}
+        }
+
+        async function generateAdminKey() {
+            try {
+                const token = localStorage.getItem('paymu_token');
+                if(!token) return openModal("Sesi Tidak Valid", "Harap login ke dashboard admin terlebih dahulu.", true);
+                const res = await fetch('/api/user/reset-apikey', { method: 'POST', headers: { 'Authorization': `Bearer ${token}` } });
+                const data = await res.json();
+                if(data.success) {
+                    const customKey = data.apiKey.replace('PM-', 'ADM-');
+                    document.getElementById('adminKeyDisplay').innerText = customKey;
+                    showToast("API Key Admin Dibuat!");
+                } else {
+                    openModal("Gagal", data.message, true);
+                }
+            } catch(e) { showToast("Gagal Generate Key", "error"); }
+        }
+
+        // Menu Toggle untuk Layar Kecil
+        if(window.innerWidth <= 900) { document.getElementById('btnMenu').style.display = 'flex'; }
+        
+        renderUI();
+        loadAdminKey();
+
+        // Scroll Spy
+        const scrollObserver = new IntersectionObserver((entries)=>{
+            entries.forEach(e=>{
+                if(e.isIntersecting){
+                    document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));
+                    const id = e.target.id.replace('sec-', '');
+                    const match = document.getElementById(`link-${id}`);
+                    if(match) match.classList.add('active');
+                }
+            });
+        },{rootMargin:'-20% 0px -70% 0px'});
+        setTimeout(() => { document.querySelectorAll('section[id]').forEach(s=>scrollObserver.observe(s)); }, 500);
+
+    </script>
+</body>
+</html>
