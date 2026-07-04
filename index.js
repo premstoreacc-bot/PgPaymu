@@ -1245,7 +1245,7 @@ app.post('/api/admin/announcements', protect, adminOnly, async (req, res) => {
             return res.status(400).json({ success: false, message: 'Judul dan isi informasi wajib diisi.' });
         }
 
-        if (title.length > 200) {
+        if (title.length > 1200) {
             return res.status(400).json({ success: false, message: 'Judul terlalu panjang (maksimal 200 karakter).' });
         }
 
