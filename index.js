@@ -262,19 +262,44 @@ const checkAuth = async (req, res, next) => {
 };
 
 // ==========================================
-// 1. MIDDLEWARE KHUSUS ADMIN
+// 1. MIDDLEWARE KHUSUS ADMIN (HYBRID: JWT & CUSTOM HEADER)
 // ==========================================
-const adminOnly = (req, res, next) => {
-    // Memastikan user sudah login (protect) DAN memiliki role 'admin'
-    if (req.user && req.user.role === 'admin') {
-        next(); 
-    } else {
-        return res.status(403).json({ 
-            success: false, 
-            message: 'Akses Ditolak: Rute ini hanya dapat dieksekusi oleh Admin.' 
-        });
+const adminOnly = async (req, res, next) => {
+    try {
+        // FITUR BARU: Bypass menggunakan API Key Admin khusus dari Header
+        const adminKey = req.headers['x-admin-key'];
+        
+        if (adminKey && adminKey.startsWith('PM-')) {
+            // Mencari user berdasarkan API Key dan memastikannya memiliki role 'admin'
+            const adminUser = await User.findOne({ apiKey: adminKey, role: 'admin' }).select('-password');
+            
+            if (adminUser) {
+                // Set req.user dengan data admin yang ditemukan dari API Key
+                req.user = adminUser;
+                return next();
+            } else {
+                return res.status(401).json({ 
+                    success: false, 
+                    message: 'Admin API Key tidak valid atau bukan milik Administrator.' 
+                });
+            }
+        }
+
+        // JALUR NORMAL: Jika login melalui dashboard web (menggunakan JWT dari middleware protect)
+        if (req.user && req.user.role === 'admin') {
+            return next(); 
+        } else {
+            return res.status(403).json({ 
+                success: false, 
+                message: 'Akses Ditolak: Rute ini eksklusif hanya dapat dieksekusi oleh Admin.' 
+            });
+        }
+    } catch (error) {
+        console.error("Middleware adminOnly Error:", error);
+        return res.status(500).json({ success: false, message: 'Terjadi kesalahan pada verifikasi Admin.' });
     }
 };
+
 
 // ==========================================
 // 2. FUNGSI PEMBANTU: SENSOR PRIVASI
