@@ -2272,6 +2272,7 @@ app.get('/admin/riwayatwd', (req, res) => res.sendFile(path.join(__dirname, 'pub
 app.get('/admin/setinformasi', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'setinformasi.html')));
 app.get('/admin/kelolamember', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'kelolamember.html')));
 app.get('/admin/totalsemuatrx', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'totalsemuatrx.html')));
+app.get('/admin/admin-docs', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'admin-docs.html')));
 
 // Route Dinamis untuk Payment Link (https://paymu.com/member/deposit/:trxId)
 app.get('/member/deposit/:trxId', (req, res, next) => {
