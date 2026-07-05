@@ -2267,6 +2267,37 @@ app.get('/api/public/stats', async (req, res) => {
     }
 });
 
+// ==========================================
+// ENDPOINT: BRIDGE CHECK REKENING (ANTI-CORS upstream)
+// ==========================================
+app.get('/api/user/check-rekening', protect, async (req, res) => {
+    try {
+        const { bank_code, account_number } = req.query;
+
+        if (!bank_code || !account_number) {
+            return res.status(400).json({ success: false, message: 'Parameter bank_code dan account_number wajib diisi.' });
+        }
+
+        // Tembak API Pihak Ketiga RumahOTP secara aman dari server-to-server
+        const upstreamResponse = await axios.get('https://www.rumahotp.io/api/v1/h2h/check/rekening', {
+            params: {
+                bank_code: bank_code,
+                account_number: account_number
+            }
+        });
+
+        // Kembalikan data mentah hasil pengecekan langsung ke frontend kita
+        return res.json(upstreamResponse.data);
+
+    } catch (error) {
+        console.error("Upstream Check Rekening Error:", error.message);
+        return res.status(500).json({ 
+            success: false, 
+            message: 'Gagal terhubung dengan server verifikasi rekening inti.' 
+        });
+    }
+});
+
                      
 
 // ==========================================
