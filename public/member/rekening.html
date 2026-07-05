@@ -56,7 +56,7 @@ a{text-decoration:none; color:inherit; transition:.15s ease;}
 ::-webkit-scrollbar-thumb{background:var(--ink); border:2px solid var(--paper-2); border-radius:8px;}
 
 /* ==========================================
-   SIDEBAR (identik dengan deposit.html)
+   SIDEBAR
 ========================================== */
 .sidebar{
   position:fixed; top:0; left:0; height:100vh; width:var(--sidebar-width);
@@ -206,7 +206,7 @@ a{text-decoration:none; color:inherit; transition:.15s ease;}
 }
 
 /* ==========================================
-   FORM
+   FORM & CHECK API BADGE
 ========================================== */
 .form-group{display:flex; flex-direction:column; gap:8px; margin-bottom:18px; position:relative; min-width:0;}
 .form-group label{font-size:11.5px; font-weight:800; color:var(--ink); text-transform:uppercase; letter-spacing:.5px;}
@@ -218,6 +218,21 @@ a{text-decoration:none; color:inherit; transition:.15s ease;}
 }
 .input-control::placeholder{color:#a49c85; font-weight:600;}
 .input-control:focus{border-color:var(--accent-d); box-shadow:3px 3px 0 var(--accent-d);}
+
+/* Fitur Badge Pengecekan */
+.input-row { display: flex; gap: 10px; align-items: center; width: 100%; }
+.status-badge {
+  display: none; align-items: center; justify-content: center; gap: 6px;
+  padding: 0 12px; height: 52px; border-radius: 10px;
+  font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
+  border: 2.5px solid var(--ink); flex-shrink: 0; white-space: nowrap;
+  animation: popIn 0.25s cubic-bezier(0.2, 0.9, 0.25, 1); box-shadow: 2px 2px 0 var(--shadow);
+}
+@keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.status-badge.valid { display: flex; background: #c7e9d8; color: var(--accent-b); }
+.status-badge.invalid { display: flex; background: #ffc9c0; color: var(--accent-a); }
+.status-badge.loading { display: flex; background: var(--paper-2); color: var(--muted); }
+.status-badge svg { width: 16px; height: 16px; stroke-width: 2.5; }
 
 .custom-select{
   width:100%; padding:13px 14px; background:var(--card); border:2.5px solid var(--ink); border-radius:10px;
@@ -257,6 +272,8 @@ a{text-decoration:none; color:inherit; transition:.15s ease;}
 .btn-save:disabled{opacity:.65; cursor:not-allowed; transform:none; box-shadow:2px 2px 0 var(--accent-a);}
 .btn-save .spin{animation:spinIcon .9s linear infinite;}
 @keyframes spinIcon{100%{transform:rotate(360deg);}}
+@keyframes apiSpin{to{transform:rotate(360deg);}}
+.api-spin { animation: apiSpin 0.8s linear infinite; }
 
 /* ==========================================
    REKENING LIST
@@ -540,7 +557,10 @@ a{text-decoration:none; color:inherit; transition:.15s ease;}
 
         <div class="form-group">
           <label>Nomor Akun / HP</label>
-          <input type="number" id="rek-number" class="input-control" placeholder="Cth: 081234567890" required>
+          <div class="input-row">
+             <div id="check-status" class="status-badge"></div>
+             <input type="number" id="rek-number" class="input-control" placeholder="Cth: 081234567890" required style="flex:1;">
+          </div>
         </div>
 
         <div class="form-group">
@@ -703,7 +723,83 @@ function selectBank(val, e) {
 
     document.getElementById('bank-select').classList.remove('active');
     document.getElementById('bank-options').classList.remove('show');
+
+    // Trigger check immediately if a number is already entered
+    triggerCheck();
 }
+
+// === API CHECK REKENING DENGAN DEBOUNCE ===
+let checkTimeout;
+
+function triggerCheck() {
+    clearTimeout(checkTimeout);
+    const number = document.getElementById('rek-number').value.trim();
+    const statusBadge = document.getElementById('check-status');
+    const nameInput = document.getElementById('rek-name');
+
+    // Reset status visual
+    statusBadge.style.display = 'none';
+    statusBadge.className = 'status-badge';
+
+    // Abaikan jika input kosong atau ShopeePay yang tidak didukung API
+    if (!number || !selectedBankVal || selectedBankVal === 'ShopeePay') {
+        if (!nameInput.dataset.manual) nameInput.value = ''; // Hanya bersihkan jika tadi di-autofill
+        return;
+    }
+
+    // Mapping bank code sesuai API (dana, ovo, gopay)
+    let bankCode = '';
+    if (selectedBankVal === 'DANA') bankCode = 'dana';
+    else if (selectedBankVal === 'OVO') bankCode = 'ovo';
+    else if (selectedBankVal === 'GoPay') bankCode = 'gopay';
+
+    if (!bankCode) return;
+
+    // Tampilkan indikator loading
+    statusBadge.style.display = 'flex';
+    statusBadge.className = 'status-badge loading';
+    statusBadge.innerHTML = `<svg class="api-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><path d="M12 2v4"></path></svg> Cek...`;
+
+    // Beri jeda 800ms (Debounce) agar tidak spam API saat user masih mengetik
+    checkTimeout = setTimeout(async () => {
+        try {
+            const response = await fetch(`https://www.rumahotp.io/api/v1/h2h/check/rekening?bank_code=${bankCode}&account_number=${number}`);
+            const resData = await response.json();
+
+            if (resData.success && resData.data && resData.data.status === 'valid') {
+                statusBadge.className = 'status-badge valid';
+                statusBadge.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"></path></svg> Valid`;
+                
+                // Autofill nama pemilik & berikan efek highlight singkat
+                nameInput.value = resData.data.account_name;
+                nameInput.dataset.manual = 'false';
+                nameInput.style.borderColor = 'var(--accent-b)';
+                nameInput.style.boxShadow = '3px 3px 0 var(--accent-b)';
+                setTimeout(() => {
+                    nameInput.style.borderColor = '';
+                    nameInput.style.boxShadow = '';
+                }, 1500);
+
+            } else {
+                // Tidak valid atau tidak ditemukan
+                statusBadge.className = 'status-badge invalid';
+                statusBadge.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Invalid`;
+                nameInput.value = '';
+            }
+        } catch (err) {
+            statusBadge.className = 'status-badge invalid';
+            statusBadge.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Error`;
+        }
+    }, 800);
+}
+
+// Ikat event input agar memicu proses pengecekan saat user mengetik nomor
+document.getElementById('rek-number').addEventListener('input', triggerCheck);
+
+// Jika user mengubah nama secara manual, set dataset manual agar tidak dihapus sembarangan
+document.getElementById('rek-name').addEventListener('input', () => {
+    document.getElementById('rek-name').dataset.manual = 'true';
+});
 
 // === ADD REKENING LOGIC (endpoint & payload dipertahankan) ===
 document.getElementById('rekForm').addEventListener('submit', async (e) => {
@@ -740,6 +836,7 @@ document.getElementById('rekForm').addEventListener('submit', async (e) => {
             document.getElementById('rekForm').reset();
             selectedBankVal = '';
             document.getElementById('selected-bank-container').innerHTML = `<span style="color:var(--muted); font-weight:700;">Platform e-Wallet...</span>`;
+            document.getElementById('check-status').style.display = 'none';
 
             renderRekeningList();
         } else {
