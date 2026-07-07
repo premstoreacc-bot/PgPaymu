@@ -1795,94 +1795,172 @@ app.get('/api/auth/google/callback', async (req, res) => {
         // Tampilan Sinkronisasi Sesi Keren Elegan Profesional (Neo-Brutalism)
         res.send(`
             <!DOCTYPE html>
-            <html lang="id">
-            <head>
-                <meta charset="UTF-8">
-                <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <title>Menyinkronkan Sesi - ${webName}</title>
-                <link rel="preconnect" href="https://fonts.googleapis.com">
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-                <link href="https://fonts.googleapis.com/css2=family=Space+Grotesk:wght@600;700;900&display=swap" rel="stylesheet">
-                <style>
-                    :root {
-                        --main-border: 2px solid #111827;
-                        --brutal-shadow: 5px 5px 0px #111827;
-                    }
-                    * { margin: 0; padding: 0; box-sizing: border-box; }
-                    
-                    body { 
-                        background: #f8fafc; 
-                        display: flex; justify-content: center; align-items: center; 
-                        height: 100vh; font-family: 'Space Grotesk', sans-serif; 
-                        margin: 0; overflow: hidden; position: relative;
-                    }
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menyinkronkan Sesi - ${webName}</title>
 
-                    /* Chrome Style Top Progress Line Loading */
-                    .chrome-progress-line {
-                        position: fixed; top: 0; left: 0; height: 3px; background: #2563eb; width: 0%;
-                        animation: fillProgress 1.2s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
-                    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-                    /* Card Neo Brutalism Box Sedang & Rapi */
-                    .sync-container {
-                        background: #ffffff; padding: 30px; width: 90%; max-width: 360px;
-                        border: var(--main-border); border-radius: 12px;
-                        box-shadow: var(--brutal-shadow); text-align: center;
-                        display: flex; flex-direction: column; align-items: center; gap: 16px;
-                    }
+<style>
+:root{
+  --ink:#16140f;
+  --paper:#f4ede0;
+  --paper-2:#eee3cf;
+  --card:#fffaf0;
+  --accent-a:#ff5e3a;
+  --accent-b:#1f7a5c;
+  --accent-c:#f2b705;
+  --accent-d:#3a5ba0;
+  --muted:#5b5645;
+  --bw:2px;
+}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(22,20,15,.06) 1px, transparent 1.6px) 0 0/22px 22px,
+    var(--paper);
+  color:var(--ink);
+  font-family:'Space Grotesk', sans-serif;
+  font-size:15px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:24px 18px;
+  overflow:hidden;
+  position:relative;
+}
+code, .mono{font-family:'JetBrains Mono', monospace;}
 
-                    .brand-logo { max-height: 65px; width: auto; object-fit: contain; display: block; }
-                    
-                    .sync-title { font-size: 0.95rem; font-weight: 900; color: #111827; text-transform: uppercase; letter-spacing: 0.5px; }
-                    .sync-subtitle { font-size: 0.75rem; font-weight: 700; color: #4b5563; text-transform: uppercase; font-style: italic; margin-top: -6px; }
+/* Ambient floating blobs */
+.ambient{position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none;}
+.blob{position:absolute; border-radius:50%; filter:blur(50px); opacity:.35; will-change:transform;}
+.blob-1{width:280px; height:280px; background:var(--accent-d); top:-80px; left:-60px; animation:float1 16s ease-in-out infinite;}
+.blob-2{width:240px; height:240px; background:var(--accent-a); bottom:-70px; right:-50px; animation:float2 19s ease-in-out infinite;}
+.blob-3{width:180px; height:180px; background:var(--accent-c); top:45%; right:8%; animation:float3 14s ease-in-out infinite;}
+@keyframes float1{0%,100%{transform:translate(0,0);} 50%{transform:translate(30px,40px);}}
+@keyframes float2{0%,100%{transform:translate(0,0);} 50%{transform:translate(-35px,-25px);}}
+@keyframes float3{0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(-20px,25px) scale(1.08);}}
+@media (max-width:600px){
+  .blob-1{width:200px; height:200px;}
+  .blob-2{width:170px; height:170px;}
+  .blob-3{display:none;}
+}
+@media (prefers-reduced-motion: reduce){ .blob{animation:none;} }
 
-                    /* Mini Container Bar Box */
-                    .bar-container {
-                        width: 100%; height: 12px; background: #fff;
-                        border: 2px solid #111827; border-radius: 6px;
-                        overflow: hidden; position: relative; margin-top: 4px;
-                    }
-                    .bar-fill {
-                        height: 100%; width: 0%; background: #10b981;
-                        animation: fillProgress 1.2s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
-                    }
+/* Chrome-style top progress line */
+.chrome-progress-line{
+  position:fixed; top:0; left:0; height:3px; background:var(--accent-d); width:0%;
+  z-index:50; animation:fillProgress 1.2s cubic-bezier(.25,.8,.25,1) forwards;
+}
 
-                    @keyframes fillProgress {
-                        0% { width: 0%; }
-                        100% { width: 100%; }
-                    }
-                </style>
-            </head>
-            <body>
+@keyframes riseIn{ from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);} }
 
-                <div class="chrome-progress-line"></div>
+/* Sync card */
+.sync-container{
+  width:100%; max-width:360px;
+  background:var(--card);
+  border:var(--bw) solid var(--ink);
+  border-radius:20px;
+  box-shadow:0 14px 40px rgba(22,20,15,.10), 0 2px 0 var(--ink);
+  padding:34px 30px 28px;
+  display:flex; flex-direction:column; align-items:center; gap:16px;
+  text-align:center;
+  position:relative; z-index:5;
+  animation:riseIn .55s cubic-bezier(.2,.9,.25,1) both;
+}
 
-                <div class="sync-container">
-                    <img src="${webLogo}" alt="Logo" class="brand-logo">
-                    <div class="sync-title">🔐 Sinkronisasi Akun</div>
-                    <div class="sync-subtitle">Mempersiapkan Sesi Integrasi Google...</div>
-                    <div class="bar-container">
-                        <div class="bar-fill"></div>
-                    </div>
-                </div>
+.brand-logo{max-height:60px; width:auto; object-fit:contain; display:block; border-radius:10px;}
 
-                <script>
-                    // Menginjeksi data otentikasi sesi langsung ke LocalStorage perangkat klien
-                    localStorage.setItem('paymu_token', '${jwtToken}');
-                    localStorage.setItem('paymu_username', '${user.username}');
-                    localStorage.setItem('paymu_role', '${user.role}');
-                    
-                    // Alihkan halaman secara otomatis setelah bar pengisian penuh
-                    setTimeout(() => {
-                        if ('${user.role}' === 'admin' || '${user.role}' === 'superadmin') {
-                            window.location.href = '/admin/dashboard';
-                        } else {
-                            window.location.href = '/member/dashboard';
-                        }
-                    }, 1200);
-                </script>
-            </body>
-            </html>
+.sync-icon{
+  width:46px; height:46px; border-radius:50%;
+  background:var(--paper-2); border:1.5px solid var(--ink);
+  display:flex; align-items:center; justify-content:center;
+  animation:pulseIcon 1.6s ease-in-out infinite;
+}
+.sync-icon svg{width:22px; height:22px; stroke:var(--ink); stroke-width:2.2; fill:none;}
+@keyframes pulseIcon{
+  0%,100%{ transform:scale(1); box-shadow:0 0 0 0 rgba(58,91,160,.18); }
+  50%{ transform:scale(1.06); box-shadow:0 0 0 8px rgba(58,91,160,0); }
+}
+
+.sync-title{font-size:1.05rem; font-weight:800; color:var(--ink); letter-spacing:-.1px;}
+.sync-subtitle{
+  font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.6px;
+  background:var(--paper-2); border:1.5px solid var(--ink); border-radius:999px; padding:4px 14px;
+  margin-top:-6px;
+}
+
+/* Progress bar */
+.bar-container{
+  width:100%; height:10px; background:var(--paper);
+  border:1.5px solid var(--ink); border-radius:999px;
+  overflow:hidden; position:relative; margin-top:4px;
+}
+.bar-fill{
+  height:100%; width:0%; background:var(--accent-b); border-radius:999px;
+  animation:fillProgress 1.2s cubic-bezier(.25,.8,.25,1) forwards;
+}
+
+@keyframes fillProgress{ 0%{width:0%;} 100%{width:100%;} }
+
+.sync-footnote{
+  font-size:10.5px; font-weight:600; color:var(--muted); letter-spacing:.3px;
+}
+
+@media (max-width:480px){
+  .sync-container{padding:28px 22px 22px; border-radius:18px;}
+  .sync-title{font-size:.98rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="ambient">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<div class="chrome-progress-line"></div>
+
+<div class="sync-container">
+  <img src="${webLogo}" alt="Logo" class="brand-logo">
+
+  <div class="sync-icon">
+    <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><polyline points="21 3 21 9 15 9"></polyline></svg>
+  </div>
+
+  <div class="sync-title">Sinkronisasi Akun</div>
+  <div class="sync-subtitle">Mempersiapkan Sesi Integrasi Google</div>
+
+  <div class="bar-container">
+    <div class="bar-fill"></div>
+  </div>
+
+  <div class="sync-footnote">Mohon tunggu, jangan tutup halaman ini...</div>
+</div>
+
+<script>
+    // Menginjeksi data otentikasi sesi langsung ke LocalStorage perangkat klien
+    localStorage.setItem('paymu_token', '${jwtToken}');
+    localStorage.setItem('paymu_username', '${user.username}');
+    localStorage.setItem('paymu_role', '${user.role}');
+
+    // Alihkan halaman secara otomatis setelah bar pengisian penuh
+    setTimeout(() => {
+        if ('${user.role}' === 'admin' || '${user.role}' === 'superadmin') {
+            window.location.href = '/admin/dashboard';
+        } else {
+            window.location.href = '/member/dashboard';
+        }
+    }, 1200);
+</script>
+</body>
+</html>
         `);
 
     } catch (error) {
