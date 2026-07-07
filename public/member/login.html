@@ -1,551 +1,503 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title id="meta-title">Masuk - Paymu Payment Gateway</title>
-    <meta name="description" id="meta-desc" content="Masuk ke dashboard merchant Paymu Payment Gateway.">
-    <meta property="og:title" id="og-title" content="Masuk Akun - Paymu">
-    <meta property="og:description" id="og-desc" content="Akses dashboard Anda sekarang.">
-    <meta property="og:image" id="og-image" content="">
-    <link rel="icon" id="favicon" href="" type="image/x-icon">
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        :root {
-            /* Palet Neo-Brutalism Bersih */
-            --bg-body: #f8fafc; /* Latar Belakang Abu Tipis */
-            --bg-card: rgba(255, 255, 255, 0.85); /* Transparan Minimalis */
-            
-            --main-border: 2px solid #111827;
-            --brutal-shadow: 6px 6px 0px #111827;
-            --brutal-shadow-sm: 3px 3px 0px #111827;
-            
-            --primary: #2563eb;
-            --primary-light: #eff6ff;
-            --success: #10b981;
-            --danger: #ef4444;
-            --danger-light: #fee2e2;
-            --pink: #f472b6;
-            
-            --text-main: #111827;
-            --text-muted: #4b5563;
-            --border-light: #cbd5e1;
-            
-            --radius-box: 12px;
-            --transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
-            --font-main: 'Space Grotesk', sans-serif;
-        }
+<title id="meta-title">Masuk - Paymu Payment Gateway</title>
+<meta name="description" id="meta-desc" content="Masuk ke dashboard merchant Paymu Payment Gateway.">
+<meta property="og:title" id="og-title" content="Masuk Akun - Paymu">
+<meta property="og:description" id="og-desc" content="Akses dashboard Anda sekarang.">
+<meta property="og:image" id="og-image" content="">
+<link rel="icon" id="favicon" href="" type="image/x-icon">
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body { 
-            background-color: var(--bg-body); 
-            color: var(--text-main); 
-            font-family: var(--font-main); 
-            display: flex; flex-direction: column; justify-content: center; align-items: center; 
-            min-height: 100vh; padding: 20px; 
-            overflow-x: hidden;
-            position: relative;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        /* Elemen Latar Pola Halus (Opsional, sangat tipis) */
-        body::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-            background-size: 20px 20px;
-            opacity: 0.4;
-            z-index: -1;
-        }
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
-        a { text-decoration: none; color: inherit; transition: var(--transition); }
-        button { font-family: inherit; outline: none; border: none; background: none; cursor: pointer; }
+<style>
+:root{
+  --ink:#16140f;
+  --paper:#f4ede0;
+  --paper-2:#eee3cf;
+  --card:#fffaf0;
+  --accent-a:#ff5e3a;
+  --accent-b:#1f7a5c;
+  --accent-c:#f2b705;
+  --accent-d:#3a5ba0;
+  --muted:#5b5645;
+  --bw:2px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(22,20,15,.06) 1px, transparent 1.6px) 0 0/22px 22px,
+    var(--paper);
+  color:var(--ink);
+  font-family:'Space Grotesk', sans-serif;
+  font-size:15px;
+  line-height:1.55;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:32px 18px;
+  position:relative;
+  overflow-x:hidden;
+}
+code, .mono{font-family:'JetBrains Mono', monospace;}
+a{text-decoration:none; color:inherit;}
+button{font-family:inherit; cursor:pointer; outline:none; border:none; background:none;}
 
-        /* Container Autentikasi Neo-Brutalism Transparan & Sedang */
-        .auth-container { 
-            background: var(--bg-card);
-            width: 100%; max-width: 400px; /* Ukuran Sedang */
-            border-radius: var(--radius-box); 
-            border: var(--main-border);
-            box-shadow: var(--brutal-shadow); 
-            padding: 30px; 
-            display: flex; flex-direction: column; gap: 20px; /* Jarak antar elemen diseimbangkan */
-            margin-bottom: 20px;
-            position: relative;
-            z-index: 10;
-            backdrop-filter: blur(12px);
-        }
-        
-        /* Header Logo & Title Dinamis Miring */
-        .auth-header { text-align: center; margin-bottom: 5px; display: flex; flex-direction: column; align-items: center; gap: 8px;}
-        
-        /* Logo Lebih Besar */
-        .dynamic-logo { max-height: 80px; width: auto; margin: 0 auto 10px; display: none; object-fit: contain; }
-        .default-logo-fallback { max-height: 80px; width: auto; margin: 0 auto 10px; display: block; object-fit: contain; }
+/* Ambient floating blobs — animasi lembut responsif */
+.ambient{position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none;}
+.blob{position:absolute; border-radius:50%; filter:blur(50px); opacity:.35; will-change:transform;}
+.blob-1{width:280px; height:280px; background:var(--accent-d); top:-80px; left:-60px; animation:float1 16s ease-in-out infinite;}
+.blob-2{width:240px; height:240px; background:var(--accent-a); bottom:-70px; right:-50px; animation:float2 19s ease-in-out infinite;}
+.blob-3{width:180px; height:180px; background:var(--accent-c); top:45%; right:8%; animation:float3 14s ease-in-out infinite;}
+@keyframes float1{0%,100%{transform:translate(0,0);} 50%{transform:translate(30px,40px);}}
+@keyframes float2{0%,100%{transform:translate(0,0);} 50%{transform:translate(-35px,-25px);}}
+@keyframes float3{0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(-20px,25px) scale(1.08);}}
+@media (max-width:600px){
+  .blob-1{width:200px; height:200px;}
+  .blob-2{width:170px; height:170px;}
+  .blob-3{display:none;}
+}
+@media (prefers-reduced-motion: reduce){
+  .blob{animation:none;}
+}
 
-        /* Lencana Miring Neo-Brutalism (Warna Biru Primary) */
-        .badge-title {
-            background: var(--primary);
-            color: #fff;
-            padding: 6px 18px;
-            border: 2px solid #000;
-            box-shadow: 3px 3px 0px #000;
-            transform: skewX(-12deg);
-            display: inline-block;
-        }
-        .badge-title h1 {
-            margin: 0;
-            font-size: 1.4rem;
-            font-weight: 900;
-            transform: skewX(12deg); /* Menormalkan teks */
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            font-style: italic;
-        }
+/* Entrance animation */
+@keyframes riseIn{ from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);} }
 
-        .badge-subtitle {
-            background: var(--text-main);
-            color: #fff;
-            padding: 4px 14px;
-            border: 2px solid #000;
-            transform: skewX(12deg);
-            display: inline-block;
-            margin-top: -5px; /* Sedikit bertumpuk agar dinamis */
-        }
-        .badge-subtitle p {
-            margin: 0;
-            font-size: 0.75rem;
-            font-weight: 700;
-            transform: skewX(-12deg); /* Menormalkan teks */
-            letter-spacing: 0.5px;
-        }
+/* ===== Auth card ===== */
+.auth-container{
+  width:100%; max-width:420px;
+  background:var(--card);
+  border:var(--bw) solid var(--ink);
+  border-radius:20px;
+  box-shadow:0 14px 40px rgba(22,20,15,.10), 0 2px 0 var(--ink);
+  padding:34px 30px 28px;
+  display:flex; flex-direction:column; gap:16px;
+  position:relative; z-index:5;
+  animation:riseIn .55s cubic-bezier(.2,.9,.25,1) both;
+}
 
-        /* Quick Login Section (Disempurnakan perataan dan ukurannya) */
-        #quick-login-section { display: none; margin-bottom: 5px; }
-        .quick-user-card { 
-            background: transparent; 
-            border: 2px solid #000; 
-            border-radius: 8px; 
-            padding: 12px 16px; /* Disesuaikan agar isi lega */
-            display: flex; align-items: center; gap: 15px; 
-            cursor: pointer; transition: 0.1s;
-            box-shadow: 3px 3px 0px #000;
-        }
-        .quick-user-card:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0px #000; background: var(--primary-light); }
-        .quick-user-card:active { transform: translate(3px, 3px); box-shadow: none; }
-        
-        .user-avatar { 
-            width: 40px; height: 40px; background: var(--text-main); color: #fff; 
-            border-radius: 6px; display: flex; justify-content: center; align-items: center; 
-            font-size: 1.1rem; font-weight: 900; border: 2px solid #000; flex-shrink: 0; /* Mencegah ikon menyusut */
-        }
-        .q-info { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; text-align: left; }
-        .quick-welcome { font-size: 0.95rem; font-weight: 800; color: var(--text-main); text-transform: uppercase; margin-bottom: 2px;}
-        .quick-desc { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); line-height: 1.2; }
-        .q-arrow { flex-shrink: 0; display: flex; align-items: center; } /* Memastikan panah sejajar vertikal */
-        .q-arrow svg { width: 18px; height: 18px; stroke-width: 3; color: var(--text-main); }
+.auth-header{display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; margin-bottom:4px;}
+.dynamic-logo{max-height:56px; width:auto; object-fit:contain; display:none;}
+.default-logo-fallback{max-height:56px; width:auto; object-fit:contain; display:block; border-radius:10px;}
 
-        /* Forms Neo-Brutalism (Transparan & Sedang) */
-        .form-group { position: relative; margin-bottom: 4px; }
-        .label-wrapper { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-        .form-group label { font-weight: 900; font-size: 0.75rem; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.5px;}
-        
-        .form-control { 
-            width: 100%; padding: 10px 12px; 
-            background: transparent; /* Input Transparan */
-            border: 2px solid #000; 
-            border-radius: 8px; 
-            font-family: inherit; font-size: 0.85rem; color: var(--text-main);
-            outline: none; transition: 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-            font-weight: 700;
-        }
-        .form-control::placeholder { color: #94a3b8; font-weight: 600; }
-        /* Animasi Hidup Saat Diklik */
-        .form-control:focus { border-color: var(--primary); box-shadow: 3px 3px 0px var(--primary); transform: translate(-2px, -2px); background: #fff;}
+.brand-title{font-size:1.35rem; font-weight:800; letter-spacing:-.2px; color:var(--ink);}
+.brand-subtitle{
+  font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.6px;
+  background:var(--paper-2); border:1.5px solid var(--ink); border-radius:999px; padding:4px 14px;
+}
 
-        /* Password Wrapper */
-        .pwd-wrapper { position: relative; }
-        .toggle-pwd { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; display: flex; align-items: center; padding: 4px; border-radius: 4px; transition: 0.1s;}
-        .toggle-pwd:hover { background: #f1f5f9; }
-        .toggle-pwd svg { width: 16px; height: 16px; stroke: var(--text-main); stroke-width: 2.5; fill: none; transition: 0.2s; }
-        .toggle-pwd:active svg { transform: scale(0.85); }
+/* ===== Quick login ===== */
+#quick-login-section{display:none; margin-top:2px;}
+.quick-user-card{
+  background:var(--paper); border:1.5px solid var(--ink); border-radius:14px;
+  padding:12px 15px; display:flex; align-items:center; gap:13px; cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  box-shadow:0 4px 12px rgba(22,20,15,.10);
+}
+.quick-user-card:hover{transform:translateY(-2px); background:var(--card); box-shadow:0 8px 18px rgba(22,20,15,.14);}
+.quick-user-card:active{transform:translateY(0);}
+.user-avatar{
+  width:38px; height:38px; background:var(--ink); color:var(--paper);
+  border-radius:10px; display:flex; align-items:center; justify-content:center;
+  font-weight:800; font-size:15px; flex-shrink:0;
+}
+.q-info{flex-grow:1; display:flex; flex-direction:column; justify-content:center; text-align:left;}
+.quick-welcome{font-size:13.5px; font-weight:800; color:var(--ink); margin-bottom:1px;}
+.quick-desc{font-size:11px; font-weight:600; color:var(--muted); line-height:1.3;}
+.q-arrow{flex-shrink:0; display:flex; align-items:center; color:var(--ink);}
+.q-arrow svg{width:17px; height:17px; stroke-width:2.6;}
 
-        /* Button Action Utama */
-        .btn-submit { 
-            width: 100%; padding: 12px; font-family: inherit; font-weight: 800; 
-            font-size: 0.85rem; border: 2px solid #000; border-radius: 8px; 
-            background: var(--text-main); color: #fff; cursor: pointer; 
-            transition: 0.1s; display: flex; align-items: center; justify-content: center; gap: 8px;
-            box-shadow: var(--brutal-shadow-sm); text-transform: uppercase; letter-spacing: 0.5px;
-            position: relative; overflow: hidden; z-index: 1; margin-top: 8px;
-        }
-        .btn-submit:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: none; }
-        .btn-submit:hover:not(:disabled) { box-shadow: var(--brutal-shadow); transform: translate(-1px, -1px); }
-        .btn-submit:disabled { background: #cbd5e1; color: #fff; cursor: not-allowed; transform: translate(2px, 2px); box-shadow: none; border-color:#94a3b8; }
-        .btn-submit svg { width: 16px; height: 16px; stroke-width: 2.5; position: relative; z-index: 2; }
-        .btn-text { position: relative; z-index: 2; transition: 0.3s; }
+/* ===== Form ===== */
+.form-group{position:relative; margin-bottom:2px;}
+.label-wrapper{display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;}
+.form-group label{font-weight:800; font-size:11px; color:var(--ink); text-transform:uppercase; letter-spacing:.5px;}
 
-        /* Animasi Progress Loading (Redirect) */
-        .progress-bar {
-            position: absolute; top: 0; left: 0; bottom: 0; width: 0%;
-            background-color: var(--success); z-index: 0;
-            transition: width 1.2s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
+.form-control{
+  width:100%; padding:12px 14px;
+  background:var(--paper); border:1.5px solid #d8cdb0; border-radius:11px;
+  font-family:inherit; font-size:14px; color:var(--ink); font-weight:600;
+  outline:none; transition:border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.form-control::placeholder{color:#a49c85; font-weight:500;}
+.form-control:focus{border-color:var(--accent-d); background:var(--card); box-shadow:0 0 0 3px rgba(58,91,160,.14);}
 
-        .login-link { display: block; text-align: center; font-weight: 600; font-size: 0.8rem; color: var(--text-muted); margin-top: 5px; }
-        .login-link span { color: var(--primary); font-weight: 800; text-decoration: underline; text-transform: uppercase; transition: 0.2s;}
-        .login-link:hover span { color: var(--text-main); }
+.pwd-wrapper{position:relative;}
+.toggle-pwd{
+  position:absolute; right:6px; top:50%; transform:translateY(-50%);
+  display:flex; align-items:center; justify-content:center; padding:6px; border-radius:8px;
+  transition:background .15s ease;
+}
+.toggle-pwd:hover{background:var(--paper-2);}
+.toggle-pwd svg{width:16px; height:16px; stroke:var(--muted); stroke-width:2.3; fill:none;}
+.toggle-pwd:active svg{transform:scale(.88);}
 
-        /* Divider & Tombol Google */
-        .divider-google {
-            display: flex; align-items: center; text-align: center; color: var(--text-muted); font-size: 0.7rem; font-weight: 800; text-transform: uppercase; margin: 2px 0;
-        }
-        .divider-google::before, .divider-google::after { content: ''; flex: 1; border-bottom: 2px dashed var(--border-light); }
-        .divider-google::before { margin-right: .8em; }
-        .divider-google::after { margin-left: .8em; }
+/* ===== Buttons ===== */
+.btn-submit{
+  width:100%; padding:13px; font-family:inherit; font-weight:800; font-size:13px;
+  border-radius:11px; background:var(--ink); color:var(--paper); cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  text-transform:uppercase; letter-spacing:.5px; position:relative; overflow:hidden; margin-top:6px;
+  transition:transform .15s ease, box-shadow .15s ease;
+  box-shadow:0 6px 18px rgba(22,20,15,.22);
+}
+.btn-submit:hover:not(:disabled){transform:translateY(-2px); box-shadow:0 10px 22px rgba(22,20,15,.26);}
+.btn-submit:active:not(:disabled){transform:translateY(0); box-shadow:0 4px 10px rgba(22,20,15,.2);}
+.btn-submit:disabled{background:#cbbf9d; color:#fff; cursor:not-allowed; box-shadow:none;}
+.btn-submit svg{width:16px; height:16px; stroke-width:2.4; position:relative; z-index:2;}
+.btn-text{position:relative; z-index:2; transition:.2s ease;}
 
-        .btn-google {
-            width: 100%; padding: 10px; font-family: inherit; font-weight: 800; 
-            font-size: 0.8rem; border: 2px solid #000; border-radius: 8px; 
-            background: transparent; color: var(--text-main); cursor: pointer; 
-            transition: 0.1s; display: flex; align-items: center; justify-content: center; gap: 10px;
-            box-shadow: 2px 2px 0px #000; text-transform: uppercase;
-        }
-        .btn-google:hover { background: var(--bg-body); transform: translate(-1px, -1px); box-shadow: 3px 3px 0px #000;}
-        .btn-google:active { transform: translate(2px, 2px); box-shadow: none; }
-        .btn-google svg { width: 18px; height: 18px; }
+.progress-bar{
+  position:absolute; top:0; left:0; bottom:0; width:0%;
+  background:var(--accent-b); z-index:0;
+  transition:width 1.1s cubic-bezier(.25,.8,.25,1);
+}
 
-        /* Footer Socials */
-        .auth-footer-socials { display: flex; justify-content: center; gap: 15px; margin-bottom: 15px; z-index: 10;}
-        .social-icon { 
-            width: 40px; height: 40px; border-radius: 50%; border: 2px solid #000; 
-            background: #fff; display: flex; justify-content: center; align-items: center; 
-            box-shadow: 3px 3px 0px #000; cursor: pointer; transition: 0.1s;
-        }
-        .social-icon:active { transform: translate(3px, 3px); box-shadow: none; }
-        
-        .si-wa svg { fill: #25D366; width: 20px; height: 20px; }
-        .si-tg svg { fill: #0088cc; width: 20px; height: 20px; transform: translateX(-1px); }
+.login-link{display:block; text-align:center; font-weight:600; font-size:12.5px; color:var(--muted); margin-top:4px;}
+.login-link span{color:var(--accent-d); font-weight:800; text-decoration:underline;}
+.login-link:hover span{color:var(--ink);}
 
-        .auth-footer-brand { text-align: center; font-weight: 800; font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.5px; z-index: 10; }
+/* Divider & Google */
+.divider-google{
+  display:flex; align-items:center; text-align:center; color:var(--muted); font-size:10.5px;
+  font-weight:800; text-transform:uppercase; letter-spacing:.5px; margin:2px 0;
+}
+.divider-google::before, .divider-google::after{content:''; flex:1; border-bottom:1.5px dashed #d8cdb0;}
+.divider-google::before{margin-right:.8em;}
+.divider-google::after{margin-left:.8em;}
 
-        /* Custom Toast Neo-Brutalism */
-        .toast-container { position: fixed; top: 24px; right: 24px; z-index: 10000; display: flex; flex-direction: column; gap: 10px; pointer-events: none;}
-        .toast { 
-            background: #fff; border: 2px solid #000; box-shadow: 3px 3px 0px #000; 
-            padding: 10px 14px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; 
-            display: flex; align-items: center; gap: 10px; color: var(--text-main);
-            transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-            pointer-events: auto;
-        }
-        .toast.show { transform: translateX(0); }
-        .toast-icon { display: flex; justify-content: center; align-items: center; width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; }
-        .toast-icon.success { background: var(--success-light); color: var(--success); }
-        .toast-icon.error { background: var(--danger-light); color: var(--danger); }
-        .toast-icon svg { width: 14px; height: 14px; stroke-width: 3; }
+.btn-google{
+  width:100%; padding:11px; font-family:inherit; font-weight:700; font-size:12.5px;
+  border:1.5px solid #d8cdb0; border-radius:11px; background:var(--paper); color:var(--ink);
+  display:flex; align-items:center; justify-content:center; gap:10px; text-transform:uppercase;
+  letter-spacing:.3px; transition:transform .15s ease, border-color .15s ease, background .15s ease;
+}
+.btn-google:hover{background:var(--card); border-color:var(--ink); transform:translateY(-1px);}
+.btn-google:active{transform:translateY(0);}
+.btn-google svg{width:17px; height:17px;}
 
-        /* Hanya menyisakan Widget ReCaptcha Tanpa Box */
-        .recaptcha-wrapper { display: flex; justify-content: center; margin: 4px 0; }
+/* ===== Footer socials ===== */
+.auth-footer-socials{display:flex; justify-content:center; gap:14px; margin-top:18px; margin-bottom:12px; z-index:5;}
+.social-icon{
+  width:38px; height:38px; border-radius:50%; border:1.5px solid var(--ink);
+  background:var(--card); display:flex; align-items:center; justify-content:center;
+  transition:transform .15s ease, box-shadow .15s ease; box-shadow:0 3px 10px rgba(22,20,15,.12);
+}
+.social-icon:hover{transform:translateY(-2px); box-shadow:0 6px 14px rgba(22,20,15,.16);}
+.social-icon:active{transform:translateY(0);}
+.si-wa svg{fill:#25D366; width:19px; height:19px;}
+.si-tg svg{fill:#0088cc; width:19px; height:19px; transform:translateX(-1px);}
 
-        @media (max-width: 480px) {
-            .auth-container { padding: 30px 20px; border-radius: 16px; border: 2px solid #000; box-shadow: 4px 4px 0 #000; margin-bottom: 20px; }
-            .badge-title h1 { font-size: 1.3rem; }
-            /* Scaling ReCaptcha sedikit agar muat di layar kecil */
-            .g-recaptcha { transform: scale(0.9); transform-origin: center; }
-            .toast-container { top: 15px; right: 15px; left: 15px; align-items: flex-end; }
-        }
-    </style>
+.auth-footer-brand{text-align:center; font-weight:700; font-size:10.5px; color:var(--muted); letter-spacing:.6px; text-transform:uppercase; z-index:5;}
+
+/* ===== reCAPTCHA ===== */
+.recaptcha-wrapper{display:flex; justify-content:center; margin:2px 0;}
+
+/* ===== Toast ===== */
+.toast-container{position:fixed; top:20px; right:20px; z-index:10000; display:flex; flex-direction:column; gap:10px; align-items:flex-end;}
+.toast{
+  display:flex; align-items:center; gap:10px;
+  background:var(--ink); color:var(--paper); border:1.5px solid var(--ink);
+  border-radius:11px; padding:11px 16px; font-size:13px; font-weight:600;
+  box-shadow:0 8px 22px rgba(22,20,15,.28); min-width:200px; max-width:320px;
+  transform:translateX(120%); opacity:0; transition:all .35s cubic-bezier(.2,.9,.25,1);
+}
+.toast.show{transform:translateX(0); opacity:1;}
+.toast .tic{width:20px; height:20px; flex-shrink:0; border-radius:50%; display:flex; align-items:center; justify-content:center; border:1.5px solid var(--paper);}
+.toast.success .tic{background:var(--accent-b);}
+.toast.error .tic{background:var(--accent-a);}
+.toast .tic svg{width:11px; height:11px;}
+
+@media (max-width:480px){
+  body{padding:22px 14px;}
+  .auth-container{padding:28px 20px 22px; border-radius:18px;}
+  .brand-title{font-size:1.2rem;}
+  .g-recaptcha{transform:scale(.88); transform-origin:center;}
+  .toast-container{top:14px; right:14px; left:14px; align-items:flex-end;}
+  .auth-footer-socials{margin-top:14px;}
+}
+</style>
 </head>
 <body>
 
-    <div class="toast-container" id="toast-container"></div>
+<div class="ambient">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
 
-    <div class="auth-container">
-        <div class="auth-header">
-            <img src="" alt="Brand Logo" id="brand-logo" class="dynamic-logo">
-            <img src="https://files.catbox.moe/hksbz6.jpg" alt="paymu" id="default-logo" class="default-logo-fallback">
-            
-            <div class="badge-title">
-                <h1 id="brand-name">Masuk Akun</h1>
-            </div>
-            <div class="badge-subtitle">
-                <p id="brand-desc">Akses Panel Dashboard Anda</p>
-            </div>
-        </div>
-        
-        <div id="quick-login-section">
-            <div class="quick-user-card" onclick="doQuickLogin()">
-                <div class="user-avatar" id="quick-initial">U</div>
-                <div class="q-info">
-                    <div class="quick-welcome" id="quick-username">Username</div>
-                    <div class="quick-desc">Lanjutkan sebagai user ini</div>
-                </div>
-                <div class="q-arrow">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </div>
-            </div>
-            <div class="divider-google" id="divider-text" style="display: none; margin-top: 10px;">Atau Login Manual</div>
-        </div>
+<div class="toast-container" id="toast-container"></div>
 
-        <form id="normal-login-form" style="display: flex; flex-direction: column; gap: 14px;">
-            <div class="form-group">
-                <div class="label-wrapper"><label>Username / Email</label></div>
-                <input type="text" id="username" class="form-control" placeholder="Ketik id Anda..." required>
-            </div>
+<div class="auth-container">
 
-            <div class="form-group">
-                <div class="label-wrapper"><label>Password Akun</label></div>
-                <div class="pwd-wrapper">
-                    <input type="password" id="password" class="form-control" placeholder="Ketik kata sandi..." required>
-                    <button type="button" class="toggle-pwd" onclick="togglePassword('password', this)">
-                        <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                    </button>
-                </div>
-            </div>
+  <div class="auth-header">
+    <img src="" alt="Brand Logo" id="brand-logo" class="dynamic-logo">
+    <img src="https://files.catbox.moe/hksbz6.jpg" alt="paymu" id="default-logo" class="default-logo-fallback">
 
-            <!-- Recaptcha Tanpa Box -->
-            <div class="recaptcha-wrapper">
-                <div class="g-recaptcha" data-sitekey="6Lc7NCQtAAAAADlkdCzP0rsY-DQIH1dMwxKuXFYB"></div>
-            </div>
+    <div class="brand-title" id="brand-name">Masuk Akun</div>
+    <div class="brand-subtitle" id="brand-desc">Akses Panel Dashboard Anda</div>
+  </div>
 
-            <button type="submit" class="btn-submit" id="btnLogin">
-                <div class="progress-bar" id="login-progress"></div>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
-                <span class="btn-text" id="btn-text">MASUK DASHBOARD</span>
-            </button>
-            
-            <div class="divider-google">Atau</div>
+  <div id="quick-login-section">
+    <div class="quick-user-card" onclick="doQuickLogin()">
+      <div class="user-avatar" id="quick-initial">U</div>
+      <div class="q-info">
+        <div class="quick-welcome" id="quick-username">Username</div>
+        <div class="quick-desc">Lanjutkan sebagai user ini</div>
+      </div>
+      <div class="q-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </div>
+    </div>
+    <div class="divider-google" id="divider-text" style="display:none; margin-top:14px;">Atau Login Manual</div>
+  </div>
 
-            <button type="button" class="btn-google" onclick="loginWithGoogle()">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-                LANJUTKAN VIA GOOGLE
-            </button>
-
-            <a href="/member/register" class="login-link">Belum punya akun? <span>Daftar di sini</span></a>
-        </form>
-
+  <form id="normal-login-form" style="display:flex; flex-direction:column; gap:14px; margin-top:4px;">
+    <div class="form-group">
+      <div class="label-wrapper"><label>Username / Email</label></div>
+      <input type="text" id="username" class="form-control" placeholder="Ketik id Anda..." required>
     </div>
 
-    <!-- Socials & Footer -->
-    <div class="auth-footer-socials">
-        <a href="https://wa.me/6283136711869" target="_blank" class="social-icon si-wa" title="Hubungi via WhatsApp">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        </a>
-        <a href="https://t.me/channelpaymu" target="_blank" class="social-icon si-tg" title="Bergabung dengan Telegram Kami">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.833.94z"/></svg>
-        </a>
+    <div class="form-group">
+      <div class="label-wrapper"><label>Password Akun</label></div>
+      <div class="pwd-wrapper">
+        <input type="password" id="password" class="form-control" placeholder="Ketik kata sandi..." required>
+        <button type="button" class="toggle-pwd" onclick="togglePassword('password', this)">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        </button>
+      </div>
     </div>
 
-    <div class="auth-footer-brand">
-        PART OF JADELISTWO CORE
+    <div class="recaptcha-wrapper">
+      <div class="g-recaptcha" data-sitekey="6Lc7NCQtAAAAADlkdCzP0rsY-DQIH1dMwxKuXFYB"></div>
     </div>
 
-    <script>
-        // === VARIABEL RATE LIMIT & ANIMASI COUNTDOWN ===
-        let isLocked = false;
-        let countdownTimer;
+    <button type="submit" class="btn-submit" id="btnLogin">
+      <div class="progress-bar" id="login-progress"></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+      <span class="btn-text" id="btn-text">Masuk Dashboard</span>
+    </button>
 
-        // === FETCH DYNAMIC SETTINGS ===
-        async function loadWebSettings() {
-            try {
-                const response = await fetch('/api/settings');
-                const result = await response.json();
-                
-                if (result.success && result.data) {
-                    const s = result.data;
-                    
-                    if(s.site_name) {
-                        document.getElementById('meta-title').innerText = `Masuk - ${s.site_name}`;
-                        document.getElementById('og-title').content = `Masuk - ${s.site_name}`;
-                    }
-                    if(s.description) {
-                        document.getElementById('meta-desc').content = s.description;
-                        document.getElementById('og-desc').content = s.description;
-                    }
-                    if(s.favicon_url) document.getElementById('favicon').href = s.favicon_url;
-                    if(s.og_image) document.getElementById('og-image').content = s.og_image;
-                    
-                    if(s.logo_url) {
-                        document.getElementById('brand-logo').src = s.logo_url;
-                        document.getElementById('brand-logo').style.display = 'block';
-                        document.getElementById('default-logo').style.display = 'none';
-                    }
+    <div class="divider-google">Atau</div>
+
+    <button type="button" class="btn-google" onclick="loginWithGoogle()">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+      Lanjutkan via Google
+    </button>
+
+    <a href="/member/register" class="login-link">Belum punya akun? <span>Daftar di sini</span></a>
+  </form>
+</div>
+
+<div class="auth-footer-socials">
+  <a href="https://wa.me/6283136711869" target="_blank" class="social-icon si-wa" title="Hubungi via WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+  <a href="https://t.me/channelpaymu" target="_blank" class="social-icon si-tg" title="Bergabung dengan Telegram Kami">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.833.94z"/></svg>
+  </a>
+</div>
+
+<div class="auth-footer-brand">PART OF JADELISTWO CORE</div>
+
+<script>
+    // === VARIABEL RATE LIMIT & ANIMASI COUNTDOWN ===
+    let isLocked = false;
+    let countdownTimer;
+
+    // === FETCH DYNAMIC SETTINGS ===
+    async function loadWebSettings() {
+        try {
+            const response = await fetch('/api/settings');
+            const result = await response.json();
+
+            if (result.success && result.data) {
+                const s = result.data;
+
+                if(s.site_name) {
+                    document.getElementById('meta-title').innerText = `Masuk - ${s.site_name}`;
+                    document.getElementById('og-title').content = `Masuk - ${s.site_name}`;
                 }
-            } catch (error) { console.error("Gagal load setting web:", error); }
+                if(s.description) {
+                    document.getElementById('meta-desc').content = s.description;
+                    document.getElementById('og-desc').content = s.description;
+                }
+                if(s.favicon_url) document.getElementById('favicon').href = s.favicon_url;
+                if(s.og_image) document.getElementById('og-image').content = s.og_image;
+
+                if(s.logo_url) {
+                    document.getElementById('brand-logo').src = s.logo_url;
+                    document.getElementById('brand-logo').style.display = 'block';
+                    document.getElementById('default-logo').style.display = 'none';
+                }
+            }
+        } catch (error) { console.error("Gagal load setting web:", error); }
+    }
+
+    // === TOAST NOTIFICATION ===
+    const svgError = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+    const svgCheck = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
+
+    function showToast(message, type = 'error') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+
+        const iconSvg = type === 'error' ? svgError.replace('currentColor', '#fff') : svgCheck.replace('currentColor', '#fff');
+
+        toast.innerHTML = `<span class="tic">${iconSvg}</span><span>${message}</span>`;
+        container.appendChild(toast);
+
+        requestAnimationFrame(() => toast.classList.add('show'));
+        setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, 3000);
+    }
+
+    // === TOGGLE PASSWORD SVG ===
+    function togglePassword(id, btnElement) {
+        const input = document.getElementById(id);
+        const eyeOpenSVG = `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>`;
+        const eyeClosedSVG = `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>`;
+
+        if (input.type === "password") {
+            input.type = "text";
+            btnElement.innerHTML = `<svg viewBox="0 0 24 24">${eyeClosedSVG}</svg>`;
+        } else {
+            input.type = "password";
+            btnElement.innerHTML = `<svg viewBox="0 0 24 24">${eyeOpenSVG}</svg>`;
+        }
+    }
+
+    // === QUICK LOGIN LOGIC ===
+    function checkQuickLogin() {
+        const token = localStorage.getItem('paymu_token');
+        const username = localStorage.getItem('paymu_username');
+        const role = localStorage.getItem('paymu_role');
+
+        if (token && username && role) {
+            document.getElementById('quick-login-section').style.display = 'block';
+            document.getElementById('divider-text').style.display = 'flex';
+
+            const formattedName = username.charAt(0).toUpperCase() + username.slice(1);
+            document.getElementById('quick-username').innerText = formattedName;
+            document.getElementById('quick-initial').innerText = formattedName.charAt(0);
+        }
+    }
+
+    function doQuickLogin() {
+        const role = localStorage.getItem('paymu_role');
+        if(role === 'admin' || role === 'superadmin') {
+            window.location.href = '/admin/dashboard';
+        } else {
+            window.location.href = '/member/dashboard';
+        }
+    }
+
+    // === API CALL GOOGLE LOGIN (PLACEHOLDER) ===
+    function loginWithGoogle() {
+        // Rute API Backend untuk Google SSO
+        window.location.href = '/api/auth/google';
+    }
+
+    // === FUNGSI LOCK BUTTON (RATE LIMIT ANIMASI) ===
+    function lockLoginButton() {
+        isLocked = true;
+        const btn = document.getElementById('btnLogin');
+        const btnText = document.getElementById('btn-text');
+        const progress = document.getElementById('login-progress');
+
+        let secondsLeft = 5;
+        btn.disabled = true;
+        progress.style.width = '0%';
+
+        countdownTimer = setInterval(() => {
+            btnText.innerHTML = `Tunggu (${secondsLeft}s)...`;
+            secondsLeft--;
+
+            if (secondsLeft < 0) {
+                clearInterval(countdownTimer);
+                isLocked = false;
+                btn.disabled = false;
+                btnText.innerHTML = `Masuk Dashboard`;
+            }
+        }, 1000);
+    }
+
+    // === FORM SUBMISSION DENGAN ANIMASI PROGRESS ===
+    document.getElementById('normal-login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (isLocked) {
+            return showToast("Harap tunggu jeda waktu selesai.", "error");
         }
 
-        // === TOAST NOTIFICATION NEO-BRUTALISM ===
-        const svgError = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
-        const svgCheck = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        const recaptchaResponse = grecaptcha.getResponse();
 
-        function showToast(message, type = 'error') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = `toast`;
-            
-            const iconClass = type === 'error' ? 'error' : 'success';
-            const iconSvg = type === 'error' ? svgError : svgCheck;
-            
-            toast.innerHTML = `
-                <div class="toast-icon" style="background: ${type === 'error' ? 'var(--danger-light)' : 'var(--success-light)'}; color: ${type === 'error' ? 'var(--danger)' : 'var(--success)'}; width:24px; height:24px; border-radius:50%; display:flex; justify-content:center; align-items:center; flex-shrink:0;">
-                    ${iconSvg}
-                </div>
-                <div style="line-height:1.4;">${message}</div>
-            `;
-            container.appendChild(toast);
-            
-            setTimeout(() => toast.classList.add('show'), 10);
-            setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, 3000);
-        }
+        if (recaptchaResponse.length === 0) return showToast("Harap selesaikan verifikasi reCAPTCHA!", "error");
 
-        // === TOGGLE PASSWORD SVG ===
-        function togglePassword(id, btnElement) {
-            const input = document.getElementById(id);
-            const eyeOpenSVG = `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>`;
-            const eyeClosedSVG = `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>`;
+        const btn = document.getElementById('btnLogin');
+        const btnText = document.getElementById('btn-text');
+        const progress = document.getElementById('login-progress');
 
-            if (input.type === "password") {
-                input.type = "text"; 
-                btnElement.innerHTML = `<svg viewBox="0 0 24 24">${eyeClosedSVG}</svg>`;
+        // Set state checking
+        btnText.innerHTML = `Memeriksa...`;
+        btn.disabled = true;
+        progress.style.width = '30%';
+
+        try {
+            const res = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password, recaptchaToken: recaptchaResponse })
+            });
+
+            const data = await res.json();
+
+            if (data.success) {
+                localStorage.setItem('paymu_token', data.token);
+                localStorage.setItem('paymu_username', data.user.username);
+                localStorage.setItem('paymu_role', data.user.role);
+
+                // Animasi Bar Hijau Mengisi
+                progress.style.backgroundColor = 'var(--accent-b)';
+                progress.style.width = '100%';
+                btnText.innerHTML = `Mengalihkan...`;
+
+                setTimeout(() => {
+                    if(data.user.role === 'admin' || data.user.role === 'superadmin') {
+                        window.location.href = '/admin/dashboard';
+                    } else {
+                        window.location.href = '/member/dashboard';
+                    }
+                }, 1200);
+
             } else {
-                input.type = "password"; 
-                btnElement.innerHTML = `<svg viewBox="0 0 24 24">${eyeOpenSVG}</svg>`;
-            }
-        }
-
-        // === QUICK LOGIN LOGIC ===
-        function checkQuickLogin() {
-            const token = localStorage.getItem('paymu_token');
-            const username = localStorage.getItem('paymu_username');
-            const role = localStorage.getItem('paymu_role');
-
-            if (token && username && role) {
-                document.getElementById('quick-login-section').style.display = 'block';
-                document.getElementById('divider-text').style.display = 'flex';
-                
-                const formattedName = username.charAt(0).toUpperCase() + username.slice(1);
-                document.getElementById('quick-username').innerText = formattedName;
-                document.getElementById('quick-initial').innerText = formattedName.charAt(0);
-            }
-        }
-
-        function doQuickLogin() {
-            const role = localStorage.getItem('paymu_role');
-            if(role === 'admin' || role === 'superadmin') {
-                window.location.href = '/admin/dashboard';
-            } else {
-                window.location.href = '/member/dashboard';
-            }
-        }
-
-        // === API CALL GOOGLE LOGIN (PLACEHOLDER) ===
-        function loginWithGoogle() {
-            // Rute API Backend untuk Google SSO
-            window.location.href = '/api/auth/google'; 
-        }
-
-        // === FUNGSI LOCK BUTTON (RATE LIMIT ANIMASI) ===
-        function lockLoginButton() {
-            isLocked = true;
-            const btn = document.getElementById('btnLogin');
-            const btnText = document.getElementById('btn-text');
-            const progress = document.getElementById('login-progress');
-            
-            let secondsLeft = 5;
-            btn.disabled = true;
-            progress.style.width = '0%';
-            btnText.style.fontStyle = 'normal';
-
-            countdownTimer = setInterval(() => {
-                btnText.innerHTML = `TUNGGU (${secondsLeft}s)...`;
-                secondsLeft--;
-
-                if (secondsLeft < 0) {
-                    clearInterval(countdownTimer);
-                    isLocked = false;
-                    btn.disabled = false;
-                    btnText.innerHTML = `MASUK DASHBOARD`;
-                }
-            }, 1000);
-        }
-
-        // === FORM SUBMISSION DENGAN ANIMASI PROGRESS ===
-        document.getElementById('normal-login-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            if (isLocked) {
-                return showToast("Harap tunggu jeda waktu selesai.", "error");
-            }
-
-            const username = document.getElementById('username').value;
-            const password = document.getElementById('password').value;
-            const recaptchaResponse = grecaptcha.getResponse();
-
-            if (recaptchaResponse.length === 0) return showToast("Harap selesaikan verifikasi reCAPTCHA!", "error");
-
-            const btn = document.getElementById('btnLogin');
-            const btnText = document.getElementById('btn-text');
-            const progress = document.getElementById('login-progress');
-
-            // Set state checking
-            btnText.innerHTML = `MEMERIKSA...`; 
-            btn.disabled = true;
-            progress.style.width = '30%';
-
-            try {
-                const res = await fetch('/api/auth/login', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ username, password, recaptchaToken: recaptchaResponse })
-                });
-                
-                const data = await res.json();
-                
-                if (data.success) {
-                    localStorage.setItem('paymu_token', data.token);
-                    localStorage.setItem('paymu_username', data.user.username);
-                    localStorage.setItem('paymu_role', data.user.role);
-                    
-                    // Animasi Bar Hijau Mengisi & Teks Miring Elegan
-                    progress.style.backgroundColor = 'var(--success)';
-                    progress.style.width = '100%';
-                    btnText.innerHTML = `MENGALIHKAN...`;
-                    btnText.style.fontStyle = 'italic';
-                    
-                    setTimeout(() => {
-                        if(data.user.role === 'admin' || data.user.role === 'superadmin') {
-                            window.location.href = '/admin/dashboard';
-                        } else {
-                            window.location.href = '/member/dashboard';
-                        }
-                    }, 1200);
-
-                } else {
-                    showToast(data.message, "error"); 
-                    grecaptcha.reset(); 
-                    progress.style.width = '0%';
-                    lockLoginButton(); 
-                }
-            } catch (err) {
-                showToast("Terjadi kesalahan jaringan sistem.", "error");
+                showToast(data.message, "error");
                 grecaptcha.reset();
                 progress.style.width = '0%';
-                lockLoginButton(); 
+                lockLoginButton();
             }
-        });
+        } catch (err) {
+            showToast("Terjadi kesalahan jaringan sistem.", "error");
+            grecaptcha.reset();
+            progress.style.width = '0%';
+            lockLoginButton();
+        }
+    });
 
-        window.onload = () => {
-            loadWebSettings();
-            checkQuickLogin();
-        };
-    </script>
+    window.onload = () => {
+        loadWebSettings();
+        checkQuickLogin();
+    };
+</script>
 </body>
 </html>
