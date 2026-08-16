@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Streaming Sederhana</title>
+    <style>
+        /* Styling dasar agar UI terlihat rapi dan proporsional di HP */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+        input, button {
+            padding: 10px;
+            margin: 5px;
+            border-radius: 5px;
+            border: none;
+            font-size: 16px;
+        }
+        input {
+            width: 60%;
+            max-width: 200px;
+        }
+        button {
+            background-color: #e50914; /* Warna merah ala Netflix */
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:active {
+            background-color: #b20710;
+        }
+        /* Container untuk membuat iframe responsif */
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            padding-bottom: 56.25%; /* Rasio aspek 16:9 */
+            margin: 20px auto;
+            background-color: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            display: none; /* Disembunyikan sebelum video diputar */
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Nonton Film Gratis</h2>
+    <p>Masukkan TMDb ID Film (Contoh: 299534 untuk Avengers: Endgame)</p>
+    
+    <!-- Input untuk ID TMDb -->
+    <input type="text" id="tmdbId" placeholder="Masukkan ID TMDb...">
+    <button onclick="putarVideo()">Putar Video</button>
+
+    <!-- Area Pemutar Video -->
+    <div class="video-container" id="playerContainer">
+        <iframe id="videoPlayer" src="" allowfullscreen></iframe>
+    </div>
+
+    <script>
+        // Logika JavaScript murni untuk memutar video
+        function putarVideo() {
+            // 1. Ambil ID dari inputan
+            let id = document.getElementById("tmdbId").value;
+            
+            // Cek apakah ID kosong
+            if (!id) {
+                alert("Masukkan ID TMDb terlebih dahulu!");
+                return;
+            }
+
+            // 2. Rangkai URL Embed (Menggunakan VidSrc sebagai contoh)
+            // Format untuk Film: https://vidsrc.to/embed/movie/ID
+            let urlEmbed = `https://vidsrc.to/embed/movie/${id}`;
+
+            // 3. Masukkan URL ke dalam iframe
+            let iframe = document.getElementById("videoPlayer");
+            iframe.src = urlEmbed;
+
+            // 4. Tampilkan area pemutar video
+            document.getElementById("playerContainer").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
