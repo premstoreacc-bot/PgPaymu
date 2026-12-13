@@ -1,571 +1,450 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e96b4f">
-  <meta name="color-scheme" content="light">
-  <meta name="description" content="Paymu membantu merchant menerima pembayaran QRIS dinamis, mengelola saldo, melakukan penarikan dana, memantau mutasi, dan mengintegrasikan API dengan mudah.">
-  <meta name="keywords" content="Paymu, QRIS dinamis, pembayaran merchant, API payment, deposit QRIS, penarikan dana, mutasi transaksi">
-  <meta name="author" content="Paymu">
-  <meta name="robots" content="index, follow">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Paymu">
-  <meta property="og:title" content="Paymu — Layanan Pembayaran QRIS &amp; API Merchant">
-  <meta property="og:description" content="Terima pembayaran QRIS dinamis secara instan, kelola saldo, dan integrasikan API dengan mudah.">
-  <meta property="og:url" content="">
-  <meta property="og:image" content="">
-  <meta property="og:image:alt" content="Paymu — Layanan Pembayaran QRIS & API Merchant">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Paymu — Layanan Pembayaran QRIS &amp; API Merchant">
-  <meta name="twitter:description" content="Terima pembayaran QRIS dinamis secara instan, kelola saldo, dan integrasikan API dengan mudah.">
-  <title>Paymu — Layanan Pembayaran QRIS &amp; API Merchant</title>
-  <link rel="canonical" href="">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e96b4f'/%3E%3Cpath d='M18 48V16h17c9 0 14 5 14 13S44 42 35 42H28v6zm10-15h7c3 0 5-1 5-4s-2-4-5-4h-7z' fill='white'/%3E%3C/svg%3E">
-  <style>
-    :root {
-      --orange: #e96b4f;
-      --orange-dark: #d95d43;
-      --orange-soft: #fff1ec;
-      --ink: #3f4247;
-      --muted: #70757d;
-      --line: #dfe3e8;
-      --panel: #f7f8fa;
-      --footer: #f6f7f9;
-      --white: #fff;
-      --shadow: 0 7px 22px rgba(36, 43, 54, .12);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 58px; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--white);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      font-size: 15px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-    a { color: inherit; }
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      min-height: 54px;
-      background: var(--orange);
-      box-shadow: 0 2px 7px rgba(0,0,0,.12);
-    }
-    .nav-inner {
-      width: 100%;
-      min-height: 54px;
-      padding: 8px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .brand {
-      color: #fff;
-      text-decoration: none;
-      font-size: 20px;
-      font-weight: 750;
-      letter-spacing: -.55px;
-      line-height: 1;
-      white-space: nowrap;
-    }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 12px;
-      min-width: 0;
-    }
-    .nav-link {
-      color: rgba(255,255,255,.96);
-      text-decoration: none;
-      font-size: 14px;
-      white-space: nowrap;
-      transition: opacity .2s ease;
-    }
-    .nav-link:hover { opacity: .78; }
-    .nav-login {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 36px;
-      padding: 6px 12px;
-      color: #24272b;
-      background: #fff;
-      border: 1px solid rgba(255,255,255,.8);
-      text-decoration: none;
-      font-size: 13px;
-      white-space: nowrap;
-      transition: background .2s ease, transform .2s ease;
-    }
-    .nav-login:hover { background: #fff7f4; transform: translateY(-1px); }
-    main { width: 100%; padding: 12px 10px 0; }
-    .hero {
-      min-height: 195px;
-      margin: 0 0 29px;
-      padding: 35px 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      background: var(--panel);
-      border: 1px solid var(--line);
-    }
-    .hero h1 {
-      margin: 0 0 8px;
-      color: #3c4045;
-      font-size: clamp(23px, 5.4vw, 30px);
-      font-weight: 450;
-      line-height: 1.28;
-      letter-spacing: -.7px;
-    }
-    .hero p {
-      max-width: 680px;
-      margin: 0 0 18px;
-      color: #777d85;
-      font-size: 15px;
-      font-weight: 350;
-      line-height: 1.55;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-    .button {
-      min-height: 42px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 17px;
-      border: 1px solid var(--orange);
-      border-radius: 0;
-      font-size: 14px;
-      font-weight: 500;
-      text-decoration: none;
-      transition: background .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
-    }
-    .button-primary { color: #fff; background: var(--orange); }
-    .button-primary:hover { background: var(--orange-dark); box-shadow: 0 4px 12px rgba(233,107,79,.22); transform: translateY(-1px); }
-    .button-secondary { color: var(--orange-dark); background: #fff; }
-    .button-secondary:hover { background: var(--orange-soft); transform: translateY(-1px); }
-    .section-title {
-      margin: 0 0 18px;
-      color: #3f4247;
-      font-size: 22px;
-      line-height: 1.35;
-      font-weight: 450;
-      letter-spacing: -.35px;
-    }
-    .features { margin: 0 0 43px; }
-    .feature-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    .feature-card {
-      min-height: 112px;
-      padding: 13px 10px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      transition: border-color .2s ease, background .2s ease;
-    }
-    .feature-card:hover { border-color: #efb5a7; background: #fbfbfc; }
-    .feature-card h3 {
-      margin: 0 0 7px;
-      color: #41454a;
-      font-size: 17px;
-      font-weight: 450;
-      line-height: 1.45;
-    }
-    .feature-card p {
-      margin: 0;
-      color: #50555c;
-      font-size: 14px;
-      line-height: 1.72;
-    }
-    .faq-section { margin: 0 0 38px; }
-    .faq-list { border: 1px solid var(--line); background: var(--panel); }
-    .faq-item + .faq-item { border-top: 1px solid var(--line); }
-    .faq-question {
-      width: 100%;
-      min-height: 54px;
-      padding: 13px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      color: #41454a;
-      background: transparent;
-      border: 0;
-      text-align: left;
-      font: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.5;
-      cursor: pointer;
-    }
-    .faq-question:hover { color: var(--orange-dark); }
-    .faq-chevron {
-      flex: 0 0 18px;
-      width: 18px;
-      height: 18px;
-      color: var(--orange);
-      transition: transform .25s ease;
-    }
-    .faq-question[aria-expanded="true"] .faq-chevron { transform: rotate(180deg); }
-    .faq-answer {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows .28s ease;
-    }
-    .faq-answer-inner { overflow: hidden; }
-    .faq-answer p {
-      margin: 0;
-      padding: 0 10px 14px;
-      color: #50555c;
-      font-size: 14px;
-      line-height: 1.72;
-    }
-    .faq-item.is-open .faq-answer { grid-template-rows: 1fr; }
-    .site-footer {
-      padding: 22px 10px 18px;
-      background: var(--footer);
-      border-top: 1px solid var(--line);
-      color: #747981;
-    }
-    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
-    .footer-column h2, .footer-column h3 {
-      margin: 0 0 10px;
-      color: #62676e;
-      font-size: 18px;
-      font-weight: 450;
-      line-height: 1.4;
-    }
-    .footer-column h3 { font-size: 17px; }
-    .footer-column p {
-      margin: 0;
-      color: #777d84;
-      font-size: 13px;
-      line-height: 1.75;
-    }
-    .footer-links { margin: 0; padding: 0 0 0 17px; }
-    .footer-links li { padding: 3px 0; color: #777d84; font-size: 13px; }
-    .footer-links a { color: #777d84; text-decoration: underline; text-underline-offset: 2px; }
-    .footer-links a:hover { color: var(--orange-dark); }
-    .copyright {
-      margin-top: 25px;
-      padding-top: 14px;
-      border-top: 1px solid #d9dde2;
-      color: #777d84;
-      font-size: 13px;
-    }
-    .support-wrap {
-      position: fixed;
-      right: 12px;
-      bottom: 18px;
-      z-index: 30;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 9px;
-    }
-    .support-menu {
-      width: 205px;
-      padding: 7px;
-      background: #fff;
-      border: 1px solid #eceef1;
-      border-radius: 15px;
-      box-shadow: var(--shadow);
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(8px);
-      transition: opacity .2s ease, transform .2s ease, visibility .2s;
-    }
-    .support-wrap.is-open .support-menu { opacity: 1; visibility: visible; transform: translateY(0); }
-    .support-menu a {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 10px;
-      color: #3f4247;
-      border-radius: 9px;
-      text-decoration: none;
-      font-size: 13px;
-    }
-    .support-menu a:hover { background: var(--orange-soft); }
-    .support-menu svg { width: 18px; height: 18px; color: var(--orange-dark); }
-    .support-button {
-      min-height: 46px;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 9px 15px;
-      color: #181a1d;
-      background: #fff;
-      border: 1px solid #f0f1f3;
-      border-radius: 28px;
-      box-shadow: 0 5px 17px rgba(0,0,0,.17);
-      font: inherit;
-      font-size: 14px;
-      font-weight: 750;
-      cursor: pointer;
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-    .support-button:hover { transform: translateY(-2px); box-shadow: 0 7px 20px rgba(0,0,0,.2); }
-    .support-button svg { width: 20px; height: 20px; }
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 78px;
-      z-index: 40;
-      max-width: calc(100vw - 32px);
-      padding: 9px 14px;
-      color: #fff;
-      background: #30343a;
-      border-radius: 7px;
-      box-shadow: var(--shadow);
-      font-size: 13px;
-      opacity: 0;
-      pointer-events: none;
-      transform: translate(-50%, 8px);
-      transition: opacity .2s ease, transform .2s ease;
-    }
-    .toast.show { opacity: 1; transform: translate(-50%, 0); }
-    @media (min-width: 700px) {
-      .nav-inner { padding: 10px 24px; min-height: 60px; }
-      .site-header { min-height: 60px; }
-      .brand { font-size: 22px; }
-      .nav-link { font-size: 15px; }
-      .nav-login { min-height: 38px; padding: 7px 15px; font-size: 14px; }
-      main { max-width: 1120px; margin: 0 auto; padding: 22px 24px 0; }
-      .hero { min-height: 250px; margin-bottom: 40px; padding: 48px 28px; }
-      .hero h1 { font-size: 34px; }
-      .hero p { font-size: 18px; }
-      .button { min-height: 46px; font-size: 15px; padding: 9px 21px; }
-      .section-title { font-size: 26px; margin-bottom: 22px; }
-      .features { margin-bottom: 55px; }
-      .feature-list { gap: 12px; }
-      .feature-card { min-height: 132px; padding: 18px 16px; }
-      .feature-card h3 { font-size: 19px; }
-      .feature-card p { font-size: 15px; }
-      .faq-section { margin-bottom: 48px; }
-      .faq-question { padding: 16px; font-size: 15px; }
-      .faq-answer p { padding: 0 16px 17px; font-size: 15px; }
-      .site-footer { padding: 30px 24px 20px; }
-      .footer-grid { max-width: 1120px; margin: 0 auto; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 28px; }
-      .footer-column h2 { font-size: 21px; }
-      .footer-column h3 { font-size: 17px; }
-      .copyright { max-width: 1120px; margin: 30px auto 0; }
-      .support-wrap { right: 22px; bottom: 24px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ff8a1f">
+<title>Paymu — Layanan Pembayaran QRIS &amp; API Merchant</title>
+<meta name="description" content="Buat QRIS dinamis dengan kode unik, pantau mutasi saldo, dan hubungkan ke sistem Anda lewat API atau webhook Telegram.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paymu">
+<meta property="og:title" content="Paymu — Pembayaran QRIS &amp; API Merchant">
+<meta property="og:description" content="QRIS dinamis, mutasi saldo, penarikan dana, dan integrasi API merchant.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23ff8a1f' d='M0 0h2v1h4V0h2v7H0z'/%3E%3Cpath fill='%23231a12' d='M2 3h1v1H2zm3 0h1v1H5z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#e4f0fd;--ink:#231a12;--mut:#6b6254;--or:#ff8a1f;--am:#ffb02e;--br:#6b3a1a;--cr:#fff3dc;--ln:#ddd2bf;--dk:#211a11}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font:400 16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p,ul,ol{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2{font-family:"Pixelify Sans",ui-monospace,monospace;font-weight:700;line-height:1.12}
+h2{font-size:clamp(26px,4.6vw,40px)}
+.lead{color:var(--mut);font-size:clamp(16px,2.2vw,19px);max-width:58ch}
+.mt{margin-top:14px}.mt2{margin-top:28px}
+.sec{padding:clamp(56px,8vw,96px) 0}
+.bgs{background:var(--sky)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:48px;padding:.6em 1.4em;border:2px solid var(--br);background:var(--am);color:var(--ink);font:600 16px "Plus Jakarta Sans",sans-serif;text-decoration:none;box-shadow:0 4px 0 var(--br);cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--br)}
+.btn.w2{background:#fff}.btn.sm{min-height:40px;padding:.3em 1em;font-size:15px}
+.lnk{display:inline-block;font-weight:600;text-decoration:none;border-bottom:4px solid var(--am);padding-bottom:2px;margin-right:22px}
+.sp{display:block;font-style:normal}.sp svg{display:block;width:100%;height:auto}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid #efe7d8}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 22px "Pixelify Sans",monospace}
+.brand .sp{width:34px}
+nav{display:flex;align-items:center;gap:20px}nav a:not(.btn){text-decoration:none;font-weight:500}
+.hero{background:var(--sky);padding:44px 0 0}
+.hgrid{display:grid;gap:32px}
+.hero h1{font-size:clamp(30px,7.4vw,60px);margin-bottom:22px}
+.hl{background:linear-gradient(transparent 62%,#ffd98a 62%)}
+.hero .lead{margin-bottom:28px}
+.acts{display:flex;flex-wrap:wrap;gap:14px}
+.note{margin-top:26px;color:var(--mut);font-size:15px}.note b{color:var(--ink)}
+.pay{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;color:var(--mut);font-size:15px}
+.lg{display:inline-flex;align-items:center;height:44px;padding:0 12px;background:#fff;border:2px solid var(--ln)}.lg svg{display:block}
+.hr{display:grid}
+.card{background:#fff;border:2px solid var(--br);box-shadow:0 4px 0 #cbbd9f;padding:22px 24px;margin-bottom:28px}
+.tag{display:flex;align-items:center;gap:10px;margin-bottom:10px;font:500 14px "Pixelify Sans",monospace;letter-spacing:.2em;color:var(--br);text-transform:uppercase}
+.tag:before{content:"";width:12px;height:12px;background:var(--am)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font:400 13px "Space Mono",monospace}
+.chips span{padding:4px 10px;background:#f4ecd9;color:#6b5a3a}.chips .ok{background:#dff5e6;color:#1d7a46}
+.scene,.fi{position:relative;overflow:hidden;background:linear-gradient(#e4f0fd,#fff3dc 55%,#ffd98a)}
+.scene{margin-inline:-20px}
+.scene:before,.fi:before{content:"";position:absolute;inset:0;background:conic-gradient(rgba(255,255,255,.45) 25%,transparent 0 50%,rgba(255,255,255,.45) 0 75%,transparent 0) 0 0/8px 8px}
+.scene svg,.fi svg{position:relative;display:block;width:100%;height:auto}
+@keyframes bob{50%{transform:translateY(-1px)}}
+.bob{animation:bob 1.6s steps(1,end) infinite}
+.stats{padding:44px 0;border-bottom:2px solid #efe7d8}
+.sg{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.sn{font:700 clamp(30px,5vw,44px)/1.1 "Pixelify Sans",monospace}.sl{color:var(--mut)}
+.cap{margin-top:22px;color:var(--mut);font-size:15px}
+.fgrid{display:grid;gap:32px;margin-top:36px}
+.flow{background:#fff;border:2px solid var(--ln);padding:32px 16px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.nd{display:flex;flex-direction:column;align-items:center;width:min(300px,100%);padding-bottom:12px;border-bottom:2px solid #e6dfd0}
+.nd .sp[data-s=phone]{width:80px}.nd .sp[data-s=shop]{width:230px;max-width:100%}.nd .sp[data-s=cat]{width:96px}.nd .sp[data-s=lap]{width:130px}
+.nd b{margin-top:12px;font-weight:600}.nd span{color:var(--mut);font-size:15px}
+.cn{position:relative;height:68px;width:min(300px,100%)}
+.cn:before{content:"";position:absolute;left:50%;top:8px;bottom:10px;border-left:4px solid var(--am);transform:translateX(-2px)}
+.cn.d:before{border-left:3px dotted var(--ink);transform:translateX(-1.5px)}
+.cn:after{content:"";position:absolute;left:calc(50% - 8px);bottom:0;border:8px solid transparent;border-top:12px solid var(--br);border-bottom:0}
+.cn i{position:absolute;left:calc(50% + 26px);top:50%;transform:translateY(-50%);font:400 15px "Space Mono",monospace;font-style:normal}
+.steps{list-style:none;padding:0;display:grid;gap:14px;counter-reset:s}
+.steps li{position:relative;padding:16px 18px 16px 64px;background:#fff;border:2px solid var(--br);box-shadow:0 4px 0 #cbbd9f}
+.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;display:grid;place-items:center;background:var(--am);border:2px solid var(--br);font:700 16px "Pixelify Sans",monospace}
+.dark{background:var(--dk);color:#f3ead9}.dark h2{color:#fff5e1}.dark .lead{color:#c9bda6}
+.dg{display:grid;gap:56px}
+.term{position:relative;padding:26px;background:#2b2316;border:2px solid #4a3c26;font:400 clamp(14px,2.2vw,17px)/1.8 "Space Mono",monospace}
+.tg{display:block;margin-bottom:12px;font:500 13px "Pixelify Sans",monospace;letter-spacing:.2em;color:var(--am)}
+.term p{display:flex;gap:12px}.term p+p{margin-top:8px}.term em{color:var(--am);font-style:normal}.term a{color:var(--am)}
+.tc{position:absolute;right:16px;top:-56px;width:70px}
+.tl{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:22px}
+.tl li{position:relative;padding-left:44px}
+.tl li:before{content:"";position:absolute;left:0;top:6px;width:18px;height:18px;background:var(--am)}.tl li:nth-child(3):before{background:#7fe3b0}
+.tl b{display:block;font-weight:600;font-size:18px}.tl span{color:#c9bda6;font-size:15px}
+.rel{margin-top:28px;padding-top:22px;border-top:2px solid #4a3c26;display:flex;flex-wrap:wrap;gap:10px 22px;color:#c9bda6;font:400 14px "Space Mono",monospace}
+.rel a{color:#fff5e1;text-decoration:none;border-bottom:2px solid #5d4d33}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:6px;border-bottom:2px solid var(--ln)}
+.hd .sp{width:76px;flex:none;margin-bottom:-2px}
+.nt{padding:24px 0;border-bottom:2px solid var(--ln)}
+.nt h3,.qa h3{font:600 clamp(19px,3vw,24px)/1.35 "Plus Jakarta Sans",sans-serif}
+.nt p,.qa p{margin-top:6px;color:var(--mut);max-width:62ch}
+.acc{background:var(--am)}
+.ag{display:grid;gap:8px}
+.pt{margin:26px 0 4px;font:600 19px "Plus Jakarta Sans",sans-serif}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-top:2px solid rgba(35,26,18,.22)}
+.row b{font:700 clamp(22px,4.6vw,32px)/1.1 "Plus Jakarta Sans",sans-serif;white-space:nowrap}
+.ket{margin-top:20px;font-size:15px}
+.fg{display:grid;gap:18px;margin-top:32px}
+.fc{background:#fff;border:2px solid #a99074;box-shadow:0 4px 0 var(--ln);padding:12px 12px 22px}
+.fi{aspect-ratio:60/28;margin-bottom:16px}.fi svg{height:100%}
+.fc h3{padding:0 6px;font:600 clamp(19px,2.6vw,22px)/1.3 "Plus Jakarta Sans",sans-serif}.fc p{padding:6px 6px 0;color:var(--mut)}
+.s2{background:#ecd3a1}.s3{background:linear-gradient(#e89a85,#ffd98a 70%)}.s5{background:#1d2547}.s5:before{display:none}
+.eps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.eps li{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;padding:12px 14px;background:#f7f1e3;border:2px solid var(--ln);font-size:14.5px}
+.eps code,.code{font-family:"Space Mono",monospace}.eps code{font-weight:700;font-size:14px}
+.cg{display:grid;gap:18px;margin-top:28px}.stk{display:grid;gap:18px;align-content:start;min-width:0}
+.code{background:#241c10;color:#efe4cf;border:2px solid #3b2f1c;min-width:0}
+.ch{display:flex;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:2px solid #3b2f1c;color:#b7aa92;font-size:13px}
+.code pre{margin:0;padding:18px;overflow-x:auto;font:400 13.5px/1.75 "Space Mono",monospace;tab-size:2}
+.s{color:#ffc247}.n{color:#ff8f6b}.k{color:#7fe3b0}.c{color:#8f836d}
+.qa{margin-top:8px;border-top:2px solid var(--ln)}.qa div{padding:26px 0;border-bottom:2px solid var(--ln)}
+.cta{background:var(--sky);padding-top:clamp(56px,8vw,96px)}
+.cg2{display:grid;gap:8px;align-items:end}.cg2 .sp{width:min(300px,64vw);margin:24px auto 0}
+footer{color:#d8ccb4}
+.f1{background:#2c2417;padding:28px 0}.f1 .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}.f1 .brand{color:var(--am)}
+.f2{background:#1a140c;padding:24px 0 22px}
+.fcol{border-bottom:2px solid #33281a}
+.fcol summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-weight:600;color:#fff5e1;cursor:pointer}
+.fcol summary::-webkit-details-marker{display:none}
+.fcol summary:after{content:"+";font:700 20px "Space Mono",monospace}.fcol[open] summary:after{content:"–"}
+.fcol ul{list-style:none;margin:0;padding:0 0 16px;display:grid;gap:8px}
+.fcol a{text-decoration:none;color:#c9bda6;font-size:14.5px}.fcol a:hover{color:var(--am)}
+.copy{margin-top:22px;font-size:14px;color:#9a8e78}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.fab>button{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;background:#fff;border:2px solid var(--br);box-shadow:0 4px 0 var(--br);color:var(--ink);font:600 15px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.fab>button:before{content:"";width:12px;height:12px;background:var(--am)}
+.fm{display:none;min-width:230px;padding:6px;background:#fff;border:2px solid var(--br);box-shadow:0 4px 0 var(--br)}
+.fab.on .fm{display:grid}.fm a{padding:10px 12px;text-decoration:none;font-size:15px}.fm a:hover{background:var(--cr)}
+@media(min-width:700px){.fg{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){
+.hero{padding:72px 0}.hgrid{grid-template-columns:1.05fr .95fr;align-items:center;gap:56px}
+.card{margin-bottom:24px}.scene{margin:0;border:2px solid var(--br)}
+.fgrid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start;gap:56px}
+.dg{grid-template-columns:1fr 1.1fr;gap:64px;align-items:start}
+.ng{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;border-bottom:2px solid var(--ln)}.nt{border:0}
+.ag{grid-template-columns:1fr 1fr;gap:64px}
+.fg{grid-template-columns:repeat(3,1fr)}.cg{grid-template-columns:1fr 1fr}
+.qa{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+.cg2{grid-template-columns:1.2fr .8fr}.cg2 .sp{margin:0 auto}
+.fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}.fcol{border:0}
+.fcol summary{pointer-events:none;padding:0 0 12px}.fcol summary:after{display:none}
+.fab{right:24px;bottom:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bob{animation:none}}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav-inner" aria-label="Navigasi utama">
-      <a class="brand" href="/" aria-label="Paymu beranda">Paymu</a>
-      <div class="nav-actions">
-        <a class="nav-link" href="#keunggulan">Keunggulan</a>
-        <a class="nav-link" href="#faq">Panduan</a>
-        <a class="nav-login" href="/member/login">Daftar/Login</a>
-      </div>
-    </nav>
-  </header>
+<header><div class="wrap">
+  <a class="brand" href="/" aria-label="Paymu beranda"><i class="sp" data-s="cat" data-e="^"></i>Paymu</a>
+  <nav aria-label="Navigasi utama"><a href="/member/login">Masuk</a><a class="btn sm" href="/member/register">Mulai Sekarang</a></nav>
+</div></header>
 
-  <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title">Layanan Pembayaran QRIS &amp; API Merchant</h1>
-      <p>Terima pembayaran QRIS dinamis secara instan, kelola saldo, dan integrasikan API dengan mudah.</p>
-      <div class="hero-actions">
-        <a class="button button-primary" href="/member/register">Mulai Sekarang&nbsp; →</a>
-        <a class="button button-secondary" href="/member/login">Masuk</a>
-      </div>
-    </section>
-
-    <section class="features" id="keunggulan" aria-labelledby="features-title">
-      <h2 class="section-title" id="features-title">Mengapa Pakai Paymu?</h2>
-      <div class="feature-list">
-        <article class="feature-card">
-          <h3>QRIS Dinamis Otomatis</h3>
-          <p>Membuat kode QRIS dinamis otomatis lengkap dengan kode unik transaksi dan masa berlaku 24 jam.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Integrasi API &amp; Whitelist Telegram</h3>
-          <p>Dilengkapi API Key (PM-...) dengan sakelar aktif/nonaktif serta whitelist ID Telegram untuk notifikasi transaksi sukses.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Biaya Transparan</h3>
-          <p>Deposit mulai dari Rp 500 dengan kode unik acak, serta penarikan dana mulai dari Rp 10.000 dengan skema biaya yang jelas: Rp 1.000 untuk Rp 10.000–Rp 99.999, Rp 2.000 untuk Rp 100.000–Rp 999.999, dan 2% untuk Rp 1.000.000–Rp 20.000.000.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Penarikan ke e-Wallet &amp; Rekening</h3>
-          <p>Kelola daftar akun tujuan (mendukung OVO, DANA, GoPay, ShopeePay hingga 4 akun per pengguna) serta fitur cek rekening sebelum pencairan.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Keamanan Akun &amp; Google SSO</h3>
-          <p>Mendukung login dengan Google, verifikasi reCAPTCHA, serta OTP email untuk perubahan kata sandi dan penghapusan akun.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Papan Informasi &amp; Riwayat Lengkap</h3>
-          <p>Pantau mutasi transaksi, status pending/success/cancel, serta pengumuman terbaru langsung dari dashboard.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="faq-section" id="faq" aria-labelledby="faq-title">
-      <h2 class="section-title" id="faq-title">F.A.Q</h2>
-      <div class="faq-list">
-        <article class="faq-item">
-          <button class="faq-question" type="button" aria-expanded="false">
-            <span>Apa itu Paymu?</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="faq-answer"><div class="faq-answer-inner"><p>Paymu adalah platform layanan pembayaran dan manajemen saldo merchant yang menyediakan pembuatan QRIS dinamis, riwayat mutasi, penarikan dana, serta akses integrasi API.</p></div></div>
-        </article>
-        <article class="faq-item">
-          <button class="faq-question" type="button" aria-expanded="false">
-            <span>Berapa minimal deposit dan penarikan dana?</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="faq-answer"><div class="faq-answer-inner"><p>Minimal deposit adalah Rp 500 (maksimal Rp 20.000.000 dengan tambahan kode unik), sedangkan minimal penarikan dana adalah Rp 10.000 (maksimal Rp 20.000.000). Jika pengajuan penarikan ditolak (cancel), saldo akan dikembalikan ke akun.</p></div></div>
-        </article>
-        <article class="faq-item">
-          <button class="faq-question" type="button" aria-expanded="false">
-            <span>Berapa lama masa berlaku tagihan deposit?</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="faq-answer"><div class="faq-answer-inner"><p>Setiap tagihan deposit memiliki masa berlaku 24 jam sejak dibuat. Jika melewati batas waktu tersebut dan belum terkonfirmasi, statusnya akan menjadi cancel.</p></div></div>
-        </article>
-        <article class="faq-item">
-          <button class="faq-question" type="button" aria-expanded="false">
-            <span>Bagaimana cara mendapatkan notifikasi transaksi otomatis?</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="faq-answer"><div class="faq-answer-inner"><p>Kamu bisa menambahkan ID Telegram ke daftar whitelist (maksimal 3 ID) melalui menu integrasi/API setelah login, sehingga notifikasi deposit sukses dapat dikirim otomatis ke Telegram.</p></div></div>
-        </article>
-        <article class="faq-item">
-          <button class="faq-question" type="button" aria-expanded="false">
-            <span>Apakah akun bisa diamankan dengan OTP?</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="faq-answer"><div class="faq-answer-inner"><p>Ya. Sistem mengirimkan kode OTP 6 digit (berlaku 5 menit) melalui email saat melakukan permintaan ganti kata sandi maupun penghapusan akun permanen.</p></div></div>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-grid">
-      <section class="footer-column">
-        <h2>Paymu</h2>
-        <p>Platform manajemen pembayaran QRIS dinamis, mutasi saldo, penarikan dana, dan integrasi API merchant.</p>
-      </section>
-      <section class="footer-column">
-        <h3>Layanan &amp; Akses</h3>
-        <ul class="footer-links">
-          <li><a href="/member/dashboard">Dashboard Member</a></li>
-          <li><a href="/member/deposit">Deposit QRIS</a></li>
-          <li><a href="/member/withdraw">Penarikan Dana</a></li>
-          <li><a href="/member/mutasi">Mutasi Transaksi</a></li>
-        </ul>
-      </section>
-      <section class="footer-column">
-        <h3>Developer &amp; Akun</h3>
-        <ul class="footer-links">
-          <li><a href="/member/apikey-whitlist">API Key &amp; Whitelist Telegram</a></li>
-          <li><a href="/member/documentaci">Dokumentasi</a></li>
-          <li><a href="/member/keamanan-akun">Keamanan Akun</a></li>
-          <li><a href="/member/login">Masuk</a> / <a href="/member/register">Daftar</a></li>
-        </ul>
-      </section>
-      <section class="footer-column">
-        <h3>Bantuan &amp; Komunitas</h3>
-        <ul class="footer-links">
-          <li><a href="https://t.me/channelpaymu" target="_blank" rel="noopener noreferrer">Channel Telegram (@channelpaymu)</a></li>
-          <li><a href="https://wa.me/6283136711869" target="_blank" rel="noopener noreferrer">CS WhatsApp (+62 831-3671-1869)</a></li>
-        </ul>
-      </section>
-    </div>
-    <div class="copyright">Paymu © 2026</div>
-  </footer>
-
-  <div class="support-wrap" id="support">
-    <div class="support-menu" id="support-menu" aria-hidden="true">
-      <a href="https://wa.me/6283136711869" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.5c.5 2.4 2.1 4 4.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        WhatsApp Customer Service
-      </a>
-      <a href="https://t.me/channelpaymu" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m21 4-3.2 16-5.2-4.1-2.8 2.7.4-4.8L18 7 7.2 13.5 3 12l18-8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-        Telegram Paymu
-      </a>
-    </div>
-    <button class="support-button" type="button" id="support-toggle" aria-expanded="false" aria-controls="support-menu">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13H3v-2h3v6H4v-4Zm16 0h1v-2h-3v6h2v-4ZM9 20h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 8.5h6M9 11.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-      CS Paymu
-    </button>
+<main>
+<section class="hero"><div class="wrap hgrid">
+  <div>
+    <h1>Pembayaran QRIS &amp; API merchant, <span class="hl">langsung tercatat</span> di sistem Anda.</h1>
+    <p class="lead">Buat QRIS dinamis dengan kode unik, pantau mutasi saldo, dan hubungkan ke sistem Anda lewat API atau webhook Telegram. Saldo dan transaksi tercatat rapi di akun Anda.</p>
+    <div class="acts"><a class="btn" href="/member/register">Mulai Sekarang <span aria-hidden="true">→</span></a><a class="btn w2" href="/member/login">Masuk</a></div>
+    <p class="note">deposit mulai <b>Rp 500</b> dan penarikan mulai <b>Rp 10.000</b>.</p>
+    <div class="pay"><span></span>
+      <span class="lg" role="img" aria-label="DANA"><svg width="70" height="20" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 80 23"><g clip-path="url(#clip0_3802_18349)"><path fill="#008CEB" fill-rule="evenodd" d="M31.623 17.349c1.52.109 3.292-1.073 3.916-1.747 2.17-2.348 2.222-5.742.038-8.201-.813-.915-2.722-1.927-3.93-1.784H27.27v11.717l4.363.015zm-1.885-2.539V8.14a16 16 0 0 1 2.057 0 3.2 3.2 0 0 1 1.493.578c2.513 1.718 1.466 5.812-1.535 6.086q-1.007.071-2.015.006m40.292 2.56h2.494v-2.526h4.948l.015 2.513h2.494v-4.163c0-1.257.105-2.823-.21-3.96a4.947 4.947 0 0 0-9.526-.053c-.335 1.123-.222 2.733-.222 3.98 0 1.407-.015 2.822 0 4.23zm2.496-5.066c-.015-1.047-.126-2.168.366-2.974a2.43 2.43 0 0 1 2.126-1.209 2.47 2.47 0 0 1 2.11 1.22c.487.837.371 1.884.359 2.965zm-31.02 5.064h2.486c0-.528-.067-2.143.023-2.526h4.93l.016 2.523h2.49c-.012-1.398 0-2.795 0-4.188 0-1.194.111-2.903-.21-3.962a4.948 4.948 0 0 0-9.526-.049c-.333 1.09-.22 2.754-.22 3.967 0 1.399-.031 2.834 0 4.228zm2.488-5.064c-.017-1.047-.124-2.183.368-2.972a2.453 2.453 0 0 1 4.237 0c.488.838.37 1.901.362 2.967zm11.832-2.111-.035 1.744c0 1.466-.072 4.203 0 5.395h2.437c.057-.838-.088-6.788.065-6.978 0-1.156 1.209-2.233 2.427-2.237a2.43 2.43 0 0 1 1.7.679c.31.283.786.928.778 1.579.113.065.023 6.283.059 6.972h2.44l-.02-7.11c.061-.557-.274-1.418-.49-1.854a4.934 4.934 0 0 0-8.852-.075c-.21.43-.561 1.313-.509 1.885" clip-rule="evenodd"/><path fill="#008CEB" d="M11.437 22.873c6.316 0 11.436-5.12 11.436-11.436C22.873 5.12 17.753 0 11.437 0 5.12 0 0 5.12 0 11.437s5.12 11.436 11.437 11.436"/><path fill="#FEFEFE" d="M18.1 11.485v3.219c0 .21-.09.253-.265.15a6 6 0 0 0-.733-.372 5 5 0 0 0-2.407-.32c-.89.115-1.765.334-2.605.653-.838.282-1.659.588-2.513.825a7 7 0 0 1-2.182.287 4.63 4.63 0 0 1-2.304-.719.57.57 0 0 1-.274-.506V8.377c0-.103 0-.224.092-.276s.186.033.266.085a4.4 4.4 0 0 0 2.544.754 6.8 6.8 0 0 0 1.902-.354c.871-.27 1.713-.628 2.57-.932q1-.385 2.046-.628a4.44 4.44 0 0 1 3.503.647.77.77 0 0 1 .367.685V11.5z"/></g><defs><clipPath id="clip0_3802_18349"><path fill="#fff" d="M0 0h79.998v22.873H0z"/></clipPath></defs></svg></span><span class="lg" role="img" aria-label="GoPay"><svg width="80" height="18" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 80 18"><g clip-path="url(#clip0_3802_18151)"><path fill="#00AED6" d="M8.732 17.463A8.732 8.732 0 1 0 8.732 0a8.732 8.732 0 0 0 0 17.463"/><path fill="#00AED6" d="M8.732 17.463A8.732 8.732 0 1 0 8.732 0a8.732 8.732 0 0 0 0 17.463"/><path fill="#fff" fill-rule="evenodd" d="M13.817 8.46A2.03 2.03 0 0 0 11.7 6.55H6.185a.364.364 0 0 1 0-.728h5.588a1.74 1.74 0 0 0-1.274-1.604 14.2 14.2 0 0 0-4.922 0A2.32 2.32 0 0 0 3.831 6.16a17.3 17.3 0 0 0 0 5.17c.196.998.988 1.77 1.99 1.943 2.02.251 4.065.251 6.086 0a2.13 2.13 0 0 0 1.689-1.834c.18-.982.255-1.981.221-2.98m-1.811 1.222v.324a.364.364 0 0 1-.728 0v-.324a.546.546 0 1 1 .728 0" clip-rule="evenodd"/><path fill="#000" d="M24.366 13.078a3.75 3.75 0 0 0 3.263 1.595c1.52 0 2.639-.972 2.639-2.292v-.696h-.037a4.14 4.14 0 0 1-3.134 1.173 5.079 5.079 0 1 1-.092-10.155 4.36 4.36 0 0 1 3.226 1.136h.037v-.953h2.603v9.459c0 2.75-2.181 4.656-5.242 4.656a6.26 6.26 0 0 1-5.206-2.31zm5.793-5.884c0-1.1-1.247-2.108-2.64-2.108-1.76 0-2.933 1.063-2.933 2.658a2.568 2.568 0 0 0 2.823 2.731c1.522 0 2.75-.953 2.75-2.145zM39.69 2.61c3.172 0 5.482 2.255 5.482 5.133s-2.31 5.132-5.482 5.132a5.143 5.143 0 1 1 0-10.265m0 2.383a2.75 2.75 0 1 0 2.769 2.75 2.63 2.63 0 0 0-2.769-2.75m6.948-2.108h2.604v.862h.037a4.32 4.32 0 0 1 3.133-1.137 5.134 5.134 0 0 1 .019 10.265 4.7 4.7 0 0 1-3.043-1.026h-.037v4.876h-2.713zm5.354 2.126c-1.431 0-2.64 1.009-2.64 2.109v1.228c0 1.173 1.173 2.144 2.657 2.144a2.74 2.74 0 0 0-.017-5.48M62.568 6.81c1.778-.238 2.31-.495 2.31-.99 0-.642-.678-1.026-1.723-1.026a2.29 2.29 0 0 0-2.42 1.74l-2.567-.53c.367-1.98 2.402-3.392 4.913-3.392 2.841 0 4.602 1.449 4.602 3.813V12.6h-2.439v-1.063h-.037a4.01 4.01 0 0 1-3.281 1.338c-2.145 0-3.629-1.173-3.629-2.896 0-1.815 1.21-2.75 4.271-3.171m2.53 1.027h-.037c-.239.348-.752.55-2.07.788-1.597.293-2.164.604-2.164 1.173 0 .587.476.843 1.502.843 1.56 0 2.769-.715 2.769-1.65zm7.496 4.234-4.49-9.184h2.988l2.95 6.342h.037l2.915-6.342H80l-6.726 13.84h-2.99z"/></g><defs><clipPath id="clip0_3802_18151"><path fill="#fff" d="M0 0h80v17.463H0z"/></clipPath></defs></svg></span><span class="lg" role="img" aria-label="OVO"><svg width="68" height="22" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 80 26"><g fill="#5726D7" clip-path="url(#clip0_3802_16410)"><path d="M41.266 22.25c.563-.28 1.263-1.272 1.54-2.18.108-.356 1.126-3.806 2.261-7.667 1.215-4.132 2.246-7.384 2.506-7.905.782-1.568 1.906-2.045 4.824-2.045h1.545V.523l-2.563.008c-2.35.007-2.453.102-3.162.438a5.3 5.3 0 0 0-2.482 2.398c-.268.519-.844 2.186-1.31 3.789-2.919 10.058-3.71 12.661-3.92 12.892-.327.362-.823.33-1.085-.07-.118-.18-.95-2.895-1.85-6.03-2.24-7.817-2.798-9.636-3.205-10.44-.493-.972-1.584-2.075-2.489-2.516-.735-.358-.775-.444-3.232-.458L26 .52v1.9l2.01.06c1.705.05 2.115.106 2.693.365 1.649.738 1.784 1.032 3.958 8.604 1.334 4.65 2.42 8.269 2.679 8.928.333.848.83 1.512 1.386 1.851.56.342 1.878.353 2.54.023m29.645 2.979c5.136-1.373 8.65-5.686 9.042-11.098.338-4.673-1.144-8.607-4.239-11.246C73.383.897 70.767 0 67.3 0c-3.54 0-6.333 1.016-8.698 3.162-1.224 1.11-2.443 2.913-3.053 4.513-1.09 2.862-1.034 7.885.12 10.488 1.743 3.935 4.78 6.385 8.991 7.258 1.414.292 4.836.188 6.252-.19m-5.929-1.857c-2.706-.553-4.953-2.05-6.41-4.27-2.334-3.553-2.253-9.405.18-12.956 1.41-2.058 3.802-3.542 6.395-3.967 1.31-.215 4.217-.11 5.355.193 3.21.853 5.844 3.457 6.862 6.781.849 2.773.589 6.486-.624 8.906-1.81 3.612-5.143 5.547-9.487 5.507-.762-.007-1.784-.094-2.27-.194m3.748-.762c3.84-.47 6.623-2.74 7.805-6.369.272-.832.355-1.42.408-2.887.1-2.771-.328-4.509-1.586-6.432-1.155-1.766-2.726-2.95-4.79-3.607-1.046-.333-1.349-.367-3.2-.364-1.83.003-2.165.041-3.2.368-2.05.646-3.564 1.782-4.759 3.568-1.274 1.905-1.716 3.67-1.619 6.467.054 1.536.126 2.024.435 2.933 1.22 3.593 3.966 5.838 7.739 6.328 1.243.161 1.412.161 2.767-.005m-3.517-2.234c-2.482-.682-4.387-2.679-5.071-5.316-.28-1.08-.28-3.425.002-4.498.75-2.856 2.796-4.886 5.504-5.46 4.194-.89 8.013 1.446 8.953 5.476.263 1.124.292 3.082.063 4.21-.544 2.688-2.621 4.906-5.252 5.607-.862.23-3.335.218-4.2-.02"/><path d="M42.525 25.107c1.072-.528 1.847-1.344 2.484-2.617.628-1.255.947-2.281 3.743-12.063 1.157-4.05 1.146-4.019 1.664-4.516.393-.377.465-.392 1.967-.437l1.559-.045V3.373l-1.895.06c-1.674.053-1.971.1-2.544.394-1.163.599-1.344 1.006-2.913 6.543-3.05 10.769-3.14 11.039-4.038 12.105-.75.89-2.316 1.317-3.581.975-.85-.23-1.713-1.085-2.267-2.244-.39-.818-1.776-5.471-4.186-14.05-.526-1.873-.773-2.366-1.492-2.982-.708-.606-1.11-.692-3.254-.695l-1.704-.003-.08 1.976h1.374c.887 0 1.54.07 1.843.196.48.201.964.832 1.105 1.44.215.93 3.924 13.498 4.198 14.228.875 2.323 1.829 3.423 3.506 4.043.59.219 1.005.263 2.167.233 1.307-.035 1.518-.078 2.344-.485m-26.952.259c2.305-.478 4.222-1.474 5.895-3.062 1.673-1.589 2.836-3.593 3.45-5.948.462-1.766.519-4.528.132-6.403-1.04-5.048-4.645-8.751-9.438-9.698C13.754-.11 10.56-.043 8.895.4 4.89 1.462 1.516 4.844.525 8.791c-1.577 6.29.456 12.054 5.304 15.038 1.119.688 3.092 1.428 4.383 1.643 1.338.222 4.037.17 5.361-.106m-5.564-2.05c-1.943-.423-3.332-1.193-4.81-2.663-1.022-1.017-1.341-1.442-1.804-2.399-1.473-3.043-1.63-6.674-.428-9.965.922-2.529 2.994-4.655 5.422-5.567 2.477-.93 6.24-.904 8.613.06 3.85 1.565 6.136 5.301 6.136 10.03 0 2.498-.542 4.488-1.717 6.306-1.304 2.016-3.145 3.372-5.51 4.058-1.483.43-4.267.496-5.901.14m5.449-.968c2.53-.647 4.574-2.258 5.705-4.498.88-1.744 1.088-2.69 1.088-4.97 0-2.406-.168-3.189-1.095-5.075-1.069-2.177-2.844-3.693-5.242-4.474-1.04-.34-1.362-.38-3.135-.39-1.68-.009-2.139.036-3.062.304-1.646.476-2.594 1.039-3.829 2.27-1.261 1.26-2.068 2.659-2.534 4.396-.403 1.501-.403 4.301 0 5.803.832 3.103 2.926 5.394 5.85 6.402 1.983.684 4.166.765 6.254.232m-5.064-2.024c-1.193-.348-1.933-.772-2.82-1.618-1.004-.958-1.497-1.735-1.967-3.1-.333-.966-.375-1.284-.373-2.794.003-1.475.053-1.853.369-2.815.445-1.356 1.236-2.574 2.177-3.354.963-.798 1.657-1.149 2.898-1.467 4.29-1.097 8.37 1.351 9.262 5.558.248 1.17.25 2.98.003 4.138-.563 2.659-2.611 4.828-5.193 5.5-1.09.285-3.299.26-4.356-.048"/></g><defs><clipPath id="clip0_3802_16410"><path fill="#fff" d="M0 0h80v25.61H0z"/></clipPath></defs></svg></span><span class="lg" role="img" aria-label="ShopeePay"><svg width="62" height="28" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 80 36"><g fill-rule="evenodd" clip-path="url(#clip0_3802_18175)" clip-rule="evenodd"><path fill="#E8451E" d="m24.955.007-23.9 3.187S0 3.317 0 4.59v22.697s.144 2.656 3.18 2.656h27.087s2.414-.577 2.414-2.994V8.22s.047-2.656-3.138-2.656H3.423a1.66 1.66 0 0 1-1.274-1.238c-.08-.42.09-.464.536-.464H26.67V1.275S26.585-.112 24.955.007"/><path fill="#fff" d="M16.825 26.09c-1.982 0-3.441-.807-5.594-2.937a.978.978 0 0 1 1.376-1.389c2.267 2.241 3.317 2.798 5.128 2.308 1.053-.289 1.997-1.627 2.052-3.166.043-1.195-.8-1.976-2.506-2.317-3.063-.613-4.872-1.784-5.374-3.483-.403-1.367.127-2.894 1.455-4.182l.055-.05c2.856-2.386 6.17-.608 7.525.667a.978.978 0 0 1-1.338 1.425c-.114-.107-2.68-2.437-4.903-.614-.76.751-1.104 1.574-.916 2.206.271.92 1.65 1.673 3.88 2.12 3.792.758 4.115 3.263 4.077 4.305-.08 2.268-1.978 4.809-3.76 5.034a9 9 0 0 1-1.157.073"/><path fill="#E8451E" d="M42.734 5.427a5.3 5.3 0 0 0-1.39-.596c-1.01-.288-1.738-.657-2.086-1.129-.31-.41-.31-.943.062-1.627.21-.41.721-.669 1.377-.72.83-.034 1.654.16 2.384.557a.443.443 0 0 0 .397-.793C42.46.597 41.458.4 40.624.462c-.97.073-1.73.496-2.097 1.178-.56 1.03-.522 1.874 0 2.581.483.633 1.364 1.118 2.568 1.452a5 5 0 0 1 1.178.496c.472.289.782.622.932.981.144.339.164.718.058 1.07a2.5 2.5 0 0 1-.237.522c0 .025-.024.05-.049.087-.36.533-.943.806-1.651.806-.782 0-1.738-.31-2.754-.93a6 6 0 0 1-.41-.261.447.447 0 0 0-.496.744q.219.137.421.298c1.167.708 2.271 1.054 3.214 1.054 1.019 0 1.862-.396 2.396-1.19a1 1 0 0 1 .075-.125 3 3 0 0 0 .334-.744 2.4 2.4 0 0 0-.1-1.663 3.07 3.07 0 0 0-1.273-1.391m6.839-.981a2.86 2.86 0 0 0-1.54.05 4.2 4.2 0 0 0-1.539.864V.884a.447.447 0 0 0-.893 0v9.22a.447.447 0 0 0 .893 0v-3.45l.025-.023c.56-.684 1.18-1.105 1.775-1.29a1.9 1.9 0 0 1 1.055-.038c.284.077.533.247.707.484.194.3.289.653.273 1.01v3.298a.447.447 0 1 0 .894 0V6.792a2.54 2.54 0 0 0-.447-1.514 2.16 2.16 0 0 0-1.203-.832m7.594 4.567a2.22 2.22 0 0 1-3.128 0 2.22 2.22 0 0 1 0-3.128 2.211 2.211 0 0 1 3.128 3.128M55.603 4.36a3.09 3.09 0 0 0 0 6.179 3.09 3.09 0 0 0 0-6.18m9.083 4.654a2.24 2.24 0 0 1-1.563.65A2.21 2.21 0 0 1 61.56 5.89a2.24 2.24 0 0 1 1.563-.645 2.21 2.21 0 0 1 1.563 3.768M63.135 4.36a3.08 3.08 0 0 0-2.184.905 1 1 0 0 0-.1.1v-.558a.447.447 0 0 0-.893 0v8.785a.447.447 0 1 0 .894 0V9.534q.055.045.1.1a3.09 3.09 0 1 0 2.183-5.274M68.5 6.766c.11-.36.308-.689.576-.954a1.88 1.88 0 0 1 2.68 0c.266.27.47.596.597.954zm3.884-1.586a2.72 2.72 0 0 0-1.96-.819 2.65 2.65 0 0 0-1.962.82c-1.067 1.153-1.054 2.394-.633 3.648.188.534.557.986 1.042 1.277.494.308 1.07.46 1.652.433a5.7 5.7 0 0 0 2.059-.472.444.444 0 0 0 .157-.741.445.445 0 0 0-.505-.078 4.5 4.5 0 0 1-1.73.41 2.14 2.14 0 0 1-1.167-.297 1.9 1.9 0 0 1-.695-.866 4 4 0 0 1-.197-.819h4.107c.223 0 .956.05.576-1.204a3 3 0 0 0-.747-1.293zm2.893 1.586c.11-.36.308-.689.577-.954a1.885 1.885 0 0 1 2.68 0c.267.27.47.596.596.954zm4.727.466v-.326a2.6 2.6 0 0 0-.098-.432 3 3 0 0 0-.745-1.298 2.7 2.7 0 0 0-1.96-.82 2.65 2.65 0 0 0-1.961.82c-1.067 1.153-1.056 2.395-.633 3.648a2.43 2.43 0 0 0 1.042 1.278c.494.308 1.07.459 1.651.433a5.6 5.6 0 0 0 2.06-.472.446.446 0 1 0-.348-.82 4.5 4.5 0 0 1-1.73.41 2.14 2.14 0 0 1-1.167-.297 1.9 1.9 0 0 1-.695-.865 4 4 0 0 1-.2-.819h4.11c.162.001.595.027.67-.44zM45.03 22.064h-4.637v-6.739h4.182q.108 0 .215.012c.637.07 3.42.552 3.42 3.537 0 3.187-3.182 3.187-3.182 3.187zm-.818-9.307h-6.43v17.185h2.611v-5.13h4.098a7.7 7.7 0 0 0 3.92-1.032c1.406-.832 2.81-2.299 2.81-4.834 0-2.378-1.234-3.886-2.546-4.82a7.7 7.7 0 0 0-4.463-1.372zm13.472 14.819a3.867 3.867 0 1 1 3.867-3.874v.01a3.866 3.866 0 0 1-3.867 3.864m3.867-9.85v1.21a6.147 6.147 0 1 0 0 9.547v1.368h2.608V17.726zm3.781-.166h3.488l4.09 7.831 3.948-7.83H80v.021l-9.37 17.442h-3.07l3.577-6.482z"/></g><defs><clipPath id="clip0_3802_18175"><path fill="#fff" d="M0 0h80.004v35.024H0z"/></clipPath></defs></svg></span>
+      <span></span></div>
   </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="hr">
+    <div class="card"><div class="tag">Paymu · baru saja</div>
+      <p>Deposit berhasil lunas, total tagihan terkonfirmasi. Sistem dan whitelist Telegram Anda sudah dikabari.</p>
+      <div class="chips"><span>deposit.success</span><span class="ok">200 OK</span></div></div>
+    <div class="scene" data-s="scene" role="img" aria-label="Kucing oranye duduk di kabel listrik di atas toko QRIS"></div>
+  </div>
+</div></section>
 
-  <script>
-    (() => {
-      'use strict';
+<section class="stats"><div class="wrap">
+  <div class="sg">
+    <div><div class="sn" id="s1">—</div><div class="sl">Total merchant</div></div>
+    <div><div class="sn" id="s2">—</div><div class="sl">Total saldo</div></div>
+    <div><div class="sn" id="s3">—</div><div class="sl">Transaksi sukses</div></div>
+  </div>
+  <p class="cap">Total member, total saldo, dan transaksi sukses tercatat langsung dari statistik sistem Paymu.</p>
+</div></section>
 
-      // URL halaman dibuat mengikuti alamat yang sedang dibuka.
-      const pageUrl = window.location.href.split('#')[0];
-      const canonical = document.querySelector('link[rel="canonical"]');
-      const ogUrl = document.querySelector('meta[property="og:url"]');
-      if (canonical) canonical.href = pageUrl;
-      if (ogUrl) ogUrl.content = pageUrl;
+<section class="sec bgs" id="alur"><div class="wrap">
+  <h2>Ke mana alur transaksi dan saldonya</h2>
+  <p class="lead mt">Setiap tagihan deposit membuat kode QRIS dinamis dengan kode unik dan masa berlaku 24 jam, lalu memperbarui saldo serta riwayat mutasi di akun Anda.</p>
+  <div class="fgrid">
+    <div class="flow">
+      <div class="nd"><i class="sp" data-s="phone"></i><b>Pelanggan</b><span>memindai QRIS</span></div>
+      <div class="cn"><i>Rp 150.237</i></div>
+      <div class="nd"><i class="sp" data-s="shop"></i><b>Akun Paymu Anda</b><span>saldo bertambah di sini</span></div>
+      <div class="cn d"><i>mutasi</i></div>
+      <div class="nd"><i class="sp" data-s="cat" data-e="o"></i><b>Paymu</b><span>mencatat status transaksi</span></div>
+      <div class="cn d"><i>webhook</i></div>
+      <div class="nd"><i class="sp" data-s="lap"></i><b>Sistem Anda</b><span>pesanan jadi lunas</span></div>
+    </div>
+    <ol class="steps">
+      <li>Pelanggan memindai QRIS dinamis sesuai nominal dan kode unik.</li>
+      <li>Tagihan &amp; QRIS diproses dengan masa berlaku 24 jam otomatis menjadi cancel jika melewati batas waktu.</li>
+      <li>Paymu mencatat status transaksi pending, success, atau cancel dan memperbarui saldo akun.</li>
+      <li>Sistem &amp; Telegram Anda menerima notifikasi sukses jika ID Telegram terdaftar di whitelist.</li>
+    </ol>
+  </div>
+</div></section>
 
-      // OG image mandiri berbasis SVG. Untuk pratinjau WhatsApp yang konsisten,
-      // unggah gambar PNG 1200x630 ke hosting dan ganti content og:image dengan URL absolutnya.
-      const ogSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#fff"/><rect x="0" y="0" width="1200" height="22" fill="#e96b4f"/><circle cx="1030" cy="90" r="210" fill="#fff1ec"/><circle cx="1080" cy="90" r="125" fill="#fce0d7"/><rect x="90" y="150" width="100" height="100" rx="22" fill="#e96b4f"/><path d="M118 222v-46h25c13 0 20 7 20 18s-7 18-20 18h-10v10zm15-23h10c4 0 6-2 6-5s-2-5-6-5h-10z" fill="#fff"/><text x="90" y="330" font-family="Arial,sans-serif" font-size="76" font-weight="700" fill="#30343a">Paymu</text><text x="90" y="405" font-family="Arial,sans-serif" font-size="38" fill="#555b63">Layanan Pembayaran QRIS &amp; API Merchant</text><text x="90" y="470" font-family="Arial,sans-serif" font-size="27" fill="#777d84">Terima pembayaran QRIS dinamis secara instan,</text><text x="90" y="510" font-family="Arial,sans-serif" font-size="27" fill="#777d84">kelola saldo, dan integrasikan API dengan mudah.</text><rect x="90" y="550" width="235" height="54" rx="5" fill="#e96b4f"/><text x="125" y="586" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#fff">Mulai Sekarang</text></svg>`;
-      const ogImage = document.querySelector('meta[property="og:image"]');
-      if (ogImage) ogImage.content = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(ogSvg);
+<section class="sec dark" id="integrasi"><div class="wrap dg">
+  <div>
+    <h2>Hubungkan sistem Anda dengan mudah</h2>
+    <p class="lead mt">Gunakan API Key (PM-...) untuk integrasi dan atur whitelist ID Telegram agar notifikasi transaksi sukses masuk otomatis.</p>
+    <ul class="tl">
+      <li><b>Mengaktifkan API Key</b><span>Atur status toggle ON|OFF dan lakukan reset API Key jika diperlukan.</span></li>
+      <li><b>Memasang Whitelist Telegram</b><span>Daftarkan maksimal 3 ID Telegram agar notifikasi deposit sukses terkirim otomatis.</span></li>
+      <li><b>Verifikasi Keamanan Akun</b><span>Gunakan OTP email 6 digit, berlaku 5 menit saat ganti kata sandi atau hapus akun.</span></li>
+    </ul>
+  </div>
+  <div>
+    <div class="term"><i class="sp tc" data-s="cat" data-e="-"></i>
+      <span class="tg">TEMPEL / GUNAKAN DI SISTEM ANDA</span>
+      <p><em>&gt;</em><span>Gunakan Bearer API Key (PM-...) untuk autentikasi permintaan API.</span></p>
+      <p><em>&gt;</em><span>Kelola status aktif/nonaktif API Key dan daftar ID Telegram di menu <a href="/member/apikey-whitlist">/member/apikey-whitlist</a>.</span></p>
+    </div>
+    <div class="rel"><span>Tautan terkait:</span><a href="/member/apikey-whitlist">/member/apikey-whitlist</a><a href="/member/documentaci">/member/documentaci</a><a href="/member/keamanan-akun">/member/keamanan-akun</a></div>
+  </div>
+</div></section>
 
-      // Accordion FAQ: satu pertanyaan terbuka pada satu waktu.
-      document.querySelectorAll('.faq-question').forEach((button) => {
-        button.addEventListener('click', () => {
-          const item = button.closest('.faq-item');
-          const willOpen = !item.classList.contains('is-open');
-          document.querySelectorAll('.faq-item').forEach((other) => {
-            other.classList.remove('is-open');
-            other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
-          });
-          if (willOpen) {
-            item.classList.add('is-open');
-            button.setAttribute('aria-expanded', 'true');
-          }
-        });
-      });
+<section class="sec" id="catatan"><div class="wrap">
+  <div class="hd"><h2>Sebelum mendaftar</h2><i class="sp" data-s="cat" data-e="o"></i></div>
+  <div class="ng">
+    <div class="nt"><h3>Masa berlaku tagihan 24 jam</h3><p>Tagihan deposit yang melewati 24 jam tanpa terkonfirmasi akan berstatus cancel.</p></div>
+    <div class="nt"><h3>Pengembalian saldo penarikan ditolak</h3><p>Jika pengajuan withdraw berstatus cancel, nominal beserta biaya yang terpotong dikembalikan ke saldo akun.</p></div>
+    <div class="nt"><h3>Keamanan &amp; verifikasi</h3><p>Pendaftaran dan login mendukung verifikasi reCAPTCHA serta login Google, dan aksi sensitif seperti ganti sandi atau hapus akun memakai kode OTP email.</p></div>
+  </div>
+  <p class="mt2"><a class="lnk" href="/member/keamanan-akun">Baca ketentuan &amp; keamanan akun <span aria-hidden="true">→</span></a></p>
+</div></section>
 
-      // Menu bantuan mengambang.
-      const support = document.getElementById('support');
-      const supportToggle = document.getElementById('support-toggle');
-      const supportMenu = document.getElementById('support-menu');
-      supportToggle.addEventListener('click', () => {
-        const isOpen = support.classList.toggle('is-open');
-        supportToggle.setAttribute('aria-expanded', String(isOpen));
-        supportMenu.setAttribute('aria-hidden', String(!isOpen));
-      });
-      document.addEventListener('click', (event) => {
-        if (!support.contains(event.target)) {
-          support.classList.remove('is-open');
-          supportToggle.setAttribute('aria-expanded', 'false');
-          supportMenu.setAttribute('aria-hidden', 'true');
-        }
-      });
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-          support.classList.remove('is-open');
-          supportToggle.setAttribute('aria-expanded', 'false');
-          supportMenu.setAttribute('aria-hidden', 'true');
-        }
-      });
-    })();
-  </script>
+<section class="sec acc" id="biaya"><div class="wrap">
+  <h2>Aturan nominal &amp; biaya</h2>
+  <div class="ag">
+    <div><h3 class="pt">Deposit QRIS</h3>
+      <div class="row"><span>Minimal deposit maksimal Rp 20.000.000</span><b>Rp 500</b></div>
+      <div class="row"><span>Kode unik acak untuk nominal Rp 500–Rp 999</span><b>Rp 50–99</b></div>
+      <div class="row"><span>Kode unik acak untuk nominal Rp 1.000–Rp 20.000.000</span><b>Rp 100–500</b></div></div>
+    <div><h3 class="pt">Penarikan Dana</h3>
+      <div class="row"><span>Minimal penarikan maksimal Rp 20.000.000</span><b>Rp 10.000</b></div>
+      <div class="row"><span>Rp 10.000 – Rp 99.999: biaya</span><b>Rp 1.000</b></div>
+      <div class="row"><span>Rp 100.000 – Rp 999.999: biaya</span><b>Rp 2.000</b></div>
+      <div class="row"><span>Rp 1.000.000 – Rp 20.000.000: biaya</span><b>2%</b></div></div>
+  </div>
+  <p class="ket">Masa berlaku tagihan deposit 24 jam. Simpan maksimal 4 akun tujuan e-Wallet/rekening di profil Anda.</p>
+  <a class="btn mt2" href="/member/register">Mulai Sekarang <span aria-hidden="true">→</span></a>
+</div></section>
+
+<section class="sec" id="fitur"><div class="wrap">
+  <h2>Sudah termasuk di Paymu</h2>
+  <div class="fg">
+    <article class="fc"><div class="fi"></div><h3>QRIS Dinamis Otomatis</h3><p>Menghasilkan string dan gambar QRIS dinamis otomatis lengkap dengan kode unik dan masa berlaku 24 jam.</p></article>
+    <article class="fc"><div class="fi s2"></div><h3>Pencatatan Mutasi &amp; Status</h3><p>Pantau seluruh riwayat transaksi dengan status pending, success, dan cancel secara terstruktur.</p></article>
+    <article class="fc"><div class="fi s3"></div><h3>Manajemen Rekening &amp; e-Wallet</h3><p>Simpan hingga 4 akun tujuan OVO, DANA, GoPay, ShopeePay serta cek data rekening sebelum penarikan.</p></article>
+    <article class="fc"><div class="fi"></div><h3>API Key &amp; Whitelist Telegram</h3><p>Kontrol akses API Key (PM-...) aktif/nonaktif dan tautkan maksimal 3 ID Telegram untuk notifikasi sukses.</p></article>
+    <article class="fc"><div class="fi s5"></div><h3>Papan Informasi / Pengumuman</h3><p>Baca informasi dan pengumuman terbaru langsung dari sistem.</p></article>
+    <article class="fc"><div class="fi s2"></div><h3>Keamanan Akun &amp; Google SSO</h3><p>Mendukung login Google, reCAPTCHA, serta OTP 6 digit via email untuk ganti sandi dan penghapusan akun.</p></article>
+  </div>
+</div></section>
+
+<section class="sec" id="developer" style="padding-top:0"><div class="wrap">
+  <div class="hd"><h2>Untuk developer</h2><i class="sp" data-s="cat" data-e="o"></i></div>
+  <p class="lead mt2">Kelola API Key (PM-...), periksa status integrasi, dan sesuaikan alur transaksi merchant Anda.</p>
+  <p class="mt2"><a class="lnk" href="/member/documentaci">Dokumentasi <span aria-hidden="true">→</span></a><a class="lnk" href="/member/apikey-whitlist">API &amp; Whitelist <span aria-hidden="true">→</span></a></p>
+  <h3 class="pt">Contoh endpoint &amp; format</h3>
+  <ul class="eps">
+    <li><code>POST /api/deposit/create</code><span>Membuat tagihan deposit QRIS dinamis beserta kode unik dan masa berlaku 24 jam.</span></li>
+    <li><code>GET /api/deposit/status/:trxId</code><span>Memeriksa status transaksi deposit terkini.</span></li>
+    <li><code>POST /api/withdraw/create</code><span>Mengajukan penarikan dana dengan validasi saldo, rekening tujuan, dan perhitungan biaya.</span></li>
+    <li><code>GET /api/transactions/history</code><span>Mengambil daftar riwayat transaksi akun.</span></li>
+  </ul>
+  <div class="cg">
+    <div class="stk">
+      <div class="code"><div class="ch"><span>Node.js · buat tagihan</span><span>POST /api/deposit/create</span></div>
+<pre data-hl>const res = await fetch('https://domain-anda.com/api/deposit/create', {
+  method: 'POST',
+  headers: {
+    'Authorization': 'Bearer PM-xxxxxxxxxxxxxxxxxxxxxxxxxxxxx',
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({ amount: 150000 })
+});
+const { data } = await res.json();
+console.log(data.trxId, data.total);</pre></div>
+      <div class="code"><div class="ch"><span>Respons deposit</span><span>200 OK</span></div>
+<pre data-hl>{
+  "success": true,
+  "data": {
+    "trxId": "aB3dE5gH7jK9mN",
+    "qr_image": "data:image/png;base64,iVBORw0KGgo...",
+    "amount": 150000,
+    "fee": 237,
+    "total": 150237,
+    "expiresAt": "2026-12-14T06:30:00.000Z",
+    "status": "pending"
+  }
+}</pre></div>
+    </div>
+    <div class="stk">
+      <div class="code"><div class="ch"><span>Node.js · cek status</span><span>GET /api/deposit/status/:trxId</span></div>
+<pre data-hl>const trxId = 'aB3dE5gH7jK9mN';
+const res = await fetch(`https://domain-anda.com/api/deposit/status/${trxId}`, {
+  headers: { 'Authorization': 'Bearer PM-xxxxxxxxxxxxxxxxxxxxxxxxxxxxx' }
+});
+const json = await res.json();
+
+if (json.status === 'success') {
+  // tandai pesanan lunas di sistem Anda
+}</pre></div>
+      <div class="code"><div class="ch"><span>Respons status</span><span>pending · success · cancel</span></div>
+<pre data-hl>{
+  "success": true,
+  "status": "success",
+  "data": {
+    "trxId": "aB3dE5gH7jK9mN",
+    "type": "deposit",
+    "amount": 150000,
+    "fee": 237,
+    "total": 150237,
+    "status": "success",
+    "expiresAt": "2026-12-14T06:30:00.000Z"
+  }
+}</pre></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="faq" style="padding-top:0"><div class="wrap">
+  <div class="hd"><h2>Pertanyaan</h2><i class="sp" data-s="cat" data-e="^"></i></div>
+  <div class="qa">
+    <div><h3>Apa itu Paymu?</h3><p>Paymu adalah platform layanan pembayaran dan manajemen saldo merchant yang menyediakan pembuatan QRIS dinamis, mutasi transaksi, penarikan dana, serta integrasi API.</p></div>
+    <div><h3>Berapa minimal deposit dan penarikan dana?</h3><p>Minimal deposit adalah Rp 500 maksimal Rp 20.000.000 dengan kode unik, dan minimal penarikan dana adalah Rp 10.000 maksimal Rp 20.000.000. Jika penarikan ditolak cancel, saldo dikembalikan ke akun.</p></div>
+    <div><h3>Berapa lama masa berlaku tagihan deposit?</h3><p>Tagihan deposit berlaku selama 24 jam sejak dibuat. Jika melewati 24 jam dan belum terkonfirmasi, statusnya berubah menjadi cancel.</p></div>
+    <div><h3>Bagaimana cara menerima notifikasi transaksi ke Telegram?</h3><p>Tambahkan ID Telegram ke daftar whitelist maksimal 3 ID melalui menu API &amp; Whitelist Telegram setelah login, maka notifikasi deposit sukses akan dikirim otomatis.</p></div>
+    <div><h3>Apakah penggantian kata sandi dan hapus akun memakai OTP?</h3><p>Ya. Sistem mengirimkan kode OTP 6 digit ke email dengan masa berlaku 5 menit untuk permintaan ganti kata sandi maupun penghapusan akun permanen.</p></div>
+  </div>
+</div></section>
+
+<section class="cta"><div class="wrap cg2">
+  <div style="padding-bottom:clamp(8px,3vw,40px)">
+    <h2>Mulai kelola pembayaran QRIS dan saldo merchant Anda.</h2>
+    <p class="lead mt">Deposit mulai Rp 500, penarikan mulai Rp 10.000, lengkap dengan riwayat mutasi dan akses API.</p>
+    <p class="mt2"><a class="btn" href="/member/register">Mulai Sekarang <span aria-hidden="true">→</span></a></p>
+  </div>
+  <i class="sp" data-s="cat" data-e="o"></i>
+</div></section>
+</main>
+
+<footer>
+  <div class="f1"><div class="wrap"><a class="brand" href="/"><i class="sp" data-s="cat" data-e="o"></i>Paymu</a><p>Layanan pembayaran QRIS dinamis, mutasi saldo, penarikan dana, dan integrasi API merchant.</p></div></div>
+  <div class="f2"><div class="wrap">
+    <div class="fcols">
+      <details class="fcol" open><summary>Layanan &amp; Akses</summary><ul>
+        <li><a href="/member/dashboard">Dashboard Member</a></li><li><a href="/member/deposit">Deposit QRIS</a></li><li><a href="/member/withdraw">Penarikan Dana</a></li><li><a href="/member/mutasi">Mutasi Transaksi</a></li></ul></details>
+      <details class="fcol" open><summary>Developer &amp; Akun</summary><ul>
+        <li><a href="/member/apikey-whitlist">API Key &amp; Whitelist Telegram</a></li><li><a href="/member/documentaci">Dokumentasi</a></li><li><a href="/member/keamanan-akun">Keamanan Akun</a></li><li><a href="/member/login">Masuk</a> · <a href="/member/register">Daftar</a></li></ul></details>
+      <details class="fcol" open><summary>Bantuan &amp; Komunitas</summary><ul>
+        <li><a href="https://t.me/channelpaymu" target="_blank" rel="noopener noreferrer">Channel Telegram (@channelpaymu)</a></li><li><a href="https://wa.me/6283136711869" target="_blank" rel="noopener noreferrer">CS WhatsApp (+62 831-3671-1869)</a></li></ul></details>
+    </div>
+    <p class="copy">Paymu © 2026</p>
+  </div></div>
+</footer>
+
+<div class="fab" id="fab">
+  <div class="fm"><a href="https://wa.me/6283136711869" target="_blank" rel="noopener noreferrer">CS WhatsApp</a><a href="https://t.me/channelpaymu" target="_blank" rel="noopener noreferrer">Channel Telegram</a><a href="/member/documentaci">Dokumentasi</a></div>
+  <button type="button" aria-expanded="false">Butuh bantuan?</button>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const R=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+const S=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${b}</svg>`;
+const T=(x,y,b)=>`<g transform="translate(${x} ${y})">${b}</g>`;
+const D='#231a12',O='#ff8a1f',Y='#ffb02e',K='#8a5a2b',C='#fff3dc',G='#2f9e5f';
+// Outline pixel: semua kotak digambar gelap dulu, lalu isinya (inset 1px)
+const B=(a,f,o=D)=>a.map(s=>R(...s,o)).join('')+a.map(([x,y,w,h])=>R(x+1,y+1,w-2,h-2,f)).join('');
+const Q=['eee.eee','e.e.e.e','eee.eee','..e.e..','eee.e.e','e.e.ee.','eee.e.e'].map((r,y)=>[...r].map((c,x)=>c=='e'?R(x,y,1,1,D):'').join('')).join('');
+
+// Maskot kucing oranye (22x22). e: o = mata terbuka, ^ = senang, - = mengantuk
+const catB=(e='o')=>{const f='#ff9a2e',k='#d2600f',p='#ff8fa3',c='#ffe6bf';
+return B([[17,14,4,5],[19,11,3,6],[4,1,3,4],[3,3,5,4],[15,1,3,4],[14,3,5,4],[3,5,16,8],[2,8,18,3],[5,11,12,10]],f)
++R(5,2,1,2,p)+R(16,2,1,2,p)+R(10,6,2,2,k)+R(7,6,1,1,k)+R(14,6,1,1,k)+R(20,12,1,2,k)
++R(6,12,10,2,'#2a9d8f')+R(8,14,6,5,c)+R(10,14,2,2,Y)+B([[6,18,4,4],[12,18,4,4]],c)
++R(4,10,2,1,p)+R(16,10,2,1,p)+R(10,10,2,1,p)+R(9,11,1,1,D)+R(12,11,1,1,D)
++(e=='^'?R(7,9,1,1,D)+R(8,8,1,1,D)+R(9,9,1,1,D)+R(14,9,1,1,D)+R(13,8,1,1,D)+R(12,9,1,1,D)
+:e=='-'?R(7,9,3,1,D)+R(12,9,3,1,D)
+:R(7,8,2,2,D)+R(13,8,2,2,D)+R(7,8,1,1,'#fff')+R(13,8,1,1,'#fff'))};
+
+// Toko QRIS (60x42)
+const shopB=()=>{let b=R(0,0,60,2,'#4a2c18');
+for(let i=0;i<10;i++)b+=R(i*6,2,6,8,i%2?'#ffd23f':O)+R(i*6,10,4,1,'#4a2c18');
+return b+R(4,11,3,17,K)+R(53,11,3,17,K)+R(36,12,11,11,D)+R(37,13,9,9,'#fff')+T(38,14,Q)+R(40,23,3,5,K)
++R(14,21,5,7,'#ff6b4a')+R(15,22,2,2,'#ffb3a0')+R(22,24,4,4,Y)
++R(2,28,56,2,'#6b3a1a')+B([[5,30,50,10]],C)+R(9,33,42,2,Y)+R(9,36,42,2,Y)+R(3,40,54,2,'#d9c9a3')};
+
+// Properti kartu fitur
+const PR=[
+R(0,0,9,9,D)+R(1,1,7,7,'#fff')+T(1,1,Q)+R(3,9,3,3,K),
+R(0,0,10,12,D)+R(1,1,8,10,'#fff')+R(2,3,6,1,'#cbbd9f')+R(2,5,6,1,'#cbbd9f')+R(2,7,3,1,'#cbbd9f')+R(5,9,1,1,G)+R(6,10,1,1,G)+R(7,9,1,1,G)+R(8,8,1,1,G),
+B([[0,2,12,9]],O)+R(8,5,4,3,D)+R(9,6,1,1,Y)+R(1,3,9,1,'#ffb86b'),
+B([[0,0,6,6]],Y)+R(2,2,2,2,D)+R(6,2,7,2,'#c28a14')+R(10,4,1,2,'#c28a14')+R(12,4,1,2,'#c28a14'),
+B([[0,0,12,9]],'#c58b4b')+R(2,2,3,3,'#fff7e6')+R(7,2,3,2,'#ffd966')+R(3,5,5,2,'#fff7e6')+R(5,9,2,3,K),
+B([[0,0,9,7],[1,5,7,4],[2,7,5,3]],'#4a90d9')+R(3,4,1,1,'#fff')+R(4,5,1,1,'#fff')+R(5,4,1,1,'#fff')+R(6,3,1,1,'#fff')];
+const PH=[12,12,11,6,12,10],EY=['o','^','o','-','o','^'];
+const card=i=>S(60,28,(i==4?R(5,3,1,1,'#fff')+R(30,2,1,1,'#fff')+R(50,6,1,1,'#fff')+R(53,13,3,3,'#f5e6b0'):'')
++R(6,22,48,2,'#6b3a1a')+R(9,24,2,4,K)+R(49,24,2,4,K)+T(10,0,catB(EY[i]))+T(38,22-PH[i],PR[i]));
+
+// Adegan hero: tiang listrik, kabel melengkung, kucing di atas kabel, toko
+const scene=()=>{let w='';for(let x=6;x<=106;x++)w+=R(x,24+Math.round(10*(1-((x-56)/50)**2)),1,2,D);
+return S(112,86,R(0,24,6,1,D)+R(106,24,6,1,D)+w+R(9,22,3,64,'#4a2c18')+R(100,22,3,64,'#4a2c18')+R(4,22,13,2,'#4a2c18')+R(95,22,13,2,'#4a2c18')
++R(0,80,112,6,'#f0b73a')+T(26,44,shopB())+T(45,13,`<g class="bob">${catB('o')}</g>`)
++R(68,4,34,13,D)+R(69,5,32,11,'#fff')+R(65,11,4,3,D)+R(66,11,3,2,'#fff')
++`<text x="85" y="13.4" text-anchor="middle" font-family="Pixelify Sans,monospace" font-weight="700" font-size="8" fill="${D}">LUNAS!</text>`)};
+
+const SP={cat:e=>S(22,22,catB(e)),shop:()=>S(60,42,shopB()),scene,
+phone:()=>S(14,22,R(0,0,14,22,D)+R(2,3,10,15,'#fff7e6')+R(5,1,4,1,'#6b5b4a')+R(5,19,4,1,'#6b5b4a')+T(3,4,Q)+R(3,13,8,3,Y)),
+lap:()=>S(24,16,R(3,0,18,11,D)+R(5,2,3,1,Y)+R(9,2,8,1,'#8a7a66')+R(5,4,2,1,'#7fe3b0')+R(8,4,9,1,'#8a7a66')+R(5,6,2,1,'#7fe3b0')+R(8,6,6,1,'#8a7a66')+R(5,8,2,1,'#7fe3b0')+R(8,8,8,1,'#8a7a66')+R(0,11,24,2,D)+R(3,11,18,1,'#d9c9a3')+R(5,13,14,2,D))};
+$$('[data-s]').forEach(e=>e.innerHTML=SP[e.dataset.s](e.dataset.e));
+$$('.fi').forEach((e,i)=>e.innerHTML=card(i));
+
+// Pewarna sintaks sederhana untuk contoh kode
+const hl=t=>t.replace(/[&<]/g,m=>m=='&'?'&amp;':'&lt;').replace(/(\/\/.*)|("(?:[^"\\]|\\.)*"|'[^']*'|`[^`]*`)|\b(const|await|if|true|false)\b|\b(\d+)\b/g,
+(m,c,s,k)=>`<span class="${c?'c':s?'s':k?'k':'n'}">${m}</span>`);
+$$('pre[data-hl]').forEach(p=>p.innerHTML=hl(p.textContent));
+
+// Statistik publik (dari /api/public/stats)
+const nf=n=>new Intl.NumberFormat('id-ID').format(n);
+fetch('/api/public/stats').then(r=>r.json()).then(j=>{const d=j.data;
+$('#s1').textContent=nf(d.totalUsers);$('#s2').textContent='Rp '+nf(d.totalBalance);$('#s3').textContent=nf(d.totalSuccessTrx)}).catch(()=>{});
+
+// Footer: terlipat di ponsel, terbuka di desktop
+const mq=matchMedia('(min-width:900px)'),sync=()=>$$('.fcol').forEach(d=>d.open=mq.matches);sync();mq.addEventListener('change',sync);
+
+// Menu bantuan mengambang
+const fab=$('#fab'),fb=$('#fab button');
+const shut=()=>{fab.classList.remove('on');fb.setAttribute('aria-expanded','false')};
+fb.onclick=e=>{e.stopPropagation();fb.setAttribute('aria-expanded',String(fab.classList.toggle('on')))};
+document.addEventListener('click',e=>{if(!fab.contains(e.target))shut()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')shut()});
+})();
+</script>
 </body>
 </html>
