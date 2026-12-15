@@ -245,16 +245,6 @@ async function loadWebSettings(){
         $('#twitter-title').content=title;
         $('#brand-text').textContent=s.site_name;
       }
-      if(s.description){
-        $('#meta-desc').content=s.description;
-        $('#og-desc').content=s.description;
-        $('#twitter-desc').content=s.description;
-      }
-      if(s.favicon_url&&s.favicon_url!==DEFAULT_FAVICON)$('#favicon').href=s.favicon_url;
-      if(s.og_image){
-        $('#og-image').content=s.og_image;
-        $('#twitter-image').content=s.og_image;
-      }
       if(s.logo_url){
         const logo=$('#brand-logo');
         logo.src=s.logo_url;
