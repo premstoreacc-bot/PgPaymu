@@ -231,31 +231,6 @@ const iconSuccess=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 let isLocked=false;
 let countdownTimer;
 
-// Pengaturan dinamis website: endpoint dan field respons tetap dipertahankan.
-async function loadWebSettings(){
-  try{
-    const response=await fetch('/api/settings');
-    const result=await response.json();
-    if(result.success&&result.data){
-      const s=result.data;
-      if(s.site_name){
-        const title=`Daftar Akun - ${s.site_name}`;
-        $('#meta-title').textContent=title;
-        $('#og-title').content=title;
-        $('#twitter-title').content=title;
-        $('#brand-text').textContent=s.site_name;
-      }
-      if(s.logo_url){
-        const logo=$('#brand-logo');
-        logo.src=s.logo_url;
-        logo.style.display='block';
-        $('#brand-icon').style.display='none';
-      }
-    }
-  }catch(error){
-    console.error('Gagal memuat pengaturan website:',error);
-  }
-}
 
 function showToast(message,type='error'){
   const container=$('#toast-container');
