@@ -620,7 +620,18 @@ function getLogoUrl(bankName, logoSlug = '') {
   return slug ? `/api/logos/${encodeURIComponent(slug)}.svg` : '';
 }
 
-function handleLogoError(img, label) {
+function handleLogoError(img, label, slug = '') {
+  const step = Number(img.dataset.fallbackStep || '0');
+  if (slug && step === 0) {
+    img.dataset.fallbackStep = '1';
+    img.src = `https://cdn.jsdelivr.net/npm/idn-finlogos@2/dist/icons/${encodeURIComponent(slug)}.svg`;
+    return;
+  }
+  if (slug && step === 1) {
+    img.dataset.fallbackStep = '2';
+    img.src = `https://unpkg.com/idn-finlogos@2/dist/icons/${encodeURIComponent(slug)}.svg`;
+    return;
+  }
   const badge = document.createElement('span');
   badge.className = 'bank-logo-img';
   badge.style.display = 'inline-flex';
@@ -781,7 +792,7 @@ function renderBankOptions() {
         html += `<div class="select-group-label">E-Wallet</div>`;
         html += filteredEwallet.map(item => `
             <div class="option-item" onclick="selectBank('${escapeHtml(item.label)}', event)">
-                <img class="bank-logo-img" src="${getLogoUrl(item.label, item.slug)}" alt="${escapeHtml(item.label)}" loading="lazy" onerror="handleLogoError(this, '${escapeHtml(item.label)}')">
+                <img class="bank-logo-img" src="${getLogoUrl(item.label, item.slug)}" alt="${escapeHtml(item.label)}" loading="lazy" onerror="handleLogoError(this, '${escapeHtml(item.label)}', '${escapeHtml(item.slug)}')">
                 <span>${escapeHtml(item.label)}</span>
             </div>
         `).join('');
@@ -791,7 +802,7 @@ function renderBankOptions() {
         html += `<div class="select-group-label">Bank</div>`;
         html += filteredBank.map(item => `
             <div class="option-item" onclick="selectBank('${escapeHtml(item.label)}', event)">
-                <img class="bank-logo-img" src="${getLogoUrl(item.label, item.slug)}" alt="${escapeHtml(item.label)}" loading="lazy" onerror="handleLogoError(this, '${escapeHtml(item.label)}')">
+                <img class="bank-logo-img" src="${getLogoUrl(item.label, item.slug)}" alt="${escapeHtml(item.label)}" loading="lazy" onerror="handleLogoError(this, '${escapeHtml(item.label)}', '${escapeHtml(item.slug)}')">
                 <span>${escapeHtml(item.label)}</span>
             </div>
         `).join('');
@@ -808,10 +819,11 @@ function selectBank(val, e) {
     e.stopPropagation();
     selectedBankVal = val;
 
-    const logoUrl = getLogoUrl(val);
+    const slug = PAYMENT_SLUG_MAP[String(val || '').trim().toLowerCase()] || '';
+    const logoUrl = getLogoUrl(val, slug);
     const container = document.getElementById('selected-bank-container');
     container.innerHTML = `
-        ${logoUrl ? `<img class="bank-logo-img" src="${logoUrl}" alt="${escapeHtml(val)}" onerror="handleLogoError(this, '${escapeHtml(val)}')">` : ''}
+        ${logoUrl ? `<img class="bank-logo-img" src="${logoUrl}" alt="${escapeHtml(val)}" onerror="handleLogoError(this, '${escapeHtml(val)}', '${escapeHtml(slug)}')">` : ''}
         <span style="color:var(--ink); font-weight:800;">${escapeHtml(val)}</span>
     `;
 
@@ -893,11 +905,12 @@ function renderRekeningList() {
     savedAccounts.forEach(acc => {
         const item = document.createElement('div');
         item.className = 'rek-item';
-        const logoUrl = getLogoUrl(acc.bank, acc.logoSlug);
+        const slug = acc.logoSlug || PAYMENT_SLUG_MAP[String(acc.bank || '').trim().toLowerCase()] || '';
+        const logoUrl = getLogoUrl(acc.bank, slug);
 
         item.innerHTML = `
             <div class="rek-left">
-                ${logoUrl ? `<img class="rek-logo" src="${logoUrl}" alt="${escapeHtml(acc.bank)}" onerror="handleLogoError(this, '${escapeHtml(acc.bank)}')">` : ''}
+                ${logoUrl ? `<img class="rek-logo" src="${logoUrl}" alt="${escapeHtml(acc.bank)}" onerror="handleLogoError(this, '${escapeHtml(acc.bank)}', '${escapeHtml(slug)}')">` : ''}
                 <div class="rek-info">
                     <h4>${escapeHtml(acc.bank)} - ${escapeHtml(acc.number)}</h4>
                     <p>A/N ${escapeHtml(acc.name)}</p>
