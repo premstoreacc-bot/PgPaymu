@@ -2494,7 +2494,6 @@ app.get('/api/user/check-rekening', protect, async (req, res) => {
     }
 });
 
-// Proxy SVG logo agar tidak gagal/terblokir di browser klien (dengan cache 7 hari)
 app.get('/api/logos/:slug.svg', async (req, res) => {
     const slug = String(req.params.slug || '').replace(/[^a-z0-9-]/gi, '').toLowerCase();
     if (!slug) return res.status(400).send('Invalid slug');
@@ -2507,14 +2506,22 @@ app.get('/api/logos/:slug.svg', async (req, res) => {
     for (const url of sources) {
         try {
             const upstream = await axios.get(url, { responseType: 'text', timeout: 5000 });
+            let svg = String(upstream.data || '');
+
+            // Wajib ada xmlns agar browser mau merender SVG di dalam <img>
+            if (svg.includes('<svg') && !svg.includes('xmlns=')) {
+                svg = svg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+            }
+
             res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
             res.setHeader('Cache-Control', 'public, max-age=604800, s-maxage=604800');
-            return res.send(upstream.data);
+            return res.send(svg);
         } catch (_) {}
     }
 
     return res.status(404).send('Logo not found');
-});                     
+});
+
 
 app.get('/api/payment-channels', (req, res) => {
     res.json({
