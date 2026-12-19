@@ -302,6 +302,105 @@ const adminOnly = async (req, res, next) => {
 
 
 // ==========================================
+// MASTER LIST E-WALLET & BANK (SINGLE SOURCE OF TRUTH)
+// ==========================================
+const FINLOGOS_CDN_BASE = 'https://cdn.jsdelivr.net/npm/idn-finlogos@2/dist/icons';
+
+const EWALLET_CHANNELS = [
+    { label: 'ShopeePay', slug: 'shopee-pay' },
+    { label: 'AstraPay', slug: 'astra-pay' },
+    { label: 'DANA', slug: 'dana' },
+    { label: 'GoPay', slug: 'gopay' },
+    { label: 'i.saku', slug: 'i-saku' },
+    { label: 'KasPro (Maxim)', slug: 'kaspro' },
+    { label: 'LinkAja', slug: 'linkaja' },
+    { label: 'OVO', slug: 'ovo' }
+];
+
+const BANK_CHANNELS = [
+    { label: 'ANZ Panin', slug: 'anz' },
+    { label: 'Allo Bank', slug: 'allo' },
+    { label: 'Amar Bank', slug: 'amar-bank' },
+    { label: 'BCA', slug: 'bca' },
+    { label: 'BCA Syariah', slug: 'bca-syariah' },
+    { label: 'BNI', slug: 'bni' },
+    { label: 'BNP PARIBAS Indonesia', slug: 'bnp-paribas' },
+    { label: 'BPD NTB', slug: 'bank-bpd-ntb-syariah' },
+    { label: 'BPD Riau', slug: 'bank-bpd-riau-kepri' },
+    { label: 'BRI', slug: 'bri' },
+    { label: 'BTN', slug: 'btn' },
+    { label: 'BTPN Syariah', slug: 'btpn-syariah' },
+    { label: 'Bangkok Bank Public CO', slug: 'bangkok-bank' },
+    { label: 'Bank Aceh / Bank Aceh Syariah', slug: 'bank-bpd-aceh' },
+    { label: 'Bank Aladin Syariah', slug: 'aladin' },
+    { label: 'Bank Artha Graha INT', slug: 'bank-artha-graha-internasional' },
+    { label: 'Bank BJB Syariah', slug: 'bank-bjb-syariah' },
+    { label: 'Bank BPD DIY / Syariah', slug: 'bank-bpd-diy' },
+    { label: 'Bank BTN Syariah', slug: 'btn-syariah' },
+    { label: 'Bank Banten', slug: 'bank-bpd-banten' },
+    { label: 'Bank Bengkulu', slug: 'bank-bengkulu' },
+    { label: 'Bank Bumi Arta', slug: 'bank-bumi-artha' },
+    { label: 'Bank CIMB Niaga', slug: 'cimb-niaga' },
+    { label: 'Bank Capital Indonesia', slug: 'bank-capital' },
+    { label: 'Bank China Trust Indonesia (CTBC)', slug: 'ctbc-bank' },
+    { label: 'Bank Commonwealth', slug: 'commonwealth' },
+    { label: 'Bank DBS Indonesia (Digibank)', slug: 'dbs' },
+    { label: 'Bank Danamon', slug: 'danamon' },
+    { label: 'Bank Danamon Syariah', slug: 'danamon-syariah' },
+    { label: 'Bank Ganesha', slug: 'bank-ganesha' },
+    { label: 'Bank ICBC Indonesia', slug: 'icbc' },
+    { label: 'Bank INA Perdana', slug: 'bank-ina' },
+    { label: 'Bank Index Selindo', slug: 'bank-index-selindo' },
+    { label: 'Bank India Indonesia', slug: 'bank-of-india-indonesia' },
+    { label: 'Bank Jabar & Banten (BJB)', slug: 'bank-bjb' },
+    { label: 'Bank Jago / Syariah', slug: 'jago' },
+    { label: 'Bank Jambi / Syariah', slug: 'bank-bpd-jambi' },
+    { label: 'Bank Jateng / Syariah', slug: 'bank-bpd-jateng' },
+    { label: 'Bank Jatim / Syariah', slug: 'bank-bpd-jatim' },
+    { label: 'Bank Jtrust Indonesia', slug: 'j-trust-bank' },
+    { label: 'Bank KB Bukopin', slug: 'kb-bukopin' },
+    { label: 'Bank Kalbar / Syariah', slug: 'bank-bpd-kalbar' },
+    { label: 'Bank Kalsel / Syariah', slug: 'bank-bpd-kalsel' },
+    { label: 'Bank Lampung', slug: 'bank-lampung' },
+    { label: 'Bank Maluku Malut', slug: 'bank-bpd-maluku-malut' },
+    { label: 'Bank Mandiri', slug: 'mandiri' },
+    { label: 'Bank Mandiri Taspen', slug: 'mandiri-taspen' },
+    { label: 'Bank Maspion Indonesia', slug: 'bank-maspion' },
+    { label: 'Bank Mayapada International', slug: 'bank-mayapada' },
+    { label: 'Bank Maybank Syariah', slug: 'maybank' },
+    { label: 'Bank Mayora Indonesia', slug: 'bank-mayora' },
+    { label: 'Bank Mestika Dharma', slug: 'bank-mestika-dharma' },
+    { label: 'Bank Mizuho Indonesia', slug: 'mizuho-bank' },
+    { label: 'Bank Muamalat Indonesia', slug: 'muamalat' },
+    { label: 'Bank NTT', slug: 'bank-bpd-ntt' },
+    { label: 'Bank Nagari / Syariah', slug: 'bank-nagari' },
+    { label: 'Bank Nano Syariah', slug: 'nanobank-syariah' },
+    { label: 'Bank National NOBU', slug: 'nobu' },
+    { label: 'Bank Neo Commerce (BNC)', slug: 'bnc' },
+    { label: 'Bank Of America', slug: 'bank-of-america' },
+    { label: 'Bank Of China Limited', slug: 'bank-of-china' },
+    { label: 'Bank Panin', slug: 'paninbank' },
+    { label: 'Bank Panin Syariah', slug: 'panin-dubai-syariah' },
+    { label: 'Bank Papua', slug: 'bank-bpd-papua' },
+    { label: 'Bank Pembangunan Daerah Bali', slug: 'bank-bpd-bali' },
+    { label: 'Bank Pembangunan Daerah Sulawesi Utara Gorontalo (Bank BSG)', slug: 'bank-bpd-sulutgo' },
+    { label: 'Bank Permata / Syariah', slug: 'permata' },
+    { label: 'Bank QNB Indonesia', slug: 'qnb' },
+    { label: 'Mega', slug: 'mega' },
+    { label: 'OCBC / OCBC Syariah', slug: 'ocbc-nisp' },
+    { label: 'OK Bank Indonesia', slug: 'ok-bank' },
+    { label: 'Prima Bank', slug: 'prima-bank' },
+    { label: 'SMBC Indonesia (Jenius)', slug: 'bank-smbc-indonesia' },
+    { label: 'SeaBank', slug: 'seabank' },
+    { label: 'Standard Chartered Bank', slug: 'standard-chartered' },
+    { label: 'Superbank', slug: 'superbank' }
+];
+
+const PAYMENT_CHANNEL_MAP = new Map(
+    [...EWALLET_CHANNELS, ...BANK_CHANNELS].map(item => [item.label.toLowerCase(), item])
+);
+
+// ==========================================
 // 2. FUNGSI PEMBANTU: SENSOR PRIVASI
 // ==========================================
 function maskPrivasi(text) {
