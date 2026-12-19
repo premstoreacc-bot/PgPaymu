@@ -2516,6 +2516,15 @@ app.get('/api/logos/:slug.svg', async (req, res) => {
     return res.status(404).send('Logo not found');
 });                     
 
+app.get('/api/payment-channels', (req, res) => {
+    res.json({
+        success: true,
+        cdnBase: FINLOGOS_CDN_BASE,
+        ewallets: EWALLET_CHANNELS,
+        banks: BANK_CHANNELS
+    });
+});
+
 // ==========================================
 // 6. ROUTING HALAMAN HTML (SINGLE FILE)
 // ==========================================
