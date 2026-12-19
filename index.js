@@ -1016,37 +1016,56 @@ app.delete('/api/user/delete-account', protect, async (req, res) => {
 // ENDPOINT: PENGATURAN REKENING USER
 // ==========================================
 
-// A. Tambah Rekening Baru
 app.post('/api/user/add-account', protect, async (req, res) => {
     try {
-        const { bank, number, name } = req.body;
-        
-        if (!bank || !number || !name) {
-            return res.status(400).json({ success: false, message: 'Harap lengkapi semua data rekening.' });
+        await connectDB();
+        const rawBank = String(req.body.bank || '').trim();
+        const number = String(req.body.number || '').replace(/\s+/g, '');
+        const name = String(req.body.name || '').trim();
+
+        const channel = PAYMENT_CHANNEL_MAP.get(rawBank.toLowerCase());
+        if (!channel) {
+            return res.status(400).json({ success: false, message: 'Jenis bank atau e-Wallet tidak didukung.' });
         }
-
-        const user = await User.findById(req.user._id);
-
-        if (user.accounts && user.accounts.length >= 4) {
-            return res.status(400).json({ success: false, message: 'Batas maksimal 4 rekening telah tercapai.' });
+        if (!/^\d{6,20}$/.test(number)) {
+            return res.status(400).json({ success: false, message: 'Nomor rekening/e-Wallet tidak valid.' });
+        }
+        if (name.length < 2) {
+            return res.status(400).json({ success: false, message: 'Nama pemilik rekening wajib diisi.' });
         }
 
         const newAccount = {
             id: Date.now().toString(),
-            bank,
+            bank: channel.label,
+            logoSlug: channel.slug,
             number,
             name
         };
 
-        user.accounts.push(newAccount);
-        await user.save();
+        const updatedUser = await User.findOneAndUpdate(
+            {
+                _id: req.user._id,
+                'accounts.3': { $exists: false },
+                accounts: { $not: { $elemMatch: { bank: channel.label, number } } }
+            },
+            { $push: { accounts: newAccount } },
+            { new: true }
+        ).select('accounts');
 
-        res.json({ success: true, message: 'Rekening berhasil disimpan!', data: user.accounts });
+        if (!updatedUser) {
+            return res.status(400).json({
+                success: false,
+                message: 'Gagal menambah rekening: batas maksimal 4 rekening atau rekening sudah terdaftar.'
+            });
+        }
+
+        return res.json({ success: true, message: 'Rekening berhasil disimpan!', data: updatedUser.accounts });
     } catch (error) {
         console.error(error);
-        res.status(500).json({ success: false, message: 'Gagal menyimpan rekening ke database.' });
+        return res.status(500).json({ success: false, message: 'Gagal menyimpan rekening ke database.' });
     }
 });
+
 
 // B. Ambil Daftar Rekening
 app.get('/api/user/get-accounts', protect, async (req, res) => {
@@ -2475,7 +2494,27 @@ app.get('/api/user/check-rekening', protect, async (req, res) => {
     }
 });
 
-                     
+// Proxy SVG logo agar tidak gagal/terblokir di browser klien (dengan cache 7 hari)
+app.get('/api/logos/:slug.svg', async (req, res) => {
+    const slug = String(req.params.slug || '').replace(/[^a-z0-9-]/gi, '').toLowerCase();
+    if (!slug) return res.status(400).send('Invalid slug');
+
+    const sources = [
+        `${FINLOGOS_CDN_BASE}/${slug}.svg`,
+        `https://unpkg.com/idn-finlogos@2/dist/icons/${slug}.svg`
+    ];
+
+    for (const url of sources) {
+        try {
+            const upstream = await axios.get(url, { responseType: 'text', timeout: 5000 });
+            res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
+            res.setHeader('Cache-Control', 'public, max-age=604800, s-maxage=604800');
+            return res.send(upstream.data);
+        } catch (_) {}
+    }
+
+    return res.status(404).send('Logo not found');
+});                     
 
 // ==========================================
 // 6. ROUTING HALAMAN HTML (SINGLE FILE)
