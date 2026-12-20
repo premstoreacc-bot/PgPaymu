@@ -48,11 +48,12 @@ const userSchema = new mongoose.Schema({
     // Waktu Terdaftar (Tanggal, Bulan, Tahun, Jam, Menit, Detik)
     createdAt: { type: Date, default: Date.now },
 
-    // Tempat penyimpanan rekening e-Wallet (Maksimal 4 akun)
+    // Tempat penyimpanan rekening e-Wallet & Bank (Maksimal 4 akun)
     accounts: {
         type: [{
             id: { type: String },
-            bank: { type: String, enum: ['OVO', 'DANA', 'GoPay', 'ShopeePay'], required: true },
+            bank: { type: String, required: true },
+            logoSlug: { type: String },
             number: { type: String, required: true },
             name: { type: String, required: true },
             createdAt: { type: Date, default: Date.now }
@@ -60,13 +61,12 @@ const userSchema = new mongoose.Schema({
         validate: [arrayLimit, 'Maksimal hanya 4 rekening yang diizinkan.']
     },
     
-        // (Tambahkan di bawah field apiKey atau role)
+    // (Tambahkan di bawah field apiKey atau role)
     isApiActive: { type: Boolean, default: true }, // Status on/off API
     telegramWhitelist: { 
         type: [String], 
         validate: [val => val.length <= 3, 'Maksimal 3 ID Telegram diizinkan'] 
     },
-
 
     // Statistik Transaksi
     totalTransactions: { type: Number, default: 0 },
@@ -80,6 +80,7 @@ function arrayLimit(val) {
 }
 
 const User = mongoose.models.User || mongoose.model('User', userSchema);
+
 
 
 
@@ -1077,20 +1078,26 @@ app.get('/api/user/get-accounts', protect, async (req, res) => {
     }
 });
 
-// C. Hapus Rekening
 app.delete('/api/user/delete-account/:id', protect, async (req, res) => {
     try {
-        const user = await User.findById(req.user._id);
-        
-        // Filter out the account to delete
-        user.accounts = user.accounts.filter(acc => acc.id !== req.params.id);
-        await user.save();
+        await connectDB();
+        const updatedUser = await User.findByIdAndUpdate(
+            req.user._id,
+            { $pull: { accounts: { id: req.params.id } } },
+            { new: true }
+        ).select('accounts');
 
-        res.json({ success: true, message: 'Rekening berhasil dihapus.', data: user.accounts });
+        if (!updatedUser) {
+            return res.status(404).json({ success: false, message: 'User tidak ditemukan.' });
+        }
+
+        res.json({ success: true, message: 'Rekening berhasil dihapus.', data: updatedUser.accounts });
     } catch (error) {
+        console.error('Delete account error:', error);
         res.status(500).json({ success: false, message: 'Gagal menghapus rekening.' });
     }
 });
+
 
 // ==========================================
 // 3. ENDPOINT ADMIN: UPDATE STATUS WITHDRAW
