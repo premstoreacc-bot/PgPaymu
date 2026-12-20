@@ -6,20 +6,20 @@
 <meta name="theme-color" content="#ff8a1f">
 <meta name="color-scheme" content="light">
 <title>Rekening e-Wallet — Paymu</title>
-<meta name="description" content="Kelola rekening bank dan e-wallet tujuan penarikan saldo di dashboard merchant Paymu.">
+<meta name="description" content="Kelola rekening e-wallet dan bank tujuan penarikan dana merchant Paymu: tambah, lihat, dan hapus hingga 4 rekening.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="application-name" content="Paymu">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paymu">
 <meta property="og:locale" content="id_ID">
 <meta property="og:title" content="Rekening e-Wallet — Paymu">
-<meta property="og:description" content="Atur rekening bank dan e-wallet tujuan pencairan dana merchant Paymu dengan cepat dan rapi.">
+<meta property="og:description" content="Atur hingga 4 rekening e-wallet dan bank untuk pencairan saldo merchant Paymu.">
 <meta property="og:url" content="https://pg-paymu.vercel.app/member/pengaturan/rekening">
 <meta property="og:image" content="https://pg-paymu.vercel.app/asets/og-image-rekening.png">
-<meta property="og:image:alt" content="Paymu — Pengaturan rekening bank dan e-wallet">
+<meta property="og:image:alt" content="Paymu — Pengaturan rekening e-wallet untuk penarikan dana">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rekening e-Wallet — Paymu">
-<meta name="twitter:description" content="Atur rekening bank dan e-wallet tujuan pencairan dana merchant Paymu dengan cepat dan rapi.">
+<meta name="twitter:description" content="Atur hingga 4 rekening e-wallet dan bank untuk pencairan saldo merchant Paymu.">
 <meta name="twitter:image" content="https://pg-paymu.vercel.app/asets/og-image-rekening.png">
 <link rel="canonical" href="https://pg-paymu.vercel.app/member/pengaturan/rekening">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23ff8a1f' d='M0 0h2v1h4V0h2v7H0z'/%3E%3Cpath fill='%23231a12' d='M2 3h1v1H2zm3 0h1v1H5z'/%3E%3C/svg%3E">
@@ -33,11 +33,14 @@
 html{background:#f0b73a;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;position:relative;overflow-x:hidden;padding-bottom:calc(var(--navh) + env(safe-area-inset-bottom));color:var(--ink);font:400 15px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;background:linear-gradient(#cfe8ff,#d9ecff 18%,#fff3dc 58%,#ffd98a 86%,#f0b73a);-webkit-font-smoothing:antialiased}
 body:before{content:"";position:absolute;inset:0;pointer-events:none;background:conic-gradient(rgba(255,255,255,.5) 25%,transparent 0 50%,rgba(255,255,255,.5) 0 75%,transparent 0) 0 0/8px 8px;-webkit-mask-image:linear-gradient(transparent 25%,#000 80%);mask-image:linear-gradient(transparent 25%,#000 80%)}
-h1,h2,h3,p{margin:0}a{color:inherit}button,input{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .wrap{position:relative;width:min(1040px,100% - 32px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sp{display:block;font-style:normal}.sp svg{display:block;width:100%;height:auto}
-.ic{display:block;width:24px;height:24px;flex:none;color:var(--ink)}
+.ic{width:24px;height:24px;flex:none;color:var(--ink)}
 .top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:2px solid #efe7d8}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px}
 .brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;font:700 22px/1 "Pixelify Sans",monospace}
@@ -55,63 +58,56 @@ h1,h2,h3,p{margin:0}a{color:inherit}button,input{font:inherit;color:inherit}
 .mh b,.mh small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mh small{color:var(--mut);font-size:12.5px}
 .mi{display:flex;align-items:center;gap:12px;width:100%;padding:10px;background:none;border:0;text-align:left;text-decoration:none;font-weight:600;cursor:pointer}
-.mi:hover{background:var(--cr)}.mi.out{color:#b3321c}.mi.out .ic{color:#b3321c}
-.g{display:grid;gap:18px;padding:22px 0 34px}.g>*{min-width:0}
-.col{display:flex;flex-direction:column;gap:18px}
+.mi:hover,.mi[aria-current]{background:var(--cr)}
+.mi.out{color:#b3321c}
+main{display:flex;flex-direction:column;gap:18px;padding:22px 0 34px}
+.rg{display:grid;gap:18px;align-items:start}
 .cd{background:#fff;border:2px solid var(--br);box-shadow:0 4px 0 #cbbd9f;padding:18px 20px}
 .nh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .t{display:flex;align-items:center;gap:10px;min-width:0;font:700 clamp(19px,3vw,23px)/1.2 "Pixelify Sans",monospace}
 .ti{width:30px;height:30px;flex:none;color:var(--ink)}
-.cnt{padding:1px 10px;background:var(--am);border:2px solid var(--br);font:700 14px/1.6 "Pixelify Sans",monospace;white-space:nowrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:48px;padding:.6em 1.4em;color:var(--ink);background:var(--am);border:2px solid var(--br);box-shadow:0 4px 0 var(--br);font:700 15px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:.6em 1.4em;color:var(--ink);background:var(--am);border:2px solid var(--br);box-shadow:0 4px 0 var(--br);font:700 15px "Plus Jakarta Sans",sans-serif;text-decoration:none;cursor:pointer}
 .btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--br)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
-.btn.wide{width:100%}.btn.dg{background:#e0553a;color:#fff}
-.btn.ld:before{content:"";width:14px;height:14px;border:3px solid var(--br);border-right-color:transparent;border-radius:50%;animation:spn .8s linear infinite}
-@keyframes spn{to{transform:rotate(1turn)}}
-.fg{position:relative;display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
-.fg label{font-size:13px;font-weight:700;color:var(--mut)}
-.in{width:100%;min-height:48px;padding:.6em .9em;background:#fffaf0;border:2px solid var(--br);border-radius:0;font:600 15px "Plus Jakarta Sans",sans-serif;color:var(--ink)}
-.in.mono{font-family:"Space Mono",monospace;font-weight:700}
-.in::placeholder{color:#b3a68c;font-weight:500}
-.in:focus{border-color:var(--ink);box-shadow:0 3px 0 var(--am)}
-.in:disabled,.sb:disabled{opacity:.55;cursor:not-allowed}
-.sb{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;padding:.4em .9em;text-align:left;background:#fffaf0;border:2px solid var(--br);cursor:pointer;font-weight:600}
-.sb[aria-expanded=true]{border-color:var(--ink);box-shadow:0 3px 0 var(--am)}
-.sb:after{content:"";flex:none;width:16px;height:16px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23231a12' stroke-width='2.6'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");transition:transform .2s}
-.sb[aria-expanded=true]:after{transform:rotate(180deg)}
-.v{display:flex;align-items:center;gap:10px;min-width:0}
-.v span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ph{color:#b3a68c;font-weight:500}
-.dd{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);max-height:min(340px,52dvh);overflow-y:auto;background:#fff;border:2px solid var(--br);box-shadow:0 4px 0 var(--br)}
-.sw{position:sticky;top:0;z-index:1;padding:8px;background:var(--cr);border-bottom:2px solid #efe7d8}
-.sw .in{min-height:40px;font-size:14px}
-.gl{padding:5px 12px;background:#f4ecd9;color:#6b5a3a;font:700 13px/1.5 "Pixelify Sans",monospace}
-.op{display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px;background:none;border:0;border-top:2px solid #efe7d8;text-align:left;font-weight:600;cursor:pointer}
-.gl+.op{border-top:0}
-.op:hover,.op:focus-visible{background:var(--cr)}
-.nf{padding:18px;text-align:center;color:var(--mut)}
-.lg{display:block;width:36px;height:36px;flex:none;object-fit:contain;padding:4px;background:#fff;border:2px solid #efe7d8}
-.lg.fb{display:grid;place-items:center;padding:0;background:var(--cr);border-color:var(--br);color:var(--br);font:700 14px/1 "Pixelify Sans",monospace}
-.sb .lg{width:32px;height:32px}
-.hint{margin-bottom:14px;padding:8px 12px;background:#ffe8c2;border:2px solid var(--br);color:#5b3d00;font-size:13.5px;font-weight:600}
-.ri{display:flex;align-items:center;gap:12px;padding:12px;background:#fffaf0;border:2px solid var(--br);box-shadow:0 3px 0 #cbbd9f}
-.ri+.ri{margin-top:12px}
-.ri .lg{width:46px;height:46px;padding:5px}
-.rf{flex:1;min-width:0}
-.rf b,.rf small,.rf code{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rf code{font:700 13.5px "Space Mono",monospace;color:#6b5a3a}
-.rf small{color:var(--mut);font-size:12.5px;font-weight:500}
+.btn.sm{min-height:42px;padding:.3em 1.1em;font-size:14px}
+.btn.alt{background:#fff}.btn.dn{color:#fff;background:#d9482b}
+.ib{display:grid;place-items:center;flex:none;width:32px;height:32px;background:#fff;border:2px solid var(--br)}
+.ib .ic{width:24px;height:24px}
+form{display:flex;flex-direction:column;gap:16px}
+form .btn{width:100%}
+label{display:block;margin-bottom:8px;font-weight:600}
+.in{display:block;width:100%;min-height:50px;padding:11px 14px;color:var(--ink);background:#fff;border:2px solid var(--br);border-radius:0;font:600 16px "Plus Jakarta Sans",sans-serif}
+.in::placeholder{color:#9a8f7b;font-weight:400}
+.in:focus,.in:focus-visible{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px var(--am)}
+.in:disabled{opacity:.55;cursor:not-allowed}
+.mono{font-family:"Space Mono",monospace;font-weight:700;letter-spacing:.03em}
+.pkb{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 12px;text-align:left;cursor:pointer}
+.pkb>span:not(.lt){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pkb.ph>span:not(.lt){color:#9a8f7b;font-weight:400}
+.pkb:after{content:"";flex:none;width:18px;height:18px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6254' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+.lt{display:grid;place-items:center;flex:none;width:40px;height:40px;overflow:hidden;background:#fff;border:2px solid var(--br);font:700 13px/1 "Pixelify Sans",monospace;color:var(--ink)}
+.lt img{display:block;width:100%;height:100%;padding:5px;object-fit:contain}
+.lt.lg{width:52px;height:52px}
+.full{padding:10px 12px;background:#ffe8c2;border:2px solid var(--br);font-size:14px;font-weight:600;color:#5b3d00}
+.slots{display:inline-flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;font-weight:600;white-space:nowrap}
+.sq{display:inline-flex;gap:4px}.sq i{width:12px;height:12px;background:#fff;border:2px solid var(--br)}.sq i.f{background:var(--am)}
+.slots b{color:var(--ink)}
+.rl{list-style:none;margin:0;padding:0}
+.ri{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:2px solid #efe7d8}
+.ri:first-child{border-top:0;padding-top:0}
+.rt{flex:1;min-width:0}
+.rt b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;line-height:1.35}
+.rt .no{display:block;font:700 14px "Space Mono",monospace;overflow-wrap:anywhere}
+.rt small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut);font-size:13px}
 .del{display:grid;place-items:center;flex:none;width:42px;height:42px;padding:0;color:#b3321c;background:#fff;border:2px solid var(--br);box-shadow:0 3px 0 var(--br);cursor:pointer}
-.del svg{width:20px;height:20px}.del:hover{background:#ffd9d2}
 .del:active{transform:translateY(2px);box-shadow:0 1px 0 var(--br)}
-.empty{padding:24px 12px;text-align:center;color:var(--mut);font-weight:600;border:2px dashed #cbbd9f}
+.del svg{width:18px;height:18px}
+.emp{display:grid;justify-items:center;gap:10px;padding:26px 14px;border:2px dashed #cbbd9f;text-align:center;color:var(--mut);font-weight:600}
+.emp .sp{width:56px}
 .al{display:flex;align-items:flex-start;gap:14px;background:#ffe8c2}
-.al i{display:grid;place-items:center;flex:none;width:34px;height:34px;background:var(--am);border:2px solid var(--br);font:700 20px/1 "Pixelify Sans",monospace;font-style:normal}
-.al h3{margin-bottom:4px;font:700 15px/1.4 "Plus Jakarta Sans",sans-serif}
-.ck{display:grid;gap:4px;margin:0;padding:0;list-style:none;color:#5b3d00;font-size:14px}
-.ck li{display:flex;gap:10px}
-.ck li:before{content:"";flex:none;width:8px;height:8px;margin-top:.5em;background:var(--br)}
+.al .ib{width:44px;height:44px}.al .ib .ic{width:32px;height:32px}
+.al h3{margin-bottom:2px;font:700 15px/1.4 "Plus Jakarta Sans",sans-serif}
+.al p{color:#5b3d00;font-size:14px}.al strong{font-weight:700}
 .stage{position:relative;margin-top:auto;overflow:hidden}
 .stage:after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(min(100vw,600px)*8/112);background:#f0b73a}
 .st{position:relative;z-index:1;width:min(100%,600px);margin:0 auto}
@@ -127,7 +123,6 @@ h1,h2,h3,p{margin:0}a{color:inherit}button,input{font:inherit;color:inherit}
 .dock .on:before{content:"";position:absolute;top:-2px;left:14px;right:14px;height:4px;background:var(--am)}
 .ov{position:fixed;inset:0;z-index:60;display:none;background:rgba(35,26,18,.6)}
 .ov.on{display:block}
-.mid{align-items:center;justify-content:center;padding:18px}.mid.on{display:flex}
 .sheet{position:absolute;left:0;right:0;bottom:0;max-height:90dvh;overflow-y:auto;padding:0 20px calc(22px + env(safe-area-inset-bottom));color:var(--cr);background:var(--dk);border-top:3px solid var(--bd);animation:up .24s cubic-bezier(.2,.9,.25,1)}
 @keyframes up{from{opacity:0;transform:translateY(28px)}}
 .shh{display:flex;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:2px solid #3b3122}
@@ -136,20 +131,37 @@ h1,h2,h3,p{margin:0}a{color:inherit}button,input{font:inherit;color:inherit}
 .x svg{width:18px;height:18px}
 .row{display:flex;align-items:center;gap:14px;padding:13px 0;color:var(--cr);border-bottom:2px solid #3b3122;text-decoration:none;font-weight:600;font-size:16px}
 .row:hover{background:rgba(255,255,255,.04)}
-.row .ic{width:28px;height:28px;color:var(--cr)}
-.row:after{content:"";flex:none;width:18px;height:18px;margin-left:auto;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9bda6' stroke-width='2.4'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E")}
-.row.cur{margin-inline:-20px;padding-inline:20px;background:rgba(255,176,46,.14);box-shadow:inset 4px 0 0 var(--am)}
-.lab{margin:18px 0 2px;color:#bfb299;font-size:14px;font-weight:600}
+.row[aria-current]{padding-left:12px;box-shadow:inset 4px 0 0 var(--am)}
+.row:after,.pk.sel:after{content:"";flex:none;width:18px;height:18px;margin-left:auto;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9bda6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E")}
+.row .ic{width:30px;height:30px;color:var(--cr)}
+.lab{display:flex;align-items:center;gap:10px;margin:18px 0 2px;color:#bfb299;font-size:14px;font-weight:600}
+.lab .ic{width:22px;height:22px;color:#bfb299}
 .out2{display:block;width:100%;min-height:50px;margin-top:22px;color:var(--cr);background:none;border:2px solid var(--bd);box-shadow:0 4px 0 #3b3122;font:700 16px "Plus Jakarta Sans",sans-serif;cursor:pointer}
 .out2:active{transform:translateY(3px);box-shadow:0 1px 0 #3b3122}
-.mbox{width:min(400px,100%);background:#fff;border:2px solid var(--br);box-shadow:0 6px 0 var(--br);animation:pop .22s ease}
+.pkh{position:sticky;top:0;z-index:2;margin:0 -20px;padding:0 20px 12px;background:var(--dk)}
+.pkh .shh{border-bottom:0;padding-bottom:12px}
+.srch{display:block;width:100%;min-height:48px;padding:10px 14px;color:var(--cr);background:transparent;border:2px solid #3b3122;border-radius:0;font:500 16px "Plus Jakarta Sans",sans-serif;outline:0}
+.srch:focus{border-color:var(--am)}.srch::placeholder{color:#8f836d}
+.glab{margin:14px 0 2px;color:#bfb299;font-size:14px;font-weight:600}
+.pk{display:flex;align-items:center;gap:14px;width:100%;padding:10px 0;color:var(--cr);background:none;border:0;border-bottom:2px solid #3b3122;text-align:left;font-weight:600;font-size:16px;cursor:pointer}
+.pk:hover,.pk:focus-visible{background:rgba(255,255,255,.04)}
+.pk .lt{width:44px;height:44px}
+.pk.sel:after{width:12px;height:12px;background:var(--am)}
+.none{padding:24px 0;color:#bfb299;text-align:center}
+#del-ov{align-items:center;justify-content:center;padding:18px}
+#del-ov.on{display:flex}
+.mbox{display:flex;flex-direction:column;width:min(440px,100%);max-height:86dvh;background:#fff;border:2px solid var(--br);box-shadow:0 6px 0 var(--br);animation:pop .22s ease}
 @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
-.mhd{padding:14px 18px;color:#fff5e1;background:var(--dk)}
+.mhd{padding:16px 18px;color:#fff5e1;background:var(--dk)}
 .mhd h3{font:700 18px/1.4 "Plus Jakarta Sans",sans-serif}
-.mb{padding:18px;font-weight:500}
-.mf{display:flex;gap:12px;padding:14px 18px;border-top:2px solid #efe7d8}.mf .btn{flex:1}
-.toast{position:fixed;z-index:80;left:50%;top:calc(env(safe-area-inset-top) + 74px);max-width:min(420px,100% - 32px);padding:10px 16px;color:#fff5e1;background:var(--dk);border:2px solid var(--bd);border-left:8px solid var(--c,var(--am));box-shadow:0 4px 0 rgba(35,26,18,.25);font-size:14px;font-weight:600;opacity:0;pointer-events:none;transform:translate(-50%,-8px);transition:.25s}
-.toast.on{opacity:1;transform:translate(-50%,0)}.toast.ok{--c:#2f9e5f}.toast.er{--c:#e0553a}
+.mb{padding:18px;line-height:1.7;font-weight:500;overflow-wrap:anywhere}
+.mf{display:flex;justify-content:flex-end;gap:12px;padding:14px 18px;border-top:2px solid #efe7d8}
+.toast-container{position:fixed;top:16px;right:16px;z-index:10000;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+.toast{display:flex;align-items:center;gap:10px;max-width:min(360px,calc(100vw - 32px));padding:12px 14px;color:var(--cr);background:var(--dk);border:2px solid var(--bd);box-shadow:4px 4px 0 rgba(35,26,18,.3);font-size:14px;font-weight:600;opacity:0;transform:translateY(-8px);transition:opacity .22s,transform .22s}
+.toast.show{opacity:1;transform:none}
+.tic{display:grid;place-items:center;width:22px;height:22px;flex:none}.tic svg{width:14px;height:14px}
+.toast.success .tic{background:#1f8a5b}.toast.error .tic{background:#d94b4b}
+@media(max-width:520px){.toast-container{left:16px;align-items:stretch}.toast{max-width:100%}}
 @media(max-width:359px){.tag{display:none}}
 @media(min-width:700px){
 :root{--navh:70px}
@@ -157,24 +169,26 @@ body{padding-bottom:calc(var(--navh) + 40px)}
 .dock{left:50%;right:auto;bottom:16px;width:min(560px,100% - 48px);transform:translateX(-50%);border:2px solid var(--br);box-shadow:0 4px 0 var(--br)}
 .sheet{width:min(520px,100%);margin-inline:auto;bottom:16px;border:3px solid var(--bd)}
 }
-@media(min-width:860px){.g{grid-template-columns:1fr 1fr;align-items:start}}
+@media(min-width:900px){.rg{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}}
 @media(prefers-reduced-motion:reduce){.bob,.sheet,.mbox{animation:none}*{transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-<symbol id="i-home" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path fill="#f4b53f" d="M12 3 3 11h18z"/><path fill="#ef7d2d" d="M5 11h14v9H5z"/><path fill="#178a86" d="M10 14h4v6h-4z"/></symbol>
-<symbol id="i-dep" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path fill="#f4b53f" d="M9 3h6v7h3l-6 6-6-6h3z"/><path fill="#ef7d2d" d="M4 18h16v3H4z"/></symbol>
-<symbol id="i-his" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path fill="#fff3dc" d="M6 3h12v18l-2-2-2 2-2-2-2 2-2-2-2 2z"/><path fill="#f4b53f" d="M9 6h6v3H9z"/><path fill="none" d="M9 13h6M9 16h4"/></symbol>
-<symbol id="i-more" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path fill="#f4b53f" d="M4 4h7v7H4z"/><path fill="#ef7d2d" d="M13 4h7v7h-7z"/><path fill="#de4b3a" d="M4 13h7v7H4z"/><path fill="#178a86" d="M13 13h7v7h-7z"/></symbol>
-<symbol id="i-wd" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path fill="#de4b3a" d="M12 3l6 6h-3v7H9V9H6z"/><path fill="#f4b53f" d="M4 18h16v3H4z"/></symbol>
-<symbol id="i-api" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path fill="#f4b53f" d="M2 4h20v16H2z"/><path fill="none" d="M9 9l-3 3 3 3M15 9l3 3-3 3"/></symbol>
-<symbol id="i-ch" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path fill="#f4b53f" d="M3 9h5l9-5v16l-9-5H3z"/><path fill="#de4b3a" d="M7 15l1 6h3l-1-5z"/><path fill="none" d="M20 10v4"/></symbol>
-<symbol id="i-cs" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path fill="none" d="M4 14v-3l3-6h10l3 6v3"/><path fill="#f4b53f" d="M3 13h4v6H3zM17 13h4v6h-4z"/><path fill="none" d="M19 19v2h-6"/></symbol>
-<symbol id="i-acc" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path fill="#ef7d2d" d="M12 3 3 8h18z"/><path fill="#f4b53f" d="M5 11h3v7H5zM10.5 11h3v7h-3zM16 11h3v7h-3z"/><path fill="#6b3323" d="M3 20h18v1H3z"/></symbol>
-<symbol id="i-pro" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path fill="#f4b53f" d="M8 4h8v8H8z"/><path fill="#de4b3a" d="M4 21v-3l3-3h10l3 3v3z"/></symbol>
-<symbol id="i-wal" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path fill="#178a86" d="M3 7h18v13H3z"/><path fill="#f4b53f" d="M3 7l2-3h12v3z"/><path fill="#fff3dc" d="M14 11h7v4h-7z"/></symbol>
-</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-wal" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path fill="#6B3323" d="M12.7 2.1v.1l.3 .6 .2 .8 1 .2-.2-.5-.3-.5-.5-.4zM20.4 5.8l.4 .9 .1 .8-.7 2.7 .4 .3 .5 .6 .2 .6 .2 .6-.1 6.7-.3 .9-.5 .7-.8 .6-.4 .2-.7 .1h-14.2l-.9-.2-.4-.2-.6-.3 .2 .4 .4 .5 .9 .6 .8 .3 .6 .1h14.3l.6-.1 .6-.3 .7-.5 .6-.8 .3-1 .1-6.8-.2-.6-.2-.6-.8-1 .6-2.4v-.4l-.1-.7-.3-.5-.4-.5-.3-.4z"/><path fill="#F4B53F" d="M10.6 3l-6 1.3-.3 .2-.1 .3 .2 1 .1 .1h6.2l.3-1 .5-.7-.1-.8-.1-.2-.3-.2zM13 5.4l-.4 .1-.1 .4h2.5l.2-.1-1.9-.4z"/><path fill="#EF7D2D" d="M4.6 6.4l-.1 .1 .5 2.4h4.9l.7-2.4v-.1zM12.3 6.4l-.6 2.5h7l.4-1.5-.1-.4-.3-.3-1.3-.3z"/><path fill="#DE4B3A" d="M5.2 9.5v.2h.1 4.4 .1v-.2zM11.5 9.5v.2h7l.1-.2zM4.2 11.4l-.5 .4h15.7l-.4-.3-.5-.1z"/><path fill="#178A86" d="M3.4 12.5v.1 6.1l.1 .3 .2 .4 .5 .2 .4 .1h14l.6-.2 .3-.2 .2-.4v-.5l-2-.1-.7-.2-.5-.3-.4-.4-.4-.5-.2-.6v-.5-.6l.3-.6 .3-.4 .4-.4 .5-.3 .7-.2 2-.1v-.7zM18 14.9l-.5 .1-.3 .4-.1 .5 .3 .5 .2 .2 .3 .1h1.8v-1.8z"/><path d="M10.48 .95l-6.48 1.39-.4 .17-.52 .37-.3 .32-.31 .48-.23 .72-.03 .72 .91 4.56-.8 .61-.4 .48-.31 .59-.21 .8-.01 6.64 .05 .4 .21 .64 .26 .48 .33 .4 .7 .56 .73 .32 .81 .12 14.32-.01 .64-.11 .56-.23 .32-.18 .47-.39 .49-.64 .32-.72 .12-.8-.02-6.48-.12-.56-.24-.56-.22-.35-.59-.61-.02-.08 .59-2.4-.01-.64-.22-.72-.29-.48-.27-.32-.39-.31-.48-.25-6-1.53-.19-.63-.18-.4-.33-.48-.34-.32-.48-.3-.4-.16-.56-.11zM10.36 3.36l.36-.07 .24 .1 .08 .13 .13 .64-.37 .5-.21 .46-1.12 4.24h-3.99l-.92-4.4v-.16l.08-.16 .24-.11zM12.91 5.76l.13-.06h.16l5.44 1.4 .11 .18v.16l-.5 1.92h-6.33l.85-3.36zM4.35 11.76l14.13-.03 .4 .07 .24 .17 .15 .19 .1 .32-.01 .36-1.36 .04-.56 .06-.64 .22-.56 .34-.48 .48-.36 .58-.21 .64-.06 .8 .14 .72 .26 .56 .42 .56 .45 .37 .4 .23 .56 .2 .64 .08 1.28 .01 .05 .07-.05 .11-.14 .21-.18 .14-.4 .11h-13.92l-.48-.1-.26-.23-.17-.4v-6.16l.06-.24 .16-.24zM17.81 15.28l.27-.05 1.28 .03v1.09l-1.28 .02-.32-.08-.21-.21-.07-.32 .12-.31z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path fill="#6B3323" d="M13 3l8.6 6.8 .3 .4 .1 .4-.2 .4-.2 .3-.4 .2-.6-.1-1.1-.9v.1 8.1l-.2 .7-.2 .5-.3 .5-.6 .5-.8 .4-.6 .2h-10.3l-.9-.2-.4-.2-.6-.3 .1 .2 .3 .4 .4 .5 .6 .4 .6 .2 .9 .2h10.3l.7-.2 .9-.4 .6-.6 .3-.5 .2-.5 .2-.7v-7.7-.1l.7 .5 .3 .1 .4 .1 .4-.1 .4-.3 .2-.4 .1-.5-.1-.4-.4-.4zM3.6 10.5l-1.1 .9-.7 .1 .2 .6 .4 .4 .6 .2 .4-.1 .2-.1z"/><path fill="#F4B53F" d="M11.5 4.1l-5.3 4.2v.1h10.7v-.1z"/><path fill="#EF7D2D" d="M5.4 8.9v.1 2.8 .1h12.2l.1-.1v-2.8l-.1-.1z"/><path fill="#DE4B3A" d="M5.4 12.5v.1 2.5 .1h2.4l.1 .4h.3l.2-1 .5-.7 .8-.5 .9-.2h2.2l.9 .3 .5 .4 .4 .5 .2 .6 .1 .6h.3l.1-.4h2.4v-.1-2.6zM10.6 14.9l-.4 .1-.2 .1-.1 .3v.2h3.3v-.1l-.1-.4-.4-.2z"/><path fill="#178A86" d="M5.4 16v.1 2.4l.1 .5 .1 .3 .4 .3 .3 .1h1.9v-3.6-.1zM9.9 16v3.7h3.3v-3.7zM14.9 16v3.7h1.7l.6-.2 .4-.4 .1-.5v-2.6z"/><path d="M11.28 1.91l-.48 .24-9.44 7.45-.24 .23-.15 .25-.09 .4 .07 .48 .25 .4 .4 .28 .4 .08 .4-.05 .31-.15 .67-.48v7.52l.05 .56 .16 .56 .18 .4 .26 .4 .53 .54 .56 .36 .88 .3 .56 .04h10.16l.8-.15 .72-.33 .56-.45 .53-.71 .29-.72 .1-.64 .03-7.68 .89 .61 .4 .07 .4-.06 .4-.24 .28-.38 .1-.4-.06-.47-.16-.31-.24-.25-9.52-7.51-.48-.21zM11.43 4.64l.09-.07 .08 .02 5.76 4.56v9.49l-.08 .27-.14 .21-.34 .21-1.54 .03-.03-.08-.01-3.76-.03-.4-.16-.56-.36-.64-.59-.56-.42-.24-.38-.14-.72-.1-2.4 .02-.72 .22-.72 .48-.5 .64-.24 .56-.08 .4-.04 4.16-1.54-.02-.32-.19-.2-.27-.07-.4v-9.28l.03-.08zM10.38 15.28l.18-.05h1.92l.16 .01 .17 .12 .07 .24-.03 3.76h-2.62l-.01-3.76 .03-.16z"/></symbol>
+<symbol id="i-his" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path fill="#6B3323" d="M19.3 2.1l.5 1 .2 .9v17l-.2 .6-.2 .2-.3 .1h-.6l-2.1-1.7-2 1.6-.4 .2h-.3l-.4-.2-2-1.5-2 1.5-.5 .2-.5-.2-1.9-1.6-2 1.6-.4 .2h-.4l.2 .6 .3 .4 .6 .2 .6-.1 2-1.6 1.9 1.5 .5 .2 .4-.1 .3-.1 1.9-1.5 1.8 1.5 .6 .2h.4l.3-.2 1.9-1.5 1.8 1.4 .3 .2 .3 .1 .4-.1 .4-.1 .3-.3 .1-.3 .1-.4v-17.1l-.2-.8-.4-.9-.4-.4-.4-.4z"/><path fill="#F4B53F" d="M6.1 2.9l-.5 .1-.2 .1-.3 .3-.2 .4v4.4l.1 .1h2.1l.4 .3h8.1l.3-.3h2.3v-.1-4.4l-.3-.5-.4-.3-.4-.1zM7.9 6.2h7.2l.3 .1 .3 .2 .1 .3 .1 .3-.2 .5-.3 .2-.3 .1h-7.2l-.5-.3-.1-.2-.1-.4 .1-.3 .1-.2z"/><path fill="#EF7D2D" d="M7.5 8.6l.2 .1h7.7v-.1h.2zM5 8.8l-.1 .1v3.5h2.3l.5 .3h7.7l.2-.1 .2-.2h2.4v-.1-3.4-.1zM7.9 10.2h7.2l.3 .1 .3 .2 .1 .3 .1 .3-.2 .5-.3 .2-.3 .1h-7.2l-.5-.3-.1-.2-.1-.4 .1-.3 .1-.2z"/><path fill="#DE4B3A" d="M4.9 13.1v3.1l.1 .1h2.1l.3 .2 .3 .1h4.7l.3-.1 .3-.2h5.2v-.1-3-.1zM7.9 14.2h4.3l.3 .1 .2 .3 .2 .3v.3l-.3 .4-.4 .3h-4.3l-.5-.3-.1-.2-.1-.4 .1-.3 .1-.2z"/><path fill="#178A86" d="M4.9 17v2.3l1.3-1 .5-.1 .3 .2 2 1.6 2-1.6 .4-.2 .4 .1 .2 .1 2.1 1.6 1.9-1.6 .4-.2 .6 .1 1.2 1v-.1-2.1-.1z"/><path d="M6 .88l-.56 .05-.61 .19-.51 .27-.48 .38-.4 .47-.31 .56-.23 .88-.02 17.36 .04 .32 .14 .32 .3 .32 .31 .16 .33 .06 .4-.05 .34-.17 1.82-1.44 1.84 1.47 .4 .17 .4 .02 .32-.09 .22-.13 1.78-1.42 .08 .01 1.84 1.46 .32 .14 .4 .03 .32-.08 .24-.12 1.84-1.46 2 1.56 .56 .1 .32-.06 .24-.12 .24-.2 .17-.24 .09-.24 .04-.32v-17.04l-.13-.88-.38-.8-.43-.53-.48-.39-.75-.36-.69-.15zM5.78 3.28l.38-.05h10.96l.37 .13 .25 .24 .11 .24 .02 .32-.03 14.42-.63-.5-.25-.13-.32-.07-.4 .04-.4 .19-1.76 1.41-.08-.01-1.84-1.46-.32-.14-.4-.03-.32 .08-.24 .12-1.84 1.46-1.76-1.41-.4-.21-.4-.04-.4 .09-.8 .59-.05-.08v-14.48l.14-.4 .23-.23zM7.76 5.91l-.37 .17-.27 .25-.2 .39-.04 .4 .09 .4 .21 .32 .31 .24 .35 .13 7.36 .01 .32-.09 .32-.21 .25-.32 .13-.4-.04-.48-.21-.4-.37-.31-.4-.13-7.12-.01zM7.76 9.91l-.37 .17-.27 .25-.2 .39-.04 .4 .09 .4 .21 .32 .31 .24 .35 .13 7.36 .01 .32-.09 .32-.21 .25-.32 .13-.4-.04-.48-.21-.4-.37-.31-.4-.13-7.12-.01zM7.76 13.91l-.32 .14-.31 .27-.18 .32-.07 .4 .06 .4 .17 .32 .25 .24 .4 .19 4.48 .02 .32-.1 .28-.19 .2-.24 .14-.32 .03-.48-.13-.4-.36-.4-.4-.17-4.24-.04z"/></symbol>
+<symbol id="i-api" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path fill="#6B3323" d="M22.3 1.5l-.1 .5-.1 .3-3 3.1 1.6 1.6 .4 .8 .2 .4v.8l-.2 .4-.3 .6-2.3 2.4-.5 .4-.4 .1-.8 .2-.8-.1-.7-.4-.6-.5-.5 .5-.4 .1-.1 .1 .1 .6 .4 .4 .4 .1h.4l.3-.2 .4-.3 .5 .4 .8 .4 .8 .1 .8-.2 .5-.2 .6-.4 2.3-2.4 .3-.6 .2-.5v-.6l-.1-.7-.5-.8-1.5-1.6 2.8-2.8 .2-.4 .1-.5-.2-.6-.4-.3zM16.6 2.8l1.2 1.2 .1-.2-.8-.7zM12.1 9.5l-.5 .5-.5 .1v.5l.3 .4 .3 .2 .4 .1 .5-.1 .4-.4 .4 .3h.1l.1-.1zM8.4 11l.8 .8 .3 .2 .2 .3 2.9 3.1 .4 .6 .1 .7-.1 .6-.2 .6-.4 .7-2.1 2-.6 .4-.7 .3h-.8l-.8-.3-.6-.4-1.4-1.5h-.1l-3 3-.3 .1-.5 .1 .2 .6 .5 .5 .6 .1 .6-.2 2.9-2.9 1.3 1.3 .7 .5 .5 .2 .6 .1h.6l.5-.2 .6-.3 .4-.3 2-2 .5-.7 .3-.8v-.8l-.2-.6-.3-.7-2.9-2.9-.3-.4-.4-.3-1.2-1.2zM2.8 16.6v.1l.3 .4 .7 .8 .2-.1z"/><path fill="#F4B53F" d="M6 11.8l-.3 .3-2 2.1-.1 .3v.3l.6 .7h6.2l-3.6-3.6-.4-.1z"/><path fill="#EF7D2D" d="M4.9 16.1h-.1l3.2 3.2 .5 .2h.3l.4-.2 1.9-1.9 .2-.5-.1-.5-.3-.3z"/><path fill="#EF7D2D" d="M14.3 3.6l-.4 .2-2.1 2.2v.3 .3l.8 .9h6.2l-3.8-3.7-.3-.2z"/><path fill="#DE4B3A" d="M13.3 8.1h-.1l3 2.9 .2 .2 .3 .1h.3l.4-.2 1.9-2 .2-.5v-.4l-.2-.1z"/><path d="M20.96 .64l-.41 .24-2.8 2.8-.23 .3-.15 .5 .07 .47 .64 .68 .32 .09h.32l.32-.1 .24-.14 2.88-2.87 .22-.29 .12-.32 .02-.4-.09-.32-.19-.3-.24-.21-.32-.15-.4-.05zM5.76 9.82l-.72 .26-.67 .48-2.07 2.08-.38 .52-.2 .44-.12 .48-.04 .48 .11 .72 .19 .48 .46 .66 1.34 1.34-2.78 2.79-.17 .25-.14 .48 .07 .48 .25 .4 .47 .3 .56 .06 .32-.1 .24-.14 2.8-2.79 .08-.03 1.28 1.28 .32 .27 .4 .24 .48 .18 .64 .1 .56-.03 .48-.13 .56-.28 .4-.31 2-1.99 .39-.47 .32-.64 .14-.8-.05-.64-.25-.72-.47-.66-2.64-2.64-.24-.4-.4-.24-1.3-1.26-.46-.28-.72-.23-.48-.05zM6.14 12.16l.26-.03 .24 .13 4.16 4.16 .16 .22 .01 .24-.15 .24-1.86 1.86-.24 .18-.24 .01-.24-.15-4.14-4.14-.16-.24v-.24l.14-.22z"/><path d="M14.08 1.6l-.8 .26-.64 .44-2.11 2.1-.26 .32-.23 .4-.25 .8 .02 .88 .27 .8 .24 .38 .36 .42-.31 .32-.15 .24-.07 .32 .05 .4 .12 .24 .24 .24 .48 .19 .48-.07 .24-.13 .32-.31 .08 .02 1.1 1.1-.42 .56-.09 .48 .15 .48 .38 .36 .32 .1 .4-.02 .32-.14 .4-.36 .54 .46 .74 .34 .8 .12 .8-.13 .48-.2 .63-.45 2.01-2.01 .32-.39 .33-.64 .13-.48 .03-.56-.12-.72-.21-.5-.46-.62-4.51-4.48-.47-.3-.48-.19-.72-.11zM14.27 4l.29-.08 .3 .16 4.28 4.32 .04 .24-.12 .24-2.1 2.06-.31 .02-.23-.16-4.1-4.1-.17-.22-.02-.24 .11-.22z"/></symbol>
+<symbol id="i-ch" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path fill="#6B3323" d="M18.7 2.9l.8 1.1 .4 1 .1 1.1-.1 .9-.1 .4-.3 .6-.5 .8-.4 .4-.7 .6-.5 .3-.8 .3-1.3 .1v.3l.2 .4 .3 .3 .4 .1 .7 .1 .6-.1 1-.4 .5-.3 .8-.5 .4-.5 .5-.8 .2-.6 .2-.9 .1-.6-.1-1-.2-.6-.5-.9-.3-.5-.7-.7zM11.8 4.4l.7 1.2 .4 1.2v1.3l-.2 .9-.2 .5-.5 .8-.7 .7-1.1 .6-.8 .3-1.2 .1-1-.2-.8-.4-1-.7 .3 .6 .5 .5 1.1 .8 .8 .4 1 .2h.8l1.1-.2 .7-.3 .7-.5 .7-.7 .6-.9 .2-.6 .3-1v-.8l-.2-1-.3-.8-.6-.9-.7-.7zM20.6 14l.7 1 .4 .8 .1 .6 .2 1.1-.1 3.3-.1 .3-.3 .2-.7 .2 .2 .5 .3 .4 .5 .3h.4l.4-.2 .3-.2 .2-.3 .1-.3v-3.2l-.2-1.2-.3-1-.6-1-.9-.9zM16.9 14.5v.2l.1 .4 .2 .3 .3 .2 .1-.1-.2-.9zM14.5 15.5l.5 .7 .6 .9 .2 .7 .2 .8v2l-.1 .3-.1 .2-.3 .2-.7 .2 .1 .3 .2 .4 .3 .3 .4 .2 .5-.1 .6-.3 .2-.3 .1-.3v-2.1l-.2-.9-.3-.8-.6-1-.8-.9zM3 20.3l-.1 .6-.2 .3-.3 .2-.6 .1 .1 .4 .3 .4 .3 .3 .4 .1 .5-.1 .4-.2 .2-.3 .2-.6h10.4l.2-.1-.3-.1-.2-.3-.2-.7zM18.8 20.3v1.2h1.8l.2-.1-.3-.1-.2-.3-.2-.7z"/><path fill="#F4B53F" d="M13.4 3.3l-.1 .1 .8 1.3 .3 .7 .3 .8 .1 1.2v.8l-.3 1.2h.1l.3-.4 .2-.2 1.1-.1 .5-.2 .5-.3 .4-.4 .4-.6 .2-.6v-.6-.6l-.2-.5-.4-.6-.4-.4-.6-.3-.5-.2h-.7l-1.4 .3-.3-.1zM8.5 4.9l-.7 .1-.5 .2-.5 .3-.5 .6-.3 .5-.1 .8v.6l.2 .6 .5 .8h3.9l.5-.7 .2-.6v-.7l-.2-.9-.4-.7-.7-.5-.7-.3z"/><path fill="#EF7D2D" d="M7.4 9.9l.6 .3h.6l.8-.1 .4-.2z"/><path fill="#DE4B3A" d="M17.2 14.5l-.1 .1 .7 3.4h2.4v-.1-.4l-.1-.8-.2-.5-.4-.7-.6-.5-.7-.4-.3-.1zM5.6 15.9l-.8 .2-.9 .6-.6 .7-.2 .5v.1h10.9l-.3-.6-.6-.8-.8-.5-.6-.2h-.7z"/><path fill="#178A86" d="M3 18.8l-.1 .1v1.6l.1 .1h11.1l.1-.1v-1.5-.2zM17.8 18.8v1.7h2.4v-1.6-.1z"/><path d="M14.8 1.44l-.68 .16-.52 .2-.24 .15-.21 .21-.17 .32-.06 .4 .04 .32 .16 .33 .32 .32 .48 .18 .4-.01 .72-.23 .4-.06 .56 .04 .48 .15 .48 .28 .4 .39 .35 .61 .15 .56v.56l-.11 .48-.23 .48-.32 .41-.4 .32-.48 .23-.48 .11-.56 .05-.32 .12-.32 .25-.21 .35-.08 .32 .03 .4 .14 .32 .19 .24 .25 .18 .32 .12 .8-.01 .96-.21 .88-.4 .58-.4 .71-.72 .55-.88 .34-.96 .11-.64-.02-1.04-.24-.96-.43-.9-.4-.55-.75-.71-.93-.55-.88-.28-.72-.1zM8.4 2.88l-.8 .09-.96 .31-.72 .41-.82 .71-.49 .64-.47 .96-.2 .8-.06 .96 .17 1.04 .23 .64 .5 .88 .57 .64 .61 .48 .92 .48 .8 .22 1.04 .08 .8-.1 .8-.25 .88-.47 .64-.53 .64-.79 .4-.77 .25-.83 .09-1.12-.09-.72-.3-.96-.39-.72-.67-.8-.81-.62-.72-.35-.8-.23zM8.06 5.28l.42-.05 .56 .05 .72 .29 .4 .31 .32 .38 .21 .38 .14 .48 .04 .4-.06 .56-.3 .72-.33 .4-.28 .24-.46 .25-.4 .13-.4 .05-.56-.05-.4-.12-.4-.21-.37-.29-.26-.32-.23-.4-.15-.48-.04-.4 .04-.48 .11-.4 .2-.4 .24-.32 .38-.34 .38-.22zM16.88 12.39l-.48 .18-.24 .21-.16 .24-.12 .5 .03 .32 .09 .24 .24 .32 .37 .24 1.07 .16 .8 .32 .25 .16 .5 .48 .27 .4 .19 .4 .17 .72 .02 3.28 .07 .4 .25 .4 .44 .29 .48 .07 .48-.13 .3-.23 .18-.24 .1-.24 .04-.32-.02-3.52-.14-.8-.36-.96-.58-.92-.38-.44-.58-.51-.44-.29-.68-.35-.72-.24-.56-.11zM5.44 13.91l-.64 .12-.72 .23-.48 .23-.61 .39-.8 .72-.32 .4-.44 .72-.24 .56-.21 .72-.1 .88 .02 1.92 .17 .4 .32 .32 .37 .17 .4 .03 .4-.11 .34-.25 .18-.24 .12-.32 .07-2.24 .13-.48 .23-.48 .52-.64 .57-.4 .64-.25 .72-.09 4.96 .01 .56 .05 .56 .18 .64 .38 .32 .3 .32 .41 .23 .45 .19 .8 .03 1.92 .09 .32 .15 .24 .43 .34 .56 .1 .48-.13 .24-.17 .19-.22 .12-.24 .07-.32v-1.68l-.14-1.12-.23-.72-.36-.72-.58-.8-.59-.56-.56-.4-.72-.37-.48-.17-1.04-.2-5.44-.03z"/></symbol>
+<symbol id="i-cs" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path fill="#6B3323" d="M18 1.8l-.1 .5-.1 .3-.3 .3-.4 .1h-11.3v.1l.2 .4 .2 .3 .3 .3 .4 .1h11.3l.4-.2 .3-.2 .2-.4 .1-.4-.1-.4-.3-.4-.4-.3zM20.8 6.1l.5 .9 .2 1v11l-.1 .6-.1 .6-.3 .4-.4 .5-.4 .4-.5 .2-.6 .2-.5 .1h-14.1l-1.1-.2-.8-.5 .3 .5 .4 .4 .5 .5 .5 .3 .6 .1 .6 .1h14.1l.6-.1 .5-.2 .6-.3 .4-.3 .5-.5 .2-.5 .2-.7 .1-.5v-11.1l-.2-1.1-.3-.6-.5-.6-.4-.3z"/><path fill="#F4B53F" d="M4.6 6.9l-.7 .2-.4 .4-.1 .4v1.1 .1h5.6v.3h.8l.7-.5 1-.2 .6 .1 .5 .1 .8 .5h.8l-.1-.3h5.5l.1-.1v-.9l-.1-.5-.3-.5-.6-.2z"/><path fill="#EF7D2D" d="M8.9 9.4l-.2 .2h-5.3v.1 2.1h5.3l.1-.8 .1-.5 .3-.6 .6-.5zM13.4 9.4l.5 .6 .3 .5 .1 .5 .1 .8h5.3v-2.2h-5.3l-.2-.2zM11.4 10.4l-.5 .2-.3 .3-.2 .4v.5h2.3l-.1-.7-.2-.4-.4-.2zM10.5 11.9l.1 .2h2l.1-.2h-.2z"/><path fill="#DE4B3A" d="M8.6 12.1l-.1 .3h-5.1v.1 2.6 .1h16.3v-.1-2.7h-5.1v-.3h-.2-.1l-.4 1-.7 .7-.6 .4-.5 .1-.6 .1-.9-.2-.7-.3-.7-.8-.4-.9zM10.6 12.1l.4 .5 .5 .1 .7-.2 .3-.3v-.1zM9.5 15.4l-.1 .1h-.3 4.9-.3l-.1-.1z"/><path fill="#178A86" d="M8.8 15.6l-.4 .1-.2 .2h-4.8v3.1l.1 .4 .1 .3 .3 .3 .4 .2h1.9l.1-.8 .1-.6 .4-.8 .4-.5 .6-.6 .6-.3 .7-.3 1-.1 3.4 .1 .8 .1 .8 .4 .8 .7 .5 .7 .3 .8 .2 1.2h.1 1.8l.6-.3 .2-.5 .1-.4v-3.1h-4.7l-.3-.2-.7-.2zM9.7 17.9l-.8 .3-.6 .5-.3 .7-.1 .5v.3h7.2 .1l-.1-.8-.3-.6-.5-.5-.5-.3-.8-.1z"/><path d="M6 .88l-.4 .08-.36 .24-.28 .4-.08 .4 .05 .4 .22 .4 .37 .3 .4 .12h11.2l.4-.09 .36-.25 .23-.32 .11-.4-.05-.48-.23-.4-.34-.27-.4-.13zM4.48 4.88l-.56 .06-.56 .17-.56 .29-.32 .24-.4 .42-.33 .5-.24 .56-.11 .56-.02 11.44 .06 .56 .17 .56 .29 .56 .39 .48 .51 .42 .56 .29 .56 .17 .64 .06h14.08l.56-.06 .56-.17 .56-.3 .48-.4 .4-.49 .29-.56 .17-.56 .07-.64-.01-11.04-.05-.56-.2-.64-.27-.5-.4-.49-.48-.4-.56-.3-.56-.17-.56-.06zM4.28 7.28l.36-.05h13.84l.34 .05 .27 .16 .22 .32 .07 .4v10.8l-.07 .4-.16 .24-.27 .2-.24 .06-1.42-.02-.12-.8-.18-.56-.23-.48-.32-.48-.53-.57-.4-.32-.52-.31-.44-.19-.8-.2-.56-.05-3.04-.01-.64 .05-.8 .2-.88 .44-.48 .37-.55 .59-.44 .72-.22 .56-.23 1.07-1.44-.02-.4-.2-.21-.29-.06-.4v-10.96l.06-.24 .13-.23zM11.28 8.4l-.4 .05-.6 .19-.52 .29-.51 .43-.32 .4-.31 .56-.19 .64-.05 .64 .05 .56 .2 .64 .31 .56 .41 .48 .41 .33 .57 .31 .63 .19 .64 .05 .56-.05 .64-.2 .56-.31 .47-.4 .38-.48 .29-.56 .17-.56 .05-.64-.05-.56-.19-.64-.31-.56-.41-.49-.48-.38-.56-.29-.64-.18zM11.23 10.8l.29-.07 .32 .06 .27 .17 .21 .32 .05 .24-.06 .32-.15 .25-.32 .22-.32 .06-.32-.08-.24-.18-.17-.27-.06-.32 .07-.29 .16-.25zM9.86 18.24l3.1-.02 .64 .09 .48 .24 .37 .33 .29 .48 .11 .48h-6.6l.15-.56 .19-.32 .22-.24 .47-.32z"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path fill="#6B3323" d="M13.8 1.8l.3 2 1.1 .5-.2-1.5-.1-.4-.4-.4zM18.5 3.7l1.4 1.5 .2 .3v.4l-.1 .3-1.2 1.7 .5 1.1 .9 .1-.1-.2 1.2-1.7 .1-.4-.1-.4-.3-.5-1.9-1.9-.3-.2zM11.2 9.5l-.7 .3-.6 .5-.3 .5-.1 .7v.6l.4 .7 .5 .5 .6 .2-.3-.6v-.7l.2-.6 .3-.4 .4-.3 .6-.2h.7l.6 .3-.2-.6-.6-.6-.7-.3zM22 10v3l-.1 .4-.3 .2-.3 .2-2 .3-.5 1.1 1.3 1.8v.4l-.2 .5-2 2-.4 .2h-.3l-.3-.1-1.7-1.2-1 .4-.4 2.1-.3 .4-.2 .2-.3 .1h-3l.1 .5 .3 .4 .3 .2 .4 .1h2.8l.3-.1 .4-.2 .4-.5 .3-2 .9-.3 1.6 1.1 .4 .2 .4-.1 .4-.2 2.1-2.1 .2-.4v-.5l-.1-.5-1.1-1.4 .3-.8 .1-.1 1.7-.3 .4-.1 .4-.3 .2-.6v-2.9l-.1-.3-.1-.3-.3-.3-.3-.1zM1.8 13.8l.2 .7 .4 .4 .4 .1 1.5 .2-.5-1.1zM3.7 18.5l.1 .3 .2 .3 1.9 1.9 .5 .3 .4 .1 .4-.1 1.7-1.2 .2 .1-.1-.9-1.1-.5-1.7 1.2-.3 .1h-.4l-.3-.2z"/><path fill="#F4B53F" d="M11 2.9l-.4 1.9-.2 .3-.2 .2-1.2 .4-.8 .4-.4 .1-.4-.1-1.6-1.1-.8 .8 1.1 1.6 .1 .4h4.6l.7-.1 .8 .1h4.5 .1l.1-.4 1.1-1.5v-.1l-.9-.8-1.5 1.1-.3 .1-.4-.1-1.1-.5-.9-.3-.3-.2-.2-.3-.3-1.9z"/><path fill="#EF7D2D" d="M6.1 8.3l-.5 .9-.3 1-.2 .2-.4 .2-1.8 .3v1.2h4.9v-1.1l.2-.9 .5-.9 .5-.5 .5-.4zM13.6 8.3l.8 .7 .7 1.1 .2 .9 .1 1.1h4.8v-1.1-.1l-1.9-.3-.3-.2-.2-.2-.4-1.2-.4-.7z"/><path fill="#DE4B3A" d="M5.2 12.7l.4 1.2 .6 1.2v.4l-.4 .6h11.5l-.4-.6v-.4l.5-1 .4-1.1 .1-.3h-2.7l-.5 1-.4 .5-.5 .4-.6 .4-.6 .2-1.1 .2-1.2-.2-1-.6-.8-.8-.6-1.1z"/><path fill="#178A86" d="M5.2 16.9l-.2 .3v.1l.8 .8 1.7-1.1-.1-.1zM8.2 16.9v.1l.5 .3 1.5 .5 .2 .2 .2 .3 .3 1.9h.1 1.2l.3-1.9 .2-.3 .3-.2 1.1-.4 .8-.4-.1-.1zM15.6 16.9l1.6 1.2 .9-.9-.3-.3z"/><path d="M10.16 .88l-.32 .05-.24 .11-.24 .19-.21 .29-.11 .32-.27 1.76-.05 .07-.8 .31-1.6-1.16-.4-.12-.4 .03-.48 .24-2.08 2.08-.15 .23-.1 .32 .04 .56 .17 .32 1.06 1.44-.01 .08-.3 .72-.07 .05-1.92 .31-.36 .2-.28 .32-.11 .24-.05 .32v2.88l.09 .32 .14 .24 .41 .35 .32 .11 1.76 .27 .08 .07 .3 .72-.02 .08-1.15 1.6-.11 .4 .03 .4 .25 .48 2.09 2.08 .28 .16 .25 .07 .56-.04 .32-.17 1.44-1.06 .08 .01 .74 .31 .35 2 .19 .34 .32 .28 .24 .11 .32 .05h2.88l.32-.09 .24-.14 .24-.23 .14-.24 .38-2.08 .76-.32 .08 .02 1.6 1.15 .4 .11 .4-.03 .31-.13 .21-.16 2.06-2.08 .14-.24 .08-.32-.08-.56-1.18-1.68-.02-.08 .32-.76 2-.35 .32-.17 .29-.32 .11-.24 .06-.32v-2.88l-.08-.32-.13-.24-.41-.36-.32-.11-1.76-.28-.09-.05-.31-.8 1.16-1.6 .12-.4-.03-.4-.12-.32-.17-.22-2.08-2.06-.24-.14-.32-.08-.56 .08-1.76 1.2-.72-.3-.07-.08-.31-1.92-.18-.33-.32-.3-.24-.11-.32-.06zM11.2 3.28l.08-.05h.56l.06 .05 .26 1.6 .14 .32 .21 .24 .29 .19 .96 .32 1.12 .54 .48 .06 .4-.11 1.44-1.02 .47 .5-.98 1.36-.12 .32-.02 .32 .07 .32 .48 .96 .38 1.12 .23 .32 .37 .25 1.75 .31 .04 .08-.03 .61-1.6 .26-.32 .14-.24 .2-.21 .31-.38 1.12-.48 .96-.06 .48 .11 .4 1.02 1.44-.48 .48-1.36-.98-.32-.13-.32-.02-.4 .09-.88 .45-1.12 .38-.32 .22-.27 .39-.3 1.68-.07 .11-.64-.03-.25-1.6-.14-.32-.2-.24-.29-.2-1.12-.38-.96-.48-.48-.07-.4 .1-1.44 1.02-.08-.05-.42-.42 .98-1.36 .13-.32 .02-.32-.07-.35-.54-1.09-.31-.96-.27-.37-.4-.24-1.68-.29-.05-.06v-.56l.04-.08 1.61-.26 .32-.14 .24-.21 .18-.27 .32-.96 .54-1.12 .07-.48-.1-.4-1.02-1.44 .05-.08 .44-.41 1.36 .98 .32 .12 .32 .02 .32-.07 .96-.48 1.12-.38 .35-.26 .24-.4zM10.88 7.43l-.88 .24-.72 .38-.64 .51-.54 .64-.39 .72-.25 .8-.08 .8 .07 .8 .23 .8 .38 .72 .52 .64 .62 .52 .72 .39 .8 .25 .8 .08 .8-.07 .8-.23 .72-.38 .64-.52 .51-.6 .39-.72 .26-.8 .08-.8-.06-.8-.23-.8-.39-.74-.5-.62-.62-.53-.72-.39-.8-.26-.8-.08zM11.21 9.76l.39-.03 .32 .03 .64 .27 .32 .27 .2 .26 .26 .64v.72l-.14 .4-.16 .28-.48 .47-.64 .27h-.72l-.64-.26-.48-.45-.18-.31-.14-.4v-.72l.26-.64 .26-.32 .28-.22z"/></symbol>
+<symbol id="i-acc" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path fill="#6B3323" d="M21.4 8.1l.1 .5-.1 .4-.4 .3-.4 .2h-18.2l-.1 .1 .1 .4 .3 .3 .3 .3 .4 .1h18.2l.4-.1 .4-.3 .2-.4 .1-.5-.1-.4-.2-.3zM6.5 12.4v4.3l-.2 .3-.2 .3-.3 .1-.5 .1 .1 .5 .3 .3 .4 .3 .4 .1 .5-.1 .4-.3 .2-.4 .1-.5-.1-4.2-.1-.3-.3-.3-.4-.2zM10.5 12.4v4.3l-.2 .3-.2 .3-.3 .1-.5 .1 .1 .5 .3 .3 .4 .3 .4 .1 .5-.1 .4-.3 .2-.4 .1-.5-.1-4.2-.1-.3-.3-.3-.4-.2zM14.5 12.4v4.3l-.2 .3-.2 .3-.3 .1-.5 .1 .1 .5 .3 .3 .4 .3 .4 .1 .5-.1 .4-.3 .2-.4 .1-.5-.1-4.2-.1-.3-.3-.3-.4-.2zM18.5 12.4v4.3l-.2 .3-.2 .3-.3 .1-.5 .1 .1 .5 .3 .3 .4 .3 .4 .1 .5-.1 .4-.3 .2-.4 .1-.5-.1-4.2-.1-.3-.3-.3-.4-.2zM21.5 20.3l-.1 .5-.1 .3-.3 .3-.4 .1h-18.2l-.1 .1 .1 .4 .3 .3 .3 .3 .4 .1h18.2l.4-.1 .4-.3 .2-.4 .1-.5-.1-.4-.3-.3-.4-.3z"/><path fill="#EF7D2D" d="M11.5 4l-5.9 3.7h11.9z"/><path d="M11.28 1.91l-.4 .17-9.04 5.53-.32 .38-.14 .41 .04 .48 .21 .4 .39 .32 .54 .13 18-.01 .32-.04 .24-.1 .4-.37 .18-.41v-.48l-.16-.4-.3-.32-9.08-5.55-.4-.16zM11.46 4.48l.14-.02 4.75 2.9h-9.59zM5.2 11.43l-.32 .15-.24 .23-.17 .27-.09 .32v4.24l.1 .4 .3 .4 .42 .23 .4 .05 .4-.08 .32-.2 .24-.29 .14-.35 .02-4.32-.13-.48-.35-.4-.48-.21zM9.2 11.43l-.32 .15-.24 .23-.17 .27-.09 .32v4.24l.1 .4 .3 .4 .42 .23 .4 .05 .4-.08 .32-.2 .24-.29 .14-.35 .02-4.32-.13-.48-.35-.4-.48-.21zM13.2 11.43l-.32 .15-.24 .23-.17 .27-.09 .32v4.24l.1 .4 .3 .4 .42 .23 .4 .05 .4-.08 .32-.2 .24-.29 .14-.35 .02-4.32-.13-.48-.35-.4-.48-.21zM17.2 11.43l-.32 .15-.24 .23-.17 .27-.09 .32v4.24l.1 .4 .3 .4 .42 .23 .4 .05 .4-.08 .32-.2 .24-.29 .14-.35 .02-4.32-.13-.48-.35-.4-.48-.21zM2.24 19.42l-.38 .18-.26 .26-.18 .38-.04 .4 .1 .4 .22 .32 .38 .27 .4 .09h18.16l.4-.1 .32-.22 .26-.36 .1-.4-.06-.48-.22-.38-.32-.26-.48-.14h-18.08z"/></symbol>
+<symbol id="i-pro" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path fill="#6B3323" d="M15 3.5l.6 .8 .5 .8 .3 1.4 .1 .6-.1 .9-.2 .6-.3 .8-.6 .8-.7 .7-1.2 .7-1 .3-1.2 .1-1-.2-.9-.4-1.3-.8 .3 .4 .6 .7 .5 .4 .8 .5 .9 .4 1 .2h.6l1.2-.2 1-.4 .9-.6 .7-.7 .6-.8 .4-1 .2-.9v-1.1l-.2-1-.5-1-.5-.8-.7-.7zM18.8 15.1l.9 1.1 .3 .6 .4 1.1 .1 1.1v1.6l-.2 .5-.4 .3-.5 .1-.4-.2-.3-.4-.1-.6h-14-.1l-.1 .6-.2 .3-.4 .2-.4 .1v.5l.3 .3 .2 .2 .7 .2 .4-.1 .4-.3 .2-.3 .2-.5h13.5l.2 .6 .3 .4 .6 .2 .6-.1 .4-.4 .3-.6-.1-2.2-.2-1.1-.3-.8-.6-1-.7-.7z"/><path fill="#F4B53F" d="M11.1 3.9l-.6 .2-.7 .3-.6 .6-.4 .5-.3 .7-.1 .8v.7l.2 .6 .4 .6 .5 .6h4.1l.4-.4 .3-.5 .4-.9v-1l-.2-.9-.6-.8-.4-.4-.5-.4-.9-.3z"/><path fill="#DE4B3A" d="M7.4 15.4l-.6 .2-.9 .5-.8 .7-.4 .6 .2 .1h13.3l.1-.1-.3-.6-.7-.7-.8-.4-1-.3h-7.4z"/><path fill="#178A86" d="M4.5 18.2l-.1 .7v1.6l.1 .1h14.1l.1-.1v-1.9l-.1-.4z"/><path d="M10.88 1.92l-1.02 .24-1.06 .51-.56 .41-.68 .68-.55 .8-.4 .96-.21 1.04 .02 1.12 .18 .88 .4 .96 .6 .87 .76 .73 .84 .54 .96 .37 1.04 .18 1.2-.06 1.04-.28 .88-.45 .8-.63 .64-.74 .38-.61 .38-.96 .18-.96-.01-1.04-.2-.96-.4-.96-.57-.83-.72-.71-.88-.57-.96-.38-1.04-.18zM11.31 4.24l.45-.01 .56 .1 .56 .23 .47 .32 .4 .4 .27 .4 .23 .56 .11 .56v.56l-.13 .56-.2 .48-.33 .48-.42 .4-.48 .3-.48 .19-.72 .1-.56-.04-.51-.15-.53-.27-.4-.32-.38-.45-.26-.47-.16-.49-.06-.4v-.48l.11-.56 .23-.56 .34-.48 .42-.39 .56-.34 .48-.16zM7.28 13.43l-1.2 .3-.64 .28-.64 .39-.8 .68-.46 .52-.42 .64-.49 1.12-.2 .88-.05 .56 .02 2 .23 .48 .33 .29 .4 .14 .48-.02 .4-.19 .34-.38 .14-.48 .01-1.76 .08-.56 .25-.72 .38-.6 .48-.5 .64-.42 .64-.24 .88-.11h7.12l.72 .11 .4 .14 .5 .26 .52 .4 .36 .4 .37 .64 .16 .4 .12 .56 .04 2.08 .09 .32 .16 .25 .24 .23 .24 .12 .56 .08 .53-.2 .37-.4 .14-.48v-1.6l-.05-.8-.23-.96-.28-.69-.6-.99-.68-.74-.88-.65-.72-.38-.72-.25-1.2-.2h-7.28z"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path fill="#6B3323" d="M9 3v.1l.3 .5 .2 .6v3.3l-.1 .7-.4 .8-.8 .7-.5 .2-.4 .1h-3.5l-.7-.2-.5-.3 .2 .6 .6 .5 .6 .4 .7 .2h3.6l.5-.1 .6-.3 .4-.3 .4-.4 .3-.6 .2-.7v-3.7l-.2-.6-.4-.7-.5-.4zM21.5 3.8l-.2 .8-.3 .2-.3 .2h-8.3v.2l.1 .3 .2 .3 .3 .2 .4 .2h8.3l.4-.2 .3-.2 .2-.4 .1-.4-.1-.4-.3-.4-.4-.3zM18 7.8v.4l-.2 .4-.2 .2-.3 .1-4.9 .1h-.1l.1 .3 .1 .3 .2 .3 .3 .2 .4 .1 4.9-.1 .4-.2 .3-.2 .2-.4v-.4l-.1-.4-.3-.4-.4-.2zM9 14v.1l.3 .5 .2 .7v3.3l-.1 .7-.4 .7-.8 .7-.5 .2-.4 .1h-3.5l-.7-.2-.5-.3v.1l.3 .5 .5 .5 .6 .4 .7 .2h3.5l.5-.1 .6-.3 .5-.3 .3-.4 .4-.6 .2-.7v-3.6l-.2-.7-.4-.6-.4-.5zM21.5 14.8l-.1 .5-.1 .3-.3 .2-.3 .2h-8.3l-.1 .2 .1 .3 .2 .3 .4 .2 .4 .2h8.3l.4-.2 .3-.3 .2-.4 .1-.4-.1-.4-.3-.3-.4-.3zM18 18.8l-.2 .7-.2 .3-.3 .1-4.9 .1-.1 .1 .1 .2 .3 .6 .3 .2 .4 .1 4.9-.1 .4-.2 .3-.3 .2-.4v-.4l-.2-.4-.2-.3-.4-.2z"/><path fill="#F4B53F" d="M3.8 3.9l-.3 .2-.1 .4v3l.2 .5 .1 .1h3.7l.1-.1 .2-.2v-.3-2.9l-.2-.5-.2-.2h-.3z"/><path fill="#DE4B3A" d="M4.1 14.9l-.4 .1-.3 .3h4.2l-.2-.3-.3-.1z"/><path fill="#178A86" d="M3.4 16.1v.1 2.4l.1 .3 .2 .2 .4 .1h2.9l.4-.1 .2-.2 .1-.4v-2.4z"/><path d="M3.6 1.92l-.64 .19-.72 .47-.5 .62-.27 .64-.09 .72v3.04l.09 .64 .26 .64 .35 .48 .4 .35 .56 .32 .64 .17 3.6 .01 .48-.08 .64-.27 .48-.36 .33-.38 .32-.56 .17-.64 .01-3.6-.08-.48-.27-.64-.36-.48-.36-.32-.48-.28-.48-.17-.64-.08zM12.48 2.88l-.4 .09-.34 .23-.28 .4-.08 .4 .05 .4 .22 .4 .35 .29 .4 .13h8.24l.4-.1 .32-.22 .24-.32 .11-.34-.02-.48-.19-.4-.35-.32-.43-.15zM3.97 4.24l3.07-.01 .24 .09 .08 .16 .02 .16-.01 2.88-.09 .25-.24 .1h-2.88l-.24-.03-.11-.08-.08-.24v-2.96l.1-.24zM12.48 6.88l-.4 .09-.34 .23-.24 .32-.12 .4 .03 .4 .17 .4 .26 .27 .4 .19 .32 .05 4.64-.01 .32-.09 .32-.21 .23-.28 .12-.32 .02-.48-.16-.4-.29-.33-.4-.19-.32-.04zM4 12.88l-.4 .04-.48 .12-.71 .4-.54 .56-.27 .48-.12 .32-.1 .72v3.12l.1 .64 .23 .56 .37 .52 .4 .35 .56 .32 .64 .17 3.6 .01 .48-.08 .6-.25 .52-.38 .32-.36 .31-.54 .18-.64 .02-3.68-.09-.48-.24-.56-.26-.38-.43-.42-.37-.24-.56-.23-.72-.09zM12.24 13.92l-.35 .16-.29 .28-.18 .36-.04 .4 .09 .4 .21 .32 .32 .25 .4 .13h8.24l.4-.1 .32-.22 .23-.3 .13-.4-.04-.48-.21-.4-.35-.3-.4-.13-8.16-.02zM3.88 15.28l.2-.05h2.88l.16 .01 .16 .09 .1 .27v2.88l-.1 .29-.16 .09-.16 .02-2.88-.01-.24-.08-.1-.15-.01-.16v-2.88l.02-.16zM12.24 17.92l-.35 .16-.29 .28-.18 .36-.04 .4 .09 .4 .21 .32 .31 .24 .33 .12 4.88 .02 .32-.09 .32-.21 .24-.31 .12-.33v-.48l-.17-.4-.32-.32-.43-.18-4.72-.03z"/></symbol>
+<symbol id="i-dep" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path fill="#6B3323" d="M19.8 2.3l.5 .8 .1 .6 .1 4-.2 .6-.2 .5-.6 .7-.9 .6-1 .4-.9 .2-1.6 .3-1.5-.1-1.5-.2-1.3-.5-.6-.3-.6-.4 .1 .3 .3 .4 1 .9 1.2 .6 1.5 .3 1.7 .2 1.6-.1 1.6-.4 1.1-.4 .9-.6 .7-.8 .3-.9 .1-4.1-.2-.8-.3-.6-.5-.5zM3 11.8v9.3l-.1 .4-.3 .3-.3 .1-.5 .1 .1 .4 .3 .4 .4 .3 .4 .1 .4-.1 .4-.2 .2-.3 .2-.4-.1-1.6 .1-.4v-7.2l-.1-.4-.3-.4-.4-.3zM12.3 12.6l.5 .8 .2 .8 .8-.2-.6-.8zM20.4 12.9l.5 1 .1 .9-.2 .9-.5 .7-.3 .3-6.4 4.3-.9 .4-.6 .1h-7.2l-.1 .2 .2 .4 .4 .4 .6 .2h7l.8-.1 .9-.4 6.4-4.4 .7-.7 .2-.6 .2-.7v-.6l-.2-.6-.3-.6-.4-.5-.5-.4zM4.9 13.5l-.1 .2 .1 .3 .4 .4v-.9z"/><path fill="#F4B53F" d="M14 2.4l-1.4 .2-.8 .2-.6 .3-.5 .4-.2 .3-.1 .2 .1 .3 .5 .6 1.1 .5 1.3 .2 1.2 .1 1.5-.1 1.1-.3 1-.5 .5-.6v-.3l-.2-.3-.6-.5-.5-.2-1.5-.4-.9-.1z"/><path fill="#EF7D2D" d="M10.4 7v.8l.3 .3 .4 .3 .5 .3 .9 .3 1.3 .2h1.9l1.3-.3 .8-.3 .4-.3 .4-.4 .1-.3v-.6h-.1-1.3l-1.5 .3-1.2 .1-1.4-.1-1.4-.3z"/><path fill="#DE4B3A" d="M5.1 13.4l-.1 .1 .1 1.9v.1h5.6l.3-.2 .2-.4v-.5l-.1-.3-.3-.4-.4-.3zM14.7 13.6l-1.8 .3-.1 .1 .1 .6 1.9-1zM18 13.8l-3.1 1.6 .1 .1h3.6l.4-.2 .1-.3 .1-.3v-.4l-.2-.3-.3-.2-.3-.1z"/><path fill="#178A86" d="M5.1 16.2l-.1 .1v3.3l.1 .1h7.2l.5-.2 4.8-3.3h-4.1l-1.2 .6h-.5l-.7 .4-.6 .1-2.9 .1-.4-.1-.3-.3-.2-.3 .1-.5h-.1z"/><path d="M13.92 .39l-1.68 .23-.8 .22-.88 .36-.8 .47-.4 .33-.32 .33-.28 .39-.23 .48-.15 .8v3.68l.18 .81 .2 .39 .29 .4 .39 .4 .56 .41 .72 .39 .56 .22 1.36 .36 .88 .12 .88 .04 1.52-.08 .96-.17 .8-.22 .72-.28 .96-.55 .62-.56 .36-.48 .31-.72 .07-.48v-3.68l-.05-.48-.16-.48-.27-.48-.5-.56-.78-.58-.8-.39-.92-.31-1.08-.23-1.04-.1zM13.43 2.8l.73-.07 .88 .01 .8 .08 .8 .17 .64 .22 .48 .23 .48 .38 .12 .26-.16 .24-.36 .29-.8 .37-1.04 .27-1.36 .12-1.2-.07-1.28-.28-.88-.4-.3-.22-.21-.24-.03-.16 .14-.2 .64-.45 .72-.29zM10.74 7.04l.06-.03 .72 .27 .96 .25 1.04 .15 1.12 .04 1.12-.06 .72-.11 .8-.18 1.04-.37 .04 .04 .01 .48-.11 .24-.34 .29-.48 .27-.56 .22-1.28 .27-1.12 .06-.72-.03-1.17-.2-.59-.18-.72-.34-.32-.24-.22-.28zM2 10.88l-.4 .08-.36 .24-.24 .32-.12 .4v9.12l.08 .45 .24 .37 .4 .28 .48 .08 .4-.08 .36-.22 .25-.32 .13-.4 .01-9.12-.09-.48-.26-.38-.4-.26zM4.72 11.42l-.32 .15-.29 .27-.17 .32-.06 .32 .02 .32 .12 .32 .22 .28 .32 .22 .48 .1 5.12 .02 .41 .18 .24 .32 .06 .32-.07 .32-.24 .31-.24 .14-2.88 .05-.4 .11-.32 .23-.16 .2-.14 .32-.04 .32 .04 .32 .1 .24 .2 .26 .24 .19 .32 .12 2.96 .03 .72-.13 .8-.38h.48l.32-.1 5.52-3.01 .24-.04 .3 .1 .18 .2 .07 .28-.06 .24-.11 .16-6.13 4.16-.25 .12-.4 .06h-6.88l-.48 .1-.3 .2-.2 .24-.14 .32-.04 .4 .1 .4 .18 .28 .32 .26 .32 .12 7.28 .02 .56-.05 .64-.19 .56-.3 6.33-4.3 .33-.32 .34-.48 .22-.48 .11-.4 .05-.56-.03-.48-.15-.56-.29-.56-.39-.48-.36-.31-.48-.28-.56-.19-.4-.06h-.56l-.72 .17-4.08 2.19-.24-.8-.26-.48-.32-.4-.34-.32-.44-.3-.64-.27-.72-.13h-5.2z"/></symbol>
+<symbol id="i-wd" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path fill="#6B3323" d="M21.8 5.1l.5 1.1 .2 .8v9.1l-.1 .8-.3 .5-.4 .7-.5 .4-.8 .3-.8 .2h-16.1l-.9-.2-.4-.2-.5-.3v.2l.3 .5 .3 .3 .7 .5 .7 .3 .8 .1h16.1l.8-.2 .9-.4 .5-.4 .4-.5 .3-.7 .1-.5 .1-9.5-.1-.9-.4-.7-.5-.7-.4-.3z"/><path fill="#F4B53F" d="M3.3 5.9l-.3 .1-.4 .3-.2 .7v5.4h2.6v-.1l-.3-.2-.2-.3v-.3l.1-.3 .1-.2 .3-.2 .8-.1 .5 .2 .3 .5v.5l-.2 .3-.3 .1 .1 .1h1.9l.1 .2h.2l-.1-.6v-1l.2-.7 .3-.5 .4-.6 .8-.6 .8-.3 .7-.1 .6 .1 .8 .2 .8 .5 .5 .6 .4 .6 .2 .8 .1 .6-.2 1h.3v-.2h2v-.1l-.3-.1-.1-.3-.1-.5 .3-.5 .5-.2 .8 .1 .3 .2 .1 .2 .1 .3v.3l-.2 .3-.3 .2 .1 .1h2.5v-5.6l-.3-.6-.5-.3h-.5zM11.2 9.9l-.6 .3-.3 .3-.3 .4-.1 .7 .2 .7 .2 .3h2.5l.3-.4 .1-.4v-.5l-.2-.5-.3-.5-.5-.3-.4-.1z"/><path fill="#DE4B3A" d="M8.2 12.6l-.1 .3h-5.7v3.3l.3 .6 .3 .3 .6 .1h15.9 .3l.4-.2 .4-.4 .1-.3v-3.3l-.1-.1h-5.6v-.3l-.3 .1-.5 .8-.7 .7-.9 .5-1.1 .2-.8-.1-.9-.5-.6-.4-.3-.4-.5-.8zM10.4 12.7v.1l.5 .3 .6 .1 .7-.1 .5-.4h-.1z"/><path d="M3.04 3.92l-.64 .17-.33 .15-.49 .32-.42 .4-.44 .65-.22 .55-.11 .56v9.68l.12 .56 .27 .64 .47 .64 .51 .43 .32 .19 .56 .23 .88 .13h16.08l.8-.11 .64-.26 .72-.52 .41-.49 .19-.32 .23-.56 .13-.88v-9.12l-.12-.8-.27-.64-.39-.56-.58-.52-.88-.43-.88-.13-16-.01zM3.46 6.24l15.98-.02 .32 .03 .24 .12 .26 .27 .09 .24 .02 .24v8.88l-.02 .24-.1 .24-.33 .3-.48 .1h-15.76l-.32-.03-.24-.1-.26-.27-.13-.4 .01-9.12 .06-.24 .16-.23 .24-.18zM11.04 7.91l-.48 .11-.72 .28-.48 .3-.64 .61-.5 .79-.23 .64-.11 .88 .03 .56 .16 .64 .24 .56 .31 .48 .61 .64 .78 .48 .63 .23 .88 .11 .56-.03 .64-.16 .64-.29 .72-.53 .46-.53 .4-.72 .22-.72 .06-.64-.04-.64-.2-.72-.18-.4-.32-.51-.64-.65-.4-.28-.8-.36-.64-.13zM11.41 10.24l.59 .07 .4 .23 .33 .42 .13 .4-.04 .56-.2 .4-.33 .32-.53 .21h-.48l-.47-.21-.33-.32-.14-.24-.09-.32v-.48l.08-.24 .19-.32 .44-.35zM5.12 10.39l-.32 .1-.24 .15-.32 .4-.11 .56 .05 .32 .12 .24 .34 .36 .48 .19 .8 .01 .48-.16 .35-.32 .19-.4 .02-.48-.14-.4-.28-.32-.38-.21-.32-.05zM17.12 10.39l-.32 .1-.24 .15-.32 .4-.11 .56 .05 .32 .12 .24 .34 .36 .48 .19 .8 .01 .48-.16 .35-.32 .19-.4 .02-.48-.14-.4-.28-.32-.38-.21-.32-.05z"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path fill="#6B3323" d="M16.7 2.4l4.5 4.5 .3 .5v11.4l-.2 .6-.2 .6-.6 .7-.6 .4-.5 .3-.8 .1h-14.1l-.9-.2-.4-.2-.6-.3 .1 .2 .4 .5 .3 .4 .5 .4 .7 .3 .8 .1h14.2l.8-.1 .6-.3 .6-.4 .6-.8 .3-.6 .2-.7v-11.2l-.1-.4-.3-.5-4.9-5-.4-.2z"/><path fill="#F4B53F" d="M4.2 3.4l-.5 .4-.2 .3-.1 .3v4.4 .1h4v.1l.5 .1h.6 4.1 .6l.5-.2h6v-1.1l-4.5-4.4h-.3v2.9l-.3 .9-.4 .5-.5 .4-.6 .2-.5 .1h-4.1l-.6-.1-.5-.3-.7-.6-.4-.8-.1-.5v-2.7zM7.9 3.4v2.7l.1 .3 .2 .2 .4 .1h4l.3-.1 .2-.2 .1-.4v-2.6z"/><path fill="#EF7D2D" d="M3.4 9.4v.1 1.7 .1h16.3v-.1-1.8zM7.1 11.4l-.1 .1h-.2l-.1 .1h-.1 10-.2l-.1-.1h-.2l-.1-.1z"/><path fill="#DE4B3A" d="M6.4 11.7l-.4 .2h-2.6v4 .1h1.8v-1.8l.4-.8 .3-.5 .5-.4 .6-.2 .6-.1h7.9l.7 .1 .4 .2 .4 .3 .4 .3 .3 .5 .2 .6v1.8h1.8v-.1-4h-2.7l-.1-.2-.3-.1h-10zM7.4 13.9l-.3 .2-.2 .3v1.6h9.3v-.1-1.5l-.2-.3-.3-.2z"/><path fill="#178A86" d="M3.4 16.7v.1 1.7l.1 .6 .3 .4 .4 .2h1v-3zM6.9 16.7v3h.1 9.2v-2.9-.1zM17.9 16.7v3h1l.5-.4 .3-.4v-2.2z"/><path d="M3.92 1.44l-.56 .17-.48 .24-.64 .53-.34 .42-.26 .48-.14 .4-.11 .56-.01 14.4 .06 .56 .16 .52 .17 .36 .32 .48 .47 .46 .56 .36 .8 .28 .64 .07 14.08-.01 .88-.15 .56-.24 .48-.32 .45-.45 .35-.53 .24-.59 .11-.64 .01-11.28-.08-.4-.19-.32-5.05-5.06-.48-.31-.4-.05h-10.96zM4.35 3.76h1.52l.01 2.4 .06 .48 .13 .4 .3 .56 .35 .4 .48 .36 .64 .27 .72 .09h4.08l.64-.1 .64-.27 .46-.35 .29-.32 .21-.32 .24-.56 .1-.64 .01-2.08 .05-.14 4.06 4.06 .03 .08v10.48l-.07 .32-.18 .25-.4 .22-.5 .01v-4.88l-.09-.64-.23-.56-.46-.62-.56-.43-.64-.26-.72-.1-8 .01-.72 .1-.64 .29-.48 .37-.39 .48-.24 .48-.15 .56-.04 5.2-.54-.02-.35-.22-.17-.24-.07-.4v-14l.06-.24 .16-.24zM8.22 3.76h4.65l.01 2.24-.07 .24-.17 .12-.16 .01h-3.84l-.24-.04-.11-.09-.06-.16zM7.47 14.24l8.21 .02 .15 .14 .04 .16-.01 4.8h-8.61l-.02-4.8 .05-.18z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path fill="#6B3323" d="M18.3 2.1v.1l.4 .5 .2 .8 .1 2.1h1.2l-.1-1.2-.3-.9-.6-.8zM21 6.3v.1l-.1 .6-.4 .4-.3 .1h-1.2v3.1h1.2v-1.9l1.2-.1 .4-.3 .3-.3 .1-.6-.2-.5-.4-.4zM21 11.4l-.1 .5-.3 .4-.4 .2h-1.2v.1 2.9 .1h1.2v-1.8-.1h.9l.3-.1 .4-.2 .3-.4 .1-.6-.2-.6-.5-.3zM21 16.3v.1l-.1 .6-.4 .4-.3 .1h-1.2l-.1 2-.3 .9-.6 .8-.6 .4-.5 .3-.8 .1h-11.1l-.8-.2-.5-.2-.5-.3v.1l.2 .4 .6 .7 .6 .3 .9 .3 11.5 .1 .9-.1 1-.5 .5-.5 .4-.6 .3-.9 .1-1.9 1.2-.1 .4-.3 .3-.3 .1-.6-.2-.5-.4-.4z"/><path fill="#F4B53F" d="M5 2.9l-.4 .1-.4 .2-.2 .4-.1 .3v6.8h4.3l.4 .3h4l.3-.3h4.3v-6.6l-.1-.7-.4-.3-.5-.2zM10 5.3l.6-.1 .5 .1 1 .4 .5 .4 .3 .4 .3 .5 .1 .5 .1 .6-.1 .5-.4 1-.3 .4-.5 .4-.5 .3-.5 .1-.5 .1-.6-.1-.6-.1-.4-.3-.4-.3-.4-.5-.4-1-.1-.5 .1-.6 .1-.5 .3-.5 .4-.5 .4-.3 .4-.2zM10.6 6.9l-.5 .1-.4 .2-.2 .4-.1 .5 .1 .4 .2 .4 .4 .2 .5 .1 .4-.1 .4-.2 .2-.4 .1-.4-.1-.5-.2-.4-.4-.2z"/><path fill="#EF7D2D" d="M3.9 11.2v4.1h2v.3h.3l.4-.9 .3-.5 .4-.4 .7-.4 .5-.1 .5-.1h3.1l.9 .2 .8 .4 .4 .4 .4 .6 .3 .8h.3v-.2h-.1v-.1h2.1v-4.1zM9 14.9l-.4 .1-.3 .1-.2 .3-.1 .2h5.1l-.3-.4-.6-.3z"/><path fill="#DE4B3A" d="M5.9 15.6l-.1 .3h-1.9v3.4l.1 .3 .2 .3 .5 .3h11.3 .3l.4-.2 .3-.2 .2-.4v-3.5h-1.9l-.1-.3h-.3l-.1 1.7-.2 .3-.4 .3h-7.2l-.4-.1-.3-.4-.1-.3v-1.5zM8 15.6l-.1 .2v.4h5.2 .1l-.1-.6z"/><path d="M4.96 .88l-.56 .06-.56 .17-.56 .3-.43 .35-.41 .48-.28 .5-.15 .38-.11 .56-.02 15.44 .14 .88 .38 .8 .47 .56 .65 .47 .64 .27 .8 .12h11.12l.88-.13 .8-.37 .48-.37 .28-.31 .32-.48 .21-.48 .11-.4 .06-.56 .01-1.36 .93-.04 .4-.11 .41-.33 .23-.48 .02-.32-.06-.32-.17-.32-.25-.24-.42-.19-1.04-.03-.05-.1v-2.48l.05-.07 .96-.02 .41-.15 .23-.18 .22-.3 .09-.24 .03-.32-.05-.32-.1-.24-.19-.24-.24-.19-.4-.14-.96-.02-.05-.05v-2.56l1.09-.07 .32-.12 .24-.19 .24-.34 .1-.4-.04-.4-.14-.32-.3-.32-.34-.17-1.15-.07-.07-1.84-.09-.4-.24-.56-.52-.72-.41-.35-.56-.33-.4-.15-.72-.13zM4.78 3.28l.34-.05h10.96l.4 .13 .25 .24 .11 .24 .04 .32v14.8l-.11 .48-.29 .31-.24 .1-.24 .02h-10.88l-.4-.07-.34-.28-.12-.24-.03-.32v-14.96l.05-.24 .12-.2zM10.48 4.88l-.56 .06-.59 .18-.53 .28-.53 .44-.38 .48-.29 .56-.17 .56-.05 .64 .05 .56 .19 .64 .3 .55 .4 .48 .48 .39 .56 .29 .56 .17 .64 .06 .64-.06 .56-.17 .56-.3 .48-.4 .37-.45 .31-.56 .19-.64 .05-.64-.05-.56-.2-.64-.27-.5-.4-.49-.48-.4-.56-.3-.64-.18zM10.28 7.28l.28-.05 .32 .07 .24 .17 .19 .29 .06 .32-.08 .32-.17 .24-.24 .16-.32 .07-.32-.06-.25-.17-.21-.32-.04-.32 .08-.32 .18-.23zM8.96 12.88l-.64 .08-.82 .32-.46 .31-.34 .33-.45 .64-.24 .56-.11 .56-.02 1.36 .12 .54 .32 .39 .32 .18 .4 .07h7.04l.48-.11 .4-.32 .2-.35 .06-.32v-1.12l-.05-.56-.17-.56-.19-.4-.33-.47-.41-.41-.63-.4-.48-.19-.56-.12zM8.78 15.28l.34-.05h2.96l.24 .05 .28 .16 .18 .24 .06 .16h-4.57l.16-.32z"/></symbol></svg>
+<div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
 <header class="top"><div class="wrap bar">
   <a class="brand" href="/member/dashboard" aria-label="Paymu, beranda dashboard"><i class="sp" data-s="cat" data-e="^"></i><span>Paymu</span><span class="tag">Merchant</span></a>
@@ -189,45 +203,48 @@ body{padding-bottom:calc(var(--navh) + 40px)}
   </div>
 </div></header>
 
-<main class="wrap g">
-  <form class="cd" id="f" autocomplete="off">
-    <div class="nh"><h1 class="t"><svg class="ti" aria-hidden="true"><use href="#i-acc"/></svg>Tambah Rekening</h1></div>
-    <div class="fg"><label id="l-b">Bank / e-Wallet</label>
-      <div id="sel">
-        <button class="sb" type="button" id="sb" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="l-b"><span class="v" id="sv"><span class="ph">Pilih bank / e-wallet</span></span></button>
-        <div class="dd" id="dd" hidden>
-          <div class="sw"><input class="in" id="q" type="search" placeholder="Cari bank / e-wallet…" aria-label="Cari bank atau e-wallet" autocomplete="off"></div>
-          <div id="ol" role="listbox"></div>
+<main class="wrap">
+  <h1 class="sr">Pengaturan Rekening e-Wallet</h1>
+  <div class="rg">
+    <section class="cd" aria-labelledby="add-t">
+      <div class="nh"><h2 class="t" id="add-t"><svg class="ti" aria-hidden="true"><use href="#i-wal"/></svg>Tambah e-Wallet</h2></div>
+      <form id="rekForm" novalidate>
+        <div>
+          <label id="bank-l">Layanan dompet</label>
+          <button type="button" class="in pkb ph" id="pickBtn" aria-haspopup="dialog" aria-labelledby="bank-l selTxt"><span class="lt" id="selLogo" hidden></span><span id="selTxt">Pilih e-wallet atau bank</span></button>
         </div>
-      </div>
-    </div>
-    <div class="fg"><label for="no">Nomor Rekening / HP</label><input class="in mono" id="no" inputmode="numeric" maxlength="24" placeholder="Cth: 081234567890" required></div>
-    <div class="fg"><label for="nm">Atas Nama Pemilik</label><input class="in" id="nm" maxlength="100" placeholder="Cth: John Doe" required></div>
-    <p class="hint" id="full" hidden>Slot penuh (4/4). Hapus satu rekening untuk menambah yang baru.</p>
-    <button class="btn wide" id="sbtn" type="submit">Simpan Rekening</button>
-  </form>
-
-  <div class="col">
-    <section class="cd" aria-labelledby="ls-t">
-      <div class="nh"><h2 class="t" id="ls-t"><svg class="ti" aria-hidden="true"><use href="#i-wal"/></svg>Rekening Tersimpan</h2><span class="cnt"><span id="cnt">0</span>/4</span></div>
-      <div id="rl"><p class="empty">Memuat data…</p></div>
+        <div>
+          <label for="rek-number">Nomor akun / HP</label>
+          <input class="in mono" id="rek-number" type="text" inputmode="numeric" autocomplete="off" placeholder="Contoh: 081234567890" required>
+        </div>
+        <div>
+          <label for="rek-name">Atas nama pemilik</label>
+          <input class="in" id="rek-name" type="text" autocomplete="off" placeholder="Contoh: John Doe" required>
+        </div>
+        <p class="full" id="full" hidden>Batas 4 rekening tercapai. Hapus salah satu untuk menambah rekening baru.</p>
+        <button type="submit" class="btn" id="btn-save"><span class="ib"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg></span><span id="save-t">Simpan Rekening</span></button>
+      </form>
     </section>
-    <aside class="cd al" role="note">
-      <i aria-hidden="true">!</i>
-      <div><h3>Peringatan Pencairan</h3>
-        <ul class="ck"><li><span>Pastikan <b>Nomor e-Wallet</b> dan <b>Atas Nama</b> Anda sudah valid.</span></li><li><span>Kesalahan data dapat membuat pencairan dana tertunda atau gagal.</span></li></ul>
-      </div>
-    </aside>
+
+    <section class="cd" aria-labelledby="lst-t">
+      <div class="nh"><h2 class="t" id="lst-t"><svg class="ti" aria-hidden="true"><use href="#i-list"/></svg>Daftar Tersimpan</h2><span class="slots"><span class="sq" id="sq" aria-hidden="true"></span><span><b id="rek-count">0</b> / 4 slot</span></span></div>
+      <ul class="rl" id="rek-list"><li class="emp">Memuat data…</li></ul>
+    </section>
   </div>
+
+  <aside class="cd al" role="note">
+    <span class="ib" aria-hidden="true"><svg class="ic"><use href="#i-wd"/></svg></span>
+    <div><h3>Peringatan Pencairan</h3><p>Pastikan <strong>Nomor e-Wallet</strong> dan <strong>Atas Nama</strong> Anda sudah valid. Kesalahan pada data dapat menyebabkan pencairan dana tertunda atau gagal.</p></div>
+  </aside>
 </main>
 
-<div class="stage"><div class="st" data-s="scene" role="img" aria-label="Kucing oranye di dalam toko sedang mencatat rekening di buku besar"></div></div>
+<div class="stage"><div class="st" data-s="scene" role="img" aria-label="Kucing oranye di dalam toko sedang mencatat rekening e-wallet di buku besar"></div></div>
 
 <nav class="dock" aria-label="Navigasi utama">
   <a href="/member/dashboard"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Beranda</a>
   <a href="/member/deposit"><svg class="ic" aria-hidden="true"><use href="#i-dep"/></svg>Deposit</a>
   <a href="/member/mutasi"><svg class="ic" aria-hidden="true"><use href="#i-his"/></svg>Mutasi</a>
-  <button type="button" class="on" id="moreBtn" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg>Lainnya</button>
+  <button type="button" id="moreBtn" class="on" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg>Lainnya</button>
 </nav>
 
 <div class="ov" id="sheet-ov" aria-hidden="true">
@@ -238,21 +255,30 @@ body{padding-bottom:calc(var(--navh) + 40px)}
     <p class="lab">Bantuan</p>
     <a class="row" href="https://t.me/channelpaymu" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-ch"/></svg>Channel Info</a>
     <a class="row" href="https://wa.me/6283136711869" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-cs"/></svg>Customer Service</a>
-    <p class="lab">Pengaturan</p>
-    <a class="row cur" href="/member/pengaturan/rekening" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-acc"/></svg>Rekening e-Wallet</a>
+    <p class="lab"><svg class="ic" aria-hidden="true"><use href="#i-set"/></svg>Pengaturan</p>
+    <a class="row" href="/member/pengaturan/rekening" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-acc"/></svg>Rekening e-Wallet</a>
     <a class="row" href="/member/profile"><svg class="ic" aria-hidden="true"><use href="#i-pro"/></svg>Profil &amp; Akun</a>
     <button class="out2" type="button" id="logout2">Keluar</button>
   </div>
 </div>
 
-<div class="ov mid" id="dl-ov" aria-hidden="true">
-  <div class="mbox" role="alertdialog" aria-modal="true" aria-labelledby="dl-t">
-    <div class="mhd"><h3 id="dl-t">Hapus Rekening</h3></div>
-    <div class="mb">Rekening ini akan dihapus permanen dari daftar pencairan Anda. Lanjutkan?</div>
-    <div class="mf"><button class="btn" type="button" id="dl-no">Batal</button><button class="btn dg" type="button" id="dl-ok">Ya, Hapus</button></div>
+<div class="ov" id="pick-ov" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pk-t">
+    <div class="pkh">
+      <div class="shh"><h2 id="pk-t">Pilih Layanan</h2><button class="x" type="button" id="pkClose" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <input class="srch" id="bank-search" type="search" placeholder="Cari bank atau e-wallet" autocomplete="off" aria-label="Cari bank atau e-wallet">
+    </div>
+    <div id="pk-list"></div>
   </div>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="ov" id="del-ov" aria-hidden="true">
+  <div class="mbox" role="alertdialog" aria-modal="true" aria-labelledby="del-t" aria-describedby="del-d">
+    <div class="mhd"><h3 id="del-t">Hapus Rekening</h3></div>
+    <div class="mb" id="del-d">Hapus rekening ini dari daftar secara permanen?</div>
+    <div class="mf"><button class="btn sm alt" type="button" id="delCancel">Batal</button><button class="btn sm dn" type="button" id="delOk">Ya, Hapus</button></div>
+  </div>
+</div>
 
 <script>
 (()=>{
@@ -261,13 +287,14 @@ const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const token=get('paymu_token'),role=get('paymu_role'),username=get('paymu_username')||'Member';
 if(!token||role!=='member'){location.replace('/member/login');return}
 
-// ===== Piksel: maskot kucing oranye & toko (sama dengan dashboard) =====
+// ===== Piksel: maskot kucing oranye (sama dengan dashboard.html) =====
 const R=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
 const S=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${b}</svg>`;
 const T=(x,y,b)=>`<g transform="translate(${x} ${y})">${b}</g>`;
 const D='#231a12',O='#ff8a1f',Y='#ffb02e',K='#8a5a2b',C='#fff3dc';
 const B=(a,f,o=D)=>a.map(s=>R(...s,o)).join('')+a.map(([x,y,w,h])=>R(x+1,y+1,w-2,h-2,f)).join('');
 const PAL=[['#ff9a2e','#d2600f','#2a9d8f'],['#ffa63d','#d96a12','#e0553a'],['#ff8f26','#c4540c','#5b6ee1'],['#ffb04d','#e07a1a','#8a5ac2'],['#f58220','#b94a0a','#2f9e5f'],['#ffa040','#cf5a14','#e86aa0']];
+
 const catB=(e='o',pl=PAL[0],st=0)=>{const [f,k,col]=pl,p='#ff8fa3',c='#ffe6bf';
 return B([[17,14,4,5],[19,11,3,6],[4,1,3,4],[3,3,5,4],[15,1,3,4],[14,3,5,4],[3,5,16,8],[2,8,18,3],[5,11,12,10]],f)
 +R(5,2,1,2,p)+R(16,2,1,2,p)+R(10,6,2,2,k)+R(7,6,1,1,k)+R(14,6,1,1,k)+R(20,12,1,2,k)
@@ -278,24 +305,24 @@ return B([[17,14,4,5],[19,11,3,6],[4,1,3,4],[3,3,5,4],[15,1,3,4],[14,3,5,4],[3,5
 :e=='-'?R(7,9,3,1,D)+R(12,9,3,1,D)
 :R(7,8,2,2,D)+R(13,8,2,2,D)+R(7,8,1,1,'#fff')+R(13,8,1,1,'#fff'))};
 
-// Toko 60x42: kucing di balik meja sedang mencatat rekening di buku besar
-const shopD=()=>{let b=R(0,0,60,2,'#4a2c18');
+// Toko 60x42: kucing mencatat rekening di buku besar, dinding berisi 4 kartu e-wallet (DANA, GoPay, OVO, ShopeePay)
+const shopR=()=>{let b=R(0,0,60,2,'#4a2c18');
 for(let i=0;i<10;i++)b+=R(i*6,2,6,8,i%2?'#ffd23f':O)+R(i*6,10,4,1,'#4a2c18');
-b+=R(7,11,46,17,'#f6dcae')+R(7,11,46,2,'#e3c18a')+R(4,11,3,17,K)+R(53,11,3,17,K)
-+B([[41,12,11,8]],'#2f4a3a')+R(43,14,7,4,Y)+R(43,15,7,1,D)+R(44,17,3,1,D)
+return b+R(7,11,46,17,'#f6dcae')+R(7,11,46,2,'#e3c18a')+R(4,11,3,17,K)+R(53,11,3,17,K)
++B([[41,12,5,4]],'#118eea')+B([[47,12,5,4]],'#00aed6')+B([[41,17,5,4]],'#5726d7')+B([[47,17,5,4]],'#ee4d2d')
 +T(16,12,`<g class="bob">${catB('o')}</g>`)
 +R(2,28,56,2,'#6b3a1a')+B([[5,30,50,10]],C)+R(9,33,42,2,Y)+R(9,36,42,2,Y)+R(3,40,54,2,'#d9c9a3')
-+R(10,13,2,5,'#ffd23f')+R(10,12,2,1,'#e0553a')
-+B([[8,18,10,10]],C)+R(12,19,2,8,'#e3c18a');
-for(const y of[21,23,25])b+=R(9,y,3,1,'#c9bda6')+R(14,y,3,1,'#c9bda6');
-return b+R(15,19,2,2,'#e0553a')+B([[41,21,6,3],[41,23,6,3],[41,25,6,3]],'#ffd23f')+B([[48,24,4,4]],'#ffd23f')};
++B([[8,21,10,7]],'#fff')+R(12,22,2,5,'#e6dfd0')+R(9,23,3,1,'#cbbd9f')+R(9,25,3,1,'#cbbd9f')+R(14,23,3,1,'#cbbd9f')+R(14,25,2,1,'#cbbd9f')
++B([[17,23,5,3]],'#ffe6bf')+R(16,24,1,1,'#e0553a')+R(15,25,1,1,'#e0553a')+R(14,26,1,1,D)
++B([[47,24,5,4]],'#c58b4b')+R(48,21,1,3,'#e0553a')+R(50,22,1,2,'#2a9d8f')};
 
 // Adegan: tiang listrik, kabel dengan papan "REKENING", toko di bawahnya
 const scene=()=>{let w='';for(let x=6;x<=106;x++)w+=R(x,14+Math.round(10*(1-((x-56)/50)**2)),1,2,D);
 return S(112,86,R(0,14,6,2,D)+R(106,14,6,2,D)+w+R(9,10,3,76,'#4a2c18')+R(100,10,3,76,'#4a2c18')+R(4,12,13,2,'#4a2c18')+R(95,12,13,2,'#4a2c18')
-+R(42,25,1,4,D)+R(70,25,1,4,D)+R(36,29,40,10,D)+R(37,30,38,8,C)
-+`<text x="56" y="35.3" text-anchor="middle" font-family="Pixelify Sans,monospace" font-weight="700" font-size="6.4" fill="${D}">REKENING</text>`
-+T(26,42,shopD()))};
++R(44,25,1,4,D)+R(68,25,1,4,D)+R(38,29,36,10,D)+R(39,30,34,8,C)
++`<text x="56" y="35.2" text-anchor="middle" font-family="Pixelify Sans,monospace" font-weight="700" font-size="6.6" fill="${D}">REKENING</text>`
++T(26,42,shopR()))};
+
 $$('[data-s]').forEach(el=>el.innerHTML=({cat:e=>S(22,22,catB(e)),scene})[el.dataset.s](el.dataset.e));
 
 // ===== Avatar: foto Google bila ada, jika tidak kucing oranye unik per akun =====
@@ -309,112 +336,161 @@ const paintAv=el=>{el.textContent='';
   else el.innerHTML=myCat};
 paintAv($('#avBtn'));paintAv($('#avBig'));$('#mName').textContent=name;
 
-// ===== Dropdown profil, panel "Lainnya", dialog hapus =====
-let EW=[],BK=[],SLUG={},acc=[],sel='',del=null,ready=false;
-const MAX=4,H={Authorization:`Bearer ${token}`};
-const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const noScroll=on=>{document.body.style.overflow=on?'hidden':''};
-const ovOpen=id=>{const o=$(id);o.classList.add('on');o.setAttribute('aria-hidden','false');noScroll(true)};
-const ovClose=id=>{const o=$(id);o.classList.remove('on');o.setAttribute('aria-hidden','true');noScroll(false)};
-const shut=()=>{ovClose('#dl-ov');del=null};
+// ===== Dropdown profil, panel "Lainnya", overlay =====
+const lock=on=>{document.body.style.overflow=on?'hidden':''};
+const ovOpen=id=>{const o=$(id);o.classList.add('on');o.setAttribute('aria-hidden','false');lock(true)};
+const ovClose=id=>{const o=$(id);o.classList.remove('on');o.setAttribute('aria-hidden','true');lock(false)};
 const menu=$('#menu'),avBtn=$('#avBtn');
 const closeMenu=()=>{menu.hidden=true;avBtn.setAttribute('aria-expanded','false')};
-const logout=()=>{['paymu_token','paymu_username','paymu_role','paymu_avatar','paymu_avatar_for'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.replace('/member/login')};
-function selOpen(o){$('#dd').hidden=!o;$('#sb').setAttribute('aria-expanded',String(o));
-  if(o){$('#q').value='';opts();if(matchMedia('(hover:hover)').matches)$('#q').focus()}}
-avBtn.onclick=e=>{e.stopPropagation();const o=menu.hidden;menu.hidden=!o;avBtn.setAttribute('aria-expanded',String(o))};
-document.addEventListener('click',e=>{
-  if(!menu.hidden&&!menu.contains(e.target)&&!avBtn.contains(e.target))closeMenu();
-  if(!$('#dd').hidden&&!$('#sel').contains(e.target))selOpen(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();selOpen(false);ovClose('#sheet-ov');shut()}});
+avBtn.onclick=e=>{e.stopPropagation();const open=menu.hidden;menu.hidden=!open;avBtn.setAttribute('aria-expanded',String(open))};
+document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!avBtn.contains(e.target))closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();['#sheet-ov','#pick-ov','#del-ov'].forEach(ovClose)}});
 $('#moreBtn').onclick=()=>{closeMenu();ovOpen('#sheet-ov');$('#shClose').focus()};
 $('#shClose').onclick=()=>ovClose('#sheet-ov');
-$('#sheet-ov').addEventListener('click',e=>{if(e.target.id==='sheet-ov')ovClose('#sheet-ov')});
-$('#dl-no').onclick=shut;
-$('#dl-ov').addEventListener('click',e=>{if(e.target.id==='dl-ov')shut()});
+[['#sheet-ov','sheet-ov'],['#pick-ov','pick-ov'],['#del-ov','del-ov']].forEach(([s,id])=>$(s).addEventListener('click',e=>{if(e.target.id===id)ovClose(s)}));
+const logout=()=>{['paymu_token','paymu_username','paymu_role','paymu_avatar','paymu_avatar_for'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.replace('/member/login')};
 $('#logout1').onclick=logout;$('#logout2').onclick=logout;
 addEventListener('pageshow',e=>{if(e.persisted&&!get('paymu_token'))location.replace('/member/login')});
 
-let tt;const toast=(m,k='er')=>{const e=$('#toast');e.textContent=m;e.className='toast on '+k;clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3200)};
+// ===== Notifikasi =====
+const IE='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>';
+const IS='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14l-3-3"/></svg>';
+function toast(msg,type='error'){
+  const el=document.createElement('div');el.className='toast '+type;
+  const ic=document.createElement('span');ic.className='tic';ic.innerHTML=type==='success'?IS:IE;
+  const tx=document.createElement('span');tx.textContent=String(msg||'Terjadi kesalahan.');
+  el.append(ic,tx);$('#toast-container').appendChild(el);
+  requestAnimationFrame(()=>el.classList.add('show'));
+  setTimeout(()=>{el.classList.remove('show');setTimeout(()=>el.remove(),250)},3200);
+}
 
-// ===== Logo bank / e-wallet: /api/logos → jsDelivr → unpkg → inisial =====
-function lg(label,slug,c=''){
-  const s=slug||SLUG[String(label||'').trim().toLowerCase()]||'';
-  const fb=()=>mk('span','lg fb '+c,String(label||'?').slice(0,2).toUpperCase());
-  if(!s)return fb();
-  const e=encodeURIComponent(s),u=[`/api/logos/${e}.svg`,`https://cdn.jsdelivr.net/npm/idn-finlogos@2/dist/icons/${e}.svg`,`https://unpkg.com/idn-finlogos@2/dist/icons/${e}.svg`];
-  const i=new Image();let n=0;i.className='lg '+c;i.alt=label||'';i.loading='lazy';i.decoding='async';
-  i.onerror=()=>{++n<u.length?i.src=u[n]:i.replaceWith(fb())};i.src=u[0];return i}
+// ===== Data layanan & logo (endpoint dipertahankan, fallback logo bertahap) =====
+const MAX=4;
+let EW=[],BK=[],PAY={},accounts=[],picked='',toDelete=null;
+const slugOf=l=>PAY[String(l||'').trim().toLowerCase()]||'';
+function logoTile(label,slug,big){
+  const t=document.createElement('span');t.className='lt'+(big?' lg':'');
+  const fb=()=>{t.textContent=String(label||'?').slice(0,3).toUpperCase()};
+  if(!slug){fb();return t}
+  const q=encodeURIComponent(slug),srcs=[`/api/logos/${q}.svg`,`https://cdn.jsdelivr.net/npm/idn-finlogos@2/dist/icons/${q}.svg`,`https://unpkg.com/idn-finlogos@2/dist/icons/${q}.svg`];
+  let i=0;const im=new Image();im.alt='';im.loading='lazy';
+  im.onerror=()=>{i++;if(i<srcs.length)im.src=srcs[i];else{im.remove();fb()}};
+  im.src=srcs[0];t.appendChild(im);return t;
+}
+async function loadChannels(){
+  try{
+    const d=await (await fetch('/api/payment-channels')).json();
+    if(d.success){EW=d.ewallets||[];BK=d.banks||[];PAY={};[...EW,...BK].forEach(i=>{PAY[String(i.label).toLowerCase()]=i.slug});renderPicker()}
+  }catch(e){}
+}
 
-// ===== Pilih bank / e-wallet =====
-const ph='<span class="ph">Pilih bank / e-wallet</span>';
-function opts(){
-  const q=$('#q').value.trim().toLowerCase(),L=$('#ol');L.textContent='';let any=false;
-  [['E-Wallet',EW],['Bank',BK]].forEach(([t,a])=>{
-    const f=a.filter(x=>String(x.label).toLowerCase().includes(q)||String(x.slug||'').includes(q));
-    if(!f.length)return;any=true;L.appendChild(mk('div','gl',t));
-    f.forEach(x=>{const b=mk('button','op');b.type='button';b.setAttribute('role','option');
-      b.append(lg(x.label,x.slug),mk('span','',x.label));b.onclick=()=>pick(x.label,x.slug);L.appendChild(b)})});
-  if(!any)L.appendChild(mk('p','nf','Tidak ditemukan'))}
-function pick(v,s){sel=v;const b=$('#sv');b.textContent='';b.append(lg(v,s),mk('span','',v));selOpen(false);$('#sb').focus()}
-$('#sb').onclick=e=>{e.stopPropagation();selOpen($('#dd').hidden)};
-$('#q').oninput=opts;
-$('#q').onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};
-$('#no').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'')};
+// ===== Pemilih layanan (panel bawah) =====
+function renderPicker(){
+  const q=$('#bank-search').value.trim().toLowerCase(),host=$('#pk-list');host.textContent='';
+  const group=(title,arr)=>{
+    const a=arr.filter(i=>String(i.label).toLowerCase().includes(q)||String(i.slug||'').includes(q));
+    if(!a.length)return 0;
+    const p=document.createElement('p');p.className='glab';p.textContent=title;host.appendChild(p);
+    a.forEach(i=>{
+      const b=document.createElement('button');b.type='button';b.className='pk'+(i.label===picked?' sel':'');
+      const s=document.createElement('span');s.textContent=i.label;
+      b.append(logoTile(i.label,i.slug,true),s);b.onclick=()=>choose(i.label);host.appendChild(b)});
+    return a.length};
+  if(!group('E-Wallet',EW)+group('Bank',BK)){
+    const p=document.createElement('p');p.className='none';
+    p.textContent=EW.length||BK.length?'Tidak ditemukan.':'Daftar layanan belum tersedia.';host.appendChild(p)}
+}
+function setTrigger(label){
+  const t=label?logoTile(label,slugOf(label)):document.createElement('span');
+  t.id='selLogo';if(!label){t.className='lt';t.hidden=true}
+  $('#selLogo').replaceWith(t);
+  $('#selTxt').textContent=label||'Pilih e-wallet atau bank';
+  $('#pickBtn').classList.toggle('ph',!label);
+}
+function choose(label){picked=label;setTrigger(label);ovClose('#pick-ov')}
+$('#pickBtn').onclick=()=>{$('#bank-search').value='';renderPicker();ovOpen('#pick-ov');if(matchMedia('(hover:hover)').matches)$('#bank-search').focus()};
+$('#pkClose').onclick=()=>ovClose('#pick-ov');
+$('#bank-search').addEventListener('input',renderPicker);
 
 // ===== Daftar rekening =====
-const TR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
-function paint(){
-  const L=$('#rl');L.textContent='';$('#cnt').textContent=acc.length;
-  if(!acc.length)L.appendChild(mk('p','empty','Belum ada rekening tersimpan.'));
-  acc.forEach(a=>{const r=mk('div','ri'),f=mk('div','rf'),x=mk('button','del');
-    f.append(mk('b','',a.bank),mk('code','',a.number),mk('small','','A/N '+a.name));
-    x.type='button';x.title='Hapus rekening';x.setAttribute('aria-label','Hapus rekening '+a.bank);x.innerHTML=TR;
-    x.onclick=()=>{del=a.id;ovOpen('#dl-ov')};
-    r.append(lg(a.bank,a.logoSlug),f,x);L.appendChild(r)});
-  const full=acc.length>=MAX;$$('#f input,#f button').forEach(e=>e.disabled=full);$('#full').hidden=!full}
+const fmtNo=n=>String(n||'').replace(/(\d{4})(?=\d)/g,'$1 ');
+const TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg>';
+function emptyRow(msg){
+  const ul=$('#rek-list');ul.textContent='';
+  const li=document.createElement('li');li.className='emp';
+  li.innerHTML=`<i class="sp">${S(22,22,catB('-',PAL[hv%PAL.length]))}</i><span></span>`;
+  li.lastChild.textContent=msg;ul.appendChild(li);
+}
+function renderList(){
+  const n=accounts.length,full=n>=MAX;
+  $('#rek-count').textContent=n;
+  $('#sq').innerHTML=Array.from({length:MAX},(_,i)=>`<i class="${i<n?'f':''}"></i>`).join('');
+  $$('#rekForm input,#rekForm button').forEach(el=>el.disabled=full);
+  $('#full').hidden=!full;
+  if(!n)return emptyRow('Belum ada rekening tersimpan.');
+  const ul=$('#rek-list');ul.textContent='';
+  accounts.forEach(a=>{
+    const li=document.createElement('li');li.className='ri';
+    const d=document.createElement('div');d.className='rt';
+    d.innerHTML='<b></b><span class="no"></span><small></small>';
+    d.children[0].textContent=a.bank;d.children[1].textContent=fmtNo(a.number);d.children[2].textContent='A/N '+a.name;
+    const b=document.createElement('button');b.type='button';b.className='del';b.title='Hapus rekening';
+    b.setAttribute('aria-label','Hapus rekening '+a.bank);b.innerHTML=TRASH;b.onclick=()=>askDelete(a);
+    li.append(logoTile(a.bank,a.logoSlug||slugOf(a.bank),true),d,b);ul.appendChild(li)});
+}
+async function loadAccounts(){
+  try{
+    const r=await fetch('/api/user/get-accounts',{headers:{Authorization:`Bearer ${token}`}});
+    if(r.status===401)return logout();
+    const d=await r.json();
+    if(d.success){accounts=Array.isArray(d.data)?d.data:[];renderList()}else emptyRow('Gagal memuat data rekening.');
+  }catch(e){toast('Terjadi kesalahan jaringan','error');emptyRow('Tidak dapat terhubung ke server.')}
+}
 
 // ===== Tambah rekening (endpoint & payload dipertahankan) =====
-$('#f').onsubmit=async e=>{e.preventDefault();
-  if(acc.length>=MAX)return toast('Limit maksimal 4 rekening tercapai.');
-  if(!sel)return toast('Pilih e-Wallet atau Bank terlebih dahulu.');
-  const number=$('#no').value.trim(),an=$('#nm').value.trim(),btn=$('#sbtn');
-  if(!number||!an)return toast('Lengkapi nomor dan nama pemilik.');
-  btn.disabled=true;btn.classList.add('ld');
+$('#rek-number').addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'');if(v!==e.target.value)e.target.value=v});
+$('#rekForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(accounts.length>=MAX)return toast('Limit maksimal 4 rekening tercapai.','error');
+  if(!picked)return toast('Pilih e-Wallet atau Bank terlebih dahulu.','error');
+  const number=$('#rek-number').value.replace(/\D/g,''),nm=$('#rek-name').value.trim();
+  if(!number||!nm)return toast('Lengkapi nomor akun dan nama pemilik.','error');
+  const btn=$('#btn-save');btn.disabled=true;$('#save-t').textContent='Memproses...';
   try{
-    const r=await fetch('/api/user/add-account',{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({bank:sel,number,name:an})});
+    const r=await fetch('/api/user/add-account',{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify({bank:picked,number,name:nm})});
     if(r.status===401)return logout();
-    const j=await r.json();
-    if(j.success){acc=j.data;toast('Rekening ditambahkan!','ok');$('#f').reset();sel='';$('#sv').innerHTML=ph}
-    else toast(j.message||'Gagal menambahkan rekening.')
-  }catch(x){toast('Kesalahan sistem backend')}
-  finally{btn.classList.remove('ld');paint()}};
+    const d=await r.json();
+    if(d.success){
+      accounts=Array.isArray(d.data)?d.data:accounts;toast('Rekening ditambahkan!','success');
+      $('#rek-number').value='';$('#rek-name').value='';picked='';setTrigger('');renderList();
+    }else toast(d.message||'Gagal menyimpan rekening.','error');
+  }catch(err){toast('Kesalahan sistem backend','error')}
+  finally{$('#save-t').textContent='Simpan Rekening';btn.disabled=accounts.length>=MAX}
+});
 
 // ===== Hapus rekening (endpoint dipertahankan) =====
-$('#dl-ok').onclick=async()=>{if(del==null)return;const b=$('#dl-ok');b.disabled=true;b.textContent='Menghapus…';
+function askDelete(a){
+  toDelete=a.id;
+  $('#del-d').textContent=`Hapus rekening ${a.bank} ${fmtNo(a.number)} atas nama ${a.name} dari daftar? Tindakan ini tidak dapat dibatalkan.`;
+  ovOpen('#del-ov');$('#delCancel').focus();
+}
+$('#delCancel').onclick=()=>{ovClose('#del-ov');toDelete=null};
+$('#delOk').onclick=async()=>{
+  if(!toDelete)return;
+  const b=$('#delOk'),t=b.textContent;b.textContent='Menghapus...';b.disabled=true;
   try{
-    const r=await fetch(`/api/user/delete-account/${encodeURIComponent(del)}`,{method:'DELETE',headers:H});
+    const r=await fetch(`/api/user/delete-account/${encodeURIComponent(toDelete)}`,{method:'DELETE',headers:{Authorization:`Bearer ${token}`}});
     if(r.status===401)return logout();
-    const j=await r.json();
-    if(j.success){acc=j.data;toast('Rekening dihapus.','ok');paint();shut()}
-    else toast(j.message||'Gagal menghapus rekening.')
-  }catch(x){toast('Gagal karena error jaringan')}
-  finally{b.disabled=false;b.textContent='Ya, Hapus'}};
+    const d=await r.json();
+    if(d.success){accounts=Array.isArray(d.data)?d.data:[];toast('Rekening dihapus.','success');renderList();ovClose('#del-ov');toDelete=null}
+    else toast(d.message||'Gagal menghapus rekening.','error');
+  }catch(err){toast('Gagal karena error jaringan','error')}
+  finally{b.textContent=t;b.disabled=false}
+};
 
-// ===== Muat data =====
-async function channels(){
-  try{const j=await(await fetch('/api/payment-channels')).json();
-    if(j.success){EW=j.ewallets||[];BK=j.banks||[];[...EW,...BK].forEach(x=>{SLUG[String(x.label).toLowerCase()]=x.slug});if(ready)paint()}}catch(e){}}
-async function load(){
-  try{
-    const r=await fetch('/api/user/get-accounts',{headers:H});
-    if(r.status===401)return logout();
-    const j=await r.json();
-    if(j.success){acc=j.data;ready=true;paint()}
-    else $('#rl').replaceChildren(mk('p','empty','Gagal memuat data rekening.'))
-  }catch(e){toast('Terjadi kesalahan jaringan');$('#rl').replaceChildren(mk('p','empty','Tidak dapat terhubung ke server.'))}}
-fetch('/api/user/profile',{headers:H}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.success&&j.data&&j.data.email)$('#mMail').textContent=j.data.email}).catch(()=>{});
-channels();load();
+// ===== Muat halaman =====
+fetch('/api/user/profile',{headers:{Authorization:`Bearer ${token}`}}).then(r=>r.json()).then(j=>{if(j.success&&j.data&&j.data.email)$('#mMail').textContent=j.data.email}).catch(()=>{});
+(async()=>{await loadChannels();await loadAccounts()})();
 })();
 </script>
 </body>
