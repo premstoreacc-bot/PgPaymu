@@ -4,16 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title id="meta-title">Pengaturan Rekening — Payment Gateway</title>
+<title id="meta-title">Pengaturan Rekening — Paymu</title>
 <meta name="description" id="meta-desc" content="Kelola akun bank dan e-wallet pencairan dana Anda.">
 <meta property="og:title" id="og-title" content="Pengaturan Rekening">
 <meta property="og:description" id="og-desc" content="Atur dompet e-wallet untuk keperluan penarikan saldo.">
-<meta property="og:image" id="og-image" content="">
-<link rel="icon" id="favicon" href="" type="image/x-icon">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paymu">
+<meta property="og:locale" content="id_ID">
+<meta property="og:url" content="https://pg-paymu.vercel.app/member/pengaturan/rekening">
+<meta property="og:image" id="og-image" content="https://pg-paymu.vercel.app/asets/og-image-rekening.png">
+<meta property="og:image:alt" content="Paymu — Pengaturan rekening merchant">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pengaturan Rekening — Paymu">
+<meta name="twitter:description" content="Kelola rekening bank dan e-wallet pencairan dana Paymu.">
+<meta name="twitter:image" content="https://pg-paymu.vercel.app/asets/og-image-rekening.png">
+<link rel="canonical" href="https://pg-paymu.vercel.app/member/pengaturan/rekening">
+<link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23ff8a1f' d='M0 0h2v1h4V0h2v7H0z'/%3E%3Cpath fill='%23231a12' d='M2 3h1v1H2zm3 0h1v1H5z'/%3E%3C/svg%3E" type="image/svg+xml">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -384,10 +394,85 @@ a{text-decoration:none; color:inherit; transition:.15s ease;}
   .card{padding:17px 16px;}
   .toast-container{top:14px; right:14px; left:14px; align-items:flex-end;}
 }
+
+/* Paymu dashboard visual system */
+:root{--ink:#231a12;--paper:#d9ecff;--paper-2:#fff3dc;--card:#fff;--accent-a:#ff8a1f;--accent-b:#2f9e5f;--accent-c:#ffb02e;--line:#6b3a1a;--shadow:#6b3a1a;--muted:#6b6254;--radius:2px;--bw:2px}
+html{background:#f0b73a;-webkit-text-size-adjust:100%}
+body{display:block;min-height:100vh;min-height:100dvh;padding:0 0 calc(78px + env(safe-area-inset-bottom));overflow-x:hidden;color:var(--ink);font:400 15px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;background:linear-gradient(#cfe8ff,#d9ecff 25%,#fff3dc 72%,#ffd98a 92%,#f0b73a)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:conic-gradient(rgba(255,255,255,.48) 25%,transparent 0 50%,rgba(255,255,255,.48) 0 75%,transparent 0) 0 0/8px 8px}
+h1,h2,h3,.card-header h3,.modal-title{font-family:"Pixelify Sans",monospace}
+.paymu-top{position:sticky;top:0;z-index:120;background:#fff;border-bottom:2px solid #efe7d8}
+.paymu-bar{width:min(1040px,100% - 32px);min-height:62px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.paymu-brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 23px/1 "Pixelify Sans",monospace}
+.cat-mark{display:grid;place-items:center;width:38px;height:38px;font-size:28px;filter:drop-shadow(1px 2px 0 #6b3a1a)}
+.merchant-tag{padding:3px 10px;border:2px solid #8c7a5a;color:#6b6254;font:600 13px/1.5 "Plus Jakarta Sans",sans-serif}
+.merchant-tag:before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;background:#ffb02e}
+.profile-wrap{position:relative}
+.profile-cat{width:42px;height:42px;padding:0;border:2px solid #6b3a1a;background:#fff3dc;box-shadow:0 3px 0 #6b3a1a;font-size:27px;cursor:pointer}
+.profile-cat:active{transform:translateY(2px);box-shadow:0 1px 0 #6b3a1a}
+.dropdown-menu{display:none;position:absolute;right:0;top:calc(100% + 12px);width:min(280px,calc(100vw - 32px));padding:6px;background:#fff;border:2px solid #6b3a1a;box-shadow:0 4px 0 #6b3a1a;z-index:150}
+.dropdown-menu.show{display:block}
+.profile-menu-head{display:flex;align-items:center;gap:10px;padding:9px;border-bottom:2px solid #efe7d8;margin-bottom:4px}
+.profile-menu-head>span{font-size:32px}.profile-menu-head b,.profile-menu-head small{display:block}.profile-menu-head small{font-size:12px;color:#6b6254}
+.main-content{width:100%;margin:0;padding:20px 0 28px}
+.content-wrapper{width:min(1040px,100% - 32px);margin:auto}
+.top-header{display:none!important}
+.sidebar,.sidebar-overlay{display:none!important}
+.card{background:#fff;border:2px solid #6b3a1a;border-radius:0;box-shadow:4px 4px 0 rgba(107,58,26,.22);padding:20px;margin-bottom:18px}
+.card-header{border-bottom:1px solid #eee5d6;padding-bottom:14px;margin-bottom:18px}
+.card-header h3{font-size:22px;line-height:1.25;display:flex;align-items:center;gap:10px}
+.icowrap{display:inline-grid;place-items:center;width:38px;height:38px;background:#fff3dc;border:2px solid #6b3a1a;color:#231a12}
+.form-group label{font-weight:700;color:#51483d}
+.input-control,.custom-select{border:2px solid #b9a889!important;border-radius:0!important;background:#fff!important;min-height:48px;font:500 14px "Plus Jakarta Sans",sans-serif}
+.input-control:focus,.custom-select.active{border-color:#ff8a1f!important;box-shadow:0 0 0 3px #ffb02e35}
+.btn-save{width:100%;min-height:50px;border:2px solid #6b3a1a!important;border-radius:0!important;background:#ffb02e!important;color:#231a12!important;box-shadow:0 4px 0 #6b3a1a;font-weight:800}
+.btn-save:active{transform:translateY(3px);box-shadow:0 1px 0 #6b3a1a}
+.rek-item,.account-item,.rek-card{border:1px solid #e6dccb!important;border-radius:0!important;background:#fff!important}
+.alert-box{border:2px solid #d8a34a!important;border-radius:0!important;background:#fff8e8!important;padding:14px!important}
+.alert-box>svg{color:#d48b1f!important;flex:none}
+.alert-text h4{font-family:"Pixelify Sans",monospace;font-size:17px}
+.alert-text p{color:#625746;font-size:13.5px;line-height:1.65}
+.footer{display:none!important}
+.shop-scene{position:relative;overflow:hidden;min-height:142px;margin:24px 0 8px;padding:18px 18px 14px;text-align:center;background:linear-gradient(180deg,#cfe8ff 0 48%,#f5c66c 48%);border:2px solid #6b3a1a;box-shadow:4px 4px 0 rgba(107,58,26,.2)}
+.shop-sign{display:inline-block;padding:4px 18px;background:#fff3dc;border:2px solid #6b3a1a;font:700 18px "Pixelify Sans",monospace;letter-spacing:1px}
+.shop-counter{display:flex;justify-content:center;align-items:end;gap:18px;margin:6px auto 0;width:min(280px,100%);height:54px;border-bottom:12px solid #8b542c;position:relative}
+.shop-cat{font-size:39px;line-height:1;filter:drop-shadow(2px 2px 0 #6b3a1a)}
+.shop-prop{font:700 17px "Pixelify Sans",monospace;color:#6b3a1a}
+.shop-scene p{font-size:12px;color:#55432d;margin-top:8px}
+.bottom-dock{position:fixed;z-index:110;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:2px solid #6b3a1a;box-shadow:0 -3px 0 rgba(107,58,26,.08)}
+.bottom-dock a,.bottom-dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;text-decoration:none;background:none;border:0;color:#6b6254;font:600 12px "Plus Jakarta Sans",sans-serif}
+.bottom-dock .nav-emoji{font-size:24px;line-height:1.1;color:#231a12}
+.bottom-dock a:hover,.bottom-dock button:hover{color:#231a12}
+.more-sheet{display:none;position:fixed;z-index:109;bottom:74px;left:12px;right:12px;padding:8px;background:#fff;border:2px solid #6b3a1a;box-shadow:0 4px 0 #6b3a1a;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.more-sheet.open{display:grid}
+.more-sheet a{padding:11px 9px;text-decoration:none;font-size:13px;font-weight:700;border:1px solid #eee5d6}
+.more-sheet a.current{background:#fff3dc;color:#a44d0b}
+.custom-modal{border-radius:0!important;border:2px solid #6b3a1a!important;box-shadow:4px 4px 0 #6b3a1a!important}
+.toast{border-radius:0!important}
+@media(min-width:700px){.paymu-bar{min-height:68px}.main-content{padding-top:28px}.content-wrapper{width:min(1040px,100% - 48px)}.card{padding:24px}.bottom-dock{left:50%;right:auto;bottom:16px;width:min(560px,100% - 48px);transform:translateX(-50%);border:2px solid #6b3a1a;box-shadow:0 4px 0 #6b3a1a;padding:7px 12px}.more-sheet{left:50%;right:auto;bottom:96px;width:min(520px,calc(100% - 48px));transform:translateX(-50%)}body{padding-bottom:100px}}
+@media(max-width:520px){.content-wrapper{width:calc(100% - 24px)}.main-content{padding-top:14px}.card{padding:15px;margin-bottom:14px}.card-header h3{font-size:19px}.paymu-brand{font-size:21px}.merchant-tag{font-size:11px;padding:2px 7px}.shop-scene{min-height:132px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
 
+<header class="paymu-top">
+  <div class="paymu-bar">
+    <a class="paymu-brand" href="/member/dashboard" aria-label="Paymu Beranda">
+      <span class="cat-mark" aria-hidden="true">🐈</span><span>Paymu</span>
+      <span class="merchant-tag">Merchant</span>
+    </a>
+    <div class="profile-wrap">
+      <button class="profile-cat" id="top-user-initial" onclick="toggleDropdownUser()" aria-label="Menu profil">🐈</button>
+      <div class="dropdown-menu" id="user-dropdown">
+        <div class="profile-menu-head"><span>🐈</span><div><b id="profile-name">Merchant</b><small>Akun merchant Paymu</small></div></div>
+        <a href="/member/profile" class="dp-item">Profil Saya</a>
+        <a href="#" class="dp-item dp-danger" onclick="logout(event)">Keluar</a>
+      </div>
+    </div>
+  </div>
+</header>
 <div class="custom-modal-overlay" id="modal-overlay">
   <div class="custom-modal">
     <div class="modal-icon">
@@ -522,8 +607,8 @@ a{text-decoration:none; color:inherit; transition:.15s ease;}
       </div>
 
       <div class="top-right">
-        <button class="user-trigger" id="top-user-initial" onclick="toggleDropdownUser()">M</button>
-        <div class="dropdown-menu" id="user-dropdown">
+        <button class="user-trigger legacy-user" id="legacy-user-trigger" type="button">M</button>
+        <div class="dropdown-menu" id="legacy-user-dropdown">
           <a href="/member/profile" class="dp-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Profil Saya
           </a>
@@ -587,19 +672,31 @@ a{text-decoration:none; color:inherit; transition:.15s ease;}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
         <div class="alert-text">
           <h4>Peringatan Pencairan</h4>
-          <p>Harap pastikan <strong>Nomor e-Wallet</strong> dan <strong>Atas Nama</strong> Anda sudah valid. Kesalahan pada data dapat menyebabkan pencairan dana tertunda atau gagal.</p>
+          <p>Periksa kembali nama layanan, nomor rekening, dan nama pemilik sebelum menyimpan. Pastikan seluruh data sesuai dengan akun tujuan agar pencairan berjalan lancar.</p>
         </div>
       </div>
     </div>
 
-    <div class="footer">
-      <img src="" alt="Logo" id="footer-logo" class="footer-logo">
-      <p>Sistem Payment Gateway</p>
+    <div class="shop-scene" aria-label="Maskot kucing Paymu di dalam toko">
+      <div class="shop-sign">PAYMU STORE</div>
+      <div class="shop-counter"><span class="shop-cat">🐈</span><span class="shop-prop">▤　▤　▤</span></div>
+      <p>Terima kasih telah mempercayakan transaksi Anda kepada Paymu.</p>
     </div>
 
   </div>
 </main>
 
+<nav class="bottom-dock" aria-label="Navigasi utama">
+  <a href="/member/dashboard"><span class="nav-emoji">⌂</span><small>Beranda</small></a>
+  <a href="/member/deposit"><span class="nav-emoji">▤</span><small>Deposit</small></a>
+  <a href="/member/mutasi"><span class="nav-emoji">▥</span><small>Mutasi</small></a>
+  <button type="button" onclick="document.getElementById('more-sheet').classList.toggle('open')"><span class="nav-emoji">☷</span><small>Lainnya</small></button>
+</nav>
+<div class="more-sheet" id="more-sheet">
+  <a href="/member/withdraw">Penarikan Dana</a><a href="/member/pengaturan/rekening" class="current">Rekening e-Wallet</a>
+  <a href="/member/profile">Profil &amp; Akun</a><a href="/member/documentaci">Dokumentasi API</a>
+  <a href="https://t.me/channelpaymu" target="_blank" rel="noopener">Channel Informasi</a><a href="https://wa.me/6283136711869" target="_blank" rel="noopener">Customer Service</a>
+</div>
 <script>
 // === STATE VARIABLES (dipertahankan) ===
 const token = localStorage.getItem('paymu_token');
@@ -677,7 +774,7 @@ const initial = username ? username.charAt(0).toUpperCase() : 'M';
 const formattedName = username ? (username.charAt(0).toUpperCase() + username.slice(1)) : 'Merchant';
 document.getElementById('sidebar-username').innerText = formattedName;
 document.getElementById('sidebar-initial').innerText = initial;
-document.getElementById('top-user-initial').innerText = initial;
+document.getElementById('profile-name').innerText = formattedName;
 
 // === INITIALIZATION ===
 async function initPage() {
@@ -700,14 +797,12 @@ async function loadWebSettings() {
                 document.getElementById('meta-desc').content = s.description;
                 document.getElementById('og-desc').setAttribute('content', s.description);
             }
-            if (s.favicon_url) document.getElementById('favicon').href = s.favicon_url;
-            if (s.og_image) document.getElementById('og-image').content = s.og_image;
+            // Favicon Paymu dipertahankan sesuai identitas dashboard.
+            document.getElementById('og-image').content = 'https://pg-paymu.vercel.app/asets/og-image-rekening.png';
 
             if (s.logo_url) {
                 document.getElementById('sidebar-logo').src = s.logo_url;
                 document.getElementById('sidebar-logo').style.display = 'block';
-                document.getElementById('footer-logo').src = s.logo_url;
-                document.getElementById('footer-logo').style.display = 'block';
             }
         }
     } catch (e) {}
@@ -970,3 +1065,5 @@ window.onload = initPage;
 </script>
 </body>
 </html>
+
+
